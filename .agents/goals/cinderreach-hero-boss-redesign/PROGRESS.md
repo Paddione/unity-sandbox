@@ -4,8 +4,6 @@ Prozent: 20 %
 
 ## Erledigt
 - 2026-11-28: Kriterium 1 — Beleg: `~/scripts/blender-mcp-host.sh --headed` (dotfiles `8557bc4`), MCP `get_scene_info`/`execute_blender_code` steuern die Szene, Eigner bestätigt das sichtbare Fenster („ja go on“). Screenshot aus Blender heraus ist unter WSLg schwarz, daher Eigner-Sichtbestätigung als Nachweis.
-
-## Erledigt (Teil)
 - 2026-11-28: Kriterium 3 für A1 und A2 — Eigner-Freigabe („musk und altman are fine as we planned“). A1: Menschform v3, Auto-Roboter v2, Keil-E-Auto v1 (`10_a1_musk_human_v3.png`, `15_a1_musk_robot_v2.png`, `16_a1_musk_car_v1.png`). A2: Menschform v2, RAM Altman v1 (`11_a2_altman_human_v2.png`, `18_a2_ram_altman_v1.png`).
 
 ## Nächste Schritte
