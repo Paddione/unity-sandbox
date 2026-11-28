@@ -557,8 +557,9 @@ public sealed class SessionAutoplay : MonoBehaviour
         var boss = GameObject.Find(BossController.BossName);
         if (boss == null)
         {
-            // Co-op lead: the party may fell the boss during the zone fight; the server's kill broadcast counts.
-            if (coopLead && RunProfile.Act.IsUnlocked(ActProgress.Kiln)) { Log("phase boss: already down (party kill)"); phasesDone++; onResult?.Invoke(true); yield break; }
+            // Co-op lead or host: the party (client, companions) may fell the boss during the
+            // zone fight; the booked kill (Kiln open) counts. Solo still demands the boss.
+            if ((coopLead || CoopAutoplay.Role == AutoplayResult.RoleHost) && RunProfile.Act.IsUnlocked(ActProgress.Kiln)) { Log("phase boss: already down (party kill)"); phasesDone++; onResult?.Invoke(true); yield break; }
             Log("phase boss: FAIL boss not found");
             yield break;
         }
