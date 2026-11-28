@@ -95,7 +95,7 @@ public class PartyTeamLifecycleTests
     [UnityTest]
     public IEnumerator JoinerDespawnsSameRole_TeamKeepsPlaying()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId; // tank leader -> healer + dps
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party // tank leader -> healer + dps
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null;
         Assert.AreEqual(2, roster.Companions.Count);
@@ -121,7 +121,7 @@ public class PartyTeamLifecycleTests
     [UnityTest]
     public IEnumerator LeaverRefillsSameRole_TeamWholeAgain()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null;
         Assert.AreEqual(1, roster.ApplyRemoteRoles(
@@ -145,7 +145,7 @@ public class PartyTeamLifecycleTests
     [UnityTest]
     public IEnumerator OverfullJoin_ChangesNothing()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null;
         int removed = roster.ApplyRemoteRoles(new List<ClassDefinition.PartyRole>

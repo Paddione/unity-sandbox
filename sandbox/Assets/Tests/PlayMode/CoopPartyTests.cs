@@ -76,9 +76,11 @@ public class CoopPartyTests
     [Test]
     public void ClassRoles_CoverTankHealerDps()
     {
+        // single-hero: the former role classes live on as companion kits; the hero leads as DPS.
         var roles = new HashSet<ClassDefinition.PartyRole>();
-        foreach (var c in ClassCatalog.All) roles.Add(c.role);
+        foreach (var c in ClassCatalog.LegacyClasses) roles.Add(c.role);
         Assert.AreEqual(3, roles.Count);
+        Assert.AreEqual(ClassDefinition.PartyRole.Dps, ClassCatalog.Hero.role);
         Assert.AreEqual(ClassDefinition.PartyRole.Tank, ClassCatalog.Fenwalker.role);
         Assert.AreEqual(ClassDefinition.PartyRole.Healer, ClassCatalog.Lanternbearer.role);
         Assert.AreEqual(ClassDefinition.PartyRole.Dps, ClassCatalog.Rogue.role);

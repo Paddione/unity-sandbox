@@ -76,9 +76,9 @@ public class PartyGearLevelTests
     }
 
     [UnityTest]
-    public IEnumerator Equip_RespectsCompanionClass()
+    public IEnumerator Equip_AnyWeaponFitsEveryCompanion()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId; // healer + dps companions
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party // healer + dps companions
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null;
         var dps = ByRole(roster, ClassDefinition.PartyRole.Dps);
@@ -86,18 +86,19 @@ public class PartyGearLevelTests
         Assert.IsNotNull(dps);
         Assert.IsNotNull(healer);
 
+        // single-hero D4: no class binding any more, companions take any weapon.
         Assert.IsTrue(dps.Equip(ItemDatabase.CreateStarterBow()), "rogue bow fits the rogue");
-        Assert.IsFalse(dps.Equip(ItemDatabase.CreateStarterSword()), "fenwalker blade does not");
+        Assert.IsTrue(dps.Equip(ItemDatabase.CreateStarterSword()), "a blade fits as well now");
         Assert.IsTrue(healer.Equip(ItemDatabase.CreateStarterLantern()), "lantern fits the healer");
-        Assert.IsFalse(healer.Equip(ItemDatabase.CreateStarterBow()), "rogue bow does not");
+        Assert.IsTrue(healer.Equip(ItemDatabase.CreateStarterBow()), "a bow fits as well now");
         Assert.IsFalse(dps.Equip(null), "nothing equips nothing");
-        Assert.AreSame(ClassCatalog.Rogue, dps.Role, "failed equips change neither role nor gear");
+        Assert.AreSame(ClassCatalog.Rogue, dps.Role, "equips never change the companion role");
     }
 
     [UnityTest]
     public IEnumerator Gear_BoostsCompanionDamageAndHeal()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null; // classOverride wires in Start
         var dps = ByRole(roster, ClassDefinition.PartyRole.Dps);
@@ -140,7 +141,7 @@ public class PartyGearLevelTests
     [UnityTest]
     public IEnumerator Companions_MirrorHeroLevelAndAttributes()
     {
-        RunProfile.ClassId = ClassCatalog.LanternbearerId; // tank + dps companions
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Healer; // single-hero: healer-led party // tank + dps companions
         var heroProg = leader.GetComponent<DiabloProgression>();
         heroProg.SetState(5, 7);
         heroProg.Sheet.strength = 2;

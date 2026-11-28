@@ -44,6 +44,16 @@ public sealed class PartyRoster : MonoBehaviour
     }
 
     /// <summary>Class id that covers a role (tank holds, healer mends, dps kills).</summary>
+    /// <summary>
+    /// Test seam (single-hero): party tests that need a tank or healer leader set
+    /// this; the game never does, so the classless hero leads as DPS.
+    /// <see cref="RunProfile.Reset"/> clears it.
+    /// </summary>
+    public static ClassDefinition.PartyRole? LeaderRoleOverride;
+
+    /// <summary>Party role of the local hero: DPS (goal sloplike-protagonist-evolution, owner decision).</summary>
+    public static ClassDefinition.PartyRole LeaderRole => LeaderRoleOverride ?? RunProfile.Class.role;
+
     public static string ClassIdForRole(ClassDefinition.PartyRole role)
     {
         if (role == ClassDefinition.PartyRole.Tank) return ClassCatalog.FenwalkerId;
@@ -107,7 +117,7 @@ public sealed class PartyRoster : MonoBehaviour
         {
             roster.leader = hero.transform;
         }
-        if (IsSolo()) roster.FillMissingRoles(new[] { RunProfile.Class.role });
+        if (IsSolo()) roster.FillMissingRoles(new[] { LeaderRole });
     }
 
     /// <summary>Fill the roles the leader's class does not cover. Idempotent per role.</summary>
@@ -125,7 +135,7 @@ public sealed class PartyRoster : MonoBehaviour
         {
             roster.leader = hero;
         }
-        roster.FillMissingRoles(new[] { RunProfile.Class.role });
+        roster.FillMissingRoles(new[] { LeaderRole });
         return roster;
     }
 
@@ -148,7 +158,7 @@ public sealed class PartyRoster : MonoBehaviour
     {
         if (!IsHost()) return;
         var remote = RemoteRoles(NetworkManager.Singleton);
-        var humans = new List<ClassDefinition.PartyRole> { RunProfile.Class.role };
+        var humans = new List<ClassDefinition.PartyRole> { LeaderRole };
         humans.AddRange(remote);
         if (NeedsJoinGate(humans.Count))
         {
@@ -167,7 +177,7 @@ public sealed class PartyRoster : MonoBehaviour
     public int ApplyRemoteRoles(IList<ClassDefinition.PartyRole> remoteRoles)
     {
         var remote = remoteRoles ?? new List<ClassDefinition.PartyRole>();
-        var humans = new List<ClassDefinition.PartyRole> { RunProfile.Class.role };
+        var humans = new List<ClassDefinition.PartyRole> { LeaderRole };
         humans.AddRange(remote);
         if (NeedsJoinGate(humans.Count)) return -1;
         var compRoles = new List<ClassDefinition.PartyRole>();

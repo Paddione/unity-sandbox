@@ -38,7 +38,7 @@ public sealed class SaveGame
     public List<ItemInstance> stash = new List<ItemInstance>();
 
     // v3 (second-class S1): playable class, see ClassCatalog.
-    public string classId = ClassCatalog.FenwalkerId;
+    public string classId = ClassCatalog.HeroId;
 
     // v4 (act-one S1): act progression, see ActProgress.
     public int highestUnlockedZone = ActProgress.Ossuary;

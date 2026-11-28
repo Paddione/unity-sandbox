@@ -86,8 +86,9 @@ public class DiabloMenuPlayTests
         cls.SetOpen(true);
         yield return null;
 
-        Assert.IsNotNull(clsGo.transform.Find("ClassSelectCanvas/MainContainer/CardsRow/Card_fenwalker"));
-        Assert.IsNotNull(clsGo.transform.Find("ClassSelectCanvas/MainContainer/CardsRow/Card_lanternbearer"));
+        // single-hero: one card for the hero, no class cards.
+        Assert.IsNotNull(clsGo.transform.Find("ClassSelectCanvas/MainContainer/CardsRow/Card_hero"));
+        Assert.IsNull(clsGo.transform.Find("ClassSelectCanvas/MainContainer/CardsRow/Card_fenwalker"));
 
         cls.ShowSettings(true);
         yield return null;
@@ -98,7 +99,7 @@ public class DiabloMenuPlayTests
         cls.ChooseNew(ClassCatalog.LanternbearerId);
         yield return null;
         Assert.IsFalse(cls.IsOpen);
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId); // single-hero: any pick starts the hero
         yield return null;
     }
 

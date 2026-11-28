@@ -17,7 +17,7 @@ public static class RunProfile
     public static int RunSeed = NewSeed();
     public static Stash Stash = new Stash();
     /// <summary>Playable class (second-class S1, save v3).</summary>
-    public static string ClassId = ClassCatalog.FenwalkerId;
+    public static string ClassId = ClassCatalog.HeroId;
     /// <summary>Schmiede-Material (smithing S1, save v6).</summary>
     public static int SmithingMaterial;
     /// <summary>Skill variant picks by "classId:Skill" (skill-variants S1, save v7).</summary>
@@ -80,7 +80,7 @@ public static class RunProfile
         DifficultyUnlocked = false;
         RunSeed = NewSeed();
         Stash = new Stash();
-        ClassId = ClassCatalog.FenwalkerId;
+        ClassId = ClassCatalog.HeroId;
         SkillVariants = new System.Collections.Generic.Dictionary<string, string>();
         Act = new ActProgress();
         KilnLayout.ResetPlaza(); // fair-fights: fresh run re-arms arrival safety
@@ -89,6 +89,7 @@ public static class RunProfile
         Story = new StoryState();
         Loadout = HeroLoadout.Default();
         SpellbookOpen = false;
+        PartyRoster.LeaderRoleOverride = null;
         Grandfathered = new System.Collections.Generic.HashSet<int>();
         Finale = new ActProgressAkt3();
         StoryDirector.ResetFinaleForTests();

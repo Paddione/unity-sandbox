@@ -165,7 +165,7 @@ public class SkillVariantCombatTests
         }
 
         // Unknown stored id resolves to the legacy default.
-        RunProfile.SkillVariants["fenwalker:Cleave"] = "cleave_spin";
+        RunProfile.SkillVariants["hero:Cleave"] = "cleave_spin"; // single-hero: variants live under the hero
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId, skills.ActiveVariantId(DiabloSkills.Skill.Cleave));
         RunProfile.SkillVariants.Clear();
 

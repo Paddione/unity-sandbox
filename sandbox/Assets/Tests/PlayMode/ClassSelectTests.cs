@@ -48,9 +48,9 @@ public class ClassSelectTests
         ui.SetOpen(true);
         Assert.IsTrue(DiabloClickController.ExternalDrive, "movement locked while choosing");
         ui.ChooseNew(ClassCatalog.LanternbearerId);
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
-        Assert.AreEqual(ClassCatalog.LanternbearerId, hero.GetComponent<ClassAppearance>().AppliedClassId);
-        Assert.AreEqual(ItemDatabase.StarterLanternBase, hero.GetComponent<Equipment>().weapon.baseType);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, hero.GetComponent<ClassAppearance>().AppliedClassId); // single-hero
+        Assert.IsNotNull(hero.GetComponent<Equipment>().weapon, "the hero starts armed");
         Assert.IsFalse(ui.IsOpen);
         Assert.IsFalse(DiabloClickController.ExternalDrive);
         yield return null;
@@ -66,13 +66,13 @@ public class ClassSelectTests
         };
         SaveService.SaveNow(hero, path: path);
         RunProfile.Reset();
-        Assert.AreEqual(ClassCatalog.FenwalkerId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
 
         var ui = selectGo.AddComponent<ClassSelectUI>();
         ui.SetOpen(true);
         Assert.IsTrue(ui.Continue(path));
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
-        Assert.AreEqual(ClassCatalog.LanternbearerId, hero.GetComponent<ClassAppearance>().AppliedClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, hero.GetComponent<ClassAppearance>().AppliedClassId); // single-hero
         Assert.AreEqual("Selma", RunProfile.Hero.heroName, "hero name comes back from the save, not the account");
         Assert.AreEqual("Selma", hero.GetComponent<ClassAppearance>().AppliedProfile.heroName);
         Assert.AreEqual(1, hero.GetComponent<ClassAppearance>().AppliedProfile.hairStyle);
@@ -96,7 +96,7 @@ public class ClassSelectTests
 
         Assert.IsFalse(SaveService.ContinueAfterReload, "the flag is consumed once");
         Assert.AreEqual(321, hero.GetComponent<Wallet>().Gold, "gold comes back from the save");
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId, "class comes back from the save");
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId, "class comes back from the save");
         Assert.IsTrue(ui == null, "the helper removes itself");
     }
 
@@ -112,8 +112,8 @@ public class ClassSelectTests
         ui.SetOpen(true);
         ui.RequestNew(ClassCatalog.RogueId);
         Assert.IsTrue(ui.ConfirmVisible, "a saved hero is at stake: ask first");
-        Assert.AreEqual(ClassCatalog.RogueId, ui.PendingNewClass);
-        Assert.AreEqual(ClassCatalog.FenwalkerId, RunProfile.ClassId, "nothing changes before the confirm");
+        Assert.AreEqual(ClassCatalog.HeroId, ui.PendingNewClass); // single-hero
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId, "nothing changes before the confirm");
         StringAssert.Contains("77 Gold", ClassSelectUI.ReplacedHeroLine());
 
         ui.CancelNew();
@@ -123,9 +123,9 @@ public class ClassSelectTests
         ui.RequestNew(ClassCatalog.RogueId);
         ui.ConfirmNew();
         Assert.IsTrue(ui.CustomizeVisible, "confirming opens the creation step before the run starts");
-        Assert.AreEqual(ClassCatalog.RogueId, ui.PendingCustomizeClass);
+        Assert.AreEqual(ClassCatalog.HeroId, ui.PendingCustomizeClass); // single-hero
         ui.StartCustomizedHero();
-        Assert.AreEqual(ClassCatalog.RogueId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
         Assert.IsFalse(ui.IsOpen);
         Assert.IsTrue(ClassSelectUI.HeroInWorld);
         yield return null;
@@ -141,10 +141,10 @@ public class ClassSelectTests
         ui.RequestNew(ClassCatalog.LanternbearerId);
         Assert.IsFalse(ui.ConfirmVisible);
         Assert.IsTrue(ui.CustomizeVisible);
-        Assert.AreEqual(ClassCatalog.LanternbearerId, ui.PendingCustomizeClass);
+        Assert.AreEqual(ClassCatalog.HeroId, ui.PendingCustomizeClass); // single-hero
         Assert.IsNotNull(HeroNames.Clean(ui.DraftProfile.heroName), "a random name is prefilled");
         ui.StartCustomizedHero();
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
         yield return null;
     }
 
@@ -179,7 +179,7 @@ public class ClassSelectTests
 
         Assert.IsFalse(ui.CustomizeVisible);
         Assert.IsFalse(ui.IsOpen);
-        Assert.AreEqual(ClassCatalog.RogueId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
         Assert.AreEqual("Wunschname", RunProfile.Hero.heroName);
         Assert.AreEqual(draft.hairStyle, RunProfile.Hero.hairStyle);
         Assert.AreEqual(draft.build, RunProfile.Hero.build);

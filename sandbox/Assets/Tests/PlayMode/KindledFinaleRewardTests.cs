@@ -63,8 +63,7 @@ public class KindledFinaleRewardTests
         Assert.IsTrue(KindledFinaleReward.OnKilnmotherKill(hero, path));
         var w = hero.GetComponent<Inventory>().Get(0);
         Assert.AreEqual(ItemRarity.Rare, w.rarity);
-        Assert.IsTrue(Equipment.CanEquip(w, ClassCatalog.LanternbearerId));
-        Assert.IsFalse(Equipment.CanEquip(w, ClassCatalog.FenwalkerId), "not the other class weapon");
+        Assert.IsTrue(Equipment.CanEquip(w, ClassCatalog.HeroId), "single-hero: every weapon fits the hero");
         yield return null;
     }
 

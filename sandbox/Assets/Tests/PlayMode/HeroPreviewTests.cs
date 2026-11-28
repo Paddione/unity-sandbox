@@ -149,14 +149,14 @@ public class HeroPreviewTests
             Assert.AreEqual(HeroPreviewView.CardObjectName, fig.Rig.name);
             Assert.IsFalse(fig.turntable, "card figures stand still");
         }
-        ui.OpenCustomize(ClassCatalog.FenwalkerId);
+        ui.OpenCustomize(ClassCatalog.HeroId);
         yield return null;
-        Assert.IsFalse(ui.CardFigure(ClassCatalog.FenwalkerId).PreviewCamera.enabled, "hidden cards stop rendering");
+        Assert.IsFalse(ui.CardFigure(ClassCatalog.HeroId).PreviewCamera.enabled, "hidden cards stop rendering");
         ui.CancelCustomize();
         yield return null;
-        Assert.IsTrue(ui.CardFigure(ClassCatalog.FenwalkerId).PreviewCamera.enabled, "back on the cards they render again");
-        ui.ChooseNew(ClassCatalog.FenwalkerId);
-        Assert.IsFalse(ui.CardFigure(ClassCatalog.FenwalkerId).IsLive, "closing the screen removes the card rigs");
+        Assert.IsTrue(ui.CardFigure(ClassCatalog.HeroId).PreviewCamera.enabled, "back on the cards they render again");
+        ui.ChooseNew(ClassCatalog.HeroId);
+        Assert.IsFalse(ui.CardFigure(ClassCatalog.HeroId).IsLive, "closing the screen removes the card rigs");
         yield return null;
         Assert.IsNull(GameObject.Find(HeroPreviewView.CardObjectName));
     }

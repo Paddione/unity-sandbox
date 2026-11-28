@@ -118,7 +118,7 @@ public sealed class HudLayoutPlayTests
         Assert.IsNotNull(plate, "skill plate");
         Assert.IsNotNull(plate.Find("GoldTop"), "ember-gold top line");
         var slots = hero.GetComponentsInChildren<RectTransform>(true).Where(r => r.name.StartsWith("SkillSlot_")).ToList();
-        Assert.AreEqual(HudLayout.SkillSlots, slots.Count);
+        Assert.AreEqual(RunProfile.Loadout.Bound().Count(), slots.Count); // single-hero: one slot per occupied bar slot
         foreach (var s in slots)
         {
             Assert.GreaterOrEqual(s.rect.width, HudLayout.SlotSize - 0.5f);

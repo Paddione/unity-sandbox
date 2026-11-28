@@ -75,7 +75,7 @@ public sealed class JoinCarriesCreatedHeroTests
         RunProfile.Reset();
         joined = MakeHero("JoinedHero");
         Assert.IsTrue(SaveService.TryLoad(joined, path));
-        Assert.AreEqual(ClassCatalog.RogueId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId);
         Assert.AreEqual("Sanna", RunProfile.Hero.heroName);
         Assert.AreEqual(created.gender, RunProfile.Hero.gender);
         Assert.AreEqual(created.hairStyle, RunProfile.Hero.hairStyle);

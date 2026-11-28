@@ -56,7 +56,7 @@ public class CompanionRenderTests
             Assert.IsNotNull(c.GetComponent<ClassAppearance>(), "class look applied");
             Assert.IsNotNull(c.GetComponent<PartyCompanion>(), "party brain present");
             Assert.IsNotNull(c.GetComponent<PlayerHealth>(), "own health present");
-            Assert.AreEqual(ClassCatalog.Get(c.classId).displayName, c.DisplayName);
+            Assert.AreEqual(c.Role.displayName, c.DisplayName); // single-hero: companions keep their role class name
             Assert.IsNull(c.GetComponent<Collider>(), "companions move without a collider");
         }
         yield return null;

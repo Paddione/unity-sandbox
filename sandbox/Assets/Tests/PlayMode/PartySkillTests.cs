@@ -89,7 +89,7 @@ public class PartySkillTests
     [UnityTest]
     public IEnumerator TargetHeal_MendsNearestInjuredAllyOnly()
     {
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Healer; // single-hero: healer-led party
         yield return null;
         var ally = Ally("Ally", new Vector3(0f, 0.05f, 5f));
         var allyHp = ally.GetComponent<PlayerHealth>();
@@ -109,7 +109,7 @@ public class PartySkillTests
     {
         // coop-hp-sync: another player's hero shows its owner's HP; the healer
         // sees the hurt mirror, and the predicted gain is what the relay sends.
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Healer; // single-hero: healer-led party
         yield return null;
         var ally = Ally("Mirror", new Vector3(0f, 0.05f, 5f));
         var allyHp = ally.GetComponent<PlayerHealth>();
@@ -118,7 +118,7 @@ public class PartySkillTests
         Assert.AreEqual(8f, allyHp.CurrentHP, 0.0001f, "local hits never touch a mirror");
         Assert.AreSame(allyHp, skills.FindHealTarget(skills.targetHealRange));
         float restored = skills.DoTargetHeal(cosmetic: false);
-        Assert.AreEqual(12f, restored, 0.0001f, "12 heal on 12 missing HP");
+        Assert.AreEqual(10f, restored, 0.0001f, "single-hero: 8 base x 1.25 hero specialty"); // was 12 with the Lanternbearer x1.5
         Assert.AreEqual(8f, allyHp.CurrentHP, 0.0001f, "the owner applies it, the mirror waits for the sync");
         allyHp.SetMirrored(20f, 20f);
         Assert.IsNull(skills.FindHealTarget(skills.targetHealRange), "whole again after the owner's update");
@@ -129,7 +129,7 @@ public class PartySkillTests
     [UnityTest]
     public IEnumerator TargetHeal_BooksThreatOnEngagedEnemies()
     {
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Healer; // single-hero: healer-led party
         yield return null;
         var husk = Husk("ThreatHusk", new Vector3(0f, 0.05f, 4f), 30);
         var ally = Ally("Ally", new Vector3(0f, 0.05f, 3f));
@@ -149,7 +149,7 @@ public class PartySkillTests
     [UnityTest]
     public IEnumerator GroupHeal_MendsPartyInRadiusAndSkipsDead()
     {
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Healer; // single-hero: healer-led party
         yield return null;
         var heroHp = hero.GetComponent<PlayerHealth>();
         var near = Ally("Near", new Vector3(0f, 0.05f, 3f));

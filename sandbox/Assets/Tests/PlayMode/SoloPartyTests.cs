@@ -80,7 +80,7 @@ public class SoloPartyTests
     [UnityTest]
     public IEnumerator TankLeader_GetsHealerAndDps()
     {
-        RunProfile.ClassId = ClassCatalog.FenwalkerId;
+        PartyRoster.LeaderRoleOverride = ClassDefinition.PartyRole.Tank; // single-hero: tank-led party
         var roster = PartyRoster.EnsureSoloParty(leader.transform);
         yield return null;
         Assert.AreEqual(2, roster.Companions.Count);
