@@ -3,14 +3,14 @@ using UnityEngine;
 /// <summary>
 /// Presentation settings store (S4): resolution, fullscreen, volumes,
 /// camera shake + damage numbers. Persisted as JSON in
-/// persistentDataPath/cinderreach-settings.json (atomic tmp+rename),
+/// persistentDataPath/sloplike-settings.json (atomic tmp+rename),
 /// applied onto DiabloSettings + Screen + QualitySettings.
 /// Headless-safe: PlayerPrefs nie direkt, alles über diese Datei.
 /// </summary>
 [System.Serializable]
 public sealed class GameSettings
 {
-    public const string FileName = "cinderreach-settings.json";
+    public const string FileName = "sloplike-settings.json";
 
     public int width = 1920;
     public int height = 1080;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// Solo-local save/load (S2 persist). One JSON file at
-/// <c>Application.persistentDataPath/cinderreach-save.json</c>, written
+/// <c>Application.persistentDataPath/sloplike-save.json</c>, written
 /// atomically (tmp + rename) through <see cref="SaveNow"/>. Autosave
 /// triggers: level-up (<see cref="DiabloProgression.OnLevelUp"/>),
 /// application quit (hooked below), and — once those stages land —
@@ -21,7 +21,7 @@ using UnityEngine;
 /// </summary>
 public static class SaveService
 {
-    public const string FileName = "cinderreach-save.json";
+    public const string FileName = "sloplike-save.json";
     /// <summary>
     /// <c>-save-file &lt;name&gt;</c> picks another file name in persistentDataPath
     /// (coop-session S1: host and client on one machine must not share a save).

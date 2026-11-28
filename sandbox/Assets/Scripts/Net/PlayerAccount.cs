@@ -21,7 +21,7 @@ public static class PlayerAccount
     public const string DefaultProfile = "main";
 
     /// <summary>PlayerPrefs key of the local fallback name (offline or before UGS answers).</summary>
-    public const string LocalNameKey = "cinderreach.playerName";
+    public const string LocalNameKey = "sloplike.playerName";
 
     /// <summary>Flags besides the automation drivers (<see cref="AutomationArgs.Drivers"/>) that mark a throwaway identity.</summary>
     static readonly string[] ThrowawayFlags =

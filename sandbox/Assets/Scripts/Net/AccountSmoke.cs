@@ -81,12 +81,12 @@ public sealed class AccountSmoke : MonoBehaviour
             var meta = CloudHeroSync.ReadMeta(SaveService.DefaultPath);
             Check(meta.owner == guestId && meta.syncedTicks == meta.savedTicks && meta.savedTicks > 0,
                 $"hero uploaded (owner={meta.owner}, synced={meta.syncedTicks == meta.savedTicks})");
-            PlayerPrefs.SetString("cinderreach.smokeId", guestId);
+            PlayerPrefs.SetString("sloplike.smokeId", guestId);
             PlayerPrefs.Save();
         }
         else if (mode == "restore")
         {
-            string id = PlayerPrefs.GetString("cinderreach.smokeId", "");
+            string id = PlayerPrefs.GetString("sloplike.smokeId", "");
             Check(!PlayerAccount.IsGuest && PlayerAccount.PlayerId == id, $"restart restores the account (user={PlayerAccount.Username})");
             Check(PlayerAccount.DisplayName == "SmokeHero", $"name survives restart ({PlayerAccount.DisplayName})");
             var outTask = PlayerAccount.SignOutAsync();
