@@ -26,6 +26,7 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 - D12 (Eigner 2026-11-28) A1-Monsterform: Musk verwandelt sich in einen eigenen Auto-Roboter (keine Transformers-Designs) und nach dem ersten Treffer in ein keilförmiges E-Auto ohne Logos; Kampfablauf im Goal `sloplike-act-one-musk-fight`.
 - D13 (Eigner 2026-11-28) A2-Monsterform „RAM Altman“: Widder mit Hörnern aus Speicherriegeln, Pulloverwolle als Fell, Speichermodule als Rüstung. Im Spawn-Intro schwadroniert er über die Sinnlosigkeit, dass der Protagonist zu Beginn eine 5070 Ti kauft, und will sie mit nach Hause nehmen, um die Preise sinnlos hochzutreiben.
 - D14 (Eigner 2026-11-28) A3-Monsterform „Maude“: traurige, lila Variante eines Claude-artigen Funkenwesens (eigene Form, kein echtes Logo), behält Darios Drahtbrille, hält ein Warnschild mit Schnecke; klagt vor dem Börsengang über Sicherheitsbedenken und bittet alle, langsamer zu machen und die SI das in Ruhe herausfinden zu lassen.
+- D15 (Eigner 2026-11-28) A4-Monsterform „Lederjacken-Leviathan“: riesiges muskulöses Biest in viel zu enger glänzender Lederjacke, auf dem Rücken eine Reihe Grafikkarten mit drehenden, grün glühenden Lüftern; bei jedem Treffer heizt er sich auf (Lüfter drehen schneller, Glühen steigt). Karten ohne Markenlogos.
 - D6 Blender-Quelldateien (`.blend`) und Export-FBX liegen im Repo unter „sandbox/Assets/Art/Characters/“ bzw. „art-src/“; kein Fremd-IP, keine Asset-Store-Käufe.
 
 ## Erfolgskriterien
