@@ -245,7 +245,7 @@ public sealed class PartyRoster : MonoBehaviour
 
     PartyCompanion SpawnCompanion(string companionClassId)
     {
-        var cls = ClassCatalog.Get(companionClassId);
+        var cls = ClassCatalog.Companion(companionClassId); // single-hero: companions keep their role class
         // Full hero body of the class (cinderreach-companion-rendering):
         // the factory clones the live hero's visual rig, so companions show
         // up with the same models, gear and hair as heroes instead of

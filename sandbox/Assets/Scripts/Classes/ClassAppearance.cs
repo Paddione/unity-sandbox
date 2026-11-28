@@ -47,7 +47,11 @@ public sealed class ClassAppearance : MonoBehaviour
     /// </summary>
     public static string SkinModelPath(ClassDefinition cls, HeroGender gender)
     {
-        if (cls == null) cls = ClassCatalog.Fenwalker;
+        if (cls == null) cls = ClassCatalog.Hero;
+        // single-hero P5: the normal boy/girl. Placeholder bases until the own
+        // Blender models land (goal sloplike-protagonist-evolution D5).
+        if (cls.id == ClassCatalog.HeroId)
+            return gender == HeroGender.Female ? RogueHoodedModelPath : ClassCatalog.Rogue.modelPath;
         if (cls.id == ClassCatalog.LanternbearerId) return ClassCatalog.Lanternbearer.modelPath;
         if (cls.id == ClassCatalog.RogueId)
             return gender == HeroGender.Female ? RogueHoodedModelPath : ClassCatalog.Rogue.modelPath;

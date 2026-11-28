@@ -79,3 +79,6 @@
 {"commit": "23d134e", "failed": 1, "filter": "", "passed": 799, "platform": "EditMode", "skipped": 0, "total": 800, "ts": "2026-11-28T21:34:28Z"}
 {"commit": "df77c3f", "failed": 5, "filter": "", "passed": 799, "platform": "EditMode", "skipped": 0, "total": 804, "ts": "2026-11-28T21:38:34Z"}
 {"commit": "df77c3f", "failed": 0, "filter": "", "passed": 804, "platform": "EditMode", "skipped": 0, "total": 804, "ts": "2026-11-28T21:40:34Z"}
+{"commit": "81df3a9", "failed": 1, "filter": "", "passed": 803, "platform": "EditMode", "skipped": 0, "total": 804, "ts": "2026-11-28T21:43:28Z"}
+{"commit": "81df3a9", "failed": 0, "filter": "", "passed": 805, "platform": "EditMode", "skipped": 0, "total": 805, "ts": "2026-11-28T21:46:18Z"}
+{"commit": "81df3a9", "failed": 28, "filter": "", "passed": 429, "platform": "PlayMode", "skipped": 0, "total": 457, "ts": "2026-11-28T21:50:08Z"}

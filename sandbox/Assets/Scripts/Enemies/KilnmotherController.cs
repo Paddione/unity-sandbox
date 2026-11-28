@@ -123,6 +123,7 @@ public sealed class KilnmotherController : MonoBehaviour, IEnemyDeathHook
         ClearSectorPatterns();
         var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
         bool completed = RunProfile.Act.CompleteAct();
+        if (RunProfile.Act.ActOneComplete) SpellbookGate.OnActOneComplete(); // single-hero P5
         Debug.Log($"[Kilnmother] slain (kills={Kills}, act complete={RunProfile.Act.ActOneComplete}).");
         if (completed && hero != null && Diablo.IsLocalAuthority())
         {

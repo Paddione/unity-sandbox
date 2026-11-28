@@ -83,7 +83,7 @@ public sealed class PartyCompanion : MonoBehaviour
     /// <summary>Hero (or host player) this companion follows.</summary>
     public Transform leader;
 
-    public ClassDefinition Role => ClassCatalog.Get(classId);
+    public ClassDefinition Role => ClassCatalog.Companion(classId); // single-hero: companions keep their role class
 
     /// <summary>Itemized gear (party-team): the companion's own three slots, never null after spawn.</summary>
     public Equipment Gear => GetComponent<Equipment>();

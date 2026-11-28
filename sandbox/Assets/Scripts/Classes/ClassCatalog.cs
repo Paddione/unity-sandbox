@@ -68,7 +68,13 @@ public static class ClassCatalog
     /// <summary>Always the hero; legacy class ids resolve to it as well.</summary>
     public static ClassDefinition Get(string id) => Hero;
 
-    /// <summary>Legacy class by id (migration only); null for unknown ids.</summary>
+    /// <summary>
+    /// AI companions keep the former role classes (Tank/Healer/DPS kits); only
+    /// the player hero is classless. Unknown ids fall back to the Fenwalker.
+    /// </summary>
+    public static ClassDefinition Companion(string id) => LegacyById(id) ?? Fenwalker;
+
+    /// <summary>Legacy class by id (migration and companions); null for unknown ids.</summary>
     public static ClassDefinition LegacyById(string id)
     {
         foreach (var c in LegacyClasses)

@@ -490,6 +490,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     {
         if (!RunProfile.Act.IsUnlocked(ActProgress.Kiln)) RunProfile.Act.Unlock(ActProgress.Kiln);
         bool completed = RunProfile.Act.CompleteAct();
+        if (RunProfile.Act.ActOneComplete) SpellbookGate.OnActOneComplete(); // single-hero P5
         Debug.Log($"[Net] kilnmother kill from host: actCompleted={completed} barrens={RunProfile.Act.IsUnlocked(ActProgress.Barrens)}.");
     }
 

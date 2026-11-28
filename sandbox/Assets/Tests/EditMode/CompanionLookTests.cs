@@ -31,7 +31,10 @@ public class CompanionLookTests
         Assert.AreEqual(ClassAppearance.RogueHoodedModelPath, ClassAppearance.SkinModelPath(rog, HeroGender.Female));
         foreach (HeroGender g in System.Enum.GetValues(typeof(HeroGender)))
             Assert.AreEqual(ClassCatalog.Lanternbearer.modelPath, ClassAppearance.SkinModelPath(lan, g));
-        Assert.IsNull(ClassAppearance.SkinModelPath(null, HeroGender.Male), "unknown class falls back to the Knight base");
+        // single-hero P5: a missing class is the hero (placeholder bases Rogue / hooded Rogue).
+        Assert.AreEqual(ClassCatalog.Rogue.modelPath, ClassAppearance.SkinModelPath(null, HeroGender.Male));
+        Assert.AreEqual(ClassCatalog.Rogue.modelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.NonBinary));
+        Assert.AreEqual(ClassAppearance.RogueHoodedModelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.Female));
     }
 
     [Test]

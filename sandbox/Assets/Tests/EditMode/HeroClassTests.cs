@@ -56,4 +56,23 @@ public class HeroClassTests
         Assert.AreEqual(2, SkillVariantCatalog.VariantIds(ClassCatalog.HeroId, Skill.QuickShot).Length);
         Assert.AreEqual(0, SkillVariantCatalog.VariantIds(ClassCatalog.HeroId, Skill.Wisps).Length);
     }
+
+    [Test]
+    public void SpellbookGateOpensOnceAndFlagsTheMoment()
+    {
+        RunProfile.SpellbookOpen = false;
+        try
+        {
+            Assert.IsTrue(SpellbookGate.OnActOneComplete());
+            Assert.IsTrue(RunProfile.SpellbookOpen);
+            Assert.IsTrue(SpellbookGate.JustOpened);
+            Assert.IsFalse(SpellbookGate.OnActOneComplete(), "second kill changes nothing");
+            SpellbookGate.ConsumeJustOpened();
+            Assert.IsFalse(SpellbookGate.JustOpened);
+        }
+        finally
+        {
+            RunProfile.SpellbookOpen = false;
+        }
+    }
 }
