@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Class-kit combos (cinderreach-class-kits-parity). One source for every
+/// Class-kit combos (sloplike-class-kits-parity). One source for every
 /// tuning value and pure combo formula of the Fenwalker and Rogue kits, so
 /// the runtime, the character sheet and the tests read the same numbers.
 ///

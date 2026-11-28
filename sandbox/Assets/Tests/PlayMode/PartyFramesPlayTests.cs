@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-hud-redesign in co-op: a joined hero shows up in the party
+/// sloplike-hud-redesign in co-op: a joined hero shows up in the party
 /// frames with name, class and level, and its life bar follows the replicated
 /// HP after it takes damage.
 /// </summary>

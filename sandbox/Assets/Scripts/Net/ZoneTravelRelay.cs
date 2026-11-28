@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using Unity.Netcode;
 
 /// <summary>
-/// Co-op zone travel + corpse fan-out (cinderreach-coop-session S3).
+/// Co-op zone travel + corpse fan-out (sloplike-coop-session S3).
 /// Transport rides on the host's player object (<see cref="DiabloNetworkPlayer"/>,
 /// the only reliably replicated RPC path: player prefab, like ShareKillXP).
 /// This file owns the pure gates (<see cref="GroupReady"/>,

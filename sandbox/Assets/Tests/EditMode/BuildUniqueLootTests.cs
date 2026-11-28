@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-build-uniques S1: lancer-ward (Fenwalker) and wick-of-the-halo
+/// sloplike-build-uniques S1: lancer-ward (Fenwalker) and wick-of-the-halo
 /// (Lanternbearer) flow through the existing class-bound Unique selection and
 /// persistence. Smithing exclusion relies on the standing rarity rule
 /// (uniques are never reforged — fixed affix sets); the #8 SmithingService
@@ -116,7 +116,7 @@ public class BuildUniqueLootTests
         Assert.GreaterOrEqual(uElite, uNormal);
     }
 
-    // ---------------- S4 role uniques (cinderreach-itemization S4) ----------------
+    // ---------------- S4 role uniques (sloplike-itemization S4) ----------------
 
     [Test]
     public void Matrix_MapsNineCombos_ToSlotCorrectUniques()

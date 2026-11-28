@@ -226,7 +226,7 @@ public class CutsceneDirectorTests
             Assert.IsNotNull(intro.phaseTwoAbilities, intro.id);
             Assert.GreaterOrEqual(intro.phaseOneAbilities.Length, 1, intro.id);
             Assert.GreaterOrEqual(intro.phaseTwoAbilities.Length, 1, intro.id);
-            // cinderreach-act-boss-gating: abilities are read from the animation, no caption text exists.
+            // sloplike-act-boss-gating: abilities are read from the animation, no caption text exists.
             foreach (var key in intro.phaseOneAbilities)
                 Assert.IsFalse(LocCatalog.TryGet(key, Loc.English, out _), key);
             foreach (var key in intro.phaseTwoAbilities)

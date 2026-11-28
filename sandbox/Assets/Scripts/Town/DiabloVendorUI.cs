@@ -490,7 +490,7 @@ public sealed class DiabloVendorUI : MonoBehaviour
         DiabloUIFactory.SetLayout(inspectText.gameObject, prefH: 72f, flexW: 1f);
         DiabloUIFactory.FitToBox(inspectText, 14);
 
-        // cinderreach-vendor-sell-all: one button sells every Rare in the bag after a confirm with the gold sum.
+        // sloplike-vendor-sell-all: one button sells every Rare in the bag after a confirm with the gold sum.
         var sellRow = DiabloUIFactory.MakeHorizontalRow(panelGo.transform, "SellAllRow", 8f, 34f);
         sellAllButton = DiabloUIFactory.MakeSmallButton(sellRow.transform, Loc.T("vendor.sellall"), () => RequestSellAllRares(), 32f);
         sellAllButton.name = "SellAllRaresButton";

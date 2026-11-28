@@ -20,7 +20,7 @@ public struct StoryChange
 }
 
 /// <summary>
-/// Story progress of one hero (cinderreach-deutsch-story S4). Pure logic, no
+/// Story progress of one hero (sloplike-deutsch-story S4). Pure logic, no
 /// scene: <see cref="Apply"/> counts events, <see cref="Refresh"/> opens
 /// quests whose prerequisite and act gate hold and books act-backed catch-up,
 /// <see cref="Snapshot"/>/<see cref="Merge"/> carry the host's state to co-op

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-encounter-roles S2: cover holds fire, separate aggro, zone abort.</summary>
+/// <summary>sloplike-encounter-roles S2: cover holds fire, separate aggro, zone abort.</summary>
 public class EncounterRoleTests
 {
     GameObject hero;

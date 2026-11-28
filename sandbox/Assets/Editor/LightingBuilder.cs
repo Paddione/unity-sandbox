@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 /// S1 light: generates the three zone <c>VolumeProfile</c> assets under
 /// <c>Assets/Settings/Volumes/</c> from <c>ZoneAtmosphere.ForZone</c>, so the
 /// baked assets and the headless-tested grade table cannot drift apart.
-/// Menu: <c>Cinderreach/Lighting/Build Lighting</c>. No light baking, no
+/// Menu: <c>Sloplike/Lighting/Build Lighting</c>. No light baking, no
 /// scene edits (builders regenerate scenes; S1 only hangs profiles).
 /// </summary>
 public static class LightingBuilder
@@ -18,7 +18,7 @@ public static class LightingBuilder
     public const string AshenFenPath = VolumeDir + "/AshenFen.asset";
     public const string OssuaryPath = VolumeDir + "/Ossuary.asset";
 
-    [MenuItem("Cinderreach/Lighting/Build Lighting")]
+    [MenuItem("Sloplike/Lighting/Build Lighting")]
     public static void BuildLighting()
     {
         if (!AssetDatabase.IsValidFolder(VolumeDir))

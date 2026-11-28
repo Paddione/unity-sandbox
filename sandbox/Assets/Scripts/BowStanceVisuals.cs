@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Held weapon swap for the hero (bow while shooting, sword otherwise),
-/// extracted from <see cref="DiabloSkills"/> (cinderreach-skills-modularization S2).
+/// extracted from <see cref="DiabloSkills"/> (sloplike-skills-modularization S2).
 /// Plain class owned by DiabloSkills, which keeps the public facade
 /// (BowDrawn, EnterBowStance, ExitBowStance, HandMountRotation, LongAxis).
 /// Pure visuals: no combat, cooldown or network state lives here.

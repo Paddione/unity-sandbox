@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# run-autoplay.sh — build the Linux player and run the Cinderreach session
-# autoplay with result JSON + FPS gate (cinderreach-loop-guard S1).
+# run-autoplay.sh — build the Linux player and run the Sloplike session
+# autoplay with result JSON + FPS gate (sloplike-loop-guard S1).
 #
 # Steps:
 #  1. compile pass (SandboxBuilder.CompileCheck), then build via
@@ -40,7 +40,7 @@ OUT="$(cd "$OUT" && pwd)"
 TIMEOUT="${AUTOPLAY_TIMEOUT:-2700}" # quest mode: Lantern Hold trips between zones, second Barrens pass
 MIN_FPS="${AUTOPLAY_MIN_FPS:-30}"
 PLAYER_DIR="$ROOT/builds/autoplay-player"
-PLAYER="$PLAYER_DIR/cinderreach"
+PLAYER="$PLAYER_DIR/sloplike"
 LOG="$OUT/autoplay-player.log"
 COMMIT="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
 

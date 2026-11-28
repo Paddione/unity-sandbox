@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-companion-rendering: companions spawn as hero clones (no
+/// sloplike-companion-rendering: companions spawn as hero clones (no
 /// capsule primitives), carry class names, and walk with the leader.
 /// </summary>
 public class CompanionRenderTests

@@ -4,7 +4,7 @@ using Unity.Networking.Transport;
 using UnityEngine;
 
 /// <summary>
-/// Unity Transport driver with a smaller packet ceiling (cinderreach-dedicated-server S4).
+/// Unity Transport driver with a smaller packet ceiling (sloplike-dedicated-server S4).
 /// UTP sends UDP payloads up to 1400 bytes, 1428 on the wire. The devmesh pods sit behind
 /// a Flannel WireGuard overlay with MTU 1420, so full-size packets never reached the server:
 /// handshakes passed, then the first fragmented reliable message stalled and the client timed

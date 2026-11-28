@@ -3,9 +3,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Expedition log ("Fuhrbuch", key J; cinderreach-deutsch-story S4): main and
+/// Expedition log ("Fuhrbuch", key J; sloplike-deutsch-story S4): main and
 /// side tasks per act with objective counts, ready and done marks. Talking and
-/// fighting move the state, never this window. cinderreach-group-quest-map:
+/// fighting move the state, never this window. sloplike-group-quest-map:
 /// open offers name their giver, every open task has a track switch for the
 /// HUD tracker and the maps (<see cref="StoryTracking"/>) and names the zone it leads to.
 /// </summary>

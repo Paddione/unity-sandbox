@@ -3,7 +3,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-class-kits-parity: Fenwalker and Rogue carry six own skills,
+/// sloplike-class-kits-parity: Fenwalker and Rogue carry six own skills,
 /// every combo pays off by the formulas in <see cref="ClassCombos"/>, the
 /// reworked uniques feed the combos, and old saves get their ranks back.
 /// </summary>

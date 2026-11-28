@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// S4 point-spend choices, cinderreach-levelup-empower: attribute points are
+/// S4 point-spend choices, sloplike-levelup-empower: attribute points are
 /// auto-assigned per class template (5/level) while one skill point per level
 /// stays manual (rank 1–5 per skill, +20 % damage per rank, rank 5 adds the
 /// empowered bonus on top) over the flat <c>+3 Life/Level</c> base. Owned by
@@ -16,9 +16,9 @@ public sealed class CharacterSheet
     public const int MaxSkillRank = 5;
     /// <summary>Damage bonus per skill rank (multiplicative with focus).</summary>
     public const float RankDamageBonus = 0.20f;
-    /// <summary>Extra multiplier on top of rank 5 for empowered skills (cinderreach-levelup-empower: ×2.5 instead of ×2.0).</summary>
+    /// <summary>Extra multiplier on top of rank 5 for empowered skills (sloplike-levelup-empower: ×2.5 instead of ×2.0).</summary>
     public const float EmpowerDamageBonus = 0.5f;
-    /// <summary>Attribute points auto-assigned per level-up (cinderreach-levelup-empower).</summary>
+    /// <summary>Attribute points auto-assigned per level-up (sloplike-levelup-empower).</summary>
     public const int AttributesPerLevel = 5;
     /// <summary>Melee damage per Strength point.</summary>
     public const int StrengthMeleePerPoint = 1;
@@ -86,7 +86,7 @@ public sealed class CharacterSheet
     /// <summary>
     /// One level-up grants one skill point and auto-assigns
     /// <see cref="AttributesPerLevel"/> attribute points per the class template
-    /// (cinderreach-levelup-empower). A null class leaves free points untouched
+    /// (sloplike-levelup-empower). A null class leaves free points untouched
     /// (test/shotcheck seams set fields directly).
     /// </summary>
     public void AwardLevel(ClassDefinition cls)

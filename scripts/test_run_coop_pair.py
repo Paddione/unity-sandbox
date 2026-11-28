@@ -80,9 +80,9 @@ wait "${{CLIENT_PIDS[0]}}"
     [
         ("0", "1", "", 1, ["-join", "127.0.0.1:7790"], "client", "client", "coop-client.json", None),
         ("0", "0", "rogue", 2, ["-join", "127.0.0.1:7790"], "client", "client2", "coop-client2.json", {"COOP_CLIENT2_CLASS": "rogue"}),
-        ("1", "1", "fenwalker", 1, ["-join-server", "-server-name", "Cinderreach Test"], "lead", "client", "coop-client.json", None),
-        ("1", "0", "", 2, ["-join-server", "-server-name", "Cinderreach Test"], "follow", "client2", "coop-client2.json", None),
-        # cinderreach-team-autoplay K2: the lead plays the full route (-autoplay) and stays god with mortal clients.
+        ("1", "1", "fenwalker", 1, ["-join-server", "-server-name", "Sloplike Test"], "lead", "client", "coop-client.json", None),
+        ("1", "0", "", 2, ["-join-server", "-server-name", "Sloplike Test"], "follow", "client2", "coop-client2.json", None),
+        # sloplike-team-autoplay K2: the lead plays the full route (-autoplay) and stays god with mortal clients.
         ("1", "0", "fenwalker", 1, ["-join", "127.0.0.1:7790"], "lead", "client", "coop-client.json", None),
     ],
 )

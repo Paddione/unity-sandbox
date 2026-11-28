@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 
 /// <summary>
-/// cinderreach-deutsch-story S4: quest data is fully written (every title,
+/// sloplike-deutsch-story S4: quest data is fully written (every title,
 /// summary, objective and dialog line exists), the H1–H9/N1–N5 flow books in
 /// order, act catch-up closes skipped chains, and save/snapshot round-trips
 /// never regress.

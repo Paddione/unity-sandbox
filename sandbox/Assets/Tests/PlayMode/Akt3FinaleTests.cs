@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-akt3-finale S3 (Moortor): H11-Raetsel (R7-Glutspuren),
+/// sloplike-akt3-finale S3 (Moortor): H11-Raetsel (R7-Glutspuren),
 /// H12-Boss (Phase 2 ab 50 %, Balken, vorhandenes Cutscene-Muster),
 /// H13-Entscheidung (Decide genau 1x, je 1 Schlusszeile zerschlagen/halten),
 /// Moortor-Gate, Save-Roundtrip (v16, generische Listen) und Koop-Snapshot.
@@ -47,7 +47,7 @@ public class Akt3FinaleTests
         DiabloMelee.ResetRun();
         ZoneGate.ResetRun();
         DiabloClickController.ExternalDrive = false;
-        savePath = Path.Combine(Path.GetTempPath(), "cinderreach-finale-test.json");
+        savePath = Path.Combine(Path.GetTempPath(), "sloplike-finale-test.json");
         if (File.Exists(savePath)) File.Delete(savePath);
 
         hero = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -436,7 +436,7 @@ public class Akt3FinaleTests
     [UnityTest]
     public IEnumerator Thewes_ErscheintErstNachAllenAkt3Quests()
     // quest:h11 quest:h12 quest:h13 quest:n6 quest:n7
-    // cinderreach-act-boss-gating: Thewes ruht, bis H10/H11/N6/N7 erledigt
+    // sloplike-act-boss-gating: Thewes ruht, bis H10/H11/N6/N7 erledigt
     // sind (ersetzt den H11-Auftritt aus S3c), erscheint genau 1x mit
     // Spawn-Cutscene und faellt als letzte Akt-III-Aufgabe vor H13.
     {

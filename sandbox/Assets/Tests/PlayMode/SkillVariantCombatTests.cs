@@ -149,7 +149,7 @@ public class SkillVariantCombatTests
     public IEnumerator Variant_ReloadAndDefaults()
     {
         SelectOnHero(hero, DiabloSkills.Skill.Cleave, SkillVariantCatalog.CleaveFrontalId);
-        string tmp = Path.Combine(Path.GetTempPath(), $"cinderreach-combat-{System.Guid.NewGuid():N}.json");
+        string tmp = Path.Combine(Path.GetTempPath(), $"sloplike-combat-{System.Guid.NewGuid():N}.json");
         try
         {
             SaveService.SaveNow(hero, path: tmp);

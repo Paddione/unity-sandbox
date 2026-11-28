@@ -77,7 +77,7 @@ public sealed class JoinPanel : MonoBehaviour
             JoinArgs.DefaultAddress, JoinArgs.DefaultPort, relayHost: true));
     }
 
-    /// <summary>Find and join the published Cinderreach server (no code, no address).</summary>
+    /// <summary>Find and join the published Sloplike server (no code, no address).</summary>
     public static bool JoinServer() =>
         MultiplayerAutoStarter.Restart(new JoinArgs(JoinArgs.NetMode.Client,
             JoinArgs.DefaultAddress, JoinArgs.DefaultPort, joinServer: true));

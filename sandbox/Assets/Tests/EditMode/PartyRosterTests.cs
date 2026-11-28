@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-/// <summary>cinderreach-party-roles S4: role coverage mapping and solo detection.</summary>
+/// <summary>sloplike-party-roles S4: role coverage mapping and solo detection.</summary>
 public class PartyRosterTests
 {
 

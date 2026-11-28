@@ -34,7 +34,7 @@ public struct CloudHeroMeta
 }
 
 /// <summary>
-/// Sign-in decision for the cloud hero (cinderreach-accounts S3), pure so
+/// Sign-in decision for the cloud hero (sloplike-accounts S3), pure so
 /// EditMode pins every case. The account is the source of truth; nothing
 /// is ever lost silently: a hero that gets replaced is backed up first, and
 /// only a real conflict asks the player.

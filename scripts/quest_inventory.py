@@ -83,7 +83,7 @@ def load_quests():
 def render(quests=None):
     """Markdown-Übersicht aus den strukturierten Datensätzen."""
     quests = load_quests() if quests is None else quests
-    lines = ["# Cinderreach – Questinventar", "",
+    lines = ["# Sloplike – Questinventar", "",
              "Quelle für Änderungen an Questregeln ist `StoryCatalog.All` in "
              "`sandbox/Assets/Scripts/Story/StoryModel.cs`. Titel, Orte im Auftragstext und "
              "Zieltexte stammen aus `LocCatalog.Story.cs`. Nach Änderungen "

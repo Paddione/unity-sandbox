@@ -1,15 +1,15 @@
 /// <summary>
-/// One playable class as data (cinderreach-second-class S1). Skills, key
+/// One playable class as data (sloplike-second-class S1). Skills, key
 /// labels, attribute scaling and the KayKit model live here so the hero,
 /// the character sheet and the class select read one source.
 /// </summary>
 public sealed class ClassDefinition
 {
-    /// <summary>Party role (cinderreach-party-roles S1): Tank holds aggro, Healer restores, Dps kills.</summary>
+    /// <summary>Party role (sloplike-party-roles S1): Tank holds aggro, Healer restores, Dps kills.</summary>
     public enum PartyRole { Tank, Healer, Dps }
 
     public readonly string id;
-    /// <summary>Shown name from the catalog (<c>name.class.&lt;id&gt;</c>, cinderreach-deutsch-story).</summary>
+    /// <summary>Shown name from the catalog (<c>name.class.&lt;id&gt;</c>, sloplike-deutsch-story).</summary>
     public string displayName => Loc.T("name.class." + id);
     /// <summary>Class-select lore line from the catalog (<c>class.blurb.&lt;id&gt;</c>).</summary>
     public string blurb => Loc.T("class.blurb." + id);
@@ -26,14 +26,14 @@ public sealed class ClassDefinition
     public readonly PartyRole role;
     /// <summary>Damage/heal factor on specialty (non-base) skills: 1.5 for Rogue/Healer, 1 for the Tank (control, not damage).</summary>
     public readonly float specialtyFactor;
-    /// <summary>Strength points auto-assigned per level-up (cinderreach-levelup-empower).</summary>
+    /// <summary>Strength points auto-assigned per level-up (sloplike-levelup-empower).</summary>
     public readonly int attrStrengthPerLevel;
-    /// <summary>Vitality points auto-assigned per level-up (cinderreach-levelup-empower).</summary>
+    /// <summary>Vitality points auto-assigned per level-up (sloplike-levelup-empower).</summary>
     public readonly int attrVitalityPerLevel;
-    /// <summary>Focus points auto-assigned per level-up (cinderreach-levelup-empower).</summary>
+    /// <summary>Focus points auto-assigned per level-up (sloplike-levelup-empower).</summary>
     public readonly int attrFocusPerLevel;
 
-    /// <summary>Base set every class can cast (cinderreach-party-roles S1): Fireball + Arrow. Melee runs through DiabloMelee for all classes.</summary>
+    /// <summary>Base set every class can cast (sloplike-party-roles S1): Fireball + Arrow. Melee runs through DiabloMelee for all classes.</summary>
     public static readonly DiabloSkills.Skill[] BaseSkills = { DiabloSkills.Skill.Fireball, DiabloSkills.Skill.Arrow };
 
     public ClassDefinition(string id, DiabloSkills.Skill[] skills,
@@ -56,7 +56,7 @@ public sealed class ClassDefinition
 
     /// <summary>
     /// Deterministic spend order of the auto-assigned attribute points:
-    /// Strength first, then Vitality, then Focus (cinderreach-levelup-empower).
+    /// Strength first, then Vitality, then Focus (sloplike-levelup-empower).
     /// Used by <see cref="CharacterSheet.AwardLevel(ClassDefinition)"/> and for
     /// distributing leftover free points of old saves.
     /// </summary>

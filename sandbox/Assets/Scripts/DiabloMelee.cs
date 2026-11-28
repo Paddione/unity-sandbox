@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Melee swing for the Diablo hero (Q5, Cinderreach rework). Stationary
+/// Melee swing for the Diablo hero (Q5, Sloplike rework). Stationary
 /// frontal cone + cooldown; damage goes through <see cref="EnemyHealth"/>.
 /// Driven by <see cref="DiabloClickController"/> (LMB cone, RMB outreach
 /// thrust) or tests directly. Single-target <see cref="TryAttack"/> stays

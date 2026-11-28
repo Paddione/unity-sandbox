@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// S5 save-on-join (cinderreach-coop-session): a client keeps its own
+/// S5 save-on-join (sloplike-coop-session): a client keeps its own
 /// character across sessions (roundtrip through a join report), the host
 /// clamps reported stats (level 1..30, non-negative points, catalog gear),
 /// and gate travel stamps the save. The live ServerRpc/client broadcast legs

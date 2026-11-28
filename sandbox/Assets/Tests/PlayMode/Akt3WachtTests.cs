@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-akt3-finale S2 (Wacht): H10 (letzte Nacht, vier Gespraeche plus
+/// sloplike-akt3-finale S2 (Wacht): H10 (letzte Nacht, vier Gespraeche plus
 /// Scherbe ans Licht), N6 (Jorins Einschmelzen), N7 (Ilsabes letztes Angebot)
 /// und die N6/N7-Folgen auf h10.done (x|nK-Muster wie h9.talk.merle.7).
 ///

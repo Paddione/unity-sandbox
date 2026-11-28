@@ -51,7 +51,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     int baseMaxHP;
 
     /// <summary>
-    /// cinderreach-team-autoplay K3: a dedicated server adopts the party's difficulty after
+    /// sloplike-team-autoplay K3: a dedicated server adopts the party's difficulty after
     /// its scene enemies woke; living enemies rescale from their unscaled HP, keeping the
     /// share of HP they still have. Returns how many changed.
     /// </summary>

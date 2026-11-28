@@ -18,7 +18,7 @@ public sealed class StoryBark
 }
 
 /// <summary>
-/// Barks (cinderreach-story-voice): the bosses speak the lines the story bible
+/// Barks (sloplike-story-voice): the bosses speak the lines the story bible
 /// gives them, and two story beats without a talk get a narrated line. Callers
 /// fire <see cref="Say"/>; the local <see cref="StoryDirector"/> shows the
 /// subtitle and plays the clip. The same bark repeats at most every
@@ -61,7 +61,7 @@ public static class StoryBarks
     }
 
     /// <summary>
-    /// Co-op seam (cinderreach-group-quest-map): set by the network layer, called
+    /// Co-op seam (sloplike-group-quest-map): set by the network layer, called
     /// for every bark this process accepts; the host forwards it to all clients,
     /// so everyone hears the boss, not only who received the phase event.
     /// </summary>

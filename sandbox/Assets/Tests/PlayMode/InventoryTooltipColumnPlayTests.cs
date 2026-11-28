@@ -8,7 +8,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 /// <summary>
-/// cinderreach-inventory-redesign: the fixed tooltip column (Kriterium 1) shows
+/// sloplike-inventory-redesign: the fixed tooltip column (Kriterium 1) shows
 /// name, rarity, slot, affixes, unique effect and comparison for hover and click,
 /// and its Equip/Sell/Discard actions run on the authoritative equip path.
 /// </summary>
@@ -120,7 +120,7 @@ public sealed class InventoryTooltipColumnPlayTests
         ui.SetOpen(true);
         yield return null;
 
-        // Cursor item (cinderreach-inventory-cursor-item): click lifts, click on the slot equips.
+        // Cursor item (sloplike-inventory-cursor-item): click lifts, click on the slot equips.
         Click(BagCell(0));
         Assert.IsTrue(ui.IsHolding, "Click lifts the bag item onto the cursor.");
         var weaponSlot = hero.GetComponentsInChildren<InventoryCell>(true)

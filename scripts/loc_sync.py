@@ -1,4 +1,4 @@
-"""Sync loc-pending.txt with the current lint findings (cinderreach-deutsch-story S2).
+"""Sync loc-pending.txt with the current lint findings (sloplike-deutsch-story S2).
 
 Drops pending lines the lint no longer finds and prints findings that are on
 neither list (they need a catalog entry or an allowlist line).

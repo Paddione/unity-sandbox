@@ -16,7 +16,7 @@ public class RiskShrineProgressTests
     public void Setup()
     {
         RunProfile.Reset();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-risk-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-risk-{System.Guid.NewGuid():N}.json");
         hero = new GameObject("Player");
         hero.AddComponent<Equipment>();
         hero.AddComponent<Inventory>();

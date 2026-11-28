@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>cinderreach-party-roles S3: Rogue and Healer formulas; pre-party skills keep legacy scaling.</summary>
+/// <summary>sloplike-party-roles S3: Rogue and Healer formulas; pre-party skills keep legacy scaling.</summary>
 public class PartySkillFormulaTests
 {
     GameObject hero;

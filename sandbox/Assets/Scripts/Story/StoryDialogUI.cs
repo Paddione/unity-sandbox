@@ -4,11 +4,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Bottom dialog window (cinderreach-deutsch-story S4): one catalog line at a
+/// Bottom dialog window (sloplike-deutsch-story S4): one catalog line at a
 /// time, speaker name above it, click/space advances, closing on the last line
 /// books the talk via <see cref="StoryDirector.BookTalk"/>. No booking when
 /// the window is closed early, so scripts simply replay.
-/// Co-op (cinderreach-group-quest-map): the speaker's window publishes every
+/// Co-op (sloplike-group-quest-map): the speaker's window publishes every
 /// line (<see cref="StoryDialogShare"/>); the other players see it as a
 /// listener window with the same voice, which never blocks movement or books
 /// anything and can be hidden. A player's own talk replaces a shared one.

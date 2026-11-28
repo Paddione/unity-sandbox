@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Textured world surfaces for all four zones (cinderreach-world-textures).
+/// Textured world surfaces for all four zones (sloplike-world-textures).
 /// Maps come from docs/world-art/build_zone_textures.py under Assets/Art/Zones/Textures:
 /// albedo (alpha = smoothness), greyscale height imported as normal map, optional emission.
 /// <see cref="Apply"/> runs after all builders and the Fen dressing: it hands the greybox

@@ -63,7 +63,7 @@ public sealed class CoopAutoplay : MonoBehaviour
     static void Boot()
     {
         var role = Role;
-        // cinderreach-team-autoplay K2: the lead plays the full route through SessionAutoplay.
+        // sloplike-team-autoplay K2: the lead plays the full route through SessionAutoplay.
         if (role != AutoplayResult.RoleClient && role != AutoplayResult.RoleFollow) return;
         var go = new GameObject("CoopAutoplay");
         DontDestroyOnLoad(go);

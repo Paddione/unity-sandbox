@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// cinderreach-hud-redesign: theme building blocks (bundled OFL fonts, panel
+/// sloplike-hud-redesign: theme building blocks (bundled OFL fonts, panel
 /// chrome, shared layout) and the pure helpers behind the new HUD pieces.
 /// </summary>
 public class HudThemeTests

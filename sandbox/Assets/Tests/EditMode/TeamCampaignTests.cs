@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-team-autoplay K2/K3: dedicated-server story authority (forwarded
+/// sloplike-team-autoplay K2/K3: dedicated-server story authority (forwarded
 /// collects and zone entries), the party difficulty a server adopts, the Kindled
 /// follow-up campaign and the lead/follower phase contract.
 /// </summary>

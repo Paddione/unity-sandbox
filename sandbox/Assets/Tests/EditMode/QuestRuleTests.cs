@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-quest-interaktionen, EditMode: Questregeln und Speicherung.
+/// sloplike-quest-interaktionen, EditMode: Questregeln und Speicherung.
 ///
 /// Deckt jede Quest (quest:h1..h9, quest:n1..n5, Vertiefung quest:h14..h17,
 /// quest:n8..n11) ueber die reine
@@ -27,7 +27,7 @@ public class QuestRuleTests
     {
         RunProfile.Reset();
         Wallet.ResetRun();
-        savePath = Path.Combine(Path.GetTempPath(), $"cinderreach-quest-{System.Guid.NewGuid():N}.json");
+        savePath = Path.Combine(Path.GetTempPath(), $"sloplike-quest-{System.Guid.NewGuid():N}.json");
         hero = new GameObject("Player");
         hero.AddComponent<Equipment>();
         hero.AddComponent<Inventory>();
@@ -211,7 +211,7 @@ public class QuestRuleTests
         Assert.AreEqual(StoryStatus.Done, S().Status("n3"));
     }
 
-    // ---- Akt-I-Vertiefung (cinderreach-akt1-vertiefung S1): H14-H17 + N8-N11 ----
+    // ---- Akt-I-Vertiefung (sloplike-akt1-vertiefung S1): H14-H17 + N8-N11 ----
 
     [Test]
     public void NeueAngebote_StellenAlteErstangeboteNichtUm()
@@ -295,7 +295,7 @@ public class QuestRuleTests
         Assert.AreEqual(StoryStatus.Done, S().Status("n9"));
     }
 
-    // ---- Akt-II-Vertiefung (cinderreach-akt2-vertiefung S2): Brache ----
+    // ---- Akt-II-Vertiefung (sloplike-akt2-vertiefung S2): Brache ----
 
     [Test]
     public void H18_SehglasTalk_CompletesWithoutTurnIn() // quest:h18
@@ -401,7 +401,7 @@ public class QuestRuleTests
         Assert.AreEqual(200, wallet.Gold, "second grant is a no-op");
     }
 
-    // ---- Akt-I-Vertiefung (cinderreach-akt1-vertiefung S2): Moor/Beinhaus-Dialoge ----
+    // ---- Akt-I-Vertiefung (sloplike-akt1-vertiefung S2): Moor/Beinhaus-Dialoge ----
 
     [Test]
     public void MoorDialoge_AngebotUndAbschlussHabenSkript() // quest:h14 quest:n8

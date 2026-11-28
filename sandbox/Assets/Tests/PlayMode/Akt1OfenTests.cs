@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-akt1-vertiefung S3 (Ofen/Wacht): R3 (Siegel-Entscheidung),
+/// sloplike-akt1-vertiefung S3 (Ofen/Wacht): R3 (Siegel-Entscheidung),
 /// Jorins Liste mit Einschmelz-Entscheidung, Ilsabes letztes Angebot, das
 /// H5-Finale und die N10/N11-Folgezeilen (x|nK wie N8/N9 in S2).
 ///
@@ -208,7 +208,7 @@ public class Akt1OfenTests
             yield return RunDirector();
             Assert.AreEqual(320, hero.GetComponent<Wallet>().Gold, "n3 (50) + n1 (150) + n11 (120)");
             Assert.AreEqual(Inventory.Capacity + Inventory.SlotStep, hero.GetComponent<Inventory>().Slots,
-                "quest:n1 is a bag quest: +20 slots once it is done (cinderreach-bag-quest-upgrades)");
+                "quest:n1 is a bag quest: +20 slots once it is done (sloplike-bag-quest-upgrades)");
             // Jorins Entscheidung: zwei Lanzer, dann das Einschmelzen.
             StoryDirector.BookKill("Ash Lancer_0");
             StoryDirector.BookKill("Ash Lancer_0");

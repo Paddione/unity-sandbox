@@ -26,7 +26,7 @@ public interface IQuestWorld
 }
 
 /// <summary>
-/// Where the tracked quests want the hero to go (cinderreach-group-quest-map).
+/// Where the tracked quests want the hero to go (sloplike-group-quest-map).
 /// Talk goals and hand-ins point at the NPC, finds at the remaining pickups,
 /// kills at the nearest living targets, zone entries at the zone. A place in
 /// another zone is routed to the gate in the hero's zone that leads toward it

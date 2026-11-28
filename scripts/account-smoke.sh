@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # account-smoke.sh — live account check against the linked UGS project
-# (cinderreach-accounts S2). Builds the Linux player (skip: AUTOPLAY_SKIP_BUILD=1),
+# (sloplike-accounts S2). Builds the Linux player (skip: AUTOPLAY_SKIP_BUILD=1),
 # then runs it twice on one throwaway auth profile:
 #   1. -account-smoke create   guest -> create account (same id) -> display name
 #   2. -account-smoke restore  restored session -> sign-out -> wrong/right sign-in
@@ -12,7 +12,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-$ROOT/artifacts/account-smoke}"
 mkdir -p "$OUT"
-PLAYER="$ROOT/builds/autoplay-player/cinderreach"
+PLAYER="$ROOT/builds/autoplay-player/sloplike"
 if [ "${AUTOPLAY_SKIP_BUILD:-0}" != 1 ]; then
   UNITY_BUILD_EXTRA_ARGS="-buildOut $PLAYER" bash "$ROOT/scripts/run-unity-build.sh" \
     SandboxBuilder.BuildDiabloZoneBuild "DiabloZone build result: Succeeded" 1500 "$OUT/build.log"

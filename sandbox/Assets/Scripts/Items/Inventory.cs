@@ -11,7 +11,7 @@ public sealed class Inventory : MonoBehaviour
 {
     /// <summary>Starting bag size (fresh heroes, old saves).</summary>
     public const int Capacity = 20;
-    /// <summary>Bag size after all four bag quests (cinderreach-bag-quest-upgrades).</summary>
+    /// <summary>Bag size after all four bag quests (sloplike-bag-quest-upgrades).</summary>
     public const int MaxSlots = 100;
     /// <summary>Slots per bag-quest reward.</summary>
     public const int SlotStep = 20;

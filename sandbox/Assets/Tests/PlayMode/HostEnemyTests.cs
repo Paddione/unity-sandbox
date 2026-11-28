@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// S2 host-authoritative enemies (cinderreach-coop-session): HitValidator
+/// S2 host-authoritative enemies (sloplike-coop-session): HitValidator
 /// gates (range / cooldown / dead / damage), server TakeDamage lowers HP,
 /// boss phase entry summons once, targeting picks the nearest living hero.
 /// ServerRpc replication itself is proven by the 2-process pair run

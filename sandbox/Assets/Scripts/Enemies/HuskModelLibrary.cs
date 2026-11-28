@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// Runtime husk bodies (cinderreach-companion-rendering): enemies spawned
+/// Runtime husk bodies (sloplike-companion-rendering): enemies spawned
 /// after scene build (RiskShrine elite, boss summons, kiln thralls) render
 /// as KayKit skeleton models instead of bare capsule primitives (whose
 /// default material renders magenta in the URP player). Templates come

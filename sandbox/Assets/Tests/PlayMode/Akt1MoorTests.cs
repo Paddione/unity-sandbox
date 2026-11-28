@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-akt1-vertiefung S2 (Moor/Beinhaus): R1 (zweiter Karren) und R2
+/// sloplike-akt1-vertiefung S2 (Moor/Beinhaus): R1 (zweiter Karren) und R2
 /// (siebte Tafel) laufen ueber echte Fundstueck-Trigger (StoryPickup, dieselben
 /// Positionen wie TownBuilder.SpawnStoryPickups) und echte Gespraeche
 /// (StoryDirector.BookTalk). N8 aendert das H2-Angebot und den H14-Abschluss,

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-party-roles S2: tank slam stuns in radius, books top threat, pulls aggro.</summary>
+/// <summary>sloplike-party-roles S2: tank slam stuns in radius, books top threat, pulls aggro.</summary>
 public class TankAggroTests
 {
     GameObject tank;

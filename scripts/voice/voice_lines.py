@@ -1,4 +1,4 @@
-"""Story voice lines from the C# sources (cinderreach-story-voice).
+"""Story voice lines from the C# sources (sloplike-story-voice).
 
 Pure stdlib. Reads the dialog scripts (speakers per line) and the bark table
 from ``sandbox/Assets/Scripts/Story`` and the German texts from the

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-quest-interaktionen, PlayMode: Weltinteraktionen.
+/// sloplike-quest-interaktionen, PlayMode: Weltinteraktionen.
 ///
 /// Jede Platzierung (placement:DiabloZone:&lt;Objekt&gt;) wird auf Erreichbarkeit
 /// (Interaktionsradius vom begehbaren Bereich aus, fern bleibt wirkungslos),
@@ -235,7 +235,7 @@ public class WorldInteractionTests
     public IEnumerator ContractBoard_ReachOpenClaimAndRollback() // placement:DiabloZone:ContractBoard
     {
         string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(),
-            $"cinderreach-board-{System.Guid.NewGuid():N}.json");
+            $"sloplike-board-{System.Guid.NewGuid():N}.json");
         var go = new GameObject(ContractBoard.BoardObjectName);
         go.transform.position = BoardPos;
         go.AddComponent<BoxCollider>();

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Optional solo risk shrine in the Ashen Fen (cinderreach-risk-shrines S2).
+/// Optional solo risk shrine in the Ashen Fen (sloplike-risk-shrines S2).
 /// Click within <see cref="InteractRadius"/> to open
 /// <see cref="DiabloRiskShrineUI"/>: heal to max HP now, or name an empowered
 /// elite (+25% HP) whose death leaves a deterministic rare (run seed) to pick
@@ -99,7 +99,7 @@ public sealed class RiskShrine : MonoBehaviour, IUsable
             elite = found;
             return;
         }
-        // Skeleton body (cinderreach-companion-rendering): the bare capsule
+        // Skeleton body (sloplike-companion-rendering): the bare capsule
         // rendered magenta in the URP player. Explicit builder model wins,
         // else the scene husk template, else a URP-tinted capsule.
         elite = HuskModelLibrary.SpawnHusk(EliteName,

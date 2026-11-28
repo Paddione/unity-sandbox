@@ -2,7 +2,7 @@ using Unity.Netcode;
 using UnityEngine;
 
 /// <summary>
-/// Group story playback (cinderreach-group-quest-map): a hero's NPC dialog runs
+/// Group story playback (sloplike-group-quest-map): a hero's NPC dialog runs
 /// on every other player's screen with its voice (<see cref="StoryDialogShare"/>),
 /// and the host's boss and story barks reach every client
 /// (<see cref="StoryBarks.Relay"/>). The host validates and relays; listeners

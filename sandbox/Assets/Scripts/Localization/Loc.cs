@@ -4,7 +4,7 @@ using System.Globalization;
 using UnityEngine;
 
 /// <summary>
-/// Player-visible text lookup (cinderreach-deutsch-story S1). Every string a
+/// Player-visible text lookup (sloplike-deutsch-story S1). Every string a
 /// player reads comes from <see cref="LocCatalog"/> by a stable dotted key;
 /// German is the shipped language, English the fallback. Runs without any
 /// asset or UI dependency, so the dedicated server and EditMode tests use it

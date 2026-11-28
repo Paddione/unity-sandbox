@@ -100,7 +100,7 @@ public sealed class VendorStock
         return true;
     }
 
-    /// <summary>Sell-all rule (cinderreach-vendor-sell-all): Rare (and legacy Magic) gear; Uniques and consumables stay.</summary>
+    /// <summary>Sell-all rule (sloplike-vendor-sell-all): Rare (and legacy Magic) gear; Uniques and consumables stay.</summary>
     public static bool IsBulkSellable(ItemInstance item) =>
         item != null && item.slot != ItemSlot.Consumable
         && (item.rarity == ItemRarity.Rare || item.rarity == ItemRarity.Magic);

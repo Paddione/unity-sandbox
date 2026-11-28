@@ -7,13 +7,13 @@ using UnityEngine;
 ///
 /// Launched with <c>-autoplay</c> (inert without the flag): takes over the
 /// local hero via <see cref="DiabloClickController.ExternalDrive"/> and plays
-/// the whole Cinderreach session: Lantern Hold waypoints, flask, Ashen Fen
+/// the whole Sloplike session: Lantern Hold waypoints, flask, Ashen Fen
 /// clear, FenGate → Ossuary, Bone Wardens and The Hollow Abbot, KilnGate →
 /// Cinder Kiln and The Kilnmother, BarrensGate → Glass Barrens and The
 /// Glasswright, then home by waypoint.
 ///
 /// Quest mode (always on for solo and the co-op host, since
-/// cinderreach-act-boss-gating the act bosses only appear once every other
+/// sloplike-act-boss-gating the act bosses only appear once every other
 /// quest of their act is done): around that route, <see cref="QuestRound"/> plays every story
 /// quest the way a player would: talks to the NPCs for offers, talk goals and
 /// hand-ins (<see cref="StoryDirector.BookTalk"/>), walks onto wanted finds,
@@ -37,7 +37,7 @@ public sealed class SessionAutoplay : MonoBehaviour
     public const string OutFlag = "-autoplay-out";
     /// <summary>Commit sha stamped into the result (the player cannot know it).</summary>
     public const string CommitFlag = "-autoplay-commit";
-    /// <summary>Perf runs only: keep the zone map open as overlay while playing (cinderreach-map-overlay K6).</summary>
+    /// <summary>Perf runs only: keep the zone map open as overlay while playing (sloplike-map-overlay K6).</summary>
     public const string MapFlag = "-autoplay-map";
 
     /// <summary>Talk distance to a story NPC (inside <see cref="Vendor.InteractRadius"/>).</summary>
@@ -85,7 +85,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         result.commit = ArgValue(CommitFlag) ?? "unknown";
         bool coopHost = CoopAutoplay.Role == AutoplayResult.RoleHost;
         if (coopHost) result.role = AutoplayResult.RoleHost;
-        // cinderreach-team-autoplay K2: on a dedicated server client 1 plays the full route as lead.
+        // sloplike-team-autoplay K2: on a dedicated server client 1 plays the full route as lead.
         coopLead = CoopAutoplay.Role == AutoplayResult.RoleLead;
         if (coopLead) result.role = AutoplayResult.RoleLead;
         questMode = true; // act bosses need their act's quests (solo and co-op host alike)
@@ -626,7 +626,7 @@ public sealed class SessionAutoplay : MonoBehaviour
     }
 
     /// <summary>
-    /// cinderreach-act-boss-gating: plays quest rounds until every other quest
+    /// sloplike-act-boss-gating: plays quest rounds until every other quest
     /// of <paramref name="act"/> is Done, then waits for the boss to appear
     /// and its spawn cutscene to end (the boss holds while it runs).
     /// </summary>
@@ -655,7 +655,7 @@ public sealed class SessionAutoplay : MonoBehaviour
             $"cutscene={CutsceneDirector.HasPlayed(boss.introId)}");
     }
 
-    /// <summary>cinderreach-act-boss-gating: Thewes at the Moortor falls last in Act III (H12).</summary>
+    /// <summary>sloplike-act-boss-gating: Thewes at the Moortor falls last in Act III (H12).</summary>
     IEnumerator PhaseThewes(DiabloClickController hero, float deadline, System.Action<bool> onResult = null)
     {
         onResult?.Invoke(false);

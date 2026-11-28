@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// First-Kindled-victory claim (cinderreach-kindled-finale S2): the bossdrop
+/// First-Kindled-victory claim (sloplike-kindled-finale S2): the bossdrop
 /// stays untouched; the first Kilnmother kill on Kindled additionally stores
 /// a claim for one class-compatible Rare weapon with Kindled affixes. A full
 /// bag keeps the claim open. Payout and claim consumption are saved together;

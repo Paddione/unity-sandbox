@@ -72,7 +72,7 @@ public class ClassSheetUiTests
     [Test]
     public void LanternRanks_SurviveTheSaveRoundtrip()
     {
-        var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"cinderreach-sheet-{System.Guid.NewGuid():N}.json");
+        var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"sloplike-sheet-{System.Guid.NewGuid():N}.json");
         try
         {
             RunProfile.ClassId = ClassCatalog.LanternbearerId;

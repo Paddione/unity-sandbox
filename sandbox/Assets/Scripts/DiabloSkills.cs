@@ -100,7 +100,7 @@ public sealed class DiabloSkills : MonoBehaviour
 
     /// <summary>
     /// Burning-halo window for the wick-of-the-halo Wisp priority
-    /// (cinderreach-build-uniques S2): matches the halo visual lifetime.
+    /// (sloplike-build-uniques S2): matches the halo visual lifetime.
     /// </summary>
     public const float HaloVisualSeconds = 0.6f;
 
@@ -203,7 +203,7 @@ public sealed class DiabloSkills : MonoBehaviour
     DiabloClickController controller;
     DiabloNetworkPlayer netPlayer;
     SkillBarHud hud;
-    /// <summary>UGUI skill bar (cinderreach-skills-modularization S3), created on first use.</summary>
+    /// <summary>UGUI skill bar (sloplike-skills-modularization S3), created on first use.</summary>
     SkillBarHud Hud => hud ??= new SkillBarHud(transform, CooldownLeft, () => ActiveClass, () => lastUsed);
 
     void Awake()
@@ -222,7 +222,7 @@ public sealed class DiabloSkills : MonoBehaviour
     public const string SwordName = "StarterSword";
 
     BowStanceVisuals bowStance;
-    /// <summary>Held weapon swap visuals (cinderreach-skills-modularization S2), created on first use.</summary>
+    /// <summary>Held weapon swap visuals (sloplike-skills-modularization S2), created on first use.</summary>
     BowStanceVisuals Stance => bowStance ??= new BowStanceVisuals(transform);
 
     /// <summary>True while the hero holds the bow instead of the sword.</summary>
@@ -405,7 +405,7 @@ public sealed class DiabloSkills : MonoBehaviour
         else lastLantern[s] = Time.time;
         lastUsed = s;
 
-        // cinderreach-levelup-empower (D5): a rank-5 cast fires the shared
+        // sloplike-levelup-empower (D5): a rank-5 cast fires the shared
         // white-gold empower burst once per successful cast, for every skill.
         EmpowerFor(s);
 
@@ -497,7 +497,7 @@ public sealed class DiabloSkills : MonoBehaviour
     }
 
     /// <summary>
-    /// cinderreach-levelup-empower (D5): one shared burst for every empowered
+    /// sloplike-levelup-empower (D5): one shared burst for every empowered
     /// (rank-5) cast, driven by the local sheet so only real investments glow.
     /// </summary>
     public void EmpowerFor(Skill s)

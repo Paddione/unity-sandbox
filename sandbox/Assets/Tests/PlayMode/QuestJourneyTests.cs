@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-quest-interaktionen, PlayMode: Quest-Reisen.
+/// sloplike-quest-interaktionen, PlayMode: Quest-Reisen.
 ///
 /// Jede Quest (quest:h1..h9, quest:n1..n5, Vertiefung quest:h14..h17,
 /// quest:n8..n11) laeuft vom echten Ausloeser
@@ -270,7 +270,7 @@ public class QuestJourneyTests
         Assert.AreEqual(3, RunProfile.SmithingMaterial, "reward stays one-shot");
     }
 
-    // ---- Akt-I-Vertiefung (cinderreach-akt1-vertiefung S1): H14-H17 + N8-N11 ----
+    // ---- Akt-I-Vertiefung (sloplike-akt1-vertiefung S1): H14-H17 + N8-N11 ----
     // Die Dialoge (offer/hint/done) und Fundorte kommen in S2/S3; hier laeuft
     // jede neue Aufgabe ueber dieselben Einstiegspunkte (BookTalk/BookCollect/
     // BookKill) bis zum sichtbaren Abschluss im Fuhrbuch.

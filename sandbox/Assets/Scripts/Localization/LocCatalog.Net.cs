@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'net' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'net' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Net =

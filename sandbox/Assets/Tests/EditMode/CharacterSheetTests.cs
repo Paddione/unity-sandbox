@@ -2,7 +2,7 @@ using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>S4 progression + cinderreach-levelup-empower: class-template
+/// <summary>S4 progression + sloplike-levelup-empower: class-template
 /// attribute awards over level jumps, attribute/rank effects, empowered
 /// rank-5 multipliers and point survival through the S2 save roundtrip.</summary>
 public class CharacterSheetTests
@@ -15,7 +15,7 @@ public class CharacterSheetTests
     public void Setup()
     {
         RunProfile.Reset();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-s4-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-s4-{System.Guid.NewGuid():N}.json");
         hero = new GameObject("Player");
         hero.AddComponent<Equipment>();
         prog = hero.AddComponent<DiabloProgression>();
@@ -187,7 +187,7 @@ public class CharacterSheetTests
         {
             Assert.IsTrue(SaveService.TryLoad(fresh, path));
             var sheet = fresh.GetComponent<DiabloProgression>().Sheet;
-            // cinderreach-levelup-empower: the legacy free attribute point is
+            // sloplike-levelup-empower: the legacy free attribute point is
             // auto-assigned on load (Fenwalker order S,S,V,V,F → +1 Strength).
             Assert.AreEqual(0, sheet.freeAttributePoints);
             Assert.AreEqual(3, sheet.strength);

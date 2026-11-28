@@ -32,10 +32,10 @@ public static class OssuaryTrailer
         AssetDatabase.SaveAssets();
     }
 
-    [MenuItem("Cinderreach/Trailers/Record three seconds of Game view", true)]
+    [MenuItem("Sloplike/Trailers/Record three seconds of Game view", true)]
     static bool CanCapture() => EditorApplication.isPlaying;
 
-    [MenuItem("Cinderreach/Trailers/Record three seconds of Game view")]
+    [MenuItem("Sloplike/Trailers/Record three seconds of Game view")]
     static void Record()
     {
         var host = new GameObject("Menu capture");
@@ -46,10 +46,10 @@ public static class OssuaryTrailer
         director.Play(AssetDatabase.LoadAssetAtPath<TimelineAsset>(Capture));
     }
 
-    [MenuItem("Cinderreach/Trailers/Preview Ossuary", true)]
+    [MenuItem("Sloplike/Trailers/Preview Ossuary", true)]
     static bool CanPreview() => EditorApplication.isPlaying && Camera.main;
 
-    [MenuItem("Cinderreach/Trailers/Preview Ossuary")]
+    [MenuItem("Sloplike/Trailers/Preview Ossuary")]
     static void Preview()
     {
         var host = new GameObject("Ossuary trailer preview");

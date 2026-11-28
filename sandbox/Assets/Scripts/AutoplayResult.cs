@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Result contract between <see cref="SessionAutoplay"/> and the dotfiles
-/// health probe G-DIABLO06 (cinderreach-loop-guard, schema 1):
+/// health probe G-DIABLO06 (sloplike-loop-guard, schema 1):
 /// <c>{"schema":1,"commit","started","duration_s","phases":[...],"exceptions","fps_windows":[...],"exit"}</c>.
 /// Pure data + helpers so EditMode tests can pin the format.
 /// </summary>
@@ -25,7 +25,7 @@ public sealed class AutoplayResult
     public const string PhaseZone4 = "zone4";
     public const string PhaseBoss3 = "boss3";
     public const string PhaseComplete = "complete";
-    // cinderreach-act-boss-gating: Thewes falls last, after every other Act-III quest.
+    // sloplike-act-boss-gating: Thewes falls last, after every other Act-III quest.
     public const string PhaseFinalBoss = "boss4";
     /// <summary>autoplay-quests: every story quest played to Done (no catch-up). Only required in quest mode.</summary>
     public const string PhaseQuests = "quests";
@@ -73,16 +73,16 @@ public sealed class AutoplayResult
     public List<string> questsCaughtUp = new List<string>();
     /// <summary>Terrain navigation: path plans and last-resort warps onto validated cells.</summary>
     public int navPlans;
-    /// <summary>cinderreach-act-boss-gating: act-boss kills in order, "act:boss:open" ("-" = all other act quests were Done).</summary>
+    /// <summary>sloplike-act-boss-gating: act-boss kills in order, "act:boss:open" ("-" = all other act quests were Done).</summary>
     public List<string> actBossKills = new List<string>();
     public int navWarps;
-    /// <summary>cinderreach-team-autoplay: Kindled unlocked in this process at the end (Thewes kill).</summary>
+    /// <summary>sloplike-team-autoplay: Kindled unlocked in this process at the end (Thewes kill).</summary>
     public bool kindledUnlocked;
-    /// <summary>cinderreach-team-autoplay: the save file on disk carries the Kindled unlock.</summary>
+    /// <summary>sloplike-team-autoplay: the save file on disk carries the Kindled unlock.</summary>
     public bool kindledSaved;
-    /// <summary>cinderreach-team-autoplay: Act III final boss (Thewes) down in this process.</summary>
+    /// <summary>sloplike-team-autoplay: Act III final boss (Thewes) down in this process.</summary>
     public bool finalBossDefeated;
-    /// <summary>cinderreach-team-autoplay K3: the save now starts the next run on Kindled.</summary>
+    /// <summary>sloplike-team-autoplay K3: the save now starts the next run on Kindled.</summary>
     public bool nextRunKindled;
 
     public const string RoleSolo = "solo";
@@ -94,7 +94,7 @@ public sealed class AutoplayResult
     public const string RoleFollow = "follow";
 
     /// <summary>
-    /// Phases a follower must reach on a dedicated server (cinderreach-team-autoplay K2):
+    /// Phases a follower must reach on a dedicated server (sloplike-team-autoplay K2):
     /// it follows the lead through the whole campaign, fights in every zone and books
     /// every act-boss kill the server broadcasts, Thewes included.
     /// </summary>
@@ -133,7 +133,7 @@ public sealed class AutoplayResult
         return !questMode || phases.Contains(PhaseQuests);
     }
 
-    /// <summary>cinderreach-act-boss-gating: all three act bosses fell, each after every other quest of its act.</summary>
+    /// <summary>sloplike-act-boss-gating: all three act bosses fell, each after every other quest of its act.</summary>
     public bool ActBossesFellLast()
     {
         var acts = new HashSet<string>();
@@ -146,7 +146,7 @@ public sealed class AutoplayResult
     }
 
     /// <summary>
-    /// cinderreach-team-autoplay K3: after a Normal campaign that killed Thewes, the team
+    /// sloplike-team-autoplay K3: after a Normal campaign that killed Thewes, the team
     /// starts its next run on Kindled like a player would (Settings → new run): campaign
     /// restarts, hero kept, saved. True when it switched.
     /// </summary>

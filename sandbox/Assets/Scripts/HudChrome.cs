@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Shared HUD building blocks (cinderreach-hud-redesign): dark crypt panel with a
+/// Shared HUD building blocks (sloplike-hud-redesign): dark crypt panel with a
 /// bronze edge and optional ember-gold top line, filled bars, badges and a
 /// procedural disc. Everything is raycast-free unless a caller opts in, so HUD
 /// chrome never swallows world clicks.

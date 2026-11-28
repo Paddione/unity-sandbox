@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>
-/// cinderreach-sprache-voice S2: sichert Glättungsregeln (docs/story-bible.md
+/// sloplike-sprache-voice S2: sichert Glättungsregeln (docs/story-bible.md
 /// §Ton-Fortschreibung) als Tests — Glossar-Begriffe und Ton bleiben, nur
 /// verstaubte Wendungen sind ersetzt; Anrede (ihr) und Zahlen (ausgeschrieben,
 /// deutsches Komma/Prozent) gelten überall; Struktur (Keys/Speaker) ist

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-loot-click-filter: walking over items no longer collects them;
+/// sloplike-loot-click-filter: walking over items no longer collects them;
 /// a click on the ground symbol or the name plate does (optional loot-key
 /// gate); the loot filter hides Rare plates; kill gold has no ground pile.
 /// </summary>

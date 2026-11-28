@@ -1,5 +1,5 @@
 /// <summary>
-/// Co-op economy gate (cinderreach-coop-session S4). Pure C#, no scene:
+/// Co-op economy gate (sloplike-coop-session S4). Pure C#, no scene:
 /// every gold/vendor intent is checked here before it applies, whether the
 /// check runs on the host (ServerRpc) or locally (solo prediction +
 /// <see cref="VendorStock.TryBuy"/> apply step). Null means approved, else a

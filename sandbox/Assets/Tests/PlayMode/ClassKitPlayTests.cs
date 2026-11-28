@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-class-kits-parity, real frames: Quick Shot ignites a powder
+/// sloplike-class-kits-parity, real frames: Quick Shot ignites a powder
 /// keg in flight (Spark Shot), nightfang leaves venom, venom ticks over time,
 /// a keg fuse runs out, mired husks walk slower and blinded husks whiff.
 /// </summary>

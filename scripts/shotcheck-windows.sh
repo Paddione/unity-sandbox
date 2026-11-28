@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shotcheck-windows.sh — visual self-check of the staged Windows player.
 #
-# Launches Games\cinderreach\cinderreach.exe with -shotcheck (DiabloShotCheck):
+# Launches Games\sloplike\sloplike.exe with -shotcheck (DiabloShotCheck):
 # the game drives the hero through the skill poses, saves screenshots into
 # <game folder>\shotcheck and quits. The PNGs are copied to artifacts/shotcheck
 # so agents can view them. A game window opens briefly on the Windows desktop.
@@ -9,17 +9,17 @@
 # Usage (repo root, after stage-windows.sh): bash scripts/shotcheck-windows.sh [--autoplay]
 #   --autoplay: launch with -autoplay -autoplay-out <game>/autoplay (presentation S5
 #   perf proof) instead of -shotcheck; copies back autoplay/*.log for fps-gate.
-# Env: SHOTCHECK_EXTRA_ARGS (extra game flags, e.g. -locomotion-shots), SHOTCHECK_GAME (default /mnt/c/Users/PatrickKorczewski/Games/cinderreach),
+# Env: SHOTCHECK_EXTRA_ARGS (extra game flags, e.g. -locomotion-shots), SHOTCHECK_GAME (default /mnt/c/Users/PatrickKorczewski/Games/sloplike),
 #      SHOTCHECK_TIMEOUT_S (default 120, autoplay default 600), SHOTCHECK_SIZE (default 1600x900,
 #      S5 proof uses 1920x1080 via SHOTCHECK_SIZE=1920x1080).
-# Saves: automation writes automation-save.json, never the player's cinderreach-save.json
+# Saves: automation writes automation-save.json, never the player's sloplike-save.json
 #   (same productName = same persistentDataPath as the installed game).
 # Exit: 0 shots taken, 1 missing game/shots, 2 timeout, 3 game already running.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-GAME="${SHOTCHECK_GAME:-/mnt/c/Users/PatrickKorczewski/Games/cinderreach}"
-EXE="cinderreach.exe"
+GAME="${SHOTCHECK_GAME:-/mnt/c/Users/PatrickKorczewski/Games/sloplike}"
+EXE="sloplike.exe"
 MODE="shotcheck"
 for arg in "$@"; do
   if [ "$arg" = "--autoplay" ] || [ "$arg" = "-autoplay" ]; then MODE="autoplay"; fi

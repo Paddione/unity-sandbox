@@ -4,7 +4,7 @@ using UnityEngine;
 public enum SharedDialogOp { Open = 0, Line = 1, Close = 2 }
 
 /// <summary>
-/// Group dialogs (cinderreach-group-quest-map). When one hero talks to a story
+/// Group dialogs (sloplike-group-quest-map). When one hero talks to a story
 /// NPC in co-op, every other player sees the same lines in their dialog window
 /// and hears the same voice clip, line by line, while the speaker clicks on.
 /// The speaker's process sends the dialog id, the visible line indices (its

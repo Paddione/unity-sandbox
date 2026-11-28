@@ -1,4 +1,4 @@
-"""Unit tests for the Cinderreach SFX rendering & mastering pipeline."""
+"""Unit tests for the Sloplike SFX rendering & mastering pipeline."""
 from __future__ import annotations
 
 import math

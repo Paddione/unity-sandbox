@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>
-/// cinderreach-akt3-finale S1 (bibel+akt): Akt-III-Tabellen (H10–H13/N6–N7,
+/// sloplike-akt3-finale S1 (bibel+akt): Akt-III-Tabellen (H10–H13/N6–N7,
 /// Boss-/Entscheidungs-Definition aus docs/story-bible.md §Akt III) plus
 /// ActProgress-Entwurf (Wacht/Moortor auf Abbot→Kiln-Muster) als Modelltests.
 /// StoryModel/StoryState bleiben in S1 unangetastet: H10–H13/N6–N7 sind

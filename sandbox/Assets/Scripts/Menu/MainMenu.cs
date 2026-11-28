@@ -126,7 +126,7 @@ public sealed class MainMenu : MonoBehaviour
         root.AddComponent<GraphicRaycaster>();
 
         var panel = Panel(root.transform, "MenuPanel", new Vector2(560f, 640f), Vector2.zero);
-        Label(panel.transform, "CINDERREACH", 56, new Vector2(0f, 200f), new Vector2(520f, 80f), DiabloPalette.TrimGold);
+        Label(panel.transform, "SLOPLIKE", 56, new Vector2(0f, 200f), new Vector2(520f, 80f), DiabloPalette.TrimGold);
         Label(panel.transform, Loc.T("menu.main.press"), 14, new Vector2(0f, 140f), new Vector2(520f, 30f), new Color(0.85f, 0.8f, 0.7f, 0.7f));
 
         bool hasSave = false;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate for the story voice clips (cinderreach-story-voice).
+"""Gate for the story voice clips (sloplike-story-voice).
 
 Every dialog and bark line in the C# sources must have a rendered clip in
 sandbox/Assets/AddressableAssets/Voice/<key>.ogg whose lock hash matches the current

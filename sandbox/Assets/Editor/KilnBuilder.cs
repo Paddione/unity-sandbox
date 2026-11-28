@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Cinder Kiln construction (cinderreach-act-one S2): Act I's third zone, a
+/// Cinder Kiln construction (sloplike-act-one S2): Act I's third zone, a
 /// burnt-out kiln abbey at <see cref="KilnOffset"/> (+400 m X) in
 /// DiabloZone.unity like the Ossuary. Ash floor, a ring of six kiln domes,
 /// slag heaps, KayKit rubble/barrels where present, ember lights, and the

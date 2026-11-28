@@ -3,7 +3,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// Runtime story wiring (cinderreach-deutsch-story S4): polls the act state,
+/// Runtime story wiring (sloplike-deutsch-story S4): polls the act state,
 /// books zone entries, grants quest rewards once, shows toasts and the HUD
 /// tracker, autosaves on change and lets the co-op host broadcast its story
 /// snapshot. Pure quest logic lives in <see cref="StoryState"/>.
@@ -39,7 +39,7 @@ public sealed class StoryDirector : MonoBehaviour
         if (GetComponent<StoryDialogUI>() == null) gameObject.AddComponent<StoryDialogUI>();
         if (GetComponent<StoryQuestUI>() == null) gameObject.AddComponent<StoryQuestUI>();
         if (GetComponent<UseKey>() == null) gameObject.AddComponent<UseKey>();
-        // cinderreach-group-quest-map: minimap (top right) and zone map (M).
+        // sloplike-group-quest-map: minimap (top right) and zone map (M).
         if (GetComponent<MinimapHud>() == null) gameObject.AddComponent<MinimapHud>();
         if (GetComponent<WorldMapUI>() == null) gameObject.AddComponent<WorldMapUI>();
     }
@@ -51,7 +51,7 @@ public sealed class StoryDirector : MonoBehaviour
         State.Refresh(RunProfile.Act, CatchUpHere);
         State.TakeChanges();
         SyncDoneFlags();
-        // cinderreach-act-boss-gating: unreleased act bosses vanish before the first frame.
+        // sloplike-act-boss-gating: unreleased act bosses vanish before the first frame.
         ActBossGate.Tick(Time.unscaledTime);
         lastRevision = State.Revision;
     }
@@ -134,7 +134,7 @@ public sealed class StoryDirector : MonoBehaviour
         // Akt III Finale S3: the Barrens boss opens the Moortor (Abbot→Kiln
         // pattern, idempotent; persists via the generic story lists, v16 stays).
         RunProfile.Finale.OpenMoortor(RunProfile.Act);
-        // cinderreach-act-boss-gating: act bosses appear once their act's
+        // sloplike-act-boss-gating: act bosses appear once their act's
         // other quests are done (replaces the H11 Thewes entrance of S3c).
         ActBossGate.Tick(Time.unscaledTime);
         var zone = WorldBounds.ZoneAt(transform.position).name;
@@ -168,7 +168,7 @@ public sealed class StoryDirector : MonoBehaviour
             if (State.Status(q.id) == StoryStatus.Done) State.Flags.Add(q.id);
     }
 
-    /// <summary>Completed bag quests in <paramref name="state"/> (cinderreach-bag-quest-upgrades).</summary>
+    /// <summary>Completed bag quests in <paramref name="state"/> (sloplike-bag-quest-upgrades).</summary>
     public static int BagQuestsDone(StoryState state)
     {
         int n = 0;
@@ -278,7 +278,7 @@ public sealed class StoryDirector : MonoBehaviour
     {
         if (trackerText == null) return;
         trackerText.text = TrackerText(State, World, Marks, transform.position);
-        // cinderreach-map-overlay: the zone map (M) draws its own quest column
+        // sloplike-map-overlay: the zone map (M) draws its own quest column
         // and legend; the world HUD tracker (sorting order 25 > map 24) must not
         // bleed over the open map panel.
         var map = GetComponent<WorldMapUI>();
@@ -293,7 +293,7 @@ public sealed class StoryDirector : MonoBehaviour
     }
 
     /// <summary>
-    /// HUD tracker (cinderreach-group-quest-map): every tracked quest with its
+    /// HUD tracker (sloplike-group-quest-map): every tracked quest with its
     /// open objectives and counts, finished ones ticked, hand-ins naming the
     /// giver, and the way to the next place: metres in this zone, else the zone
     /// it lies in. Rich text; test seam.
@@ -330,7 +330,7 @@ public sealed class StoryDirector : MonoBehaviour
 
     static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
 
-    // ---- cinderreach-team-autoplay K2: dedicated server is the story authority ----
+    // ---- sloplike-team-autoplay K2: dedicated server is the story authority ----
 
     /// <summary>
     /// Story catch-up runs only where the story state counts (solo, host, server). A connected
@@ -440,7 +440,7 @@ public sealed class StoryDirector : MonoBehaviour
     }
 
     /// <summary>
-    /// Thewes down: finale state plus the Kindled unlock (cinderreach-team-autoplay
+    /// Thewes down: finale state plus the Kindled unlock (sloplike-team-autoplay
     /// K1, formerly on the Abbot). Solo/host via <see cref="BookKill"/>, co-op
     /// clients via the host broadcast. True when Kindled unlocked just now.
     /// </summary>

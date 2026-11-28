@@ -30,7 +30,7 @@ public class EconomyLoopTests
         player.AddComponent<Equipment>();
         player.AddComponent<Inventory>();
         player.AddComponent<Wallet>();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-test-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-test-{System.Guid.NewGuid():N}.json");
     }
 
     [TearDown]

@@ -212,7 +212,7 @@ public static class SaveMigrations
     }
 
     /// <summary>
-    /// v12 → v13 (cinderreach-deutsch-story S4): no story progress yet; the
+    /// v12 → v13 (sloplike-deutsch-story S4): no story progress yet; the
     /// act state already in the save drives StoryState catch-up on first load.
     /// </summary>
     static void V12ToV13(SaveGame save)
@@ -258,7 +258,7 @@ public static class SaveMigrations
     }
 
 /// <summary>
-/// v15 → v16 (cinderreach-akt1-vertiefung S4): v15 saves predate the doubled
+/// v15 → v16 (sloplike-akt1-vertiefung S4): v15 saves predate the doubled
 /// Akt I catalog. The new steps (h14–h17, n8–n11) need no stored fields — they
 /// ride the generic <c>storyQuests</c>/<c>storyFlags</c> lists and open via the
 /// act-driven catch-up in <c>StoryState.Refresh</c> on first load — so the
@@ -272,7 +272,7 @@ public static class SaveMigrations
     }
 
     /// <summary>
-    /// v16 → v17 (cinderreach-bag-quest-upgrades): bag slots become a saved field.
+    /// v16 → v17 (sloplike-bag-quest-upgrades): bag slots become a saved field.
     /// Old saves start at 20 (never below the stored bag); finished bag quests
     /// raise it on load via <c>StoryDirector</c>'s reward sync.
     /// </summary>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Team-autoplay verdict (cinderreach-team-autoplay K2/K3).
+"""Team-autoplay verdict (sloplike-team-autoplay K2/K3).
 
 Reads one session directory written by run-team-autoplay.sh:
   <session>/server/player.log

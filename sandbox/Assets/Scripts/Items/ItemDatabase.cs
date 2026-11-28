@@ -12,7 +12,7 @@ public static class ItemDatabase
     public const string StarterBowBase = "Worn Short Bow";
 
     /// <summary>
-    /// Build uniques (cinderreach-build-uniques S1): class-bound weapons that
+    /// Build uniques (sloplike-build-uniques S1): class-bound weapons that
     /// change skill tactics. Fenwalker sword interrupts a Lancer charge with
     /// Cleave; Lanternbearer lantern prioritizes Wisp targets inside the halo.
     /// </summary>
@@ -25,7 +25,7 @@ public static class ItemDatabase
     public const string SmugglersFuseId = "smugglers-fuse";
 
     /// <summary>
-    /// S4 role-unique matrix (cinderreach-itemization S4): six new armor/helmet
+    /// S4 role-unique matrix (sloplike-itemization S4): six new armor/helmet
     /// uniques on shared bases (ClassRestriction "" — freely wearable by every
     /// class). The three matrix weapons reuse the class-bound build uniques
     /// above (pinned by BuildUniqueLootTests), so "freely wearable" covers the
@@ -687,7 +687,7 @@ public static class ItemDatabase
         rng != null && rng.NextDouble() < 0.5 ? combo : matrix;
 
     /// <summary>
-    /// Build-unique weapon for a class (cinderreach-build-uniques S1): picks
+    /// Build-unique weapon for a class (sloplike-build-uniques S1): picks
     /// between the tactial build unique and the legacy class weapon unique so
     /// both stay regularly obtainable through the existing class-bound Unique
     /// selection. Drop chances are unchanged (regular Unique weight applies).

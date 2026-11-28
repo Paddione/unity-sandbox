@@ -62,7 +62,7 @@ public sealed class ItemInstance
     }
 }
 
-/// <summary>Display names of item enums (cinderreach-deutsch-story); enum names stay save/net ids.</summary>
+/// <summary>Display names of item enums (sloplike-deutsch-story); enum names stay save/net ids.</summary>
 public static class ItemText
 {
     public static string Rarity(ItemRarity r)

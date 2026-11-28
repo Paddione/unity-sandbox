@@ -3,7 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 
 /// <summary>
-/// Player names over the network (cinderreach-accounts S1). The owner reports
+/// Player names over the network (sloplike-accounts S1). The owner reports
 /// its <see cref="PlayerAccount.DisplayName"/>; the server cleans it
 /// (<see cref="PlayerNames.Sanitize"/>) and publishes it to everyone. Join and
 /// leave lines name the hero instead of a client id.

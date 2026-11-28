@@ -2,7 +2,7 @@ using Unity.Networking.Transport;
 using System.Collections.Generic;
 using NUnit.Framework;
 
-/// <summary>cinderreach-dedicated-server S1: server flag, leader choice, quit rule, result roles.</summary>
+/// <summary>sloplike-dedicated-server S1: server flag, leader choice, quit rule, result roles.</summary>
 public class DedicatedServerTests
 {
     [Test]
@@ -43,7 +43,7 @@ public class DedicatedServerTests
     {
         Assert.AreEqual("lead", CoopAutoplay.RoleFor(new[] { "x", "-coop-autoplay", "lead" }));
         Assert.AreEqual("follow", CoopAutoplay.RoleFor(new[] { "x", "-coop-autoplay", "follow" }));
-        // cinderreach-team-autoplay K2: the lead plays the full solo route, act bosses last.
+        // sloplike-team-autoplay K2: the lead plays the full solo route, act bosses last.
         var lead = new AutoplayResult { role = AutoplayResult.RoleLead };
         foreach (var p in AutoplayResult.RequiredPhases) lead.Reach(p);
         Assert.IsFalse(lead.AllPhasesReached(), "act bosses must be proven to fall last");
@@ -72,11 +72,11 @@ public class DedicatedServerTests
     [Test]
     public void ServerName_DefaultsAndOverrides_QueryFiltersByIt()
     {
-        Assert.AreEqual("Cinderreach Server", ServerDirectory.NameFor(new[] { "x" }));
-        Assert.AreEqual("Cinderreach Server test-1", ServerDirectory.NameFor(new[] { "x", "-server-name", "Cinderreach Server test-1" }));
-        var q = ServerDirectory.Query("Cinderreach Server test-1");
+        Assert.AreEqual("Sloplike Server", ServerDirectory.NameFor(new[] { "x" }));
+        Assert.AreEqual("Sloplike Server test-1", ServerDirectory.NameFor(new[] { "x", "-server-name", "Sloplike Server test-1" }));
+        var q = ServerDirectory.Query("Sloplike Server test-1");
         Assert.AreEqual(1, q.Filters.Count);
-        Assert.AreEqual("Cinderreach Server test-1", q.Filters[0].Value);
+        Assert.AreEqual("Sloplike Server test-1", q.Filters[0].Value);
         var o = ServerDirectory.LobbyOptions("ABC123", "0.1.0");
         Assert.AreEqual(false, o.IsPrivate);
         Assert.AreEqual("ABC123", o.Data[ServerDirectory.JoinCodeKey].Value);

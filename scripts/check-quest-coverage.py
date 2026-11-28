@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Health-Probe G-QUESTCOVER01: ungetestete Cinderreach-Inhalte (stdlib only).
+"""Health-Probe G-QUESTCOVER01: ungetestete Sloplike-Inhalte (stdlib only).
 
 Das Inventar wird aus den Spielinhalten gewonnen, nicht aus einer Handliste:
 

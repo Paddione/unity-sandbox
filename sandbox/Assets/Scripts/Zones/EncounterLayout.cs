@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// O1 encounters (cinderreach-encounter-roles S1): three deterministic
+/// O1 encounters (sloplike-encounter-roles S1): three deterministic
 /// encounter variants with anchors, cover and retreat routes. Variant 0 is
 /// the builder layout (Ossuary ring, Kiln ring anchors from
 /// <see cref="KilnLayout"/>), so existing config tests keep passing;

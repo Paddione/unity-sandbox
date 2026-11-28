@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>cinderreach-town-npc-identity: each Hold figure has its own body + tint and turns toward heroes.</summary>
+/// <summary>sloplike-town-npc-identity: each Hold figure has its own body + tint and turns toward heroes.</summary>
 public sealed class TownNpcIdentityTests
 {
     const string ZonePath = "Assets/Scenes/DiabloZone.unity";

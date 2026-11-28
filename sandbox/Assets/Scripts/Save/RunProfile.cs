@@ -35,9 +35,9 @@ public static class RunProfile
     /// <summary>Risk-shrine choice (risk-shrines S1, save v8).</summary>
     public static RiskShrineProgress RiskShrine = new RiskShrineProgress();
 
-    /// <summary>Story quest progress (cinderreach-deutsch-story S4, save v13).</summary>
+    /// <summary>Story quest progress (sloplike-deutsch-story S4, save v13).</summary>
     public static StoryState Story = new StoryState();
-    /// <summary>Akt III finale run-through (cinderreach-akt3-finale S3): Moortor,
+    /// <summary>Akt III finale run-through (sloplike-akt3-finale S3): Moortor,
     /// final boss, H13 decision. Persists via the generic story lists (v16 stays).</summary>
     public static ActProgressAkt3 Finale = new ActProgressAkt3();
 
@@ -103,7 +103,7 @@ public static class RunProfile
     }
 
     /// <summary>
-    /// cinderreach-team-autoplay K3: a new run on <paramref name="difficulty"/> restarts the
+    /// sloplike-team-autoplay K3: a new run on <paramref name="difficulty"/> restarts the
     /// campaign (acts, story, finale, contracts, risk shrine, fresh layout seed) and keeps the
     /// hero: class, level, gear, stash, smithing material, skill variants, Kindled unlock and
     /// the Kindled-finale claim. Returns the active difficulty (Kindled only while unlocked).

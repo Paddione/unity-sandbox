@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Cinderreach dark-fantasy UI art system. Combines 9-sliced procedural gothic
+/// Sloplike dark-fantasy UI art system. Combines 9-sliced procedural gothic
 /// chrome (beveled crypt slate panels, bronze trim with gold rivets, rarity
 /// slots, buttons, dividers, tooltips, slider tracks/knobs, progress bars)
 /// with 3D Blender-rendered sprites loaded from AddressableAssets/MenuArt (address "MenuArt/...").

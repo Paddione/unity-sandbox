@@ -3,7 +3,7 @@ using UnityEngine;
 using Unity.Services.Authentication;
 
 /// <summary>
-/// Live account check against the real UGS project (cinderreach-accounts S2),
+/// Live account check against the real UGS project (sloplike-accounts S2),
 /// driven by <c>scripts/account-smoke.sh</c>. Two player starts on one
 /// explicit <c>-profile</c>:
 /// <c>-account-smoke create</c>: guest → create account (same player id) → name;

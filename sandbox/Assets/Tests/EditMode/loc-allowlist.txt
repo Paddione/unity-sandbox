@@ -1,7 +1,7 @@
 # Literals the lint flags that are not player text (ids, object names, log lines).
 # Format: <path under Assets/Scripts><TAB><literal>.
-Menu/ClassSelectUI.cs	CINDERREACH
-Menu/MainMenu.cs	CINDERREACH
+Menu/ClassSelectUI.cs	SLOPLIKE
+Menu/MainMenu.cs	SLOPLIKE
 Net/JoinPanel.cs	Join server
 Net/AccountRules.cs	Invalid username or password
 Net/AccountRules.cs	already exists
@@ -154,7 +154,7 @@ SessionAutoplay.cs	zoneBoss={RunProfile.Act.ZoneBossDefeated} drop={GlasswrightC
 Net/PlayerAccount.cs	created account
 Net/PlayerAccount.cs	signed in
 Net/PlayerAccount.cs	signed out
-Net/ServerDirectory.cs	Cinderreach Server
+Net/ServerDirectory.cs	Sloplike Server
 Net/ServerDirectory.cs	[Server] published
 MultiplayerAutoStarter.cs	[Net] Joining via relay code {args.JoinCode}.
 MultiplayerAutoStarter.cs	[Net] Starting host via relay (code follows).
@@ -241,7 +241,7 @@ Story/StoryModel.cs	Fen Brute
 Story/StoryModel.cs	Glass Elite
 Story/StoryModel.cs	Hollow Abbot
 Story/StoryModel.cs	Kiln Summon
-# Cinderreach gear IDs, scene-object names and diagnostic output.
+# Sloplike gear IDs, scene-object names and diagnostic output.
 Classes/HeroEquipmentAppearance.cs	Chest art
 Classes/HeroEquipmentAppearance.cs	Head art
 Classes/HeroEquipmentAppearance.cs	Left hand art

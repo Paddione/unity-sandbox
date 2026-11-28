@@ -60,7 +60,7 @@ public sealed class DiabloContractUI : MonoBehaviour
     }
 }
 
-/// <summary>Display text of <see cref="ContractStatus"/> (cinderreach-deutsch-story).</summary>
+/// <summary>Display text of <see cref="ContractStatus"/> (sloplike-deutsch-story).</summary>
 public static class ContractText
 {
     public static string Status(ContractStatus s)

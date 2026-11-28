@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// UGUI skill bar (SkillBarCanvas: plate, slot row, cooldown veils, text line),
-/// extracted from <see cref="DiabloSkills"/> (cinderreach-skills-modularization S3).
+/// extracted from <see cref="DiabloSkills"/> (sloplike-skills-modularization S3).
 /// Plain class owned by DiabloSkills; reads combat state only through narrow
 /// delegates (cooldown left, active class, last used skill). The canvas name
 /// and child hierarchy are unchanged from the monolithic version.

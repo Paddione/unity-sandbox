@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Shared dark-fantasy UGUI chrome helpers, layout sizing, input guards and Esc/modal
-/// coordination across all Cinderreach menus so widgets stay visually consistent and
+/// coordination across all Sloplike menus so widgets stay visually consistent and
 /// headless EditMode/PlayMode tests never hit missing layout or missing raycaster traps.
 /// </summary>
 public static class DiabloUIFactory
@@ -489,7 +489,7 @@ public static class DiabloUIFactory
             RefreshAll(refreshActions);
         }, 32f);
 
-        // cinderreach-loot-click-filter: name plates, loot filter, optional loot key.
+        // sloplike-loot-click-filter: name plates, loot filter, optional loot key.
         var lRow = MakeHorizontalRow(parent, "LootRow", 6f, 34f);
         var lootLabelsBtn = MakeSmallButton(lRow.transform, Loc.T("settings.loot.labels"), () =>
         {
@@ -610,7 +610,7 @@ public static class DiabloUIFactory
 /// <summary>
 /// Settings button that rebinds the loot key: click arms capture, the next
 /// key press binds (Escape cancels). Polls itself so capture also works in
-/// menus without a hero (cinderreach-loot-click-filter D2).
+/// menus without a hero (sloplike-loot-click-filter D2).
 /// </summary>
 public sealed class LootKeyBindButton : MonoBehaviour
 {

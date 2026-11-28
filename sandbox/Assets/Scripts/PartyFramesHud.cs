@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Party frames, top left (cinderreach-hud-redesign, canvas "HUD im Spiel"): the
+/// Party frames, top left (sloplike-hud-redesign, canvas "HUD im Spiel"): the
 /// own hero in a large frame (class portrait in the class accent, name, class,
 /// level, life bar with shield overlay), below it one compact frame per other
 /// party member — network heroes (<see cref="DiabloNetworkPlayer.Live"/>, HP from

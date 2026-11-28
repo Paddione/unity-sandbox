@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-companion-rendering: the creation step shows an embedded 3D
+/// sloplike-companion-rendering: the creation step shows an embedded 3D
 /// draft preview (Vorschau) that follows every choice and closes with the modal.
 /// </summary>
 public class HeroPreviewTests
@@ -18,7 +18,7 @@ public class HeroPreviewTests
     public void Setup()
     {
         RunProfile.Reset();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-preview-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-preview-{System.Guid.NewGuid():N}.json");
         hero = new GameObject(DiabloNetworkPlayer.HeroName);
         hero.AddComponent<DiabloProgression>();
         hero.AddComponent<Equipment>().Equip(ItemDatabase.CreateStarterSword());

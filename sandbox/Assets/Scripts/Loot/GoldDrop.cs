@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// Kill gold (cinderreach-loot-click-filter D1): no ground piles any more.
+/// Kill gold (sloplike-loot-click-filter D1): no ground piles any more.
 /// <see cref="LootDrop.SpawnLoot"/> rolls the per-tier gold table and
 /// credits the amount straight to the hero who landed the kill (fallback:
 /// the nearest hero), Gold Find included. Host/solo only: in co-op the

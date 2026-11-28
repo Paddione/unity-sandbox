@@ -60,7 +60,7 @@ public sealed class SaveGame
     // v6 (smithing S1): reforge material.
     public int smithingMaterial;
 
-    // v17 (cinderreach-bag-quest-upgrades): bag slots earned from bag quests (20..100).
+    // v17 (sloplike-bag-quest-upgrades): bag slots earned from bag quests (20..100).
     public int bagSlots = Inventory.Capacity;
 
     // v7 (skill-variants S1): variant picks by class+skill.
@@ -78,7 +78,7 @@ public sealed class SaveGame
     // v11 (act-two-opening S1): Glass Barrens zone boss; the zone itself rides on highestUnlockedZone.
     public bool actTwoBossDefeated;
 
-    // v13 (cinderreach-deutsch-story S4): story quest state, see StoryState.
+    // v13 (sloplike-deutsch-story S4): story quest state, see StoryState.
     public List<StoryQuestEntry> storyQuests = new List<StoryQuestEntry>();
     public List<string> storyFlags = new List<string>();
 

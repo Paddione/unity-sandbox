@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-/// <summary>cinderreach-accounts S1: name cleaning, auth profiles, server name rule, plate colours.</summary>
+/// <summary>sloplike-accounts S1: name cleaning, auth profiles, server name rule, plate colours.</summary>
 public class PlayerNamesTests
 {
     [TestCase("Patrick", "Patrick")]
@@ -35,7 +35,7 @@ public class PlayerNamesTests
     [Test]
     public void Profile_NormalStartKeepsTheMainIdentity()
     {
-        Assert.AreEqual(PlayerAccount.DefaultProfile, PlayerAccount.ProfileFor(new[] { "Cinderreach.exe" }, 42, out bool t));
+        Assert.AreEqual(PlayerAccount.DefaultProfile, PlayerAccount.ProfileFor(new[] { "Sloplike.exe" }, 42, out bool t));
         Assert.IsFalse(t);
         Assert.AreEqual("laptop2", PlayerAccount.ProfileFor(new[] { "x", "-profile", "laptop2" }, 42, out t));
         Assert.IsFalse(t, "an explicit profile keeps its cache");

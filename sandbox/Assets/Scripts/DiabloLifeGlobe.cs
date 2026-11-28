@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// the local hero's <see cref="PlayerHealth"/>, "cur / max" label, a shield chip,
 /// and a centered death notice after a respawn. Also owns the flask slot (drawn as
 /// the last cell of the skill row, <see cref="HudLayout.FlaskCenterX"/>) and the
-/// gold/menu column right of the skill bar (cinderreach-hud-redesign).
+/// gold/menu column right of the skill bar (sloplike-hud-redesign).
 /// Self-spawned once per scene by the first PlayerHealth (no scene rebuild).
 /// Anchors to the hero named "Player" like <see cref="DiabloTargetBar"/>.
 /// </summary>

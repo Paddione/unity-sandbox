@@ -12,7 +12,7 @@ public class SaveGameTests
     [SetUp]
     public void Setup()
     {
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-test-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-test-{System.Guid.NewGuid():N}.json");
         corruptPath = path + ".corrupt";
     }
 

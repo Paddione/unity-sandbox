@@ -150,7 +150,7 @@ public static class PresentationVfx
     }
 
     /// <summary>
-    /// Empowered cast (cinderreach-levelup-empower D5): bigger, brighter
+    /// Empowered cast (sloplike-levelup-empower D5): bigger, brighter
     /// white-gold shock ring with an upward spark shower — one generic layer
     /// shared by every rank-5 skill, fired by <see cref="DiabloSkills"/>.
     /// </summary>

@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>Display mode of the zone map (cinderreach-map-overlay D2/D3).</summary>
+/// <summary>Display mode of the zone map (sloplike-map-overlay D2/D3).</summary>
 public enum WorldMapMode { Overlay, Fullscreen }
 
 /// <summary>
-/// Zone map on M (cinderreach-group-quest-map, cinderreach-map-overlay): the whole
+/// Zone map on M (sloplike-group-quest-map, sloplike-map-overlay): the whole
 /// zone picture with live icons, ◀/▶ through the zones the act has opened, tracked
 /// tasks on the left, a filterable legend and zoom 75–150 % centred on the hero.
 /// Overlay (default) keeps the world visible and dimmed under a translucent map and
@@ -202,7 +202,7 @@ public sealed class WorldMapUI : MonoBehaviour
         WorldMapFilter.Apply(icons, EnabledCategories, filtered);
         var z = ZoneMap.Zone(ViewZone);
         var centre = ViewZone == heroZone ? ZoneMap.ToMap(transform.position, z) : new Vector2(0.5f, 0.5f);
-        // cinderreach-map-overlay perf: RectTransform writes dirty the whole
+        // sloplike-map-overlay perf: RectTransform writes dirty the whole
         // canvas; touch the picture only when zoom/zone/centre actually moved.
         var picSize = new Vector2(MapPx * Zoom, MapPx * Zoom);
         if (picSize != lastPicSize) { picture.rectTransform.sizeDelta = picSize; lastPicSize = picSize; }

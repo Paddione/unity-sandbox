@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-companion-rendering: gender base mapping and companion look (pure + EditMode rig).</summary>
+/// <summary>sloplike-companion-rendering: gender base mapping and companion look (pure + EditMode rig).</summary>
 public class CompanionLookTests
 {
     GameObject hero;

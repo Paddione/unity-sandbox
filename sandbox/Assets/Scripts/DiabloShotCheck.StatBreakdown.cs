@@ -12,7 +12,7 @@ public sealed partial class DiabloShotCheck
         var prog = hero.GetComponent<DiabloProgression>();
         if (prog != null && prog.Sheet != null)
         {
-            // cinderreach-levelup-empower: attributes come from the class template,
+            // sloplike-levelup-empower: attributes come from the class template,
             // only skill ranks are still spent manually (D2/D3).
             for (int i = 0; i < 4; i++) prog.Sheet.AwardLevel(RunProfile.Class);
             prog.Sheet.SpendSkill(RunProfile.Loadout.Get(0) ?? DiabloSkills.Skill.Cleave);

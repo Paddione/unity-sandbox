@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Spoken story lines (cinderreach-story-voice). Every dialog and bark line key
+/// Spoken story lines (sloplike-story-voice). Every dialog and bark line key
 /// has a German clip with address <c>Voice/&lt;key&gt;</c> (AddressableAssets/Voice), rendered offline by
 /// <c>scripts/voice/render_voices.py</c> (synthetic Qwen3-TTS voices, one per
 /// speaker, see <c>docs/audio/voices.json</c>). Only German is voiced; with

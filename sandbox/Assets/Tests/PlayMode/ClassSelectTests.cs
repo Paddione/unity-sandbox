@@ -15,7 +15,7 @@ public class ClassSelectTests
     public void Setup()
     {
         RunProfile.Reset();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-select-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-select-{System.Guid.NewGuid():N}.json");
         hero = new GameObject(DiabloNetworkPlayer.HeroName);
         hero.AddComponent<DiabloProgression>();
         hero.AddComponent<Equipment>().Equip(ItemDatabase.CreateStarterSword());

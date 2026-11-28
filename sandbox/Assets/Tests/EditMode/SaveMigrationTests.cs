@@ -52,7 +52,7 @@ public class SaveMigrationTests
     [SetUp]
     public void Setup()
     {
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-mig-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-mig-{System.Guid.NewGuid():N}.json");
         RunProfile.Reset();
     }
 

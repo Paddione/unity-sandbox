@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// gear-slots goal (cinderreach-gear-slots-flask): new slots, save v15, flask,
+/// gear-slots goal (sloplike-gear-slots-flask): new slots, save v15, flask,
 /// the 18 uniques and the drop balance with pity.
 /// </summary>
 public class GearSlotsTests

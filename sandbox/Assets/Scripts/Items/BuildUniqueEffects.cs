@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Build uniques (cinderreach-build-uniques S2): solo effects of the two
+/// Build uniques (sloplike-build-uniques S2): solo effects of the two
 /// class-bound weapons. Reads the live <see cref="Equipment"/> every call, so
 /// unequipping ends the effect immediately and a reload keeps it only while
 /// the weapon stays equipped (no saved state; the halo window is runtime-only).

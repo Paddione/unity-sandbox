@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Hold figures look their own (cinderreach-town-npc-identity): every named
+/// Hold figures look their own (sloplike-town-npc-identity): every named
 /// NPC gets its own KayKit body and a tint, so no two NPCs, and no NPC and a
 /// hero, read the same. <c>TownBuilder</c> picks the body from here;
 /// <see cref="NpcLook"/> applies the tint at runtime.

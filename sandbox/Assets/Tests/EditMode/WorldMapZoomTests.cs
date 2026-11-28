@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-map-overlay: zoom clamps to 75–150 % and centres on the hero.</summary>
+/// <summary>sloplike-map-overlay: zoom clamps to 75–150 % and centres on the hero.</summary>
 public class WorldMapZoomTests
 {
     const float Px = WorldMapUI.MapPx;

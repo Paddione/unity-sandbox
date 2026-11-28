@@ -1,4 +1,4 @@
-"""Intelligibility check for rendered voice clips (cinderreach-story-voice).
+"""Intelligibility check for rendered voice clips (sloplike-story-voice).
 
 Run with a Python that has ``faster_whisper``::
 

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-party-roles S5: co-op party mapping, heal validation and join
+/// sloplike-party-roles S5: co-op party mapping, heal validation and join
 /// gate (pure mapping; delivery is proven by the 2-process pair run).
 /// </summary>
 public class CoopPartyTests

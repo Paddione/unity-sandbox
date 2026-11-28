@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-group-quest-map in play: a client's dialog reaches the other
+/// sloplike-group-quest-map in play: a client's dialog reaches the other
 /// players through the host, host barks reach clients, and the local hero gets
 /// a live minimap and a zone map (M) with quest places.
 /// </summary>

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-akt2-vertiefung S2 (Brache): R4 (Sehgläser), R5 (Scherben),
+/// sloplike-akt2-vertiefung S2 (Brache): R4 (Sehgläser), R5 (Scherben),
 /// R6-Entscheidung (Ilsabe statt Merle), Tamm-/Ilsabe-Folgen und H9-Varianten
 /// laufen über echte Fundstück-Trigger (StoryPickup, dieselben Positionen wie
 /// TownBuilder.SpawnStoryPickups) und echte Gespräche (StoryDirector.BookTalk).

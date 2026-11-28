@@ -109,7 +109,7 @@ public static class TownBuilder
     }
 
     /// <summary>
-    /// cinderreach-deutsch-story S5: Ottilie Wachs by the campfire; Merle
+    /// sloplike-deutsch-story S5: Ottilie Wachs by the campfire; Merle
     /// Sandkamp at the north gate (visible only once Act I is done, see
     /// <see cref="StoryNpc"/>).
     /// </summary>
@@ -119,7 +119,7 @@ public static class TownBuilder
         SpawnStoryNpc(StoryIds.Merle, new Vector3(-2f, 0f, 16f), false);
     }
 
-    /// <summary>Body of a named NPC (cinderreach-town-npc-identity, <see cref="NpcAppearance"/>).</summary>
+    /// <summary>Body of a named NPC (sloplike-town-npc-identity, <see cref="NpcAppearance"/>).</summary>
     public static string NpcModelPath(string npcId)
     {
         if (!NpcAppearance.TryGet(npcId, out var look))
@@ -152,9 +152,9 @@ public static class TownBuilder
     }
 
     /// <summary>
-    /// cinderreach-deutsch-story S5: story finds — cart letter and ledger by
+    /// sloplike-deutsch-story S5: story finds — cart letter and ledger by
     /// the fen chest, three grave tablets on the ossuary sarcophagi.
-    /// cinderreach-akt1-vertiefung S2: R1/R2 finds — two cart scraps and the
+    /// sloplike-akt1-vertiefung S2: R1/R2 finds — two cart scraps and the
     /// seal ribbon at the second cart in the fen, three tablet fragments and
     /// Thewes' grave light in the ossuary.
     /// </summary>
@@ -273,7 +273,7 @@ public static class TownBuilder
         npc.npcId = StoryIds.Jorin;
         npc.shopNpc = true;
 
-        // cinderreach-town-npc-identity: Jorin himself stands behind his anvil
+        // sloplike-town-npc-identity: Jorin himself stands behind his anvil
         // (the anvil block stays the click target; the figure is dressing).
         var smith = (GameObject)PrefabUtility.InstantiatePrefab(LoadModel(NpcModelPath(StoryIds.Jorin)));
         smith.name = SmithFigureName;

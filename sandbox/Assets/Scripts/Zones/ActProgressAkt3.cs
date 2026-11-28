@@ -1,5 +1,5 @@
 /// <summary>
-/// Akt III finale draft (cinderreach-akt3-finale S1, bibel+akt). Finale state
+/// Akt III finale draft (sloplike-akt3-finale S1, bibel+akt). Finale state
 /// for the Wacht/Moortor run-through (docs/story-bible.md §Akt III): the
 /// Moortor opens once the Barrens' zone boss has fallen, the final boss
 /// (Thewes, der Heimkehrer) falls at the Moortor, and the H13 decision

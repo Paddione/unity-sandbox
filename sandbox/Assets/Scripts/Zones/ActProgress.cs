@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// Act progression (cinderreach-act-one S1, act-two-opening S1). Zones: 1 Ashen
+/// Act progression (sloplike-act-one S1, act-two-opening S1). Zones: 1 Ashen
 /// Fen with Lantern Hold, 2 Sunken Ossuary (open from the start, as before),
 /// 3 Cinder Kiln (unlocked by the first Hollow Abbot kill), 4 Glass Barrens
 /// (Act II, opened by the Kilnmother, which completes Act I). The Barrens'
@@ -17,7 +17,7 @@ public sealed class ActProgress
     public const int FirstLockedZone = Kiln;
     public const int LastZone = Barrens;
 
-    /// <summary>Display name of a zone index (Town covers Lantern Hold and the Ashen Fen, cinderreach-deutsch-story).</summary>
+    /// <summary>Display name of a zone index (Town covers Lantern Hold and the Ashen Fen, sloplike-deutsch-story).</summary>
     public static string ZoneName(int zone)
     {
         switch (zone)

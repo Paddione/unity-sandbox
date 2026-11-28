@@ -275,7 +275,7 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
     static PlayerHealth keepAlive;
 
     /// <summary>
-    /// cinderreach-act-boss-gating: marks the act's other quests done (no
+    /// sloplike-act-boss-gating: marks the act's other quests done (no
     /// toasts), lets the gate wake the boss and shoots its spawn cutscene
     /// right after the first ability showcase, then skips back to the hero.
     /// </summary>

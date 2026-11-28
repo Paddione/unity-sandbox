@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Execution of the Fenwalker (Mire Hook, Bog Charge, Mire Ground, Iron Vow)
 /// and Rogue (Smoke Pot, Shadow Roll, Venom Vial, Powder Keg) kit skills
-/// (cinderreach-class-kits-parity). <see cref="DiabloSkills.CastToward"/>
+/// (sloplike-class-kits-parity). <see cref="DiabloSkills.CastToward"/>
 /// gates class, cooldown and the co-op intent path, then calls
 /// <see cref="Execute"/>. Cosmetic calls (co-op intent clients) only draw
 /// and move the caster's own hero; mirrors use <see cref="ShowRemote"/>.

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-group-quest-map: quest tracking (flags, order, rows, tracker
+/// sloplike-group-quest-map: quest tracking (flags, order, rows, tracker
 /// text), quest destinations with zone routing, map projection math, the
 /// shared-dialog protocol and listener window, and the host bark relay.
 /// </summary>

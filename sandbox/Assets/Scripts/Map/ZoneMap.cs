@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Zone maps (cinderreach-group-quest-map). Each zone floor
+/// Zone maps (sloplike-group-quest-map). Each zone floor
 /// (<see cref="WorldBounds.Zones"/>) gets one top-down picture, rendered once on
 /// first use by an orthographic camera turned to the isometric yaw, so "up" on
 /// the map is "up" on screen. Heroes, enemies, NPCs, pickups and floating

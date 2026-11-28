@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'map' (cinderreach-group-quest-map): zone map, legend, minimap.</summary>
+/// <summary>Player text, domain 'map' (sloplike-group-quest-map): zone map, legend, minimap.</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Map =

@@ -9,7 +9,7 @@ public class JoinArgsTests
     [Test]
     public void NoFlags_IsSoloHostOnDefaultPort()
     {
-        var a = JoinArgs.Parse(new[] { "cinderreach" });
+        var a = JoinArgs.Parse(new[] { "sloplike" });
         Assert.AreEqual(JoinArgs.NetMode.Host, a.Mode);
         Assert.AreEqual("127.0.0.1", a.Address);
         Assert.AreEqual(7777, a.Port);

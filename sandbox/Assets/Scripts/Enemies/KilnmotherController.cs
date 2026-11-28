@@ -106,7 +106,7 @@ public sealed class KilnmotherController : MonoBehaviour, IEnemyDeathHook
         {
             float a = i * Mathf.PI * 2f / SummonCount;
             var pos = transform.position + new Vector3(Mathf.Cos(a) * 3f, 0f, Mathf.Sin(a) * 3f);
-            // Skeleton body (cinderreach-companion-rendering): scene husk
+            // Skeleton body (sloplike-companion-rendering): scene husk
             // template wins, else a URP-tinted capsule (never bare magenta).
             var thrall = HuskModelLibrary.SpawnHusk($"Kiln Summon_{i}_{PhaseTwoEntries}",
                 pos, 1f, 6, LootTier.Normal, 1, model: null, netServer: false);

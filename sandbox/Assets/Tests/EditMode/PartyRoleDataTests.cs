@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-party-roles S1: roles, Rogue catalog, base set for all, x1.5 specialty contract.</summary>
+/// <summary>sloplike-party-roles S1: roles, Rogue catalog, base set for all, x1.5 specialty contract.</summary>
 public class PartyRoleDataTests
 {
 

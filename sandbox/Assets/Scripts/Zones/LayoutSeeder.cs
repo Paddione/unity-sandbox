@@ -10,7 +10,7 @@ using UnityEngine;
 /// line (autoplay, nightly rotation), otherwise <see cref="RunProfile.RunSeed"/>.
 /// Co-op peers (<c>--net-client</c>, <c>--net-server</c>, ParrelSync clones)
 /// keep variant 0 everywhere: enemy positions are not replicated yet
-/// (cinderreach-coop-session S2), so a per-client seed would split the world.
+/// (sloplike-coop-session S2), so a per-client seed would split the world.
 /// </summary>
 public static class LayoutSeeder
 {

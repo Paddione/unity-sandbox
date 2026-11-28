@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-party-roles S2: threat table booking, top-source targeting, slam bonus.</summary>
+/// <summary>sloplike-party-roles S2: threat table booking, top-source targeting, slam bonus.</summary>
 public class ThreatTableTests
 {
     GameObject enemy;

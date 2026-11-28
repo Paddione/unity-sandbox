@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-bag-quest-upgrades: four side quests (quest:n1, quest:n9,
+/// sloplike-bag-quest-upgrades: four side quests (quest:n1, quest:n9,
 /// quest:n4, quest:n6) each add 20 bag slots, 20 → 100, never shrinking;
 /// slots persist in save v17 and travel with the co-op item snapshot.
 /// </summary>

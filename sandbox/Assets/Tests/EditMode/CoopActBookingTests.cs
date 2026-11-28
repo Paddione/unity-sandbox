@@ -28,7 +28,7 @@ public class CoopActBookingTests
         Assert.IsFalse(RunProfile.Act.IsUnlocked(ActProgress.Kiln));
         DiabloNetworkPlayer.BookAbbotKill();
         Assert.IsTrue(RunProfile.Act.IsUnlocked(ActProgress.Kiln));
-        Assert.IsFalse(RunProfile.DifficultyUnlocked, "cinderreach-team-autoplay K1: the Abbot no longer unlocks Kindled");
+        Assert.IsFalse(RunProfile.DifficultyUnlocked, "sloplike-team-autoplay K1: the Abbot no longer unlocks Kindled");
         Assert.IsFalse(SessionComplete.KindledUnlockedThisRun);
         DiabloNetworkPlayer.BookAbbotKill();
         Assert.AreEqual(ActProgress.Kiln, RunProfile.Act.HighestUnlocked, "a repeat broadcast changes nothing");

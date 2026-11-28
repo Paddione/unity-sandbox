@@ -3,7 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 
 /// <summary>
-/// Dedicated server mode (cinderreach-dedicated-server S1), started with <c>-server</c>
+/// Dedicated server mode (sloplike-dedicated-server S1), started with <c>-server</c>
 /// (alias <c>--net-server</c>). The server runs NGO without a hero of its own: the
 /// living player with the lowest client id leads group travel, broadcasts ride any
 /// spawned player object, nothing is saved on the server, and once a session that had
@@ -98,7 +98,7 @@ public static class DedicatedServer
     static bool difficultyAdopted;
 
     /// <summary>
-    /// cinderreach-team-autoplay K3: the server has no save; the first joining hero's run
+    /// sloplike-team-autoplay K3: the server has no save; the first joining hero's run
     /// difficulty decides the session (Kindled only when that hero unlocked it).
     /// </summary>
     public static string PartyDifficulty(string reported, bool unlocked) =>

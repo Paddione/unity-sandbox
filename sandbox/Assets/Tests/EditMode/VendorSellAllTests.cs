@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-vendor-sell-all: one call sells every Rare in the bag; Uniques, consumables and worn gear stay.</summary>
+/// <summary>sloplike-vendor-sell-all: one call sells every Rare in the bag; Uniques, consumables and worn gear stay.</summary>
 public sealed class VendorSellAllTests
 {
     GameObject hero;

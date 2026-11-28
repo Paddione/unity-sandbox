@@ -25,7 +25,7 @@ public class GameSettingsTests
     public void Settings_SaveLoadRoundtrip()
     {
         string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(),
-            "cinderreach-settings-test-" + System.Guid.NewGuid().ToString("N") + ".json");
+            "sloplike-settings-test-" + System.Guid.NewGuid().ToString("N") + ".json");
         try
         {
             GameSettings.Current.master = 0.5f;

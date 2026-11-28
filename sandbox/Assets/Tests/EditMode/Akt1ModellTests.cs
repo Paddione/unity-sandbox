@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>
-/// cinderreach-akt1-vertiefung S1 (bibel+modell): Die Akt-I-Vertiefung
+/// sloplike-akt1-vertiefung S1 (bibel+modell): Die Akt-I-Vertiefung
 /// (H14–H17, N8–N11, Rätsel R1–R3 aus docs/story-bible.md) hängt als Daten
 /// am bestehenden <see cref="StoryCatalog"/> — Anker H2-Tor, H4-Abschluss
 /// und H5 bleiben unangetastet, neue Kennungen meiden h10-h13/n6-n7

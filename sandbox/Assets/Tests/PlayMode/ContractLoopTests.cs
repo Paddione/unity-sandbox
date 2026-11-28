@@ -31,7 +31,7 @@ public class ContractLoopTests
         ContractProgress.Reset();
         Wallet.ResetRun();
         ContractBoard.WriteHook = null;
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-contract-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-contract-{System.Guid.NewGuid():N}.json");
         hero = new GameObject("Player");
         hero.AddComponent<Equipment>();
         hero.AddComponent<Inventory>();

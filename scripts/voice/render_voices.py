@@ -1,4 +1,4 @@
-"""Render the Cinderreach story voice clips (cinderreach-story-voice).
+"""Render the Sloplike story voice clips (sloplike-story-voice).
 
 Run with a Python that has ``qwen_tts`` (the voice-tts box venv)::
 
@@ -29,7 +29,7 @@ import voice_lines as vl  # noqa: E402
 
 REF_DIR = vl.REPO / "docs" / "audio" / "voices"
 SR_OUT = 24000
-LOCK_FLOCK = Path("/tmp/cinderreach-voice-lines.flock")
+LOCK_FLOCK = Path("/tmp/sloplike-voice-lines.flock")
 
 
 def _configure_cuda_env(requested_device: str) -> None:

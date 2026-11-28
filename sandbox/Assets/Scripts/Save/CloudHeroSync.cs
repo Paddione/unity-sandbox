@@ -5,7 +5,7 @@ using UnityEngine;
 using Unity.Services.CloudSave;
 
 /// <summary>
-/// Cloud hero (cinderreach-accounts S3): the account's hero lives in UGS
+/// Cloud hero (sloplike-accounts S3): the account's hero lives in UGS
 /// Cloud Save under <see cref="Key"/> as a <see cref="CloudHeroEnvelope"/>;
 /// the local save stays the working copy and the offline fallback.
 /// Every local write marks the side-car meta and, for a signed-in account,

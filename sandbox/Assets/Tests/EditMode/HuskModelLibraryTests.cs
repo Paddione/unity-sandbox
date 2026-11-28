@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-companion-rendering: runtime husk bodies prefer an explicit
+/// sloplike-companion-rendering: runtime husk bodies prefer an explicit
 /// model, then the scene template, and never ship a bare primitive.
 /// </summary>
 public class HuskModelLibraryTests

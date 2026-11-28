@@ -1,5 +1,5 @@
 /// <summary>
-/// Story dialog lines (cinderreach-deutsch-story S5/S6). German is the original,
+/// Story dialog lines (sloplike-deutsch-story S5/S6). German is the original,
 /// English a faithful fallback. Line keys follow <see cref="StoryDialog.Key"/>;
 /// voices and facts follow docs/story-bible.md.
 /// </summary>
@@ -271,7 +271,7 @@ public static partial class LocCatalog
         E("bark.scherben.find", "Drei Scherben. Sie passen aneinander — eine Scheibe, ein Name.", "Three shards. They fit together — one pane, one name."),
         E("bark.thrall.fall", "Leer. Sie trugen nichts als Glut in den H\u00e4nden.", "Empty. They carried nothing but embers in their hands."),
 
-        // ---- Barks (cinderreach-story-voice): Bosse im Kampf, Erzähler an Wendepunkten ----
+        // ---- Barks (sloplike-story-voice): Bosse im Kampf, Erzähler an Wendepunkten ----
         E("bark.abbot.phase2", "Bruder Benno. Bruder Kaspar. Bruder Thewes. Steht auf. Die Liste ist noch nicht zu Ende.", "Brother Benno. Brother Kaspar. Brother Thewes. Stand up. The list isn't finished."),
         E("bark.abbot.death", "Lest die Namen. Lest sie laut.", "Read the names. Read them aloud."),
         E("bark.kilnmother.phase2", "Zwölf Körbe Asche für eine Laterne im Monat. Rechnet nach. Ich habe es jeden Tag getan.", "Twelve baskets of ash for one lantern a month. Do the sums. I did them every day."),

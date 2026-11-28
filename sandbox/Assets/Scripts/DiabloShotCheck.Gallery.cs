@@ -6,7 +6,7 @@ using UnityEngine;
 public sealed partial class DiabloShotCheck
 {
     /// <summary>
-    /// cinderreach-hud-redesign: the new HUD in three states — hurt hero with a
+    /// sloplike-hud-redesign: the new HUD in three states — hurt hero with a
     /// shield and gold, a hurt companion in the party frames, and an elite on
     /// the target bar with its tier plaque.
     /// </summary>
@@ -56,7 +56,7 @@ public sealed partial class DiabloShotCheck
         yield return Wait(0.5f);
         yield return Shot("town_lantern_hold");
 
-        // cinderreach-town-npc-identity: hero among the Hold figures; each wears its own look and turns to the hero.
+        // sloplike-town-npc-identity: hero among the Hold figures; each wears its own look and turns to the hero.
         var townBack = hero.transform.position;
         var townCc = hero.GetComponent<CharacterController>();
         if (townCc != null) townCc.enabled = false;
@@ -172,7 +172,7 @@ public sealed partial class DiabloShotCheck
         charUI.SetOpen(false);
         yield return Wait(0.2f);
 
-        // 9b) Story dialog + expedition log (cinderreach-deutsch-story S7):
+        // 9b) Story dialog + expedition log (sloplike-deutsch-story S7):
         // accept H1 first so the log shows a tracked task, then Ottilie's offer.
         StoryDirector.State.Refresh(RunProfile.Act);
         var storyPlan = StoryDialogs.Plan(StoryDirector.State, StoryIds.Ottilie);
@@ -426,7 +426,7 @@ public sealed partial class DiabloShotCheck
             yield return Wait(0.8f);
             yield return Shot("thrall_pack");
         }
-        // cinderreach-act-boss-gating: the Kilnmother appears with her spawn cutscene once Act I's other quests are done.
+        // sloplike-act-boss-gating: the Kilnmother appears with her spawn cutscene once Act I's other quests are done.
         yield return SpawnCutsceneShot(1, "kilnmother_spawn_cutscene");
         var mother = GameObject.Find(KilnLayout.KilnmotherName);
         if (mother != null)
@@ -480,7 +480,7 @@ public sealed partial class DiabloShotCheck
         yield return Shot("barrens_cleared");
         SessionComplete.ZoneBossMode = false;
         foreach (var sc in Object.FindObjectsByType<SessionComplete>(FindObjectsSortMode.None)) sc.PressOn();
-        // cinderreach-act-boss-gating: Thewes at the Moortor after H10/H11/N6/N7.
+        // sloplike-act-boss-gating: Thewes at the Moortor after H10/H11/N6/N7.
         yield return SpawnCutsceneShot(3, "thewes_spawn_cutscene");
         keepAlive = null;
     }
@@ -558,7 +558,7 @@ public sealed partial class DiabloShotCheck
                 yield return Shot("loot_labels_alt");
                 DiabloLootLabels.ForceShow = false;
                 bool savedFilter = DiabloSettings.LootFilterUniqueOnly;
-                DiabloSettings.LootFilterUniqueOnly = true; // cinderreach-loot-click-filter: Rare plates hidden
+                DiabloSettings.LootFilterUniqueOnly = true; // sloplike-loot-click-filter: Rare plates hidden
                 yield return Wait(0.2f);
                 yield return Shot("loot_filter_unique");
                 DiabloSettings.LootFilterUniqueOnly = savedFilter;
@@ -571,12 +571,12 @@ public sealed partial class DiabloShotCheck
                     yield return Wait(0.4f);
                     yield return Shot("s5_inventory_details");
                     DiabloInventoryUI.CursorScreenOverride = new Vector2(Screen.width * 0.52f, Screen.height * 0.45f);
-                    invUi.ClickBag(0); // cinderreach-inventory-cursor-item: item rides the cursor
+                    invUi.ClickBag(0); // sloplike-inventory-cursor-item: item rides the cursor
                     yield return Wait(0.2f);
                     yield return Shot("inventory_cursor_item");
                     invUi.ClickOutside();
                     DiabloInventoryUI.CursorScreenOverride = null;
-                    // cinderreach-bag-quest-upgrades: the 10x10 grid at the 100-slot cap.
+                    // sloplike-bag-quest-upgrades: the 10x10 grid at the 100-slot cap.
                     var shotBag = hero.GetComponent<Inventory>();
                     if (shotBag != null)
                     {
@@ -593,7 +593,7 @@ public sealed partial class DiabloShotCheck
                     vendorUi.SetOpen(true);
                     yield return Wait(0.4f);
                     yield return Shot("s5_vendor");
-                    vendorUi.RequestSellAllRares(); // cinderreach-vendor-sell-all: confirm with count + gold
+                    vendorUi.RequestSellAllRares(); // sloplike-vendor-sell-all: confirm with count + gold
                     yield return Wait(0.2f);
                     yield return Shot("vendor_sell_all_confirm");
                     vendorUi.CancelSellAllRares();

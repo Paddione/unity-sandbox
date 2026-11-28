@@ -15,7 +15,7 @@ public readonly struct JoinArgs
     public const string HostFlag = "-host";
     public const string JoinFlag = "-join";
     public const string PortFlag = "-port";
-    /// <summary>Join a relay session by code (S6, UGS project "Cinderreach").</summary>
+    /// <summary>Join a relay session by code (S6, UGS project "Sloplike").</summary>
     public const string JoinCodeFlag = "-join-code";
     /// <summary>Host via relay instead of direct UTP (S6).</summary>
     public const string HostRelayFlag = "-host-relay";

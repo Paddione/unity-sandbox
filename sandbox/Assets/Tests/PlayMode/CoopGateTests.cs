@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// S3 co-op world (cinderreach-coop-session): the host decides group travel
+/// S3 co-op world (sloplike-coop-session): the host decides group travel
 /// (all living heroes on the gate, or a 3 s host hold), every side teleports
 /// its own hero with a spawn offset after a fade, and clients rebuild corpses
 /// from the death broadcast. Pure gates are unit-tested here; delivery itself

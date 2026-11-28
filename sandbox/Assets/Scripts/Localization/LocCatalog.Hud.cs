@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'hud' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'hud' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Hud =
@@ -7,7 +7,7 @@ public static partial class LocCatalog
         E("hud.levelup.gains", "+{0:0} Leben  +{1} Attribute (Klasse), +1 Fertigkeitspunkt", "+{0:0} Life  +{1} Attributes (class), +1 Skill"),
         E("hud.levelup.title", "STUFE {0}", "LEVEL {0}"),
         E("hud.level.short", "St. {0}", "Lv {0}"),
-        // cinderreach-hud-redesign
+        // sloplike-hud-redesign
         E("hud.globe.life", "LEBEN", "LIFE"),
         E("hud.shield.chip", "Schild {0} · {1} s", "Shield {0} · {1} s"),
         E("hud.flask.name", "Heilflasche", "Flask"),

@@ -1,5 +1,5 @@
 /// <summary>
-/// Username/password rules and error texts (cinderreach-accounts S2), pure so
+/// Username/password rules and error texts (sloplike-accounts S2), pure so
 /// EditMode pins them. The rules mirror Unity Authentication's: username
 /// 3–20 characters of letters, digits and <c>. - @ _</c>; password 8–30
 /// characters with at least one lower-case letter, upper-case letter, digit

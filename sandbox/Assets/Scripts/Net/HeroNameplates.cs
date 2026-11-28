@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Name above every network hero (cinderreach-accounts S1): pooled screen
+/// Name above every network hero (sloplike-accounts S1): pooled screen
 /// labels, own hero in gold, allies in parchment, dead heroes dimmed.
 /// Display-only (no raycasts), reads <see cref="DiabloNetworkPlayer.Live"/>
 /// instead of scanning the scene, hidden while a full-screen menu is open.

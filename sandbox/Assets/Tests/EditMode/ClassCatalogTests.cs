@@ -11,7 +11,7 @@ public class ClassCatalogTests
     [SetUp]
     public void Setup()
     {
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-class-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-class-{System.Guid.NewGuid():N}.json");
         RunProfile.Reset();
     }
 

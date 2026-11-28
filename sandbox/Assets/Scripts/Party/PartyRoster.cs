@@ -3,7 +3,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// Solo party roster (cinderreach-party-roles S4). Fills the roles the local
+/// Solo party roster (sloplike-party-roles S4). Fills the roles the local
 /// hero does not cover with <see cref="PartyCompanion"/> AI, up to a party of
 /// three. Boots once per zone scene (marked by CoopSpawn_0, so unit-test
 /// scenes never sprout companions); co-op sessions spawn nothing here —
@@ -256,7 +256,7 @@ public sealed class PartyRoster : MonoBehaviour
     PartyCompanion SpawnCompanion(string companionClassId)
     {
         var cls = ClassCatalog.Companion(companionClassId); // single-hero: companions keep their role class
-        // Full hero body of the class (cinderreach-companion-rendering):
+        // Full hero body of the class (sloplike-companion-rendering):
         // the factory clones the live hero's visual rig, so companions show
         // up with the same models, gear and hair as heroes instead of
         // tinted capsule primitives.

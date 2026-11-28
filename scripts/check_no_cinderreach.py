@@ -21,6 +21,17 @@ ALLOWLIST = [
     "docs/cinderreach-equipment-shots/*",
     "docs/cinderreach-inventory-shots/*",
     "docs/menu-art/refs/cinderreach-startup-concept.jpg",
+    # Read-only / immutable: story source owned by sloplike-story-rewrite,
+    # Windows run evidence, binary with an embedded temp path (never hand-edit).
+    "docs/story-bible.md",
+    "docs/sloplike/*.log",
+    "sandbox/Assets/Art/LocalArtPilot/Quadruped.fbx",
+    # Compatibility layer (D4): the migration and its tests must name the legacy files/keys.
+    "sandbox/Assets/Scripts/Save/LegacyDataMigration.cs",
+    "sandbox/Assets/Tests/EditMode/LegacyDataMigrationTests.cs",
+    "sandbox/Assets/Tests/EditMode/SloplikeBrandingTests.cs",
+    # D4 cleanup: stage-windows.sh must name the legacy Games\cinderreach folder to remove it.
+    "scripts/stage-windows.sh",
     "scripts/check_no_cinderreach.py",
     "scripts/test_check_no_cinderreach.py",
     ".agents/plans/sloplike-rebrand/*",

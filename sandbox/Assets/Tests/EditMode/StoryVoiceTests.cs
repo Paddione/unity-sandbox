@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 
 /// <summary>
-/// cinderreach-story-voice: every dialog and bark line has a German voice clip,
+/// sloplike-story-voice: every dialog and bark line has a German voice clip,
 /// side-task consequences show the right alternative line, barks map boss
 /// kills and do not repeat, and English stays unvoiced.
 /// </summary>

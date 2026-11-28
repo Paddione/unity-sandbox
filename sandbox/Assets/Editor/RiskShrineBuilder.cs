@@ -3,7 +3,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Risk-shrine scene wiring (cinderreach-risk-shrines S2). Places the optional
+/// Risk-shrine scene wiring (sloplike-risk-shrines S2). Places the optional
 /// solo shrine on a free fen anchor and verifies it. Called from
 /// <see cref="SandboxBuilder.BuildDiabloZone"/>; the scene itself is only ever
 /// touched through the builder.

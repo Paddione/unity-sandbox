@@ -31,7 +31,7 @@ public static class DroptableDatabase
     }
 
     /// <summary>
-    /// Build-unique share of class weapon Unique drops (cinderreach S1): each
+    /// Build-unique share of class weapon Unique drops (sloplike S1): each
     /// class weapon Unique rolls 50/50 between its build unique and the legacy
     /// unique. Regular Unique drop chances are unchanged.
     /// </summary>

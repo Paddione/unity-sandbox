@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// AI party member (cinderreach-party-roles S4). Fills a missing party role
+/// AI party member (sloplike-party-roles S4). Fills a missing party role
 /// in solo play: follows the leader, fights the leader's fight with its own
 /// class kit (via <see cref="DiabloSkills.classOverride"/>) and — as a
 /// healer — mends injured allies. Simple by design: no loot runs, no bag, no

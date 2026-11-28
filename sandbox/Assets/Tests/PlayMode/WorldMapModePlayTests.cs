@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-map-overlay in play: overlay is the default and leaves the world
+/// sloplike-map-overlay in play: overlay is the default and leaves the world
 /// unblocked, Tab's fullscreen form is modal, the mode survives reopening via
 /// DiabloSettings, zoom clamps, and legend toggles drop exactly their icons.
 /// </summary>

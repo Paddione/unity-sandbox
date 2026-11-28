@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-act-boss-gating: act bosses wait for every other quest of their
+/// sloplike-act-boss-gating: act bosses wait for every other quest of their
 /// act, wake once with a spawn cutscene that frames them without captions,
 /// and the required sets never deadlock.
 /// </summary>

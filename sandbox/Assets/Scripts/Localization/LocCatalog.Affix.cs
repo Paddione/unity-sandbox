@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'affix' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'affix' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Affix =

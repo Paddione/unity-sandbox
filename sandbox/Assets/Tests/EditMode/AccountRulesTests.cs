@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-/// <summary>cinderreach-accounts S2: username/password rules and player-facing error texts.</summary>
+/// <summary>sloplike-accounts S2: username/password rules and player-facing error texts.</summary>
 public class AccountRulesTests
 {
     [TestCase("mira")]

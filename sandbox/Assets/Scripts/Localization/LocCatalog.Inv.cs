@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'inv' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'inv' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Inv =
@@ -33,7 +33,7 @@ public static partial class LocCatalog
         E("inv.slot.item", "<color={0}><b>{1}</b></color> <color={2}>[{3}]</color>\\n", "<color={0}><b>{1}</b></color> <color={2}>[{3}]</color>\\n"),
         E("inv.stats.area", "Wirkfläche  +{0:0.#} % (Radius ×{1:0.###})", "Area  +{0:0.#}% (radius x{1:0.###})"),
         E("inv.bag.count", "Tasche: {0} / {1} Plätze   •   Gold: {2}   •   Flasche: {3}/{4}", "Bag: {0} / {1} slots   •   Gold: {2}g   •   Flask: {3}/{4}"),
-        E("inv.title", "AUSRÜSTUNG UND TASCHE", "CINDERREACH INVENTORY"),
+        E("inv.title", "AUSRÜSTUNG UND TASCHE", "SLOPLIKE INVENTORY"),
         E("inv.notice.nodrop", "{0} kann hier nicht abgelegt werden.", "Cannot drop {0} here."),
         E("inv.notice.noequip", "Dieser Gegenstand lässt sich nicht anlegen.", "Cannot equip that item."),
         E("inv.controls", "Steuerung: WASD Laufen  •  LMT Schlagen/Laufen  •  Q/E/R/Leertaste Fertigkeiten  •  T Benutzen  •  1 Heilflasche  •  I/B Tasche  •  C Figur  •  J Fuhrbuch  •  M Karte  •  Klick auf Beute Aufheben  •  Esc Pause", "Controls: WASD Move  •  LMB Strike/Move  •  Q/E/R/Space Skills  •  T Use  •  1 Flask  •  I/B Inventory  •  C Character  •  J Log  •  M Map  •  Click loot to pick up  •  Esc Pause"),
@@ -66,7 +66,7 @@ public static partial class LocCatalog
         E("inv.notice.equipped.plain", "Angelegt.", "Equipped."),
         E("inv.stats.crit", "Krit {0:0.#} %\\n", "Crit {0:0.#}%\\n"),
         E("inv.stats.cdr", "Abklingzeit -{0:0.#} %", "CDR {0:0.#}%"),
-        // cinderreach-inventory-redesign: feste Tooltip-Spalte, Kopf-/Fußzeile, Aktionen.
+        // sloplike-inventory-redesign: feste Tooltip-Spalte, Kopf-/Fußzeile, Aktionen.
         E("inv.bag.countshort", "Tasche: {0} / {1}", "Bag: {0} / {1}"),
         E("inv.tc.title", "AUSWAHL", "SELECTION"),
         E("inv.tc.empty", "Nichts ausgewählt.", "Nothing selected."),

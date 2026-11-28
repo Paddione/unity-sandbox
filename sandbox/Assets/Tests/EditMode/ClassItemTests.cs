@@ -22,11 +22,11 @@ public class ClassItemTests
     [Test]
     public void ShouldShow_SkipsAutomationAndExplicitClass()
     {
-        Assert.IsTrue(ClassSelectUI.ShouldShow(new[] { "cinderreach" }));
-        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "cinderreach", "-autoplay" }));
-        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "cinderreach", "-shotcheck" }));
-        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "cinderreach", "-class", "lanternbearer" }));
-        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "cinderreach", "--net-client" }));
+        Assert.IsTrue(ClassSelectUI.ShouldShow(new[] { "sloplike" }));
+        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "sloplike", "-autoplay" }));
+        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "sloplike", "-shotcheck" }));
+        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "sloplike", "-class", "lanternbearer" }));
+        Assert.IsFalse(ClassSelectUI.ShouldShow(new[] { "sloplike", "--net-client" }));
     }
 
     [Test]

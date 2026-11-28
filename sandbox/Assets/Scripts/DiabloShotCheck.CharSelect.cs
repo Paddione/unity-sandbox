@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>Shotcheck part: Character select: cards, creation preview per class/gender/hair (-charselect-shots).</summary>
 public sealed partial class DiabloShotCheck
 {
-    /// <summary>cinderreach-group-quest-map: tracker, minimap, zone map, shared-dialog listener, log.</summary>
+    /// <summary>sloplike-group-quest-map: tracker, minimap, zone map, shared-dialog listener, log.</summary>
     /// <summary>
     /// Character select visibility: full-body card figures, the creation preview
     /// for every class with gender and hair variants, then a new hero through the

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// cinderreach-inventory-redesign: the ▲/▼ upgrade marker shows exactly for a
+/// sloplike-inventory-redesign: the ▲/▼ upgrade marker shows exactly for a
 /// positive/negative <see cref="ItemCompare"/> total delta against the worn item
 /// (D4), and the 8x5 grid renders locked frames outside the usable cells.
 /// </summary>

@@ -9,7 +9,7 @@ public class AutoplayResultTests
 
     [SetUp]
     public void Setup() =>
-        dir = Path.Combine(Path.GetTempPath(), $"cinderreach-autoplay-{System.Guid.NewGuid():N}");
+        dir = Path.Combine(Path.GetTempPath(), $"sloplike-autoplay-{System.Guid.NewGuid():N}");
 
     [TearDown]
     public void Teardown()

@@ -42,7 +42,7 @@ public sealed class LootDrop : MonoBehaviour, IUsable
     /// <summary>Roll the tier table and spawn loot; null when nothing drops.</summary>
     public static GameObject SpawnLoot(Vector3 pos, LootTier tier, System.Random rng, bool networked)
     {
-        // Kill gold goes straight into the killer's purse (cinderreach-loot-click-filter D1).
+        // Kill gold goes straight into the killer's purse (sloplike-loot-click-filter D1).
         GoldDrop.AwardKillGold(pos, tier, rng, DiabloJuice.StrikerThisFrame());
         var profile = DifficultyProfile.Current;
         var roll = UniquePity.Apply(LootTable.Roll(tier, rng, Equipment.LocalMagicFind(), profile.uniqueMul));
@@ -184,7 +184,7 @@ public sealed class LootDrop : MonoBehaviour, IUsable
     }
 
     /// <summary>Catalog key of an item id: "Rogue's Keepsake" → "item.name.rogue-s-keepsake",
-    /// "ShortSword" → "item.name.shortsword" (cinderreach-deutsch-story).</summary>
+    /// "ShortSword" → "item.name.shortsword" (sloplike-deutsch-story).</summary>
     public static string ItemNameKey(string raw)
     {
         var sb = new System.Text.StringBuilder("item.name.", raw.Length + 10);
@@ -256,7 +256,7 @@ public sealed class LootDrop : MonoBehaviour, IUsable
     }
 
     /// <summary>
-    /// Pick this item up for <paramref name="hero"/> (click path, cinderreach-loot-click-filter):
+    /// Pick this item up for <paramref name="hero"/> (click path, sloplike-loot-click-filter):
     /// co-op clients ask the host, solo/host apply directly. Walking over an item no longer collects it.
     /// </summary>
     public bool TryCollect(GameObject hero)

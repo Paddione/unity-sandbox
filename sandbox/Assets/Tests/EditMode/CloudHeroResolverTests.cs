@@ -1,7 +1,7 @@
 using System.IO;
 using NUnit.Framework;
 
-/// <summary>cinderreach-accounts S3: every sign-in case of the cloud hero, plus the side-car meta.</summary>
+/// <summary>sloplike-accounts S3: every sign-in case of the cloud hero, plus the side-car meta.</summary>
 public class CloudHeroResolverTests
 {
     const string Me = "me";

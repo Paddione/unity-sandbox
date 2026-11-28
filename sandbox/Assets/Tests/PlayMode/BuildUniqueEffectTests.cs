@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-build-uniques S2: lancer-ward Cleave interrupt and
+/// sloplike-build-uniques S2: lancer-ward Cleave interrupt and
 /// wick-of-the-halo Wisp priority. Effects are variant-independent (#9
 /// SkillVariantTargeting is not on main: base skill geometry is used);
 /// unequipping ends effects, halo expiry and reload-equivalent reset end the
@@ -190,7 +190,7 @@ public class BuildUniqueEffectTests
         Assert.AreEqual(near, wisp.TryStrike(Time.time));
     }
 
-    // ---------------- S4 role uniques (cinderreach-itemization S4) ----------------
+    // ---------------- S4 role uniques (sloplike-itemization S4) ----------------
     //
     // Per effect: equip, trigger, unequip, reload (+ two wearers without state
     // leaks). Durations and reset rules, pinned here:

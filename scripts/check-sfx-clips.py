@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate for rendered Cinderreach SFX clips (analogous to check-voice-lines.py).
+"""Gate for rendered Sloplike SFX clips (analogous to check-voice-lines.py).
 
 Every expected SFX clip (43 base cues in docs/audio/manifest.json + 30 surface/
 variant pool clips) must exist as sandbox/Assets/AddressableAssets/Sfx/<key>.wav,

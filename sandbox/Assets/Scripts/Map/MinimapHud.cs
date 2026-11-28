@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Minimap in the top-right corner (cinderreach-group-quest-map): a window of
+/// Minimap in the top-right corner (sloplike-group-quest-map): a window of
 /// <see cref="ViewMeters"/> around the hero on the zone picture
 /// (<see cref="ZoneMap"/>), turned like the camera, with live icons for
 /// gates, waypoints, NPCs, enemies, allies and tracked quest places. Places

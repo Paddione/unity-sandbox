@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// Hold figures watch the nearest hero (cinderreach-town-npc-identity D2):
+/// Hold figures watch the nearest hero (sloplike-town-npc-identity D2):
 /// within <see cref="Radius"/> they turn toward that hero (yaw only), with no
 /// hero near they ease back to the pose they were placed in.
 /// </summary>

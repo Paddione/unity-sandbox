@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// A named story figure in the Hold (cinderreach-deutsch-story S4/S5): click
+/// A named story figure in the Hold (sloplike-deutsch-story S4/S5): click
 /// opens its scripted talk, a floating mark shows an offer or a hand-in.
 /// Merle only stands in the Hold once Act I is done. In Act III all four
 /// Hold figures (Ottilie, Merle, Ilsabe, Jorin) carry the Wacht talks

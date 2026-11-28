@@ -12,7 +12,7 @@ public class ActProgressTests
     {
         RunProfile.Reset();
         BossController.ResetRun();
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-act-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-act-{System.Guid.NewGuid():N}.json");
     }
 
     [TearDown]

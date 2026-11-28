@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public enum MapIconShape { Dot, Diamond, Arrow, Ring, Square }
 
-/// <summary>Legend filter categories on the zone map (cinderreach-map-overlay). None = always shown (hero).</summary>
+/// <summary>Legend filter categories on the zone map (sloplike-map-overlay). None = always shown (hero).</summary>
 [System.Flags]
 public enum MapCategory
 {
@@ -47,7 +47,7 @@ public static class WorldMapFilter
     }
 }
 
-/// <summary>Pure zoom math for the zone map: 75–150 %, centred on the hero (cinderreach-map-overlay).</summary>
+/// <summary>Pure zoom math for the zone map: 75–150 %, centred on the hero (sloplike-map-overlay).</summary>
 public static class WorldMapZoom
 {
     public const float MinZoom = 0.75f;
@@ -173,7 +173,7 @@ public sealed class MapIconLayer
             while (last.Count <= n - 1) last.Add(new IconState());
             var st = last[n - 1];
             var sprite = MapIcons.For(shape);
-            // cinderreach-map-overlay perf: setting sprite/color/rect dirty the
+            // sloplike-map-overlay perf: setting sprite/color/rect dirty the
             // canvas each tick; skip unchanged properties (icons pool per map).
             if (st.sprite != sprite) { img.sprite = sprite; st.sprite = sprite; }
             if (st.color != icon.color) { img.color = icon.color; st.color = icon.color; }
@@ -222,7 +222,7 @@ public sealed class MapIconLayer
 }
 
 /// <summary>
-/// What the maps draw for one zone (cinderreach-group-quest-map): gates,
+/// What the maps draw for one zone (sloplike-group-quest-map): gates,
 /// waypoints, story NPCs, enemies, allies, quest places and the hero last,
 /// so it sits on top. Static scene objects are looked up every half second.
 /// </summary>

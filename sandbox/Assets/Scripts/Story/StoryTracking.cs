@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// Which quests the HUD tracker and the maps follow (cinderreach-group-quest-map).
+/// Which quests the HUD tracker and the maps follow (sloplike-group-quest-map).
 /// Every active or hand-in-ready quest is tracked unless the player hid it in
 /// the expedition log; the choice lives in the per-hero story flags
 /// (<c>untrack:&lt;id&gt;</c>), so it is saved without a save migration and never

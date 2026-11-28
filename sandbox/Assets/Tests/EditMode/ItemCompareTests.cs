@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// Shift-compare model and tooltip (cinderreach-inventory-paperdoll): per-stat
+/// Shift-compare model and tooltip (sloplike-inventory-paperdoll): per-stat
 /// trends against the worn item, arrows and colors, empty slots and potions.
 /// </summary>
 public class ItemCompareTests

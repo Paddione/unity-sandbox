@@ -1,7 +1,7 @@
 using System.Text;
 
 /// <summary>
-/// Display-name rules (cinderreach-accounts S1), pure so EditMode pins them.
+/// Display-name rules (sloplike-accounts S1), pure so EditMode pins them.
 /// UGS Player Names stores "Name#1234"; the suffix keeps names unique there
 /// but never shows in game. Every name a peer reports is cleaned again on the
 /// server before it reaches the other players. UGS rejects whitespace in

@@ -1,4 +1,4 @@
-"""Smoke tests for the Cinderreach O1 VFX tooling scripts and documentation."""
+"""Smoke tests for the Sloplike O1 VFX tooling scripts and documentation."""
 import ast
 import subprocess
 from pathlib import Path
@@ -27,9 +27,9 @@ def test_skill_vfx_readme_anchors():
         "build_vfx_meshes.py",
         "build_vfx_textures.py",
         "build_vfx_flipbooks.py",
-        "Cinderreach/VFX/AbilityMesh",
-        "Cinderreach/VFX/AbilityFlipbook",
-        "Cinderreach/VFX/AbilityGroundZone",
+        "Sloplike/VFX/AbilityMesh",
+        "Sloplike/VFX/AbilityFlipbook",
+        "Sloplike/VFX/AbilityGroundZone",
         "EmberGen",
     ):
         assert anchor in readme, f"missing anchor {anchor} in docs/skill-vfx/README.md"

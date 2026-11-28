@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-/// <summary>Cinderreach melee rework (stationary LMB cone, RMB outreach
+/// <summary>Sloplike melee rework (stationary LMB cone, RMB outreach
 /// thrust, Shift block + reflect, visible target bar).</summary>
 public class DiabloMeleeReworkTests
 {

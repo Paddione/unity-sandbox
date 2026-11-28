@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// All player-visible text (cinderreach-deutsch-story). Each domain lives in its
+/// All player-visible text (sloplike-deutsch-story). Each domain lives in its
 /// own partial file <c>LocCatalog.&lt;Domain&gt;.cs</c> as one array of
 /// <see cref="Entry"/>, German and English side by side, so a line can never
 /// drift between languages. A new domain file adds its array to <see cref="Domains"/>.

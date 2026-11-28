@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'skill': one effect/combo line per skill (cinderreach-class-kits-parity).</summary>
+/// <summary>Player text, domain 'skill': one effect/combo line per skill (sloplike-class-kits-parity).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Skill =

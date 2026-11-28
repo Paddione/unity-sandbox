@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using NUnit.Framework;
 
 /// <summary>
-/// S6 relay join-code (cinderreach-coop-session): code validation, flag
+/// S6 relay join-code (sloplike-coop-session): code validation, flag
 /// parsing and the offline error path. Live hosting/joining runs against the
 /// real UGS project and is proven by the 2-process relay pair run (logs),
 /// not by unit tests.

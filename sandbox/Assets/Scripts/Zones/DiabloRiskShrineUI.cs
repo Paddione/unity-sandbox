@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Risk-shrine choice window (cinderreach-risk-shrines S2). Opens on shrine
+/// Risk-shrine choice window (sloplike-risk-shrines S2). Opens on shrine
 /// click while the hero is in reach; offers heal-to-max or the named elite,
 /// then the waiting rare for pickup. Open window locks click-movement like the
 /// vendor/inventory guards; closing restores it.

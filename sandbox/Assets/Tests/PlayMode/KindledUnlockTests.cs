@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>replayability S4 / cinderreach-team-autoplay K1: the Thewes kill unlocks Kindled (saved), the Abbot no longer does; Kindled scales enemies.</summary>
+/// <summary>replayability S4 / sloplike-team-autoplay K1: the Thewes kill unlocks Kindled (saved), the Abbot no longer does; Kindled scales enemies.</summary>
 public class KindledUnlockTests
 {
     GameObject player;

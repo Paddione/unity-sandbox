@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 /// <summary>
-/// cinderreach-hud-redesign in play: every piece of the canvas "HUD im Spiel"
+/// sloplike-hud-redesign in play: every piece of the canvas "HUD im Spiel"
 /// exists, sits in its screen region and keeps its minimum size — globe and
 /// flask/gold column at the bottom, skill plate with names and XP bar in the
 /// middle, target bar with tier plaque on top, round minimap and the log panel

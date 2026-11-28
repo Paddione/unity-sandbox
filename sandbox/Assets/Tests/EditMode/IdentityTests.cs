@@ -5,7 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>S1 identity gate: no legacy D2-era names in player-facing strings
-/// or the scene name catalog (Cinderreach / Ashen Fen / Lantern Hold / Fen Gate
+/// or the scene name catalog (Sloplike / Ashen Fen / Lantern Hold / Fen Gate
 /// / Fen Brute / Ash Elite). Journal history and asset paths are exempt.</summary>
 public class IdentityTests
 {

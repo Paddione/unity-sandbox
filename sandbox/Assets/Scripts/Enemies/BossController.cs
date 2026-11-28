@@ -188,7 +188,7 @@ public sealed class BossController : NetworkBehaviour
         BossesKilled++;
         if (string.IsNullOrEmpty(LastBossDrop)) LastBossDrop = Loc.T("loot.cache.boss");
         Debug.Log($"[Boss] {BossName} slain (kills={BossesKilled}, drop={LastBossDrop}).");
-        // cinderreach-team-autoplay K1: Kindled unlocks on the Thewes kill
+        // sloplike-team-autoplay K1: Kindled unlocks on the Thewes kill
         // (StoryDirector.BookFinalBossKill), no longer here.
         // act-one S1: the Abbot opens the Cinder Kiln.
         bool kilnOpened = RunProfile.Act.Unlock(ActProgress.Kiln);
@@ -223,7 +223,7 @@ public sealed class BossController : NetworkBehaviour
 
     static void SpawnHusk(string name, Vector3 pos, bool netServer, GameObject model)
     {
-        // Skeleton body (cinderreach-companion-rendering): explicit builder
+        // Skeleton body (sloplike-companion-rendering): explicit builder
         // model wins, else the scene husk template, else a URP-tinted capsule
         // (never the bare default material that renders magenta).
         HuskModelLibrary.SpawnHusk(name, pos, 1f, 5, LootTier.Normal, 1, model, netServer);

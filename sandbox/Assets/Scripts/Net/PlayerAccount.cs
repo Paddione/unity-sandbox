@@ -4,7 +4,7 @@ using Unity.Services.Authentication;
 using Unity.Services.Core;
 
 /// <summary>
-/// Player identity (cinderreach-accounts S1): one UGS initialisation per
+/// Player identity (sloplike-accounts S1): one UGS initialisation per
 /// process with an auth profile, a guest (anonymous) sign-in that survives
 /// restarts, and the display name other players see.
 ///

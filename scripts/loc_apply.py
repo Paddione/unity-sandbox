@@ -1,4 +1,4 @@
-"""Apply a localisation spec to Cinderreach runtime code (cinderreach-deutsch-story S2).
+"""Apply a localisation spec to Sloplike runtime code (sloplike-deutsch-story S2).
 
 Spec lines (UTF-8, '#' comments, fields separated by ' | '):
 
@@ -114,7 +114,7 @@ def add_entry(key, de, en, dry):
         return
     if not path.exists():
         path.write_text(
-            f"/// <summary>Player text, domain '{domain}' (cinderreach-deutsch-story).</summary>\n"
+            f"/// <summary>Player text, domain '{domain}' (sloplike-deutsch-story).</summary>\n"
             "public static partial class LocCatalog\n{\n"
             f"    static readonly Entry[] {name} =\n    {{\n    }};\n}}\n", encoding="utf-8")
         (path.parent / (path.name + ".meta")).write_text(

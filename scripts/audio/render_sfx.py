@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render and deterministically master Cinderreach HQ SFX via Unsloth Studio GPU 0.
+"""Render and deterministically master Sloplike HQ SFX via Unsloth Studio GPU 0.
 
 Pure Python stdlib (no numpy/ffmpeg dependency) so both rendering and unit tests
 run directly under system python3. Produces the full 73-clip catalogue:
@@ -223,7 +223,7 @@ def default_max_duration_s(key: str, category: str) -> float | None:
 
 
 def build_sfx_prompt(entry: dict) -> str:
-    """Combine manifest cue description with consistent Cinderreach acoustic style line."""
+    """Combine manifest cue description with consistent Sloplike acoustic style line."""
     key = entry.get("key", entry.get("cue", ""))
     if key in PILOT_PROMPT_OVERRIDES:
         # Pilot prompts already carry their own clean-recording tail.

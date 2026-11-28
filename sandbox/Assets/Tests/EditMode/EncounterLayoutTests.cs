@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-encounter-roles S1: layout variants, cover axes, retreat routes.</summary>
+/// <summary>sloplike-encounter-roles S1: layout variants, cover axes, retreat routes.</summary>
 public class EncounterLayoutTests
 {
     [Test]

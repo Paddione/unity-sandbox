@@ -1,2 +1,2 @@
-# Untranslated player-visible literals (cinderreach-deutsch-story S2 empties this list).
+# Untranslated player-visible literals (sloplike-deutsch-story S2 empties this list).
 # Format: <path under Assets/Scripts><TAB><literal>. Lines move to LocCatalog or loc-allowlist.txt.

@@ -4,7 +4,7 @@ using Unity.Netcode;
 
 /// <summary>
 /// Isometric hero controller for the Diablo prototype (Q5 click-to-move,
-/// Cinderreach rework): WASD/arrows move camera-relative with priority, the
+/// Sloplike rework): WASD/arrows move camera-relative with priority, the
 /// hero always faces the mouse cursor, left-click strikes a stationary
 /// frontal cone toward the cursor (no step-in, no chase), right-click thrusts
 /// past husk melee range, Shift blocks frontally. Bindings are code-defined
@@ -72,7 +72,7 @@ public sealed class DiabloClickController : MonoBehaviour
         if (GetComponent<DiabloProgression>() == null) gameObject.AddComponent<DiabloProgression>();
         // S4 character sheet rides along too (runtime-built UI, C to open).
         if (GetComponent<DiabloCharacterUI>() == null) gameObject.AddComponent<DiabloCharacterUI>();
-        // cinderreach-deutsch-story S4: story director, dialog and expedition log (J).
+        // sloplike-deutsch-story S4: story director, dialog and expedition log (J).
         if (GetComponent<StoryDirector>() == null) gameObject.AddComponent<StoryDirector>();
         // P2 zone scenes run netcode: the solo hero would double-drive clicks
         // and fight the network player over the camera. Yield in that case.
@@ -154,7 +154,7 @@ public sealed class DiabloClickController : MonoBehaviour
     public LootDrop PendingLoot => pendingLoot;
 
     /// <summary>
-    /// Click-to-loot order (cinderreach-loot-click-filter): pick up at once
+    /// Click-to-loot order (sloplike-loot-click-filter): pick up at once
     /// when in reach, otherwise walk there and pick up on arrival.
     /// </summary>
     public void OrderPickup(LootDrop drop)

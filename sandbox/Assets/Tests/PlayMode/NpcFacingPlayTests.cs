@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-town-npc-identity D2: figures turn to a hero within 6 m and back to rest when alone.</summary>
+/// <summary>sloplike-town-npc-identity D2: figures turn to a hero within 6 m and back to rest when alone.</summary>
 public sealed class NpcFacingPlayTests
 {
     GameObject npc, hero;

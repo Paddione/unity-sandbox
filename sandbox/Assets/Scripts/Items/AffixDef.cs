@@ -10,7 +10,7 @@ public sealed class AffixDef
     public readonly float t1Min, t1Max, t2Min, t2Max;
     public readonly bool integer;
     /// <summary>Player-facing line, {0} = value (e.g. "+{0} Damage").</summary>
-    /// <summary>Display template from the catalog (<c>affix.&lt;key&gt;</c>, cinderreach-deutsch-story).</summary>
+    /// <summary>Display template from the catalog (<c>affix.&lt;key&gt;</c>, sloplike-deutsch-story).</summary>
     public string format => Loc.T("affix." + key.ToLowerInvariant());
 
     public AffixDef(string key, ItemSlot[] slots, float t1Min, float t1Max, float t2Min, float t2Max,

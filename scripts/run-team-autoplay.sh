@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run-team-autoplay.sh — CI autoplay as a team (cinderreach-team-autoplay K2–K4).
+# run-team-autoplay.sh — CI autoplay as a team (sloplike-team-autoplay K2–K4).
 #
 # Two sessions on one dedicated server setup (run-coop-pair.sh, COOP_SERVER=1,
 # three clients over UTP on 127.0.0.1):

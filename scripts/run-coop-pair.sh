@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run-coop-pair.sh — two-process co-op proof (cinderreach-coop-session S1).
+# run-coop-pair.sh — two-process co-op proof (sloplike-coop-session S1).
 #
 # Builds the Linux player like run-autoplay.sh (skip: AUTOPLAY_SKIP_BUILD=1),
 # then starts a host and a client on this machine:
@@ -7,9 +7,9 @@
 #           (SessionAutoplay waits for the client, then plays the full route)
 #   client: -join 127.0.0.1:$PORT -autoplay-god -coop-autoplay client
 #           (CoopAutoplay follows the host through Lantern Hold and the Fen)
-# COOP_SERVER=1 (cinderreach-dedicated-server): a headless -server without a hero instead of the host;
+# COOP_SERVER=1 (sloplike-dedicated-server): a headless -server without a hero instead of the host;
 # client 1 leads (-autoplay -coop-autoplay lead: the full solo route incl. quests and Thewes,
-# cinderreach-team-autoplay K2), the others follow through the whole campaign; the server must
+# sloplike-team-autoplay K2), the others follow through the whole campaign; the server must
 # quit by itself afterwards. Each result also reports kindledUnlocked/kindledSaved.
 # Each writes autoplay-result.json (role host|client) into its own directory
 # and uses its own save file (-save-file), so the two never share a save.
@@ -26,7 +26,7 @@
 # dedicated-server lead stay god).
 #
 # COOP_CLIENT_HOMES=<dir> gives client k its own HOME/XDG profile under <dir>/client<k>
-# (cinderreach-team-autoplay: separate settings, account and save directories per client).
+# (sloplike-team-autoplay: separate settings, account and save directories per client).
 #
 # Exit = max(host, client); 2 = hang (COOP_TIMEOUT, default 1200 s).
 # Usage (repo root): bash scripts/run-coop-pair.sh [out_dir]
@@ -53,7 +53,7 @@ for k in $(seq 1 "$CLIENTS"); do mkdir -p "$OUT/$(cdir "$k")"; done
 OUT="$(cd "$OUT" && pwd)"
 TIMEOUT="${COOP_TIMEOUT:-1200}"
 PORT="${COOP_PORT:-7790}"
-PLAYER="$ROOT/builds/autoplay-player/cinderreach"
+PLAYER="$ROOT/builds/autoplay-player/sloplike"
 COMMIT="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
 
 if [ "${AUTOPLAY_SKIP_BUILD:-0}" != 1 ]; then
@@ -89,10 +89,10 @@ rm -f "$OUT"/*/autoplay-result.json
 # Fresh saves per run (S6): loot accumulates in the bag across runs, and a
 # full bag would fail the deterministic town potion buy. Previous saves are
 # archived with a timestamp, never silently deleted. COOP_KEEP_SAVES=1 keeps
-# them (cinderreach-team-autoplay K3: the Kindled session continues the saves).
-SAVEDIR="${XDG_CONFIG_HOME:-$HOME/.config}/unity3d/Unity Technologies/Cinderreach"
+# them (sloplike-team-autoplay K3: the Kindled session continues the saves).
+SAVEDIR="${XDG_CONFIG_HOME:-$HOME/.config}/unity3d/Unity Technologies/Sloplike"
 csavedir() { # client k -> directory of its save file
-  if [ -n "${COOP_CLIENT_HOMES:-}" ]; then echo "$(chome "$1")/config/unity3d/Unity Technologies/Cinderreach"
+  if [ -n "${COOP_CLIENT_HOMES:-}" ]; then echo "$(chome "$1")/config/unity3d/Unity Technologies/Sloplike"
   else echo "$SAVEDIR"; fi
 }
 archive_save() { # dir file
@@ -136,12 +136,12 @@ CLIENT_PIDS=()
 SERVER_PEERS=()
 set +e
 if [ "$SERVER" = 1 ]; then
-  # cinderreach-dedicated-server S1: headless server without a hero, clients lead/follow.
+  # sloplike-dedicated-server S1: headless server without a hero, clients lead/follow.
   SERVER_PEERS=("${PEERS[@]}")
   # S2: COOP_RELAY=1 publishes the server via Relay + Lobby under a run-unique name.
   SERVER_NET=(-port "$PORT"); JOIN=(-join "127.0.0.1:$PORT")
   if [ "${COOP_RELAY:-0}" = 1 ]; then
-    NAME="Cinderreach Server test-$$"
+    NAME="Sloplike Server test-$$"
     SERVER_NET=(-server-relay -server-name "$NAME"); JOIN=(-join-server -server-name "$NAME")
   fi
   echo "run-coop-pair: dedicated server ${SERVER_NET[*]} (headless, timeout ${TIMEOUT}s, clients $CLIENTS)"

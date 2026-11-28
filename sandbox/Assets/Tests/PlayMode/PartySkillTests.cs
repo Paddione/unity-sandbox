@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-party-roles S3: rogue shots/flurry hit, heals mend allies and book threat.</summary>
+/// <summary>sloplike-party-roles S3: rogue shots/flurry hit, heals mend allies and book threat.</summary>
 public class PartySkillTests
 {
     GameObject hero;

@@ -18,7 +18,7 @@ public class SkillVariantTests
     [SetUp]
     public void Setup()
     {
-        path = Path.Combine(Path.GetTempPath(), $"cinderreach-variant-{System.Guid.NewGuid():N}.json");
+        path = Path.Combine(Path.GetTempPath(), $"sloplike-variant-{System.Guid.NewGuid():N}.json");
         RunProfile.Reset();
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
     }

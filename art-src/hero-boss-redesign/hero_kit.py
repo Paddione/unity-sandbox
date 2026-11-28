@@ -1,4 +1,4 @@
-"""Shared low-poly part builder for Cinderreach hero/boss redesigns.
+"""Shared low-poly part builder for Sloplike hero/boss redesigns.
 
 Every part is a separate mesh object bound to the KayKit armature through an
 Armature modifier. Rigid parts get one vertex group at weight 1.0; parts that

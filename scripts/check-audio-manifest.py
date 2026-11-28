@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G-DIABLO07 audio completeness probe (goal cinderreach-sound-audit-fix).
+"""G-DIABLO07 audio completeness probe (goal sloplike-sound-audit-fix).
 
 Fail-closed: docs/audio/manifest.json must list exactly the DiabloAudio.Cue
 catalogue and every MusicDirector synth clip; every cue must have a Play*

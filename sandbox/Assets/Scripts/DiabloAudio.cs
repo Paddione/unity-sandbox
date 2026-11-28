@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Cinderreach combat & world SFX: resolves authored Addressable clips under
+/// Sloplike combat & world SFX: resolves authored Addressable clips under
 /// <c>Assets/AddressableAssets/Sfx/</c> (<c>Res.TryGet&lt;AudioClip&gt;</c>) with
 /// automatic runtime synth fallback (22050 Hz mono clips built deterministically).
 /// Playback is a silent no-op headless; static counters prove sounds fired in tests.

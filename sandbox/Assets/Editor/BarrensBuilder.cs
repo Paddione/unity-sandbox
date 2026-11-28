@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Glass Barrens construction (cinderreach-act-two-opening S1): Act II's first
+/// Glass Barrens construction (sloplike-act-two-opening S1): Act II's first
 /// zone at <see cref="BarrensLayout.BarrensOffset"/> (+600 m X) in
 /// DiabloZone.unity. A pale vitrified floor, low ash dunes, a broken ring of
 /// teal glass spires with cold glow lights, KayKit ruins where present, and

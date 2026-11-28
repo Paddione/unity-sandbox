@@ -97,7 +97,7 @@ public class BarrensLootTests
     [Test]
     public void ZoneUnique_SurvivesSaveRoundtrip()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"cinderreach-barrens-{System.Guid.NewGuid():N}.json");
+        var path = Path.Combine(Path.GetTempPath(), $"sloplike-barrens-{System.Guid.NewGuid():N}.json");
         var hero = new GameObject("Player");
         var eq = hero.AddComponent<Equipment>();
         hero.AddComponent<Inventory>();

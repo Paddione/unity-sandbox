@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Click-to-loot (cinderreach-loot-click-filter): a left click on an item's
+/// Click-to-loot (sloplike-loot-click-filter): a left click on an item's
 /// ground symbol or its name plate picks it up; walking over items no longer
 /// does. Optional gate: with <see cref="DiabloSettings.LootRequiresKey"/> the
 /// click only loots while <see cref="DiabloSettings.LootKey"/> is held.

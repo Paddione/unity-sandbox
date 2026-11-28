@@ -7,9 +7,9 @@ public class SkillVfxToolingTests
 {
     static readonly string[] ExpectedShaders =
     {
-        "Cinderreach/VFX/AbilityMesh",
-        "Cinderreach/VFX/AbilityFlipbook",
-        "Cinderreach/VFX/AbilityGroundZone",
+        "Sloplike/VFX/AbilityMesh",
+        "Sloplike/VFX/AbilityFlipbook",
+        "Sloplike/VFX/AbilityGroundZone",
     };
 
     static readonly string[] ExpectedMeshes =

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Co-op hit validation (cinderreach-coop-session S2). Pure C# + Unity math,
+/// Co-op hit validation (sloplike-coop-session S2). Pure C# + Unity math,
 /// no netcode: the server calls <see cref="Validate"/> for every client hit
 /// intent (melee + ranged). Range uses planar (XZ) distance like the rest of
 /// the combat code (queries use distance math, never triggers).

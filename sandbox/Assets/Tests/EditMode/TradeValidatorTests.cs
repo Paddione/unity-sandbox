@@ -1,7 +1,7 @@
 using NUnit.Framework;
 
 /// <summary>
-/// S4 economy gate (cinderreach-coop-session): the host and the solo path
+/// S4 economy gate (sloplike-coop-session): the host and the solo path
 /// share these rules, so every rejection below must stay rejected in game.
 /// </summary>
 public class TradeValidatorTests

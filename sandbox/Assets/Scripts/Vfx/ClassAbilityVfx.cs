@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Runtime facade for all 18 Cinderreach class ability VFX (+ variants).
+/// Runtime facade for all 18 Sloplike class ability VFX (+ variants).
 /// Instantiates Addressable/Resources prefabs under SkillVfx/ in play mode,
 /// drives MaterialPropertyBlock animations via <see cref="AbilityVfxAnim"/>,
 /// respects <see cref="PresentationVfx.MaxBudget"/> and keeps headless-safe

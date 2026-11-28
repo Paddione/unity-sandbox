@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Skill variants with noticeable trade-offs (cinderreach-skill-variants S1).
+/// Skill variants with noticeable trade-offs (sloplike-skill-variants S1).
 /// Each variant-bearing class skill (Fenwalker Cleave, Lanternbearer Searing
 /// Halo, Rogue Quick Shot since class-kits-parity) has exactly two variants with a stable string id. The first id is
 /// the legacy behavior and the fallback for missing, unknown or

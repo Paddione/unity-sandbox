@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Encounter scene wiring (cinderreach-encounter-roles S1, editor only):
+/// Encounter scene wiring (sloplike-encounter-roles S1, editor only):
 /// fixed cover blocks for the Ossuary Warden pair and Kiln Warden spawns
 /// for the hunter group. Called from the builders; variant 0 matches the
 /// previous layout exactly.

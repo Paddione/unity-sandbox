@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Planar targeting for skill variants (cinderreach-skill-variants S2).
+/// Planar targeting for skill variants (sloplike-skill-variants S2).
 /// Cleave picks targets with <see cref="InCleaveArea"/>: the round swing
 /// keeps the current radius at 360°, the frontal swing trades the back half
 /// for <see cref="SkillVariantCatalog.FrontalArcDegrees"/> at

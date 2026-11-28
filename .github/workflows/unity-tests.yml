@@ -57,7 +57,7 @@ jobs:
           retention-days: 14
 
   autoplay:
-    # cinderreach-team-autoplay: the session autoplay plays as a team on the licensed runner,
+    # sloplike-team-autoplay: the session autoplay plays as a team on the licensed runner,
     # on demand only (no schedule since 2026-11-25: unattended runs popped windows on the
     # desktop). Dedicated server + three clients (fenwalker lead, lanternbearer, rogue) play
     # the whole campaign on Normal up to Thewes, whose kill unlocks Kindled; a second session

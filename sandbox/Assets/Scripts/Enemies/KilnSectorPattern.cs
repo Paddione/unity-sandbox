@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Solo-Kindled finale sector pattern (cinderreach-kindled-finale S1):
+/// Solo-Kindled finale sector pattern (sloplike-kindled-finale S1):
 /// replaces fast waves + random ground fields in Kilnmother phase 2 on
 /// Kindled. Four 90-degree sectors around the boss, up to two adjacent
 /// active per wave. 1.5 s warning, then 2 s burn. Wave order derives from

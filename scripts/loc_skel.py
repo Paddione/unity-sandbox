@@ -1,4 +1,4 @@
-"""Spec skeleton for one file from loc-pending.txt (cinderreach-deutsch-story S2).
+"""Spec skeleton for one file from loc-pending.txt (sloplike-deutsch-story S2).
 
 Prints `<file> | <literal as in source> | KEY | <English body>` per pending line;
 replace KEY and the text with key and German (holes may stay as {expr}).

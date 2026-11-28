@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// cinderreach-inventory-cursor-item: a click lifts an item onto the cursor,
+/// sloplike-inventory-cursor-item: a click lifts an item onto the cursor,
 /// the next click places it (bag move/swap, equip, unequip); clicking outside,
 /// Esc-equivalent release or closing the panel puts it back. Nothing is lost.
 /// </summary>

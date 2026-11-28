@@ -1,5 +1,5 @@
 /// <summary>
-/// Story text (cinderreach-deutsch-story S4): NPC names, quest titles,
+/// Story text (sloplike-deutsch-story S4): NPC names, quest titles,
 /// summaries and objectives, quest-log chrome, toasts and rewards.
 /// Facts and titles follow docs/story-bible.md.
 /// </summary>
@@ -97,7 +97,7 @@ public static partial class LocCatalog
         E("quest.n3.summary", "Die Aschenlanzer tragen Spitzen aus Jorins Hand. Er will sie zurück, zum Einschmelzen.", "The Ash Lancers carry points from Jorin's hand. He wants them back, to melt down."),
         E("quest.n3.obj.lancers", "Aschenlanzer im Glutofen erschlagen", "Slay Ash Lancers in the Cinder Kiln"),
 
-        // ---- Akt I Vertiefung (cinderreach-akt1-vertiefung S1) ----
+        // ---- Akt I Vertiefung (sloplike-akt1-vertiefung S1) ----
         E("quest.h14.title", "Der zweite Karren", "The second cart"),
         E("quest.h14.summary", "Noch ein Karren steckt im Moor. Er ist jünger als der erste, und sein Siegelband fehlt.", "One more cart is stuck in the fen. It is newer than the first, and its seal ribbon is missing."),
         E("quest.h14.obj.fetzen", "Fuhrfetzen am zweiten Karren im Aschenmoor finden", "Find cart scraps at the second cart in the Ashen Fen"),
@@ -127,7 +127,7 @@ public static partial class LocCatalog
         E("quest.n11.summary", "Eine lose Rußseite aus dem Ofen. Sie nennt einen Preis pro Name.", "A loose soot page from the kiln. It names a price per name."),
         E("quest.n11.obj.seite", "Die lose Rußseite im Glutofen bergen", "Recover the loose soot page in the Cinder Kiln"),
 
-        // ---- Akt II Vertiefung (cinderreach-akt2-vertiefung S1: H18-H19 + N12-N15) ----
+        // ---- Akt II Vertiefung (sloplike-akt2-vertiefung S1: H18-H19 + N12-N15) ----
         E("quest.h18.title", "Was im Glas liegt", "What lies in the glass"),
         E("quest.h18.summary", "Die Dünenseher tragen Gläser, die die Wacht von außen zeigen. Merle will sie sehen.", "The dune augurs carry glasses that show the Hold from outside. Merle wants to see them."),
         E("quest.h18.obj.sehglas", "Sehgläser der Dünenseher bergen", "Recover the dune augurs' seer glasses"),
@@ -149,7 +149,7 @@ public static partial class LocCatalog
         E("quest.n15.summary", "Eine lose Seite aus Ilsabes Rechnung. Sie nennt einen Preis pro Laterne.", "A loose page from Ilsabe's account. It names a price per lantern."),
         E("quest.n15.obj.seite", "Die Spendenseite in der Glasbrache bergen", "Recover the donation page in the Glass Barrens"),
 
-        // ---- Akt III Finale (cinderreach-akt3-finale S3): H10-H13 + N6-N7 ----
+        // ---- Akt III Finale (sloplike-akt3-finale S3): H10-H13 + N6-N7 ----
         E("quest.h10.title", "Die letzte Nacht in der Wacht", "The last night in the Hold"),
         E("quest.h10.summary", "Ottilie hält die Scherbe an ihre Laterne. Die Wacht schickt die Fuhre zum Moortor.", "Ottilie holds the shard to her lantern. The Hold sends the cart to the Moortor."),
         E("quest.h10.obj.ottilie", "Mit Ottilie sprechen", "Talk to Ottilie"),

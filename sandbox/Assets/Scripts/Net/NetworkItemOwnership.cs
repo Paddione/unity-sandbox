@@ -16,7 +16,7 @@ public static class NetworkItemOwnership
         public ItemInstance boots;
         public ItemInstance belt;
         public int gold;
-        /// <summary>Bag slots (cinderreach-bag-quest-upgrades; 0 = old client, means 20).</summary>
+        /// <summary>Bag slots (sloplike-bag-quest-upgrades; 0 = old client, means 20).</summary>
         public int bagSlots;
     }
 

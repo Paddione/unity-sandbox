@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Cursor item (cinderreach-inventory-cursor-item): with the inventory open, a
+/// Cursor item (sloplike-inventory-cursor-item): with the inventory open, a
 /// left click lifts a bag or worn item onto the mouse cursor; the next click
 /// places it. The item stays in its source slot until a placement succeeds,
 /// so cancelling (click outside, Esc, closing the panel) can never lose it.

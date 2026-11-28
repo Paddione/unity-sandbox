@@ -1,4 +1,4 @@
-"""Tests for the story voice line parser and gate (cinderreach-story-voice)."""
+"""Tests for the story voice line parser and gate (sloplike-story-voice)."""
 import importlib.util
 import sys
 from pathlib import Path

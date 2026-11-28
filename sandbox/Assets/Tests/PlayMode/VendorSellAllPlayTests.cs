@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-vendor-sell-all in the trade window: button → confirm with count and gold → sold; cancel keeps all.</summary>
+/// <summary>sloplike-vendor-sell-all in the trade window: button → confirm with count and gold → sold; cancel keeps all.</summary>
 public sealed class VendorSellAllPlayTests
 {
     GameObject player;

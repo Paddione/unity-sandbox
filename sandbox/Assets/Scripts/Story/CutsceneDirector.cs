@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// (explicit time, <see cref="ResetRun"/> seam) plus a thin per-frame
 /// <see cref="Tick"/> hook from <see cref="StoryDirector"/>.
 ///
-/// Act bosses (cinderreach-act-boss-gating, see <see cref="ActBossGate"/>) skip the
+/// Act bosses (sloplike-act-boss-gating, see <see cref="ActBossGate"/>) skip the
 /// arena trigger: they appear once their act's other quests are done and the
 /// spawn cutscene (<see cref="TryStartSpawnIntro"/>) cuts the camera to them.
 /// Boss intro: hero enters the arena trigger once per run — letterbox bars +
@@ -59,7 +59,7 @@ public static class CutsceneDirector
             phaseOneAbilities = new[] { "cutscene.ability.glasswright.lances" },
             phaseTwoAbilities = new[] { "cutscene.ability.glasswright.pillars", "cutscene.ability.glasswright.field" },
             phaseTwoId = "phase2.glasswright", phaseTwoDuration = 4f },
-        // cinderreach-act-boss-gating: Thewes gets the same spawn cutscene as the other act bosses.
+        // sloplike-act-boss-gating: Thewes gets the same spawn cutscene as the other act bosses.
         new BossIntro { id = "intro.thewes", anchorName = StoryIds.Thewes, triggerRange = 16f, bannerKey = "name.enemy.thewes", duration = 9f,
             phaseOneAbilities = new[] { "cutscene.ability.thewes.strike" },
             phaseTwoAbilities = new[] { "cutscene.ability.thewes.surge" },
@@ -193,7 +193,7 @@ public static class CutsceneDirector
     }
 
     /// <summary>
-    /// cinderreach-act-boss-gating: spawn cutscene of an act boss. Cuts the
+    /// sloplike-act-boss-gating: spawn cutscene of an act boss. Cuts the
     /// camera to the boss wherever the hero stands (gameplay angle, closer),
     /// shows each phase-1 ability as a harmless cast without any caption and
     /// returns to the hero. False when busy, unknown id, already played or the

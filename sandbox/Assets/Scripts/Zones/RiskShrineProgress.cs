@@ -1,5 +1,5 @@
 /// <summary>
-/// Risk-shrine choice state (cinderreach-risk-shrines S1). One choice per run:
+/// Risk-shrine choice state (sloplike-risk-shrines S1). One choice per run:
 /// instant heal to max HP, or an empowered elite fight for a guaranteed rare.
 /// Older saves start <see cref="RiskShrineState.Unchosen"/>; a new run calls
 /// <see cref="RiskShrineProgress.Reset"/>. The payout is atomic: the item and

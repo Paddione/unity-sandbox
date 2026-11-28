@@ -6,12 +6,12 @@ using NUnit.Framework;
 /// </summary>
 public class AutomationArgsTests
 {
-    static readonly string[] Human = { "cinderreach" };
+    static readonly string[] Human = { "sloplike" };
     static readonly string[] CoopFollower =
-        { "cinderreach", "-screen-width", "960", "-join", "127.0.0.1:7777", "-autoplay-god", "-coop-autoplay", "client" };
+        { "sloplike", "-screen-width", "960", "-join", "127.0.0.1:7777", "-autoplay-god", "-coop-autoplay", "client" };
     static readonly string[] CoopHost =
-        { "cinderreach", "-host", "-port", "7777", "-autoplay", "-coop-autoplay", "host", "-save-file", "coop-host.json" };
-    static readonly string[] Server = { "cinderreach", "-batchmode", "-nographics", "-server", "-port", "7777" };
+        { "sloplike", "-host", "-port", "7777", "-autoplay", "-coop-autoplay", "host", "-save-file", "coop-host.json" };
+    static readonly string[] Server = { "sloplike", "-batchmode", "-nographics", "-server", "-port", "7777" };
 
     [Test]
     public void HumanLaunch_GetsStartScreensAndOwnDisplay()

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-/// <summary>cinderreach-party-roles S4: solo fills missing roles, fights and heals, death rejoins.</summary>
+/// <summary>sloplike-party-roles S4: solo fills missing roles, fights and heals, death rejoins.</summary>
 public class SoloPartyTests
 {
     GameObject leader;

@@ -6,7 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-deutsch-story S1: the catalog is complete and consistent, every
+/// sloplike-deutsch-story S1: the catalog is complete and consistent, every
 /// <c>Loc.T/F("key")</c> in runtime code exists, and no player-visible English
 /// literal lives outside <c>Scripts/Localization</c>. Literals that are not
 /// player text (object names, ids, log lines the heuristic misses) sit in

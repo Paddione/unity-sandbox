@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>cinderreach-map-overlay: each legend category hides exactly its own markers.</summary>
+/// <summary>sloplike-map-overlay: each legend category hides exactly its own markers.</summary>
 public class WorldMapFilterTests
 {
     static MapIcon Icon(MapCategory cat, float x = 0f)

@@ -207,7 +207,7 @@ public sealed class MultiplayerAutoStarter : MonoBehaviour
             yield break;
         }
         ServerJoinError = null;
-        Debug.Log("[Net] Joining the Cinderreach server via relay.");
+        Debug.Log("[Net] Joining the Sloplike server via relay.");
         var join = ServerDirectory.JoinAsync(Application.version);
         while (!join.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
         string error = !join.IsCompleted ? Loc.T("net.err.timeout") : join.IsCompletedSuccessfully ? join.Result : Loc.T("net.err.joinfailed");

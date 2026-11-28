@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// Runtime PlayMode interaction checks across the upgraded Cinderreach UI panels:
+/// Runtime PlayMode interaction checks across the upgraded Sloplike UI panels:
 /// SessionComplete clickable BackToMenu -> ClassSelectUI, PauseMenuUI navigation,
 /// DiabloVendorUI scrollable rows/affordability, DiabloInventoryUI sliders & potion consume,
 /// and DiabloCharacterUI / DiabloStashUI / DiabloWaypointUI lifecycle.

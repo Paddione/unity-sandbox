@@ -19,9 +19,9 @@ public static class DiabloSettings
     public static bool VSync = true;
     public static bool Fullscreen = true;
     public static int ResolutionIndex = 0; // 0=1920x1080, 1=1600x900, 2=1280x720, 3=2560x1440
-    /// <summary>Zone map (M) opens fullscreen when true; overlay is the default (cinderreach-map-overlay D2).</summary>
+    /// <summary>Zone map (M) opens fullscreen when true; overlay is the default (sloplike-map-overlay D2).</summary>
     public static bool MapFullscreen = false;
-    /// <summary>Ground loot names always shown; off = only while Alt is held (cinderreach-loot-click-filter D2).</summary>
+    /// <summary>Ground loot names always shown; off = only while Alt is held (sloplike-loot-click-filter D2).</summary>
     public static bool LootLabelsAlways = true;
     /// <summary>Clicks pick up loot only while <see cref="LootKey"/> is held (D2, default off).</summary>
     public static bool LootRequiresKey = false;

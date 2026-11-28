@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Embedded 3D hero preview (Vorschau, cinderreach-companion-rendering): a
+/// Embedded 3D hero preview (Vorschau, sloplike-companion-rendering): a
 /// turntable stage inside the creation step and the class cards. A dedicated
 /// camera renders a visual hero clone into a portrait RenderTexture shown in a
 /// RawImage that keeps the texture's aspect (no stretching). The camera frames

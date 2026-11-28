@@ -31,7 +31,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     public readonly NetworkVariable<Vector2> hpState = new NetworkVariable<Vector2>(Vector2.zero,
         NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
-    /// <summary>Owner's hero level for the party frames (cinderreach-hud-redesign).</summary>
+    /// <summary>Owner's hero level for the party frames (sloplike-hud-redesign).</summary>
     public readonly NetworkVariable<int> heroLevel = new NetworkVariable<int>(1,
         NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
@@ -284,7 +284,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         public ItemInstance boots;
         public ItemInstance belt;
         public NetworkItemOwnership.State items;
-        /// <summary>cinderreach-team-autoplay K3: the hero's run difficulty (a dedicated server adopts the first one).</summary>
+        /// <summary>sloplike-team-autoplay K3: the hero's run difficulty (a dedicated server adopts the first one).</summary>
         public string difficulty;
         public bool difficultyUnlocked;
     }
@@ -466,7 +466,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     }
 
     /// <summary>
-    /// cinderreach-team-autoplay K1: server tells every client in the party
+    /// sloplike-team-autoplay K1: server tells every client in the party
     /// that Thewes fell, so each one unlocks Kindled in its own save.
     /// </summary>
     public void BroadcastFinalBossKill()
@@ -510,12 +510,12 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         SaveLocalHero();
     }
 
-    /// <summary>cinderreach-deutsch-story S4: host broadcasts its story snapshot; clients max-merge it into their own save.</summary>
+    /// <summary>sloplike-deutsch-story S4: host broadcasts its story snapshot; clients max-merge it into their own save.</summary>
     public void BroadcastStory(string snapshot)
     {
         if (!IsServer || !IsSpawned) return;
         NotifyStoryClientRpc(snapshot ?? "");
-        // cinderreach-act-boss-gating: the host's quest state releases the act bosses for everyone.
+        // sloplike-act-boss-gating: the host's quest state releases the act bosses for everyone.
         NotifyActBossesClientRpc(ActBossGate.ReleasedMask(RunProfile.Story));
     }
 
@@ -542,7 +542,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         BroadcastStory(RunProfile.Story.Snapshot());
     }
 
-    /// <summary>cinderreach-team-autoplay K2: client forwards a collect/zone entry; the host/server books it.</summary>
+    /// <summary>sloplike-team-autoplay K2: client forwards a collect/zone entry; the host/server books it.</summary>
     [ServerRpc(RequireOwnership = false)]
     public void SubmitStoryEventServerRpc(int kind, string id, ServerRpcParams rpcParams = default)
     {
@@ -773,7 +773,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         new System.Collections.Generic.Dictionary<(ulong, ulong), float>();
 
     /// <summary>
-    /// cinderreach-team-autoplay K2: enemies move on every process (no NetworkTransform), so a
+    /// sloplike-team-autoplay K2: enemies move on every process (no NetworkTransform), so a
     /// client's copy can drift from the server's. A hit rejected for range tells the sender
     /// where the enemy really is (throttled per client and enemy); the client snaps its copy.
     /// </summary>

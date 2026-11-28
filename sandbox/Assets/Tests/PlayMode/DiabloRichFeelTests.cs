@@ -154,7 +154,7 @@ public class DiabloRichFeelTests
         Assert.AreEqual(2, prog.Level);
         Assert.AreEqual(1, DiabloProgression.LevelUps);
         Assert.AreEqual(1, DiabloAudio.soundedLevelUps);
-        // cinderreach-levelup-empower: +3 base life plus the class template's
+        // sloplike-levelup-empower: +3 base life plus the class template's
         // vitality (Fenwalker 2 × +5) applied automatically on level-up.
         Assert.AreEqual(baseMax + DiabloProgression.LifePerLevel
             + RunProfile.Class.attrVitalityPerLevel * CharacterSheet.VitalityLifePerPoint,

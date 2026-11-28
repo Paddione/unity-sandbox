@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// Story tasks as data (cinderreach-deutsch-story S4). Ids, NPCs, objectives
+/// Story tasks as data (sloplike-deutsch-story S4). Ids, NPCs, objectives
 /// and dialog keys follow docs/story-bible.md. Texts live in the catalog
 /// (LocCatalog.Story.cs, LocCatalog.Dialog.cs); this file only wires them.
 /// Quest ids and objective order are a save contract: append, never reorder.
@@ -119,7 +119,7 @@ public sealed class StoryQuest
     public readonly StoryGate catchUp;
     public readonly StoryReward reward;
     public readonly int rewardGold;
-    /// <summary>Completing this quest adds <see cref="Inventory.SlotStep"/> bag slots (cinderreach-bag-quest-upgrades).</summary>
+    /// <summary>Completing this quest adds <see cref="Inventory.SlotStep"/> bag slots (sloplike-bag-quest-upgrades).</summary>
     public readonly bool bagUpgrade;
 
     public StoryQuest(string id, int act, bool main, string giver, StoryObjective[] objectives,
@@ -222,7 +222,7 @@ public static class StoryCatalog
             Kill(StoryIds.DuneAugur, 4, "quest.n5.obj.augurs"),
         }, prereq: "h5", gate: StoryGate.ActOneComplete, reward: StoryReward.SeerCirclet),
 
-        // ---- Akt I Vertiefung (cinderreach-akt1-vertiefung S1): H14-H17 + N8-N11 ----
+        // ---- Akt I Vertiefung (sloplike-akt1-vertiefung S1): H14-H17 + N8-N11 ----
         // am Ende halten die Gespraechsplaene des Bestands stabil
         // (erstes Angebot je NPC bleibt h1/h2/h3/h5/n1/n5). Neue Kennungen meiden
         // h10-h13/n6-n7 (Akt III) und bleiben coverage-faehig ([a-z]+\d+).
@@ -263,7 +263,7 @@ public static class StoryCatalog
             Collect(StoryIds.Russseite, 1, "quest.n11.obj.seite"),
         }, prereq: "h3", prereqStatus: StoryStatus.Active, gate: StoryGate.KilnOpen, reward: StoryReward.Gold, rewardGold: 120),
 
-        // ---- Akt II Vertiefung (cinderreach-akt2-vertiefung S1): H18-H19 + N12-N15 ----
+        // ---- Akt II Vertiefung (sloplike-akt2-vertiefung S1): H18-H19 + N12-N15 ----
         // haengt wie H14-H17 neben den Ankern: H6 (Merle-Angebot), H8
         // (Glasmacher-Kill mit Prisma) und H9 (Rueckkehr mit Scherben-Zeile)
         // bleiben unangetastet. Neue Kennungen meiden h10-h13/n6-n7
@@ -295,7 +295,7 @@ public static class StoryCatalog
             Collect(StoryIds.Spendenseite, 1, "quest.n15.obj.seite"),
         }, prereq: "n5", prereqStatus: StoryStatus.Done, reward: StoryReward.Gold, rewardGold: 150),
 
-        // ---- Akt III Finale (cinderreach-akt3-finale S3): H10-H13 + N6-N7 ----
+        // ---- Akt III Finale (sloplike-akt3-finale S3): H10-H13 + N6-N7 ----
         // Append-only (Save-Vertrag): haengt die S1-Reservierung an H9 an
         // (H9 -> H10 -> H11 -> H12 -> H13, N6/N7 ab H10). Katalog-Reihenfolge
         // bleibt: erstes Angebot je NPC weiter h1/n1/n3/h6 (h10/n6/n7 sind

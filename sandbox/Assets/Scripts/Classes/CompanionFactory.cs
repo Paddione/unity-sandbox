@@ -3,7 +3,7 @@ using Unity.Netcode;
 using Unity.Netcode.Components;
 
 /// <summary>
-/// Companion bodies (cinderreach-companion-rendering): CPU party members
+/// Companion bodies (sloplike-companion-rendering): CPU party members
 /// render as full KayKit heroes of their class instead of tinted capsule
 /// primitives. The factory clones the live hero's visual rig (Knight-based
 /// meshes, Animator with the shared locomotion controller, ClassAppearance
@@ -131,7 +131,7 @@ public static class CompanionFactory
         typeof(PartyCompanion),
         typeof(ItemTooltip),
         typeof(HeroPaperdollPreview),
-        // cinderreach-group-quest-map: a clone must not run the story or its own
+        // sloplike-group-quest-map: a clone must not run the story or its own
         // tracker, minimap and zone map (M would open one map per companion).
         typeof(StoryDirector),
         typeof(StoryDialogUI),

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Party threat per enemy (cinderreach-party-roles S2). Damage books threat
+/// Party threat per enemy (sloplike-party-roles S2). Damage books threat
 /// 1:1 from the attacker, the tank slam adds <see cref="SlamThreatBonus"/>
 /// per enemy on top (healing books in S3). <see cref="EnemyAttack"/>
 /// prefers the highest-threat living source and falls back to nearest-living

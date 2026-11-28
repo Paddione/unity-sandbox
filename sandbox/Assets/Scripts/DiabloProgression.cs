@@ -110,7 +110,7 @@ public sealed class DiabloProgression : MonoBehaviour
         sheet.vitality = Mathf.Max(0, vitality);
         sheet.focus = Mathf.Max(0, focus);
         sheet.FromEntries(ranks);
-        // cinderreach-levelup-empower: old saves may still carry free attribute
+        // sloplike-levelup-empower: old saves may still carry free attribute
         // points; auto-assign them per the class template on load (D3).
         sheet.DistributeFreeAttributes(RunProfile.Class);
         var hp = GetComponent<PlayerHealth>();

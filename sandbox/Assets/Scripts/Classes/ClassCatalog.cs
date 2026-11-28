@@ -8,7 +8,7 @@ using UnityEngine;
 /// <see cref="HeroLoadout"/>, which skills may be cast from
 /// <see cref="SkillUnlocks"/>.
 ///
-/// Former notes: the playable classes (cinderreach-second-class). Fenwalker is the fallback
+/// Former notes: the playable classes (sloplike-second-class). Fenwalker is the fallback
 /// for missing or unknown ids. Since class-kits-parity every class carries six
 /// own skills on Q/E/R/Space/F/G; Fireball and Arrow stay castable through the
 /// API (<see cref="ClassDefinition.BaseSkills"/>) but sit in no kit, and save

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// cinderreach-act-boss-gating: the act bosses (Kilnmother, Glasswright,
+/// sloplike-act-boss-gating: the act bosses (Kilnmother, Glasswright,
 /// Thewes) stay dormant (inactive scene object) until every other quest of
 /// their act is <see cref="StoryStatus.Done"/>. The required set comes from
 /// the catalog: same act, not the boss quest itself and not reachable only
@@ -190,7 +190,7 @@ public static class ActBossGate
     }
 
     /// <summary>
-    /// cinderreach-team-autoplay K2: NGO finds in-scene NetworkObjects only while they are
+    /// sloplike-team-autoplay K2: NGO finds in-scene NetworkObjects only while they are
     /// active. A co-op client that hid a boss before the server's scene sync never spawns
     /// it, so its hits land on a local copy the server never sees. A client therefore hides
     /// a networked boss only once that boss is spawned here.
