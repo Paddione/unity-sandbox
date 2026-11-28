@@ -27,15 +27,16 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 - D13 (Eigner 2026-11-28) A2-Monsterform „RAM Altman“: Widder mit Hörnern aus Speicherriegeln, Pulloverwolle als Fell, Speichermodule als Rüstung. Im Spawn-Intro schwadroniert er über die Sinnlosigkeit, dass der Protagonist zu Beginn eine 5070 Ti kauft, und will sie mit nach Hause nehmen, um die Preise sinnlos hochzutreiben.
 - D14 (Eigner 2026-11-28) A3-Monsterform „Maude“: traurige, lila Variante eines Claude-artigen Funkenwesens (eigene Form, kein echtes Logo), behält Darios Drahtbrille, hält ein Warnschild mit Schnecke; klagt vor dem Börsengang über Sicherheitsbedenken und bittet alle, langsamer zu machen und die SI das in Ruhe herausfinden zu lassen.
 - D15 (Eigner 2026-11-28) A4-Monsterform „Lederjacken-Leviathan“: riesiges muskulöses Biest in viel zu enger glänzender Lederjacke, auf dem Rücken eine Reihe Grafikkarten mit drehenden, grün glühenden Lüftern; bei jedem Treffer heizt er sich auf (Lüfter drehen schneller, Glühen steigt). Karten ohne Markenlogos.
+- D16 (Eigner 2026-11-28) Klassensystem gestrichen (ein Held mit Zauberbuch, Goals `sloplike-protagonist-evolution`, `sloplike-spellbook-hud`); die Klassenmodelle werden nicht ins Spiel übernommen, Kriterium 2 entsprechend geändert. Kriterium 5 zeigt statt drei Klassenbildern den Normalo-Helden.
 - D6 Blender-Quelldateien (`.blend`) und Export-FBX liegen im Repo unter „sandbox/Assets/Art/Characters/“ bzw. „art-src/“; kein Fremd-IP, keine Asset-Store-Käufe.
 
 ## Erfolgskriterien
 1. Headed Blender startet sichtbar auf dem Windows-Desktop und ist über das Blender-MCP steuerbar — Nachweis: Startbefehl + `get_scene_info` über MCP liefert die Szene, Screenshot des Fensters.
-2. Je Klasse ein eigenes, auf das KayKit-Rig gewichtetes Modell, vom Eigner im Blender-Fenster freigegeben — Nachweis: Eigner-Abnahme (Datum je Modell) + Blender-Render unter „docs/hero-boss-redesign/“.
+2. Klassenmodelle entfallen (Kriterium geändert 2026-11-28, siehe D16); dokumentiert sind die freigegebenen Klassen-Entwürfe als Referenz — Nachweis: Renders `01`–`06` unter „docs/hero-boss-redesign/“, Freigaben im PROGRESS.
 3. Je Akt-Boss (A1–A4) eine Menschform und eine Monsterform auf dem Skeleton-Rig, vom Eigner freigegeben (Kriterium geändert 2026-11-28, siehe D7/D8) — Nachweis: Eigner-Abnahme + Blender-Render unter „docs/hero-boss-redesign/“.
 6. Spawn-Intro je Boss A1–A3 zeigt Menschform, Voiceline (DE+EN, vertont) und Verwandlung in die Monsterform; A4 ist als Prefab mit gleicher Verwandlung vorbereitet (neu 2026-11-28, siehe D8–D10) — Nachweis: PlayMode-Test der Verwandlung, Windows-Shot je Boss vor/nach der Verwandlung, Voice-QA (`scripts/voice/qa_transcribe.py`).
 4. Spiel nutzt die neuen Modelle mit funktionierenden Animationen, Haar, Build-Proportionen und Uniques — Nachweis: EditMode/PlayMode grün, `KayKitAssets.Verify` und `G-DIABLO02` grün, Autoplay `-seed 0` Exit 0 bis `complete`.
-5. Im Spiel sichtbar — Nachweis: Windows-Equipment-Shotcheck mit drei Klassenbildern und je einem Boss-Shot unter „docs/hero-boss-redesign/“.
+5. Im Spiel sichtbar — Nachweis: Windows-Shot je Boss (Mensch- und Monsterform) unter „docs/hero-boss-redesign/“.
 
 ## Nicht-Ziele
 - Neue Skelette oder Animationen.
