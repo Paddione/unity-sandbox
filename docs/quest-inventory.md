@@ -1,4 +1,4 @@
-# Cinderreach – Questinventar
+# Sloplike – Questinventar
 
 Quelle für Änderungen an Questregeln ist `StoryCatalog.All` in `sandbox/Assets/Scripts/Story/StoryModel.cs`. Titel, Orte im Auftragstext und Zieltexte stammen aus `LocCatalog.Story.cs`. Nach Änderungen `python3 scripts/quest_inventory.py` ausführen.
 

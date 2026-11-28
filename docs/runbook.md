@@ -48,7 +48,7 @@ python3 ~/scripts/unity_ops.py rebuild --scene greybox
 
 ## Konten, Namen und Cloud-Held
 
-Unity Authentication im UGS-Projekt „Cinderreach“ (`02e05e98-…`, Umgebung `production`), Provider „Username &
+Unity Authentication im UGS-Projekt „Sloplike“ (`02e05e98-…`, Umgebung `production`), Provider „Username &
 Password“ aktiv (Unity Cloud Dashboard → Player Authentication → Identity Providers).
 
 - Identität: Jede Spielkopie meldet sich mit einem Auth-Profil an (`main`, oder `-profile NAME` für eine zweite Kopie
@@ -59,28 +59,28 @@ Password“ aktiv (Unity Cloud Dashboard → Player Authentication → Identity 
 - Konto: Startbildschirm → „Playing as …“ → Anmelden / Konto anlegen / Abmelden. „Konto anlegen“ als Gast behält die
   Spieler-ID. Kein Passwort-Zurücksetzen: ein vergessenes Passwort heißt neues Konto (Nicht-Ziel).
 - Cloud-Held: Nur angemeldete Konten synchronisieren (Cloud-Save-Schlüssel `hero`). Lokale Arbeitskopie bleibt
-  "cinderreach-save.json", daneben "cinderreach-save.json.meta.json" (Besitzer, letzter Abgleich). Ersetzte Helden
+  "sloplike-save.json", daneben "sloplike-save.json.meta.json" (Besitzer, letzter Abgleich). Ersetzte Helden
   liegen als `*.pre-cloud.bak`, `*.pc-hero.bak` oder `*.owner-<id>.bak` im selben Ordner
-  (`%USERPROFILE%\AppData\LocalLow\Unity Technologies\Cinderreach`).
+  (`%USERPROFILE%\AppData\LocalLow\Unity Technologies\Sloplike`).
 - Live-Probe: `bash scripts/account-smoke.sh [out]` legt ein Wegwerf-Konto an, prüft Anmelden, Neustart, Abmelden,
   Fehlertexte, Upload, Konflikt und Download auf einem zweiten Profil und löscht das Konto (Exit 0 = alles grün).
 - Spieler löschen oder sperren: Unity Cloud Dashboard → Player Management.
 
 ## Dedizierter Server (devmesh)
 
-Spieler klicken auf dem Startbildschirm „Join Server“. Der Client sucht die öffentliche Lobby „Cinderreach Server“
-und tritt über deren Relay-Code bei. Der Server läuft als Pod `workspace/cinderreach-server` im devmesh-Heimcluster,
-nur mit ausgehenden Verbindungen (Unity Relay/Lobby, Projekt „Cinderreach“). Kein Port, kein Service, kein DNS.
+Spieler klicken auf dem Startbildschirm „Join Server“. Der Client sucht die öffentliche Lobby „Sloplike Server“
+und tritt über deren Relay-Code bei. Der Server läuft als Pod `workspace/sloplike-server` im devmesh-Heimcluster,
+nur mit ausgehenden Verbindungen (Unity Relay/Lobby, Projekt „Sloplike“). Kein Port, kein Service, kein DNS.
 
-- Update: `bash scripts/publish-server-image.sh` (Server-Build, Image `ghcr.io/paddione/cinderreach-server:<commit>`,
-  gibt den Digest aus). Digest in dotfiles "apps/cinderreach-server/k8s/deployment.yaml" eintragen, dotfiles landen;
-  Flux (`cinderreach-server`, Quelle dotfiles, Definition in Bachelorprojekt "flux/clusters/devmesh/") rollt aus.
+- Update: `bash scripts/publish-server-image.sh` (Server-Build, Image `ghcr.io/paddione/sloplike-server:<commit>`,
+  gibt den Digest aus). Digest in dotfiles "apps/sloplike-server/k8s/deployment.yaml" eintragen, dotfiles landen;
+  Flux (`sloplike-server`, Quelle dotfiles, Definition in Bachelorprojekt "flux/clusters/devmesh/") rollt aus.
   Client und Server sollten aus demselben Commit stammen (NGO prüft Netzwerk-Hashes). Danach Installer neu bauen.
-- Status: `kubectl --context devmesh -n workspace get pod -l app=cinderreach-server`, Logs mit
-  `kubectl --context devmesh -n workspace logs deploy/cinderreach-server | grep '\[Server\]'`.
-- Neustart (frischer Run): `kubectl --context devmesh -n workspace rollout restart deploy/cinderreach-server`.
+- Status: `kubectl --context devmesh -n workspace get pod -l app=sloplike-server`, Logs mit
+  `kubectl --context devmesh -n workspace logs deploy/sloplike-server | grep '\[Server\]'`.
+- Neustart (frischer Run): `kubectl --context devmesh -n workspace rollout restart deploy/sloplike-server`.
   Ein Server beendet sich 20 s nach dem letzten Spieler selbst. Kubernetes startet ihn neu (kurzer Backoff).
-- Proben: `/tmp/cinderreach-ready` wird alle 5 s erneuert, solange NGO lauscht und der Lobby-Heartbeat frisch ist.
+- Proben: `/tmp/sloplike-ready` wird alle 5 s erneuert, solange NGO lauscht und der Lobby-Heartbeat frisch ist.
   Älter als 5 min → Liveness startet den Container neu.
 - Lokal testen ohne Cluster: `COOP_SERVER=1 COOP_RELAY=1 COOP_CLIENTS=2 bash scripts/run-coop-pair.sh <out>`
   (eigener Lobby-Name, berührt den echten Server nicht).
@@ -95,5 +95,5 @@ Der Code-Graph (`home-patrick-unity-sandbox`) und das Architektur-Entscheidungsp
   1. Graph aktualisieren: `index_repository(repo_path="/home/patrick/unity-sandbox", mode="full")`.
   2. Betroffene ADR-Abschnitte gezielt pflegen: `manage_adr(project="home-patrick-unity-sandbox", mode="set_sections", section_updates={...})` (oder `mode="update"` bei Vollerneuerung).
   3. Stand prüfen: `index_status(project="home-patrick-unity-sandbox", diagnostics="full")` — Pflichtwerte `adr_present: true`, `parse_partial.count == 0` und `doc_links.unresolved.missing == 0`.
-- **Doku-Konvention:** Repo-Dateien in aktiven Goals und Doku möglichst mit eindeutigem repo-relativem Pfad referenzieren; Laufzeitartefakte oder Dateien aus anderen Repos (`"cinderreach-save.json"`, `"autoplay-result.json"`, Dotfiles-Pfade) nicht als repo-lokale Code-Links formatieren.
-- **Nachweis:** Live-ADR-Update inkl. Abschluss des Refactoring-Backlogs (`CA-01`–`CA-03`) in der Git-Historie des Goals cinderreach-graph-adr-hygiene dokumentiert. Die konsolidierten Ergebnisse stehen in `.agents/goals/CINDERREACH.md`.
+- **Doku-Konvention:** Repo-Dateien in aktiven Goals und Doku möglichst mit eindeutigem repo-relativem Pfad referenzieren; Laufzeitartefakte oder Dateien aus anderen Repos (`"sloplike-save.json"`, `"autoplay-result.json"`, Dotfiles-Pfade) nicht als repo-lokale Code-Links formatieren.
+- **Nachweis:** Live-ADR-Update inkl. Abschluss des Refactoring-Backlogs (`CA-01`–`CA-03`) in der Git-Historie des Goals sloplike-graph-adr-hygiene dokumentiert. Die konsolidierten Ergebnisse stehen in `.agents/goals/SLOPLIKE.md`.

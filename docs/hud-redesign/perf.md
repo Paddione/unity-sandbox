@@ -1,7 +1,7 @@
-# HUD-Redesign: Windows-Performance (cinderreach-hud-redesign, Kriterium 6)
+# HUD-Redesign: Windows-Performance (sloplike-hud-redesign, Kriterium 6)
 
 Messung: `bash scripts/shotcheck-windows.sh --autoplay` mit `SHOTCHECK_SIZE=1920x1080` auf dem WIP-Stage
-(`Games\cinderreach-wip`), Windows-GPU, danach `python3 scripts/fps-gate.py <log> --min-fps 60 --resolution 1920x1080 --skip-first 1`.
+(`Games\sloplike-wip`), Windows-GPU, danach `python3 scripts/fps-gate.py <log> --min-fps 60 --resolution 1920x1080 --skip-first 1`.
 Der Autoplay im Windows-Modus nimmt keinen Seed an; Läufe derselben Codebasis streuen deshalb stark.
 
 ## Rauschen

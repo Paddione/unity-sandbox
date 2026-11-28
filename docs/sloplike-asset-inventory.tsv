@@ -1,565 +1,565 @@
 Asset	Herkunft	Einsatzort
-Assets/AddressableAssets/CinderreachHeroArt.asset	Cinderreach	Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset
-Assets/AddressableAssets/Cutscene_BossIntro.playable	Cinderreach	Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable
-Assets/AddressableAssets/DiabloLocomotion.controller	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/DiabloLocomotion.controller | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/AddressableAssets/HuskLocomotion.controller	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Runtime asset: Assets/AddressableAssets/HuskLocomotion.controller
-Assets/AddressableAssets/MenuArt/BloodBanner.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/BloodBanner.png
-Assets/AddressableAssets/MenuArt/Breastplate.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Breastplate.png
-Assets/AddressableAssets/MenuArt/Circlet.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Circlet.png
-Assets/AddressableAssets/MenuArt/ClothTunic.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/ClothTunic.png
-Assets/AddressableAssets/MenuArt/CrestCinderreach.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/CrestCinderreach.png
-Assets/AddressableAssets/MenuArt/Dagger.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Dagger.png
-Assets/AddressableAssets/MenuArt/EmberCenser.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/EmberCenser.png
-Assets/AddressableAssets/MenuArt/GoldCoin.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/GoldCoin.png
-Assets/AddressableAssets/MenuArt/HealingPotion.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/HealingPotion.png
-Assets/AddressableAssets/MenuArt/HeavyAxe.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/HeavyAxe.png
-Assets/AddressableAssets/MenuArt/Helm.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Helm.png
-Assets/AddressableAssets/MenuArt/Hood.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Hood.png
-Assets/AddressableAssets/MenuArt/HoodedLantern.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/HoodedLantern.png
-Assets/AddressableAssets/MenuArt/Lantern.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/Lantern.png
-Assets/AddressableAssets/MenuArt/LeatherVest.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/LeatherVest.png
-Assets/AddressableAssets/MenuArt/LootChest.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/LootChest.png
-Assets/AddressableAssets/MenuArt/PortraitFenwalker.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitFenwalker.png
-Assets/AddressableAssets/MenuArt/PortraitLanternbearer.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitLanternbearer.png
-Assets/AddressableAssets/MenuArt/PortraitRogue.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitRogue.png
-Assets/AddressableAssets/MenuArt/PortraitVendor.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitVendor.png
-Assets/AddressableAssets/MenuArt/SettingsCog.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SettingsCog.png
-Assets/AddressableAssets/MenuArt/ShortBow.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/ShortBow.png
-Assets/AddressableAssets/MenuArt/ShortSword.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/ShortSword.png
-Assets/AddressableAssets/MenuArt/SkillArrow.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillArrow.png
-Assets/AddressableAssets/MenuArt/SkillBladeFlurry.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillBladeFlurry.png
-Assets/AddressableAssets/MenuArt/SkillBogCharge.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillBogCharge.png
-Assets/AddressableAssets/MenuArt/SkillCleave.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillCleave.png
-Assets/AddressableAssets/MenuArt/SkillFireball.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillFireball.png
-Assets/AddressableAssets/MenuArt/SkillIronVow.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillIronVow.png
-Assets/AddressableAssets/MenuArt/SkillLanternBolt.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillLanternBolt.png
-Assets/AddressableAssets/MenuArt/SkillMendingLight.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMendingLight.png
-Assets/AddressableAssets/MenuArt/SkillMireGround.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMireGround.png
-Assets/AddressableAssets/MenuArt/SkillMireHook.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMireHook.png
-Assets/AddressableAssets/MenuArt/SkillPowderKeg.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillPowderKeg.png
-Assets/AddressableAssets/MenuArt/SkillQuickShot.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillQuickShot.png
-Assets/AddressableAssets/MenuArt/SkillRenewingCircle.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillRenewingCircle.png
-Assets/AddressableAssets/MenuArt/SkillSearingHalo.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSearingHalo.png
-Assets/AddressableAssets/MenuArt/SkillSeismicSlam.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSeismicSlam.png
-Assets/AddressableAssets/MenuArt/SkillShadowRoll.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillShadowRoll.png
-Assets/AddressableAssets/MenuArt/SkillSmokePot.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSmokePot.png
-Assets/AddressableAssets/MenuArt/SkillVeilStep.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillVeilStep.png
-Assets/AddressableAssets/MenuArt/SkillVenomVial.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillVenomVial.png
-Assets/AddressableAssets/MenuArt/SkillWisps.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/SkillWisps.png
-Assets/AddressableAssets/MenuArt/StartupBackdrop.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/StartupBackdrop.png
-Assets/AddressableAssets/MenuArt/StashChestIcon.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/StashChestIcon.png
-Assets/AddressableAssets/MenuArt/TorchSconce.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/TorchSconce.png
-Assets/AddressableAssets/MenuArt/WaypointSigil.png	Cinderreach	Runtime asset: Assets/AddressableAssets/MenuArt/WaypointSigil.png
-Assets/AddressableAssets/NetworkLootDrop.prefab	Cinderreach	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
-Assets/AddressableAssets/NetworkPlayer.prefab	Cinderreach	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayer.prefab
-Assets/AddressableAssets/NetworkPlayerDiablo.prefab	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/AddressableAssets/Sfx/Ambient.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Ambient.wav
-Assets/AddressableAssets/Sfx/Arrow.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Arrow.wav
-Assets/AddressableAssets/Sfx/Blast.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Blast.wav
-Assets/AddressableAssets/Sfx/Block.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Block.wav
-Assets/AddressableAssets/Sfx/BogCharge.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/BogCharge.wav
-Assets/AddressableAssets/Sfx/BossRoar.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/BossRoar.wav
-Assets/AddressableAssets/Sfx/Cleave.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Cleave.wav
-Assets/AddressableAssets/Sfx/Crit.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Crit.wav
-Assets/AddressableAssets/Sfx/Death.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Death.wav
-Assets/AddressableAssets/Sfx/Fireball.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Fireball.wav
-Assets/AddressableAssets/Sfx/Footstep.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep.wav
-Assets/AddressableAssets/Sfx/Footstep_Basalt_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_0.wav
-Assets/AddressableAssets/Sfx/Footstep_Basalt_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_1.wav
-Assets/AddressableAssets/Sfx/Footstep_Basalt_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_2.wav
-Assets/AddressableAssets/Sfx/Footstep_Moor_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_0.wav
-Assets/AddressableAssets/Sfx/Footstep_Moor_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_1.wav
-Assets/AddressableAssets/Sfx/Footstep_Moor_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_2.wav
-Assets/AddressableAssets/Sfx/Footstep_Sand_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_0.wav
-Assets/AddressableAssets/Sfx/Footstep_Sand_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_1.wav
-Assets/AddressableAssets/Sfx/Footstep_Sand_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_2.wav
-Assets/AddressableAssets/Sfx/Footstep_Stone_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_0.wav
-Assets/AddressableAssets/Sfx/Footstep_Stone_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_1.wav
-Assets/AddressableAssets/Sfx/Footstep_Stone_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_2.wav
-Assets/AddressableAssets/Sfx/Gate.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Gate.wav
-Assets/AddressableAssets/Sfx/Gold.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Gold.wav
-Assets/AddressableAssets/Sfx/Halo.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Halo.wav
-Assets/AddressableAssets/Sfx/Heal.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Heal.wav
-Assets/AddressableAssets/Sfx/Hit.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit.wav
-Assets/AddressableAssets/Sfx/Hit_ArmorMetal_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_0.wav
-Assets/AddressableAssets/Sfx/Hit_ArmorMetal_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_1.wav
-Assets/AddressableAssets/Sfx/Hit_ArmorMetal_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_2.wav
-Assets/AddressableAssets/Sfx/Hit_FleshBone_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_0.wav
-Assets/AddressableAssets/Sfx/Hit_FleshBone_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_1.wav
-Assets/AddressableAssets/Sfx/Hit_FleshBone_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_2.wav
-Assets/AddressableAssets/Sfx/Hit_GlassShield_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_0.wav
-Assets/AddressableAssets/Sfx/Hit_GlassShield_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_1.wav
-Assets/AddressableAssets/Sfx/Hit_GlassShield_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_2.wav
-Assets/AddressableAssets/Sfx/Hit_Glass_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_0.wav
-Assets/AddressableAssets/Sfx/Hit_Glass_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_1.wav
-Assets/AddressableAssets/Sfx/Hit_Glass_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_2.wav
-Assets/AddressableAssets/Sfx/Hit_StoneAsh_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_0.wav
-Assets/AddressableAssets/Sfx/Hit_StoneAsh_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_1.wav
-Assets/AddressableAssets/Sfx/Hit_StoneAsh_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_2.wav
-Assets/AddressableAssets/Sfx/Hurt.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Hurt.wav
-Assets/AddressableAssets/Sfx/HuskGrowl.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/HuskGrowl.wav
-Assets/AddressableAssets/Sfx/IronVow.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/IronVow.wav
-Assets/AddressableAssets/Sfx/Lantern.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Lantern.wav
-Assets/AddressableAssets/Sfx/LevelUp.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/LevelUp.wav
-Assets/AddressableAssets/Sfx/Loot.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Loot.wav
-Assets/AddressableAssets/Sfx/MireGround.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/MireGround.wav
-Assets/AddressableAssets/Sfx/MireHook.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/MireHook.wav
-Assets/AddressableAssets/Sfx/PlayerDeath.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/PlayerDeath.wav
-Assets/AddressableAssets/Sfx/PowderKeg.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/PowderKeg.wav
-Assets/AddressableAssets/Sfx/Quest.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Quest.wav
-Assets/AddressableAssets/Sfx/RareDrop.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/RareDrop.wav
-Assets/AddressableAssets/Sfx/ShadowRoll.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/ShadowRoll.wav
-Assets/AddressableAssets/Sfx/Shrine.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Shrine.wav
-Assets/AddressableAssets/Sfx/SmokePot.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/SmokePot.wav
-Assets/AddressableAssets/Sfx/Swing.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Swing.wav
-Assets/AddressableAssets/Sfx/Swing_0.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Swing_0.wav
-Assets/AddressableAssets/Sfx/Swing_1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Swing_1.wav
-Assets/AddressableAssets/Sfx/Swing_2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Swing_2.wav
-Assets/AddressableAssets/Sfx/SwordHit1.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit1.wav
-Assets/AddressableAssets/Sfx/SwordHit2.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit2.wav
-Assets/AddressableAssets/Sfx/SwordHit3.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit3.wav
-Assets/AddressableAssets/Sfx/Twang.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Twang.wav
-Assets/AddressableAssets/Sfx/UIClick.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/UIClick.wav
-Assets/AddressableAssets/Sfx/Veil.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Veil.wav
-Assets/AddressableAssets/Sfx/VendorBuy.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/VendorBuy.wav
-Assets/AddressableAssets/Sfx/VendorSell.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/VendorSell.wav
-Assets/AddressableAssets/Sfx/VenomVial.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/VenomVial.wav
-Assets/AddressableAssets/Sfx/WardenTaunt.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/WardenTaunt.wav
-Assets/AddressableAssets/Sfx/Whoosh.wav	Cinderreach	Runtime asset: Assets/AddressableAssets/Sfx/Whoosh.wav
-Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab
-Assets/AddressableAssets/SkillArt/CleaveArc.prefab	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab
-Assets/AddressableAssets/SkillArt/FireAdditive.mat	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
-Assets/AddressableAssets/SkillArt/FireSmoke.mat	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
-Assets/AddressableAssets/SkillArt/FireballBlast.prefab	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab
-Assets/AddressableAssets/SkillArt/FireballProjectile.prefab	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
-Assets/AddressableAssets/SkillArt/HeroBow.prefab	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
-Assets/AddressableAssets/SkillArt/SoftParticle.png	Cinderreach	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/SoftParticle.png
-Assets/AddressableAssets/VendorIdle.controller	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Runtime asset: Assets/AddressableAssets/VendorIdle.controller
-Assets/AddressableAssets/Voice/bark.abbot.death.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.abbot.death.ogg
-Assets/AddressableAssets/Voice/bark.abbot.phase2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.abbot.phase2.ogg
-Assets/AddressableAssets/Voice/bark.glasswright.death.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.glasswright.death.ogg
-Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg
-Assets/AddressableAssets/Voice/bark.h4.start.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.h4.start.ogg
-Assets/AddressableAssets/Voice/bark.h7.done.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.h7.done.ogg
-Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg
-Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg
-Assets/AddressableAssets/Voice/bark.lancer.fall.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.lancer.fall.ogg
-Assets/AddressableAssets/Voice/bark.scherben.find.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.scherben.find.ogg
-Assets/AddressableAssets/Voice/bark.sehglas.find.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.sehglas.find.ogg
-Assets/AddressableAssets/Voice/bark.thrall.fall.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/bark.thrall.fall.ogg
-Assets/AddressableAssets/Voice/dlg.h1.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h1.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h1.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h1.done.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.4.ogg
-Assets/AddressableAssets/Voice/dlg.h1.done.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.5.ogg
-Assets/AddressableAssets/Voice/dlg.h1.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h1.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h1.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h1.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h1.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.4.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.5.ogg
-Assets/AddressableAssets/Voice/dlg.h10.done.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.6.ogg
-Assets/AddressableAssets/Voice/dlg.h10.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h10.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.merle.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.merle.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.merle.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.3.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.1.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.2.ogg
-Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.3.ogg
-Assets/AddressableAssets/Voice/dlg.h14.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h14.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h14.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h14.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h14.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h14.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h14.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h14.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h15.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h15.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h15.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h15.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.1.ogg
-Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.2.ogg
-Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.3.ogg
-Assets/AddressableAssets/Voice/dlg.h16.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h16.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h16.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h16.done.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.4.ogg
-Assets/AddressableAssets/Voice/dlg.h16.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h16.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h16.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h16.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h16.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h17.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h17.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h17.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.1.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.2.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.3.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.4.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.1.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.2.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.3.ogg
-Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.4.ogg
-Assets/AddressableAssets/Voice/dlg.h18.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h18.talk.merle.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.1.ogg
-Assets/AddressableAssets/Voice/dlg.h18.talk.merle.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.2.ogg
-Assets/AddressableAssets/Voice/dlg.h18.talk.merle.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.3.ogg
-Assets/AddressableAssets/Voice/dlg.h18.talk.merle.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.4.ogg
-Assets/AddressableAssets/Voice/dlg.h19.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h19.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h2.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h2.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h2.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h2.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h2.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable | Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h2.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h2.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h2.offer.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.5.ogg
-Assets/AddressableAssets/Voice/dlg.h3.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.5.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.6.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.7.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.7.ogg
-Assets/AddressableAssets/Voice/dlg.h3.offer.8.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.8.ogg
-Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.1.ogg
-Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.2.ogg
-Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.3.ogg
-Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.4.ogg
-Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.5.ogg
-Assets/AddressableAssets/Voice/dlg.h4.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h4.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h4.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h4.done.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.4.ogg
-Assets/AddressableAssets/Voice/dlg.h4.done.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.5.ogg
-Assets/AddressableAssets/Voice/dlg.h4.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.4.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.5.ogg
-Assets/AddressableAssets/Voice/dlg.h5.done.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.6.ogg
-Assets/AddressableAssets/Voice/dlg.h5.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.5.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.6.ogg
-Assets/AddressableAssets/Voice/dlg.h5.offer.7.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.7.ogg
-Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.1.ogg
-Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.2.ogg
-Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.3.ogg
-Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.4.ogg
-Assets/AddressableAssets/Voice/dlg.h6.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.4.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.5.ogg
-Assets/AddressableAssets/Voice/dlg.h6.offer.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.6.ogg
-Assets/AddressableAssets/Voice/dlg.h7.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h7.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h8.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h8.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.1.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.2.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.3.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.4.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.5.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.6.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.merle.7.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.7.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.1.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.2.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.3.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.4.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.4.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.5.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.5.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.6.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.6.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.7.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.7.ogg
-Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.8.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.8.ogg
-Assets/AddressableAssets/Voice/dlg.idle.merle.1.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.merle.1.1.ogg
-Assets/AddressableAssets/Voice/dlg.idle.ottilie.1.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.1.1.ogg
-Assets/AddressableAssets/Voice/dlg.idle.ottilie.2.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.2.1.ogg
-Assets/AddressableAssets/Voice/dlg.idle.ottilie.3.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.3.1.ogg
-Assets/AddressableAssets/Voice/dlg.n1.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n1.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n1.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n1.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n1.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n1.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n1.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.n10.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n10.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n10.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n10.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n10.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n11.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n11.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n11.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n11.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n11.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n11.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.n12.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n12.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n12.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n12.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n12.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n13.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n13.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n13.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n13.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n13.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n14.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n14.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n14.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n14.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n14.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n15.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n15.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n15.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n15.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n15.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n2.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n2.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n2.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n2.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n2.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n2.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n3.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n3.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n3.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n3.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n3.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n3.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n4.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n4.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n4.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n4.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n4.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n4.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n4.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.n5.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n5.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n5.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n5.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n5.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n5.offer.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.3.ogg
-Assets/AddressableAssets/Voice/dlg.n6.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n6.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n6.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n6.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n6.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n6.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n7.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n7.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n7.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n7.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n7.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n7.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n8.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n8.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n8.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n8.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n8.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.offer.2.ogg
-Assets/AddressableAssets/Voice/dlg.n9.done.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.1.ogg
-Assets/AddressableAssets/Voice/dlg.n9.done.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.2.ogg
-Assets/AddressableAssets/Voice/dlg.n9.done.3.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.3.ogg
-Assets/AddressableAssets/Voice/dlg.n9.hint.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.hint.1.ogg
-Assets/AddressableAssets/Voice/dlg.n9.offer.1.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.offer.1.ogg
-Assets/AddressableAssets/Voice/dlg.n9.offer.2.ogg	Cinderreach	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.offer.2.ogg
-Assets/AddressableAssetsData/DefaultObject.asset	Cinderreach	Build configuration: Assets/AddressableAssetsData/DefaultObject.asset
-Assets/Art/BloodMoor/Materials/Blood.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Coal.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Flame.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Gold.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Grass.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Heather.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/HeatherBloom.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Materials/Rune.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Banner.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/BloodSplat_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/BloodSplat_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/BonePile.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Brazier.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/BrokenPillar.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Campfire.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/CryptSeal.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/DeadTree_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/DeadTree_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Grass_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Gravestone_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Gravestone_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Heather_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Heather_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Rock_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Rock_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Rock_2.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Stake_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Stake_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/Stake_2.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/StoneStep.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/StoneWall_0.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/BloodMoor/Models/StoneWall_1.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/EmberHound_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/EmberHound_MetalRough.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/EmberHound_Normal.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/HoundMimic.controller	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/LootChest.glb	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/LootIcon.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/LootIconBillboard.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Materials/Pilot_Banner_BannerPole.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Materials/Pilot_Banner_TornBannerCloth.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Materials/Pilot_Chest_PilotChestVisual.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Materials/Pilot_Hound.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Materials/Pilot_Icon.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Prefabs/PilotBanner.prefab	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Prefabs/PilotHound.prefab	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Prefabs/PilotLootChest.prefab	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/Quadruped.fbx	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/QuadrupedMimic.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/LocalArtPilot/TornBanner.glb	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Bark.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/BarrensSand.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/BarrensStone.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/BloodCloth.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Bone.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/CryptAshlar.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/CryptFlagstone.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/DarkWood.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/FenMoor.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Iron.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/KilnBasalt.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/KilnBrick.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Moss.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Planks.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/PortalVeil.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Slag.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/Stone.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Materials/WaystoneRune.mat	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Bark_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Bark_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BarrensSand_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BarrensSand_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BarrensStone_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BarrensStone_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BloodCloth_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/BloodCloth_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Bone_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Bone_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/CryptAshlar_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/CryptAshlar_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/CryptFlagstone_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/CryptFlagstone_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/DarkWood_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/DarkWood_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/FenMoor_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/FenMoor_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Iron_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Iron_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/KilnBasalt_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/KilnBasalt_Emission.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/KilnBasalt_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/KilnBrick_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/KilnBrick_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Moss_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Moss_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Planks_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Planks_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/PortalVeil_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/PortalVeil_Emission.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/PortalVeil_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Slag_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Slag_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Stone_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/Stone_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/WaystoneRune_Albedo.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/WaystoneRune_Emission.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Art/Zones/Textures/WaystoneRune_Height.png	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/DefaultNetworkPrefabs.asset	Cinderreach	Build scene: Assets/Scenes/Greybox.unity
-Assets/InputSystem_Actions.inputactions	Cinderreach	Player preload: Assets/InputSystem_Actions.inputactions
-Assets/Resources/BillingMode.json	Cinderreach	Runtime asset: Assets/Resources/BillingMode.json
-Assets/Resources/Fonts/AlegreyaSans-Bold.ttf	Cinderreach	Runtime asset: Assets/Resources/Fonts/AlegreyaSans-Bold.ttf
-Assets/Resources/Fonts/AlegreyaSans-Regular.ttf	Cinderreach	Runtime asset: Assets/Resources/Fonts/AlegreyaSans-Regular.ttf
-Assets/Resources/Fonts/Cinzel-Bold.ttf	Cinderreach	Runtime asset: Assets/Resources/Fonts/Cinzel-Bold.ttf
-Assets/Resources/Fonts/OFL-AlegreyaSans.txt	Cinderreach	Runtime asset: Assets/Resources/Fonts/OFL-AlegreyaSans.txt
-Assets/Resources/Fonts/OFL-Cinzel.txt	Cinderreach	Runtime asset: Assets/Resources/Fonts/OFL-Cinzel.txt
-Assets/Scenes/Diablo.unity	Cinderreach	Build scene: Assets/Scenes/Diablo.unity
-Assets/Scenes/DiabloZone.unity	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scenes/Greybox.unity	Cinderreach	Build scene: Assets/Scenes/Greybox.unity
-Assets/Scripts/CampfireHeal.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Classes/ClassAppearance.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Classes/HeroArtSource.cs	Cinderreach	Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset
-Assets/Scripts/Contracts/ContractBoard.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Core/HuskAnimator.cs	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/DiabloAnimator.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/DiabloClickController.cs	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/DiabloFire.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/DiabloInventoryUI.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/DiabloMelee.cs	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/DiabloNetworkPlayer.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/DiabloTargetBar.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/AshLancer.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/BossController.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/CinderThrall.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/DuneAugur.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/GlassWard.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/GlasswrightController.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/KilnmotherController.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/RangedCaster.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/ShardGuard.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/EnemyAttack.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/EnemyHealth.cs	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Foundation/ConnectionStatusLogger.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
-Assets/Scripts/Foundation/FpsReporter.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Foundation/Wallet.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Items/Equipment.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Items/Inventory.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Loot/LootDrop.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
-Assets/Scripts/Loot/LootNetRelay.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
-Assets/Scripts/MultiplayerAutoStarter.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
-Assets/Scripts/PlayerHealth.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Story/StoryNpc.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Story/StoryPickup.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/ThirdPersonController.cs	Cinderreach	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayer.prefab
-Assets/Scripts/Town/DiabloVendorUI.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/Scripts/Town/SmithStation.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Town/StashChest.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Town/Vendor.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/ToyTrigger.cs	Cinderreach	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
-Assets/Scripts/ZoneEntryHint.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Zones/RiskShrine.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Zones/WaypointShrine.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Zones/ZoneGate.cs	Cinderreach	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Settings/DefaultVolumeProfile.asset	Cinderreach	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
-Assets/Settings/Mobile_RPAsset.asset	Cinderreach	ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
-Assets/Settings/Mobile_Renderer.asset	Cinderreach	ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
-Assets/Settings/PC_RPAsset.asset	Cinderreach	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset
-Assets/Settings/PC_Renderer.asset	Cinderreach	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset
-Assets/Settings/SampleSceneProfile.asset	Cinderreach	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset | ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
-Assets/Settings/UniversalRenderPipelineGlobalSettings.asset	Cinderreach	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+Assets/AddressableAssets/SloplikeHeroArt.asset	Sloplike	Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset
+Assets/AddressableAssets/Cutscene_BossIntro.playable	Sloplike	Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable
+Assets/AddressableAssets/DiabloLocomotion.controller	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/DiabloLocomotion.controller | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/AddressableAssets/HuskLocomotion.controller	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Runtime asset: Assets/AddressableAssets/HuskLocomotion.controller
+Assets/AddressableAssets/MenuArt/BloodBanner.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/BloodBanner.png
+Assets/AddressableAssets/MenuArt/Breastplate.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Breastplate.png
+Assets/AddressableAssets/MenuArt/Circlet.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Circlet.png
+Assets/AddressableAssets/MenuArt/ClothTunic.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/ClothTunic.png
+Assets/AddressableAssets/MenuArt/CrestSloplike.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/CrestSloplike.png
+Assets/AddressableAssets/MenuArt/Dagger.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Dagger.png
+Assets/AddressableAssets/MenuArt/EmberCenser.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/EmberCenser.png
+Assets/AddressableAssets/MenuArt/GoldCoin.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/GoldCoin.png
+Assets/AddressableAssets/MenuArt/HealingPotion.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/HealingPotion.png
+Assets/AddressableAssets/MenuArt/HeavyAxe.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/HeavyAxe.png
+Assets/AddressableAssets/MenuArt/Helm.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Helm.png
+Assets/AddressableAssets/MenuArt/Hood.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Hood.png
+Assets/AddressableAssets/MenuArt/HoodedLantern.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/HoodedLantern.png
+Assets/AddressableAssets/MenuArt/Lantern.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/Lantern.png
+Assets/AddressableAssets/MenuArt/LeatherVest.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/LeatherVest.png
+Assets/AddressableAssets/MenuArt/LootChest.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/LootChest.png
+Assets/AddressableAssets/MenuArt/PortraitFenwalker.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitFenwalker.png
+Assets/AddressableAssets/MenuArt/PortraitLanternbearer.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitLanternbearer.png
+Assets/AddressableAssets/MenuArt/PortraitRogue.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitRogue.png
+Assets/AddressableAssets/MenuArt/PortraitVendor.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/PortraitVendor.png
+Assets/AddressableAssets/MenuArt/SettingsCog.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SettingsCog.png
+Assets/AddressableAssets/MenuArt/ShortBow.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/ShortBow.png
+Assets/AddressableAssets/MenuArt/ShortSword.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/ShortSword.png
+Assets/AddressableAssets/MenuArt/SkillArrow.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillArrow.png
+Assets/AddressableAssets/MenuArt/SkillBladeFlurry.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillBladeFlurry.png
+Assets/AddressableAssets/MenuArt/SkillBogCharge.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillBogCharge.png
+Assets/AddressableAssets/MenuArt/SkillCleave.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillCleave.png
+Assets/AddressableAssets/MenuArt/SkillFireball.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillFireball.png
+Assets/AddressableAssets/MenuArt/SkillIronVow.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillIronVow.png
+Assets/AddressableAssets/MenuArt/SkillLanternBolt.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillLanternBolt.png
+Assets/AddressableAssets/MenuArt/SkillMendingLight.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMendingLight.png
+Assets/AddressableAssets/MenuArt/SkillMireGround.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMireGround.png
+Assets/AddressableAssets/MenuArt/SkillMireHook.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillMireHook.png
+Assets/AddressableAssets/MenuArt/SkillPowderKeg.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillPowderKeg.png
+Assets/AddressableAssets/MenuArt/SkillQuickShot.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillQuickShot.png
+Assets/AddressableAssets/MenuArt/SkillRenewingCircle.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillRenewingCircle.png
+Assets/AddressableAssets/MenuArt/SkillSearingHalo.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSearingHalo.png
+Assets/AddressableAssets/MenuArt/SkillSeismicSlam.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSeismicSlam.png
+Assets/AddressableAssets/MenuArt/SkillShadowRoll.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillShadowRoll.png
+Assets/AddressableAssets/MenuArt/SkillSmokePot.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillSmokePot.png
+Assets/AddressableAssets/MenuArt/SkillVeilStep.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillVeilStep.png
+Assets/AddressableAssets/MenuArt/SkillVenomVial.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillVenomVial.png
+Assets/AddressableAssets/MenuArt/SkillWisps.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/SkillWisps.png
+Assets/AddressableAssets/MenuArt/StartupBackdrop.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/StartupBackdrop.png
+Assets/AddressableAssets/MenuArt/StashChestIcon.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/StashChestIcon.png
+Assets/AddressableAssets/MenuArt/TorchSconce.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/TorchSconce.png
+Assets/AddressableAssets/MenuArt/WaypointSigil.png	Sloplike	Runtime asset: Assets/AddressableAssets/MenuArt/WaypointSigil.png
+Assets/AddressableAssets/NetworkLootDrop.prefab	Sloplike	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
+Assets/AddressableAssets/NetworkPlayer.prefab	Sloplike	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayer.prefab
+Assets/AddressableAssets/NetworkPlayerDiablo.prefab	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/AddressableAssets/Sfx/Ambient.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Ambient.wav
+Assets/AddressableAssets/Sfx/Arrow.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Arrow.wav
+Assets/AddressableAssets/Sfx/Blast.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Blast.wav
+Assets/AddressableAssets/Sfx/Block.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Block.wav
+Assets/AddressableAssets/Sfx/BogCharge.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/BogCharge.wav
+Assets/AddressableAssets/Sfx/BossRoar.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/BossRoar.wav
+Assets/AddressableAssets/Sfx/Cleave.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Cleave.wav
+Assets/AddressableAssets/Sfx/Crit.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Crit.wav
+Assets/AddressableAssets/Sfx/Death.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Death.wav
+Assets/AddressableAssets/Sfx/Fireball.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Fireball.wav
+Assets/AddressableAssets/Sfx/Footstep.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep.wav
+Assets/AddressableAssets/Sfx/Footstep_Basalt_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_0.wav
+Assets/AddressableAssets/Sfx/Footstep_Basalt_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_1.wav
+Assets/AddressableAssets/Sfx/Footstep_Basalt_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Basalt_2.wav
+Assets/AddressableAssets/Sfx/Footstep_Moor_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_0.wav
+Assets/AddressableAssets/Sfx/Footstep_Moor_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_1.wav
+Assets/AddressableAssets/Sfx/Footstep_Moor_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Moor_2.wav
+Assets/AddressableAssets/Sfx/Footstep_Sand_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_0.wav
+Assets/AddressableAssets/Sfx/Footstep_Sand_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_1.wav
+Assets/AddressableAssets/Sfx/Footstep_Sand_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Sand_2.wav
+Assets/AddressableAssets/Sfx/Footstep_Stone_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_0.wav
+Assets/AddressableAssets/Sfx/Footstep_Stone_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_1.wav
+Assets/AddressableAssets/Sfx/Footstep_Stone_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Footstep_Stone_2.wav
+Assets/AddressableAssets/Sfx/Gate.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Gate.wav
+Assets/AddressableAssets/Sfx/Gold.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Gold.wav
+Assets/AddressableAssets/Sfx/Halo.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Halo.wav
+Assets/AddressableAssets/Sfx/Heal.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Heal.wav
+Assets/AddressableAssets/Sfx/Hit.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit.wav
+Assets/AddressableAssets/Sfx/Hit_ArmorMetal_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_0.wav
+Assets/AddressableAssets/Sfx/Hit_ArmorMetal_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_1.wav
+Assets/AddressableAssets/Sfx/Hit_ArmorMetal_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_ArmorMetal_2.wav
+Assets/AddressableAssets/Sfx/Hit_FleshBone_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_0.wav
+Assets/AddressableAssets/Sfx/Hit_FleshBone_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_1.wav
+Assets/AddressableAssets/Sfx/Hit_FleshBone_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_FleshBone_2.wav
+Assets/AddressableAssets/Sfx/Hit_GlassShield_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_0.wav
+Assets/AddressableAssets/Sfx/Hit_GlassShield_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_1.wav
+Assets/AddressableAssets/Sfx/Hit_GlassShield_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_GlassShield_2.wav
+Assets/AddressableAssets/Sfx/Hit_Glass_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_0.wav
+Assets/AddressableAssets/Sfx/Hit_Glass_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_1.wav
+Assets/AddressableAssets/Sfx/Hit_Glass_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_Glass_2.wav
+Assets/AddressableAssets/Sfx/Hit_StoneAsh_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_0.wav
+Assets/AddressableAssets/Sfx/Hit_StoneAsh_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_1.wav
+Assets/AddressableAssets/Sfx/Hit_StoneAsh_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hit_StoneAsh_2.wav
+Assets/AddressableAssets/Sfx/Hurt.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Hurt.wav
+Assets/AddressableAssets/Sfx/HuskGrowl.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/HuskGrowl.wav
+Assets/AddressableAssets/Sfx/IronVow.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/IronVow.wav
+Assets/AddressableAssets/Sfx/Lantern.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Lantern.wav
+Assets/AddressableAssets/Sfx/LevelUp.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/LevelUp.wav
+Assets/AddressableAssets/Sfx/Loot.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Loot.wav
+Assets/AddressableAssets/Sfx/MireGround.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/MireGround.wav
+Assets/AddressableAssets/Sfx/MireHook.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/MireHook.wav
+Assets/AddressableAssets/Sfx/PlayerDeath.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/PlayerDeath.wav
+Assets/AddressableAssets/Sfx/PowderKeg.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/PowderKeg.wav
+Assets/AddressableAssets/Sfx/Quest.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Quest.wav
+Assets/AddressableAssets/Sfx/RareDrop.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/RareDrop.wav
+Assets/AddressableAssets/Sfx/ShadowRoll.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/ShadowRoll.wav
+Assets/AddressableAssets/Sfx/Shrine.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Shrine.wav
+Assets/AddressableAssets/Sfx/SmokePot.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/SmokePot.wav
+Assets/AddressableAssets/Sfx/Swing.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Swing.wav
+Assets/AddressableAssets/Sfx/Swing_0.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Swing_0.wav
+Assets/AddressableAssets/Sfx/Swing_1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Swing_1.wav
+Assets/AddressableAssets/Sfx/Swing_2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Swing_2.wav
+Assets/AddressableAssets/Sfx/SwordHit1.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit1.wav
+Assets/AddressableAssets/Sfx/SwordHit2.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit2.wav
+Assets/AddressableAssets/Sfx/SwordHit3.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/SwordHit3.wav
+Assets/AddressableAssets/Sfx/Twang.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Twang.wav
+Assets/AddressableAssets/Sfx/UIClick.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/UIClick.wav
+Assets/AddressableAssets/Sfx/Veil.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Veil.wav
+Assets/AddressableAssets/Sfx/VendorBuy.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/VendorBuy.wav
+Assets/AddressableAssets/Sfx/VendorSell.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/VendorSell.wav
+Assets/AddressableAssets/Sfx/VenomVial.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/VenomVial.wav
+Assets/AddressableAssets/Sfx/WardenTaunt.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/WardenTaunt.wav
+Assets/AddressableAssets/Sfx/Whoosh.wav	Sloplike	Runtime asset: Assets/AddressableAssets/Sfx/Whoosh.wav
+Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab
+Assets/AddressableAssets/SkillArt/CleaveArc.prefab	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab
+Assets/AddressableAssets/SkillArt/FireAdditive.mat	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
+Assets/AddressableAssets/SkillArt/FireSmoke.mat	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
+Assets/AddressableAssets/SkillArt/FireballBlast.prefab	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab
+Assets/AddressableAssets/SkillArt/FireballProjectile.prefab	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab
+Assets/AddressableAssets/SkillArt/HeroBow.prefab	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
+Assets/AddressableAssets/SkillArt/SoftParticle.png	Sloplike	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/SoftParticle.png
+Assets/AddressableAssets/VendorIdle.controller	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Runtime asset: Assets/AddressableAssets/VendorIdle.controller
+Assets/AddressableAssets/Voice/bark.abbot.death.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.abbot.death.ogg
+Assets/AddressableAssets/Voice/bark.abbot.phase2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.abbot.phase2.ogg
+Assets/AddressableAssets/Voice/bark.glasswright.death.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.glasswright.death.ogg
+Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg
+Assets/AddressableAssets/Voice/bark.h4.start.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.h4.start.ogg
+Assets/AddressableAssets/Voice/bark.h7.done.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.h7.done.ogg
+Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg
+Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg
+Assets/AddressableAssets/Voice/bark.lancer.fall.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.lancer.fall.ogg
+Assets/AddressableAssets/Voice/bark.scherben.find.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.scherben.find.ogg
+Assets/AddressableAssets/Voice/bark.sehglas.find.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.sehglas.find.ogg
+Assets/AddressableAssets/Voice/bark.thrall.fall.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.thrall.fall.ogg
+Assets/AddressableAssets/Voice/dlg.h1.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h1.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h1.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h1.done.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.4.ogg
+Assets/AddressableAssets/Voice/dlg.h1.done.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.done.5.ogg
+Assets/AddressableAssets/Voice/dlg.h1.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h1.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h1.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h1.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h1.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h1.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.4.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.5.ogg
+Assets/AddressableAssets/Voice/dlg.h10.done.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.done.6.ogg
+Assets/AddressableAssets/Voice/dlg.h10.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h10.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ilsabe.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.jorin.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.merle.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.merle.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.merle.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.merle.3.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.1.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.2.ogg
+Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h10.talk.ottilie.3.ogg
+Assets/AddressableAssets/Voice/dlg.h14.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h14.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h14.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h14.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h14.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h14.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h14.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h14.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h14.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h15.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h15.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h15.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h15.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.1.ogg
+Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.2.ogg
+Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h15.talk.ottilie.3.ogg
+Assets/AddressableAssets/Voice/dlg.h16.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h16.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h16.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h16.done.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.done.4.ogg
+Assets/AddressableAssets/Voice/dlg.h16.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h16.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h16.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h16.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h16.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h16.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h17.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h17.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h17.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.1.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.2.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.3.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ilsabe.4.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.1.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.2.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.3.ogg
+Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h17.talk.ottilie.4.ogg
+Assets/AddressableAssets/Voice/dlg.h18.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h18.talk.merle.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.1.ogg
+Assets/AddressableAssets/Voice/dlg.h18.talk.merle.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.2.ogg
+Assets/AddressableAssets/Voice/dlg.h18.talk.merle.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.3.ogg
+Assets/AddressableAssets/Voice/dlg.h18.talk.merle.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h18.talk.merle.4.ogg
+Assets/AddressableAssets/Voice/dlg.h19.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h19.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h2.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h2.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h2.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h2.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h2.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable | Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h2.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h2.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h2.offer.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h2.offer.5.ogg
+Assets/AddressableAssets/Voice/dlg.h3.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.5.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.6.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.7.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.7.ogg
+Assets/AddressableAssets/Voice/dlg.h3.offer.8.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.offer.8.ogg
+Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.1.ogg
+Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.2.ogg
+Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.3.ogg
+Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.4.ogg
+Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h3.talk.jorin.5.ogg
+Assets/AddressableAssets/Voice/dlg.h4.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h4.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h4.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h4.done.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.4.ogg
+Assets/AddressableAssets/Voice/dlg.h4.done.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.done.5.ogg
+Assets/AddressableAssets/Voice/dlg.h4.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h4.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.4.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.5.ogg
+Assets/AddressableAssets/Voice/dlg.h5.done.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.done.6.ogg
+Assets/AddressableAssets/Voice/dlg.h5.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.5.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.6.ogg
+Assets/AddressableAssets/Voice/dlg.h5.offer.7.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.offer.7.ogg
+Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.1.ogg
+Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.2.ogg
+Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.3.ogg
+Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h5.talk.ilsabe.4.ogg
+Assets/AddressableAssets/Voice/dlg.h6.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.4.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.5.ogg
+Assets/AddressableAssets/Voice/dlg.h6.offer.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h6.offer.6.ogg
+Assets/AddressableAssets/Voice/dlg.h7.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h7.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h8.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h8.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.1.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.2.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.3.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.4.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.5.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.6.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.merle.7.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.merle.7.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.1.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.2.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.3.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.4.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.4.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.5.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.5.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.6.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.6.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.7.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.7.ogg
+Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.8.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.h9.talk.ottilie.8.ogg
+Assets/AddressableAssets/Voice/dlg.idle.merle.1.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.merle.1.1.ogg
+Assets/AddressableAssets/Voice/dlg.idle.ottilie.1.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.1.1.ogg
+Assets/AddressableAssets/Voice/dlg.idle.ottilie.2.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.2.1.ogg
+Assets/AddressableAssets/Voice/dlg.idle.ottilie.3.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.idle.ottilie.3.1.ogg
+Assets/AddressableAssets/Voice/dlg.n1.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n1.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n1.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n1.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n1.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n1.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n1.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n1.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.n10.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n10.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n10.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n10.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n10.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n10.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n11.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n11.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n11.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n11.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n11.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n11.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n11.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.n12.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n12.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n12.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n12.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n12.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n12.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n13.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n13.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n13.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n13.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n13.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n13.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n14.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n14.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n14.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n14.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n14.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n14.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n15.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n15.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n15.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n15.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n15.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n15.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n2.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n2.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n2.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n2.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n2.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n2.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n2.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n3.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n3.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n3.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n3.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n3.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n3.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n3.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n4.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n4.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n4.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n4.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n4.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n4.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n4.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n4.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.n5.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n5.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n5.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n5.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n5.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n5.offer.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n5.offer.3.ogg
+Assets/AddressableAssets/Voice/dlg.n6.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n6.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n6.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n6.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n6.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n6.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n6.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n7.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n7.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n7.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n7.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n7.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n7.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n7.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n8.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n8.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n8.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n8.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n8.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n8.offer.2.ogg
+Assets/AddressableAssets/Voice/dlg.n9.done.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.1.ogg
+Assets/AddressableAssets/Voice/dlg.n9.done.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.2.ogg
+Assets/AddressableAssets/Voice/dlg.n9.done.3.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.done.3.ogg
+Assets/AddressableAssets/Voice/dlg.n9.hint.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.hint.1.ogg
+Assets/AddressableAssets/Voice/dlg.n9.offer.1.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.offer.1.ogg
+Assets/AddressableAssets/Voice/dlg.n9.offer.2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/dlg.n9.offer.2.ogg
+Assets/AddressableAssetsData/DefaultObject.asset	Sloplike	Build configuration: Assets/AddressableAssetsData/DefaultObject.asset
+Assets/Art/BloodMoor/Materials/Blood.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Coal.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Flame.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Gold.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Grass.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Heather.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/HeatherBloom.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Materials/Rune.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Banner.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/BloodSplat_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/BloodSplat_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/BonePile.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Brazier.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/BrokenPillar.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Campfire.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/CryptSeal.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/DeadTree_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/DeadTree_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Grass_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Gravestone_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Gravestone_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Heather_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Heather_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Rock_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Rock_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Rock_2.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Stake_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Stake_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/Stake_2.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/StoneStep.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/StoneWall_0.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/BloodMoor/Models/StoneWall_1.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/EmberHound_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/EmberHound_MetalRough.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/EmberHound_Normal.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/HoundMimic.controller	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/LootChest.glb	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/LootIcon.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/LootIconBillboard.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Materials/Pilot_Banner_BannerPole.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Materials/Pilot_Banner_TornBannerCloth.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Materials/Pilot_Chest_PilotChestVisual.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Materials/Pilot_Hound.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Materials/Pilot_Icon.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Prefabs/PilotBanner.prefab	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Prefabs/PilotHound.prefab	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Prefabs/PilotLootChest.prefab	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/Quadruped.fbx	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/QuadrupedMimic.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/LocalArtPilot/TornBanner.glb	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Bark.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/BarrensSand.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/BarrensStone.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/BloodCloth.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Bone.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/CryptAshlar.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/CryptFlagstone.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/DarkWood.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/FenMoor.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Iron.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/KilnBasalt.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/KilnBrick.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Moss.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Planks.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/PortalVeil.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Slag.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/Stone.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Materials/WaystoneRune.mat	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Bark_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Bark_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BarrensSand_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BarrensSand_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BarrensStone_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BarrensStone_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BloodCloth_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/BloodCloth_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Bone_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Bone_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/CryptAshlar_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/CryptAshlar_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/CryptFlagstone_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/CryptFlagstone_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/DarkWood_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/DarkWood_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/FenMoor_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/FenMoor_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Iron_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Iron_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/KilnBasalt_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/KilnBasalt_Emission.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/KilnBasalt_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/KilnBrick_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/KilnBrick_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Moss_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Moss_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Planks_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Planks_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/PortalVeil_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/PortalVeil_Emission.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/PortalVeil_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Slag_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Slag_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Stone_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/Stone_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/WaystoneRune_Albedo.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/WaystoneRune_Emission.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Art/Zones/Textures/WaystoneRune_Height.png	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/DefaultNetworkPrefabs.asset	Sloplike	Build scene: Assets/Scenes/Greybox.unity
+Assets/InputSystem_Actions.inputactions	Sloplike	Player preload: Assets/InputSystem_Actions.inputactions
+Assets/Resources/BillingMode.json	Sloplike	Runtime asset: Assets/Resources/BillingMode.json
+Assets/Resources/Fonts/AlegreyaSans-Bold.ttf	Sloplike	Runtime asset: Assets/Resources/Fonts/AlegreyaSans-Bold.ttf
+Assets/Resources/Fonts/AlegreyaSans-Regular.ttf	Sloplike	Runtime asset: Assets/Resources/Fonts/AlegreyaSans-Regular.ttf
+Assets/Resources/Fonts/Cinzel-Bold.ttf	Sloplike	Runtime asset: Assets/Resources/Fonts/Cinzel-Bold.ttf
+Assets/Resources/Fonts/OFL-AlegreyaSans.txt	Sloplike	Runtime asset: Assets/Resources/Fonts/OFL-AlegreyaSans.txt
+Assets/Resources/Fonts/OFL-Cinzel.txt	Sloplike	Runtime asset: Assets/Resources/Fonts/OFL-Cinzel.txt
+Assets/Scenes/Diablo.unity	Sloplike	Build scene: Assets/Scenes/Diablo.unity
+Assets/Scenes/DiabloZone.unity	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scenes/Greybox.unity	Sloplike	Build scene: Assets/Scenes/Greybox.unity
+Assets/Scripts/CampfireHeal.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Classes/ClassAppearance.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Classes/HeroArtSource.cs	Sloplike	Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset
+Assets/Scripts/Contracts/ContractBoard.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Core/HuskAnimator.cs	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/DiabloAnimator.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/DiabloClickController.cs	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/DiabloFire.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/DiabloInventoryUI.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/DiabloMelee.cs	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/DiabloNetworkPlayer.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/DiabloTargetBar.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/AshLancer.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/BossController.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/CinderThrall.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/DuneAugur.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/GlassWard.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/GlasswrightController.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/KilnmotherController.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/RangedCaster.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Enemies/ShardGuard.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/EnemyAttack.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/EnemyHealth.cs	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Foundation/ConnectionStatusLogger.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
+Assets/Scripts/Foundation/FpsReporter.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Foundation/Wallet.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Items/Equipment.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Items/Inventory.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Loot/LootDrop.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
+Assets/Scripts/Loot/LootNetRelay.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkLootDrop.prefab
+Assets/Scripts/MultiplayerAutoStarter.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
+Assets/Scripts/PlayerHealth.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Story/StoryNpc.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Story/StoryPickup.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/ThirdPersonController.cs	Sloplike	Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayer.prefab
+Assets/Scripts/Town/DiabloVendorUI.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/Scripts/Town/SmithStation.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Town/StashChest.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Town/Vendor.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/ToyTrigger.cs	Sloplike	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity
+Assets/Scripts/ZoneEntryHint.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Zones/RiskShrine.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Zones/WaypointShrine.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Scripts/Zones/ZoneGate.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
+Assets/Settings/DefaultVolumeProfile.asset	Sloplike	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+Assets/Settings/Mobile_RPAsset.asset	Sloplike	ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
+Assets/Settings/Mobile_Renderer.asset	Sloplike	ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
+Assets/Settings/PC_RPAsset.asset	Sloplike	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset
+Assets/Settings/PC_Renderer.asset	Sloplike	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset
+Assets/Settings/SampleSceneProfile.asset	Sloplike	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset | ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
+Assets/Settings/UniversalRenderPipelineGlobalSettings.asset	Sloplike	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Assets/ThirdParty/KayKit/Adventurers/Accessories/arrow_bow.fbx	KayKit/Adventurers	Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/barbarian_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/bow_withString.fbx	KayKit/Adventurers	Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/knight_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/mage_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/ThirdParty/KayKit/Adventurers/Accessories/ranger_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/ThirdParty/KayKit/Adventurers/Accessories/ranger_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/rogue_texture.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Accessories/sword_1handed.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Characters/Knight.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Characters/Mage.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/ThirdParty/KayKit/Adventurers/Characters/Ranger.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/ThirdParty/KayKit/Adventurers/Characters/Ranger.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Characters/Rogue.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/Characters/Rogue_Hooded.fbx	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/barbarian_surface.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
@@ -568,8 +568,8 @@ Assets/ThirdParty/KayKit/Adventurers/knight_surface.png	KayKit/Adventurers	Build
 Assets/ThirdParty/KayKit/Adventurers/knight_texture_URP.mat	KayKit/Adventurers	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/mage_surface.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/mage_texture_URP.mat	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/ThirdParty/KayKit/Adventurers/ranger_surface.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
-Assets/ThirdParty/KayKit/Adventurers/ranger_texture_URP.mat	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/ThirdParty/KayKit/Adventurers/ranger_surface.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
+Assets/ThirdParty/KayKit/Adventurers/ranger_texture_URP.mat	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/rogue_surface.png	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/Adventurers/rogue_texture_URP.mat	KayKit/Adventurers	Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
 Assets/ThirdParty/KayKit/CharacterAnimations/Rig_Medium/Rig_Medium_CombatMelee.fbx	KayKit/CharacterAnimations	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | Runtime asset: Assets/AddressableAssets/DiabloLocomotion.controller | Runtime asset: Assets/AddressableAssets/HuskLocomotion.controller | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab
@@ -656,7 +656,7 @@ Packages/com.unity.render-pipelines.core/Runtime/STP/StpSetup.compute	com.unity.
 Packages/com.unity.render-pipelines.core/Runtime/STP/StpTaa.compute	com.unity.render-pipelines.core	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Packages/com.unity.render-pipelines.core/Runtime/Volume/VolumeProfile.cs	com.unity.render-pipelines.core	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
 Packages/com.unity.render-pipelines.core/Shaders/CoreCopy.shader	com.unity.render-pipelines.core	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
-Packages/com.unity.render-pipelines.universal/Editor/AssetVersion.cs	com.unity.render-pipelines.universal	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
+Packages/com.unity.render-pipelines.universal/Editor/AssetVersion.cs	com.unity.render-pipelines.universal	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/CleaveArc.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireAdditive.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireSmoke.mat | Runtime asset: Assets/AddressableAssets/SkillArt/FireballBlast.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/FireballProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab
 Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/UniversalMetadata.cs	com.unity.render-pipelines.universal	Build scene: Assets/Scenes/DiabloZone.unity | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Packages/com.unity.render-pipelines.universal/Editor/Volume/DefaultVolumeProfile.asset	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Packages/com.unity.render-pipelines.universal/Runtime/2D/Data/Textures/FalloffLookupTexture.png	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
@@ -709,7 +709,7 @@ Packages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.sha
 Packages/com.unity.render-pipelines.universal/Shaders/Debug/HDRDebugView.shader	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
 Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/PC_RPAsset.asset | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | ProjectSettings/QualitySettings.asset: Assets/Settings/Mobile_RPAsset.asset
 Packages/com.unity.render-pipelines.universal/Shaders/Decal.shadergraph	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
-Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader	com.unity.render-pipelines.universal	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | Runtime asset: Assets/AddressableAssets/CinderreachHeroArt.asset | Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable | Runtime asset: Assets/AddressableAssets/DiabloLocomotion.controller | Runtime asset: Assets/AddressableAssets/HuskLocomotion.controller | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab | Runtime asset: Assets/AddressableAssets/VendorIdle.controller
+Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader	com.unity.render-pipelines.universal	Build scene: Assets/Scenes/Diablo.unity | Build scene: Assets/Scenes/DiabloZone.unity | Build scene: Assets/Scenes/Greybox.unity | ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset | Runtime asset: Assets/AddressableAssets/SloplikeHeroArt.asset | Runtime asset: Assets/AddressableAssets/Cutscene_BossIntro.playable | Runtime asset: Assets/AddressableAssets/DiabloLocomotion.controller | Runtime asset: Assets/AddressableAssets/HuskLocomotion.controller | Runtime asset: Assets/AddressableAssets/NetworkPlayerDiablo.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/ArrowProjectile.prefab | Runtime asset: Assets/AddressableAssets/SkillArt/HeroBow.prefab | Runtime asset: Assets/AddressableAssets/VendorIdle.controller
 Packages/com.unity.render-pipelines.universal/Shaders/Nature/SpeedTree7.shader	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Packages/com.unity.render-pipelines.universal/Shaders/Nature/SpeedTree8_PBRLit.shadergraph	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 Packages/com.unity.render-pipelines.universal/Shaders/Nature/SpeedTree9_URP.shadergraph	com.unity.render-pipelines.universal	ProjectSettings/GraphicsSettings.asset: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset

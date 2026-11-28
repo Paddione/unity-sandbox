@@ -23,7 +23,7 @@ to inspect its GitHub status. Runner credentials stay in the ignored,
 owner-only `~/.local/share/github-runner-unity` directory. Registration is
 idempotent and refuses to replace an existing remote runner name.
 
-## Session autoplay (cinderreach-team-autoplay)
+## Session autoplay (sloplike-team-autoplay)
 
 The `autoplay` job in `.github/workflows/unity-tests.yml` runs only on demand: dispatch
 **Unity Tests** with the input `autoplay` checked (`gh workflow run unity-tests.yml -f autoplay=true`).

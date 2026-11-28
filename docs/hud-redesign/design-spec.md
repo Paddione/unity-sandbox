@@ -3,7 +3,7 @@
 Quelle: Canvas https://claude.ai/artifact/JHgZfCWrHt6N8P1cdHwR4G, Artboard
 „HUD im Spiel“ (`Main.dc.html`, 1920×1080). Das Artboard ist außerhalb von
 Claude.ai nicht abrufbar — **diese Datei ist die lokale Source of Truth** für
-das Design. Umsetzung: Goal `cinderreach-hud-redesign` (100 %, gelandet
+das Design. Umsetzung: Goal `sloplike-hud-redesign` (100 %, gelandet
 `7176e5a`), Belege `HudThemeTests`, `HudLayoutPlayTests`,
 `PartyFramesPlayTests`, Shots `hud_solo.jpg`, `hud_party.jpg`,
 `hud_target_elite.jpg`, `compare.jpg` (alle in diesem Ordner).

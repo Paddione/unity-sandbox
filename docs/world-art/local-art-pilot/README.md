@@ -1,8 +1,8 @@
-# Lokaler Art-Pilot (Cinderreach)
+# Lokaler Art-Pilot (Sloplike)
 
 Stand: S1 abgeschlossen, S2/S3 in Arbeit. Ziel: drei Assets (Loot-Truhe,
 ausgefranste Banner, vierbeiniger Gegner + Loot-Icon) auf der RTX 5070 Ti
-(16.303 MiB) lokal erzeugen und bis in den spielbaren Cinderreach-Build bringen.
+(16.303 MiB) lokal erzeugen und bis in den spielbaren Sloplike-Build bringen.
 
 ## 1. Setup (reproduzierbar)
 
@@ -111,7 +111,7 @@ Auftragskosten; lokale Stromkosten pro Pilotlauf vernachlässigbar
 
 - Linux-Player: `SandboxBuilder.BuildDiabloZoneBuild`,
   Marker `DiabloZone build result: Succeeded`, 140 MB, ~184 s
-  (Build-Revision: Branch `feature/cinderreach-local-art`).
+  (Build-Revision: Branch `feature/sloplike-local-art`).
 - Spielkamera-Aufnahmen (`-pilotshots -class fenwalker`, Exit 0):
   `shots/00_pilot_chest` (Truhe + Icon-Billboard),
   `01_pilot_icon` (Billboard-Close-up), `02_pilot_banner_alcove` +

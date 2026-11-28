@@ -1,4 +1,4 @@
-"""Cinderreach world surface textures: seamless, deterministic, numpy only.
+"""Sloplike world surface textures: seamless, deterministic, numpy only.
 
     python3 docs/world-art/build_zone_textures.py [--out sandbox/Assets/Art/Zones/Textures] [--only name,...]
             [--preview <dir>]

@@ -1,4 +1,4 @@
-"""Low-poly UV- and vertex-color-authored VFX meshes for Cinderreach abilities.
+"""Low-poly UV- and vertex-color-authored VFX meshes for Sloplike abilities.
 
 Run headless:
     ~/.local/blender/current/blender -b --factory-startup -P docs/skill-vfx/build_vfx_meshes.py -- --out sandbox/Assets/Art/SkillVfx/Meshes

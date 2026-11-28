@@ -1,4 +1,4 @@
-# Goal: cinderreach-hero-boss-redesign
+# Goal: sloplike-hero-boss-redesign
 
 health_goals: [G-DIABLO02]
 
@@ -7,7 +7,7 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 
 ## Ist-Befunde
 - B1 „~/scripts/blender-mcp-host.sh“ startet Blender nur headless unter `xvfb-run` (Bridge `localhost:9876`, Addon mcp-for-blender 2.2.6). Laut Skriptkommentar beendet WSLg ein übergroßes Wayland-Fenster mit Protokollfehler 4; ein headed Start braucht daher X11 auf `DISPLAY=:0` mit fester Fenstergröße.
-- B2 Klassen nutzen KayKit-Adventurers (`sandbox/Assets/ThirdParty/KayKit/Adventurers/Characters/Knight.fbx`, `Mage.fbx`, `Rogue.fbx`, `Rogue_Hooded.fbx`), geladen über `ClassAppearance` (`AddressableAssets/CinderreachHeroArt`, Gender-Basen, Haar am `head`-Knochen, Build-Faktoren an chest/spine/shoulder/upperarm).
+- B2 Klassen nutzen KayKit-Adventurers (`sandbox/Assets/ThirdParty/KayKit/Adventurers/Characters/Knight.fbx`, `Mage.fbx`, `Rogue.fbx`, `Rogue_Hooded.fbx`), geladen über `ClassAppearance` (`AddressableAssets/SloplikeHeroArt`, Gender-Basen, Haar am `head`-Knochen, Build-Faktoren an chest/spine/shoulder/upperarm).
 - B3 Bosse sind KayKit-Skelette: Kilnmother `Skeleton_Brute.fbx` mit Warrior-Fallback (`sandbox/Assets/Editor/KilnBuilder.cs:193`), Glasswright und Thewes `Skeleton_Warrior.fbx` (`sandbox/Assets/Editor/BarrensBuilder.cs:135`, `:167`).
 - B4 Unique-Ausrüstung hängt an Körperstellen (`HeroGearModels.cs`), geprüft durch `KayKitAssets.Verify` und Health `G-DIABLO02`.
 - B5 Equipment-Shotcheck (`-shotcheck -equipment-shots`) erzeugt Referenzbilder je Klasse; Performance-Nachweis nur per Windows-GPU-Shotcheck.
@@ -46,4 +46,4 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 
 ## Abhängigkeiten
 - Blender-MCP (`hub_blender`) und WSLg-Display; Eigner-Verfügbarkeit für Live-Abnahmen.
-- Windows-Shotcheck-Pfad (`Games\cinderreach-wip`).
+- Windows-Shotcheck-Pfad (`Games\sloplike-wip`).

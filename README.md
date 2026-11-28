@@ -13,8 +13,8 @@ Greybox prototypes, one question per prototype, kill/pivot/continue, 5-person pl
 
 ## Tracking
 
-The current state of the game (Cinderreach) and the starting point for new work is
-[.agents/goals/CINDERREACH.md](.agents/goals/CINDERREACH.md). Active goals sit next to it under
+The current state of the game (Sloplike) and the starting point for new work is
+[.agents/goals/SLOPLIKE.md](.agents/goals/SLOPLIKE.md). Active goals sit next to it under
 `.agents/goals/`. Tooling goals for this project (foundation, agentic loop, mechanics testbed, health
 probes) live in the dotfiles repo (`~/.agents/goals/`).
 

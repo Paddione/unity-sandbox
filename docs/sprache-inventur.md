@@ -1,4 +1,4 @@
-# Sprache-Inventur (`cinderreach-sprache-voice` S1)
+# Sprache-Inventur (`sloplike-sprache-voice` S1)
 
 Stand: HEAD `6bf15a6`, gezählt am 2026-11-27 (frisch, nicht übernommen).
 Quelle der Zählung: `E("…")`-Einträge in den Loc-Katalogen, Sprecherpositionen in

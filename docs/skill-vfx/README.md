@@ -1,4 +1,4 @@
-# Cinderreach Skill VFX Pipeline (O1 + Flipbooks)
+# Sloplike Skill VFX Pipeline (O1 + Flipbooks)
 
 Reproducible stylized dark-fantasy ability VFX toolchain for `unity-sandbox` (URP 17.0.4, Unity 6000.0.85f2, Linux-`llvmpipe` portable).
 
@@ -25,13 +25,13 @@ Reproducible stylized dark-fantasy ability VFX toolchain for `unity-sandbox` (UR
      ```
 
 3. **Unity URP Shaders (`sandbox/Assets/Art/SkillVfx/Shaders/`)**
-   - `Cinderreach/VFX/AbilityMesh`: dual UV scroll, optional polar UVs (`_UsePolar`), noise dissolve with glowing `_EdgeColor`, Fresnel rim, vertex/particle color support, configurable blend modes (`_SrcBlend`, `_DstBlend`), HDR `_Intensity`.
-   - `Cinderreach/VFX/AbilityFlipbook`: 4x4 row-major flipbook playback (`_Rows`, `_Cols`, `_FPS`, or `_UseManualFrame` + `_Frame`), smooth frame crossfade, and optional EmberGen-compatible RG motion-vector UV warping (`_MotionTex`, `_MotionStrength`).
-   - `Cinderreach/VFX/AbilityGroundZone`: radial telegraph rim (`_RimColor`, `_RimWidth`), animated inner swirl noise, pulse, and `_Progress` reveal/fade.
+   - `Sloplike/VFX/AbilityMesh`: dual UV scroll, optional polar UVs (`_UsePolar`), noise dissolve with glowing `_EdgeColor`, Fresnel rim, vertex/particle color support, configurable blend modes (`_SrcBlend`, `_DstBlend`), HDR `_Intensity`.
+   - `Sloplike/VFX/AbilityFlipbook`: 4x4 row-major flipbook playback (`_Rows`, `_Cols`, `_FPS`, or `_UseManualFrame` + `_Frame`), smooth frame crossfade, and optional EmberGen-compatible RG motion-vector UV warping (`_MotionTex`, `_MotionStrength`).
+   - `Sloplike/VFX/AbilityGroundZone`: radial telegraph rim (`_RimColor`, `_RimWidth`), animated inner swirl noise, pulse, and `_Progress` reveal/fade.
 
 ## EmberGen (O2) Drop-in Workflow
 
-The `Cinderreach/VFX/AbilityFlipbook` shader uses EmberGen's standard 4x4 row-major top-to-bottom layout:
+The `Sloplike/VFX/AbilityFlipbook` shader uses EmberGen's standard 4x4 row-major top-to-bottom layout:
 1. Export a 4x4 RGBA color/emissive sheet (1024x1024 or 2048x2048 max per `AssetPipelineImportRules`) and optionally a 4x4 RG motion-vector sheet from EmberGen.
 2. Place them under `sandbox/Assets/Art/SkillVfx/Textures/` (never under `Assets/AddressableAssets/SkillArt/`, which forces UI Sprite import).
 3. Assign the color sheet to `_MainTex` and the motion-vector sheet (imported with sRGB disabled / Linear) to `_MotionTex`, then set `_MotionStrength` to `0.02–0.06`.

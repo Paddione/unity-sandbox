@@ -25,4 +25,4 @@ Beim Start einer neuen Kampagne läuft eine Intro-Cutscene: Die vier Overlords s
 - Vorgerenderte Videos, Fremdclips.
 
 ## Abhängigkeiten
-- `cinderreach-hero-boss-redesign` (Menschformen), `sloplike-story-rewrite` (Text).
+- `sloplike-hero-boss-redesign` (Menschformen), `sloplike-story-rewrite` (Text).

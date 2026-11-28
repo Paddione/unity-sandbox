@@ -26,7 +26,7 @@ Pflegearten: **H** = von Hand, **G** = generiert (mit Erzeuger), **S** = Momenta
 
 | Pfad | Bytes | Art | Zweck / Erzeuger-Verbraucher |
 |---|---|---|---|
-| `README.md` | 1058 | H | Repo-Einstieg, Stack, Verweis auf `CINDERREACH.md` + GDD |
+| `README.md` | 1058 | H | Repo-Einstieg, Stack, Verweis auf `SLOPLIKE.md` + GDD |
 | `AGENTS.md` | 4870 | H | Agenten-Regeln R1–R7, Prüf-Signale |
 | `CLAUDE.md` | 11 | H | Nur Verweis `@AGENTS.md` (kein eigener Inhalt) |
 
@@ -34,7 +34,7 @@ Pflegearten: **H** = von Hand, **G** = generiert (mit Erzeuger), **S** = Momenta
 
 | Pfad | Bytes | Art | Zweck |
 |---|---|---|---|
-| `.agents/goals/CINDERREACH.md` | 61220 | H | **SSOT Ist-Stand**: ersetzt abgeschlossene Goals + alte ROADMAP; Ausgangspunkt neuer Arbeit |
+| `.agents/goals/SLOPLIKE.md` | 61220 | H | **SSOT Ist-Stand**: ersetzt abgeschlossene Goals + alte ROADMAP; Ausgangspunkt neuer Arbeit |
 | `docs/one-page-gdd.md` | 2680 | H | Spiel-Vision (MoSCoW-Template); verweist auf `mechanics-questions.md`, `decision-log.md`, `q1-run-log.md` |
 | `docs/mechanics-questions.md` | 13545 | H | Prototyp-Fragen Q1–Qn mit Exit-Kriterien; Verdicts stehen in `decision-log.md` |
 | `docs/decision-log.md` | 17961 | H | Append-only Entscheidungslog (Datum, Frage, continue/pivot/kill, Evidenz) |
@@ -60,7 +60,7 @@ Pflegearten: **H** = von Hand, **G** = generiert (mit Erzeuger), **S** = Momenta
 
 | Pfad | Bytes | Art | Zweck |
 |---|---|---|---|
-| `docs/cinderreach-asset-inventory.md` | 4302 | H/S | Asset-Bestand (+ `.tsv`-Schwester, keine `.md`) |
+| `docs/sloplike-asset-inventory.md` | 4302 | H/S | Asset-Bestand (+ `.tsv`-Schwester, keine `.md`) |
 | `docs/kaykit-assets.md` | 1519 | H | KayKit-Assetbezug |
 | `docs/kaykit-characters.md` | 1839 | H | KayKit-Figurenbezug |
 
@@ -88,7 +88,7 @@ Pflegearten: **H** = von Hand, **G** = generiert (mit Erzeuger), **S** = Momenta
 
 ### Run-Logs / Belegprotokolle (19)
 
-Alle **H**, append-only Belege je Stufe; werden in `CINDERREACH.md` („Belege und Doku“) zusammengefasst,
+Alle **H**, append-only Belege je Stufe; werden in `SLOPLIKE.md` („Belege und Doku“) zusammengefasst,
 nicht doppelt gepflegt.
 
 | Pfad | Bytes |
@@ -117,25 +117,25 @@ nicht doppelt gepflegt.
 
 | Pfad | Bytes | Art | Zweck |
 |---|---|---|---|
-| `.agents/goals/cinderreach-questkatalog/GOAL.md` | 853 | H | Questkatalog-Ziel (100 %) |
-| `.agents/goals/cinderreach-questkatalog/PROGRESS.md` | 316 | H | Abschlussbelege (`quest_inventory.py --check`, Coverage 0 offen) |
-| `.agents/goals/cinderreach-bag-quest-upgrades/GOAL.md` | 2209 | H | Taschenquest-Ziel (0 %) |
-| `.agents/goals/cinderreach-bag-quest-upgrades/PROGRESS.md` | 207 | H | Stub (angelegt 2026-11-28, alles offen) |
-| `.agents/goals/cinderreach-inventory-cursor-item/GOAL.md` | 1883 | H | Cursor-Item-Ziel (0 %) |
-| `.agents/goals/cinderreach-inventory-cursor-item/PROGRESS.md` | 210 | H | Stub (angelegt 2026-11-28, alles offen) |
-| `.agents/goals/cinderreach-loot-click-filter/GOAL.md` | 3015 | H | Loot-Klick-Ziel (100 %, Belege in PROGRESS) |
-| `.agents/goals/cinderreach-loot-click-filter/PROGRESS.md` | 1464 | H | Abschlussbelege (Tests grün, Shots) |
-| `.agents/goals/cinderreach-town-npc-identity/GOAL.md` | 1612 | H | NPC-Identitäts-Ziel (0 %) |
-| `.agents/goals/cinderreach-town-npc-identity/PROGRESS.md` | 206 | H | Stub (angelegt 2026-11-28, alles offen) |
-| `.agents/goals/cinderreach-vendor-sell-all/GOAL.md` | 1547 | H | Händler-Ziel (0 %) |
-| `.agents/goals/cinderreach-vendor-sell-all/PROGRESS.md` | 204 | H | Stub (angelegt 2026-11-28, alles offen) |
+| `.agents/goals/sloplike-questkatalog/GOAL.md` | 853 | H | Questkatalog-Ziel (100 %) |
+| `.agents/goals/sloplike-questkatalog/PROGRESS.md` | 316 | H | Abschlussbelege (`quest_inventory.py --check`, Coverage 0 offen) |
+| `.agents/goals/sloplike-bag-quest-upgrades/GOAL.md` | 2209 | H | Taschenquest-Ziel (0 %) |
+| `.agents/goals/sloplike-bag-quest-upgrades/PROGRESS.md` | 207 | H | Stub (angelegt 2026-11-28, alles offen) |
+| `.agents/goals/sloplike-inventory-cursor-item/GOAL.md` | 1883 | H | Cursor-Item-Ziel (0 %) |
+| `.agents/goals/sloplike-inventory-cursor-item/PROGRESS.md` | 210 | H | Stub (angelegt 2026-11-28, alles offen) |
+| `.agents/goals/sloplike-loot-click-filter/GOAL.md` | 3015 | H | Loot-Klick-Ziel (100 %, Belege in PROGRESS) |
+| `.agents/goals/sloplike-loot-click-filter/PROGRESS.md` | 1464 | H | Abschlussbelege (Tests grün, Shots) |
+| `.agents/goals/sloplike-town-npc-identity/GOAL.md` | 1612 | H | NPC-Identitäts-Ziel (0 %) |
+| `.agents/goals/sloplike-town-npc-identity/PROGRESS.md` | 206 | H | Stub (angelegt 2026-11-28, alles offen) |
+| `.agents/goals/sloplike-vendor-sell-all/GOAL.md` | 1547 | H | Händler-Ziel (0 %) |
+| `.agents/goals/sloplike-vendor-sell-all/PROGRESS.md` | 204 | H | Stub (angelegt 2026-11-28, alles offen) |
 
 Summe: 3 + 8 + 8 + 3 + 6 + 6 + 19 + 12 = **65 Pfade** (Differenz 0).
 
 Suchumfang Mehrfachpflege (Abnahme Kriterium 2): `grep`/`rg` über alle 65 `.md` nach
-Quest-IDs/Titeln (`H1`, `dunkle Tür`), Projektstand-Angaben (`34` Quests, `Cinderreach`,
+Quest-IDs/Titeln (`H1`, `dunkle Tür`), Projektstand-Angaben (`34` Quests, `Sloplike`,
 `Lantern Hold`/`Ashen Fen`), Goal-Slugs (6 Verzeichnisse) sowie Querverweisen
-(`CINDERREACH.md`, `quest-inventory`, `story-bible`, `repo.yaml`); Questregeln zusätzlich
+(`SLOPLIKE.md`, `quest-inventory`, `story-bible`, `repo.yaml`); Questregeln zusätzlich
 gegen Erzeuger `scripts/quest_inventory.py` und Kataloge `StoryModel.cs`/`LocCatalog.Story.cs`
 (nur lesend) abgeglichen.
 
@@ -144,18 +144,18 @@ gegen Erzeuger `scripts/quest_inventory.py` und Kataloge `StoryModel.cs`/`LocCat
 ### B1 — README-Status veraltet (bestätigt, Aufwand klein)
 
 - Fundstelle 1: `README.md:## Status` — „Skeleton only. Unity 6 project + first greybox scene still open (see foundation goal).“
-- Fundstelle 2: `.agents/goals/CINDERREACH.md` (Stand 2026-11-28) — Akt-I–III-Story-Kette, Sprache/Voice, HUD, Inventar, Karte gelandet; `README.md`-Aussage ist seit `8cc8452` überholt.
-- Maßgebliche Quelle: `CINDERREACH.md`. Aktualisierungsweg: von Hand, ein Satz + Verweis.
-- Vorschlag: Status-Absatz auf „Cinderreach Akt I–III spielbar, Einzelheiten siehe `CINDERREACH.md`“ kürzen; Leser: neue Einsteiger. Aufwand: Minuten, 1 Datei.
+- Fundstelle 2: `.agents/goals/SLOPLIKE.md` (Stand 2026-11-28) — Akt-I–III-Story-Kette, Sprache/Voice, HUD, Inventar, Karte gelandet; `README.md`-Aussage ist seit `8cc8452` überholt.
+- Maßgebliche Quelle: `SLOPLIKE.md`. Aktualisierungsweg: von Hand, ein Satz + Verweis.
+- Vorschlag: Status-Absatz auf „Sloplike Akt I–III spielbar, Einzelheiten siehe `SLOPLIKE.md`“ kürzen; Leser: neue Einsteiger. Aufwand: Minuten, 1 Datei.
 
-### B2 — Sechs Goal-Verzeichnisse nicht in CINDERREACH-Übersicht (bestätigt, Aufwand mittel)
+### B2 — Sechs Goal-Verzeichnisse nicht in SLOPLIKE-Übersicht (bestätigt, Aufwand mittel)
 
-- Fundstelle 1: `.agents/goals/CINDERREACH.md:## Aktive Goals` — „Keine — alle zuletzt aktiven Goals stehen in ihren `PROGRESS.md` auf 100 %“.
-- Fundstelle 2: sechs Verzeichnisse am geprüften Commit: `cinderreach-questkatalog` (100 %, PROGRESS 2026-11-28 belegt),
-  `cinderreach-loot-click-filter` (100 %, nur in Fließtext-Zeile 380 erwähnt, nicht in der Goal-Tabelle),
-  `cinderreach-bag-quest-upgrades` / `-inventory-cursor-item` / `-town-npc-identity` / `-vendor-sell-all` (je 0 %, Stub-PROGRESS ~200 Bytes „Goal angelegt nach /setgoal-Runde“).
+- Fundstelle 1: `.agents/goals/SLOPLIKE.md:## Aktive Goals` — „Keine — alle zuletzt aktiven Goals stehen in ihren `PROGRESS.md` auf 100 %“.
+- Fundstelle 2: sechs Verzeichnisse am geprüften Commit: `sloplike-questkatalog` (100 %, PROGRESS 2026-11-28 belegt),
+  `sloplike-loot-click-filter` (100 %, nur in Fließtext-Zeile 380 erwähnt, nicht in der Goal-Tabelle),
+  `sloplike-bag-quest-upgrades` / `-inventory-cursor-item` / `-town-npc-identity` / `-vendor-sell-all` (je 0 %, Stub-PROGRESS ~200 Bytes „Goal angelegt nach /setgoal-Runde“).
 - Maßgebliche Quelle: je `PROGRESS.md`. Aktualisierungsweg: von Hand beim Goal-Abschluss (Hausregel: Stand einarbeiten, Verzeichnis + Plan entfernen).
-- Vorschlag: die zwei 100 %-Goals (`questkatalog`, `loot-click-filter`) in `CINDERREACH.md` einarbeiten und die Verzeichnisse entfernen;
+- Vorschlag: die zwei 100 %-Goals (`questkatalog`, `loot-click-filter`) in `SLOPLIKE.md` einarbeiten und die Verzeichnisse entfernen;
   die vier 0 %-Goals bei Abschluss ebenso. Leser: alle Agenten (Einstiegspunkt neue Arbeit). Aufwand: je Goal Minuten.
 
 ### B3 — Alter Multiplayer-Plan verweist ins Leere (bestätigt, Aufwand klein)
@@ -171,15 +171,15 @@ gegen Erzeuger `scripts/quest_inventory.py` und Kataloge `StoryModel.cs`/`LocCat
 - Fundstelle 2: `docs/story-bible.md` (SSOT Welt/Begriffe/Ton, delegiert Questregeln explizit ans Questinventar: „Die aktuellen Questregeln stehen im Questinventar, das aus dem Spielkatalog erzeugt wird“).
 - Entscheidung: Arbeitsteilung beibehalten — Regeln nur im Code ändern + Generator laufen lassen; Erzählhintergrund nur in der Bibel. Keine Doppelpflege, da die Ableitungsrichtung dokumentiert ist.
 
-### B5 — Kennzahlen in Run-Logs und CINDERREACH-Belegtabelle: bewusste Ableitung, kein Handlungsbedarf
+### B5 — Kennzahlen in Run-Logs und SLOPLIKE-Belegtabelle: bewusste Ableitung, kein Handlungsbedarf
 
 - Fundstelle 1: 19 Run-Logs unter `docs/` (z. B. `akt3-finale-run-log.md`: „34/34, `open=[]`“, EditMode-/PlayMode-Zahlen).
-- Fundstelle 2: `.agents/goals/CINDERREACH.md` fasst dieselben Zahlen pro Goal zusammen (z. B. „EditMode 716/716, PlayMode 410/410, Quests 34/34“).
+- Fundstelle 2: `.agents/goals/SLOPLIKE.md` fasst dieselben Zahlen pro Goal zusammen (z. B. „EditMode 716/716, PlayMode 410/410, Quests 34/34“).
 - Entscheidung: beibehalten — Protokoll (Beleg) vs. Übersicht (Zusammenfassung) ist die dokumentierte Form („Laufprotokolle bleiben unter `docs/`“); Aktualisierungsweg ist der Goal-Abschluss, keine laufende Synchronpflege.
 
 ### B6 — Sprachzahlen an drei Stellen: Momentaufnahme + Belege, kein Handlungsbedarf
 
-- Fundstellen: `docs/sprache-inventur.md` (Stichtag `6bf15a6`: 115/123/238 Zeilen), `docs/voice-batch-run-log.md` + `docs/sprache-voice-run-log.md` (Erzeugungsbelege: `check-voice-lines.py` „115, problems: 0“), `CINDERREACH.md` (Übernahme „238 Zeilen“).
+- Fundstellen: `docs/sprache-inventur.md` (Stichtag `6bf15a6`: 115/123/238 Zeilen), `docs/voice-batch-run-log.md` + `docs/sprache-voice-run-log.md` (Erzeugungsbelege: `check-voice-lines.py` „115, problems: 0“), `SLOPLIKE.md` (Übernahme „238 Zeilen“).
 - Entscheidung: beibehalten — Inventur ist datierte Zählung, Run-Logs sind Erzeugungsbelege; bei neuen Zeilen neue Inventur statt Nachpflegen alter Zahlen.
 
 ### Leere Teilmengen (mit Suchumfang belegt)

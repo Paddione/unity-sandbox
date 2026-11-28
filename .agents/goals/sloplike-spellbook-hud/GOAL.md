@@ -6,7 +6,7 @@ health_goals: none (UI-Ausbau, belegt durch PlayMode-Tests und Shots)
 Der Spieler öffnet ein Zauberbuch mit allen freigeschalteten Skills und zieht beliebige Skills per Drag & Drop auf zwei Aktionsleisten mit zusammen 12 Slots. Buch und Leisten passen optisch zum umgesetzten HUD-Redesign (Claude-Design-Artboard „HUD im Spiel“). Die Belegung wird gespeichert und gilt im Koop.
 
 ## Ist-Befunde
-- B1 HUD-Redesign umgesetzt: Goal `cinderreach-hud-redesign` 100 % (`7176e5a`), lokale Spec `docs/hud-redesign/design-spec.md` (Quelle: Design-Artefakt „Cinderreach HUD & Inventar“, Artboard `Main.dc.html`, zuletzt geändert 2026-11-27 vor der Umsetzung). Bausteine `HudChrome` (`Panel`, `Badge`, `Bar`), Geometrie `HudLayout`, Farben `DiabloPalette`, Fonts Cinzel/Alegreya Sans, HD-Scaler 1920×1080.
+- B1 HUD-Redesign umgesetzt: Goal `sloplike-hud-redesign` 100 % (`7176e5a`), lokale Spec `docs/hud-redesign/design-spec.md` (Quelle: Design-Artefakt „Sloplike HUD & Inventar“, Artboard `Main.dc.html`, zuletzt geändert 2026-11-27 vor der Umsetzung). Bausteine `HudChrome` (`Panel`, `Badge`, `Bar`), Geometrie `HudLayout`, Farben `DiabloPalette`, Fonts Cinzel/Alegreya Sans, HD-Scaler 1920×1080.
 - B2 Skillplatte heute: 6 Slots à 72 px (Q/E/R/Leertaste/F/G) plus Flaschenslot, radialer Cooldown-Sweep, EP-Leiste darin (`SkillBarHud.cs`).
 
 ## Entscheidungen

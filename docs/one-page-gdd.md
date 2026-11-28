@@ -6,8 +6,8 @@ Status: scoped. Q1–Q3 defined in `docs/mechanics-questions.md`, decisions in
 
 ## Identity (S1, landed 2026-11-17)
 
-Working title **Cinderreach** (`productName`, `cinderreach.exe`,
-`builds/cinderreach-windows`, `Games\cinderreach`). Zone 1 is the
+Working title **Sloplike** (`productName`, `sloplike.exe`,
+`builds/sloplike-windows`, `Games\sloplike`). Zone 1 is the
 **Ashen Fen**, its hub **Lantern Hold**, its extraction the **Fen Gate**;
 elites are the **Fen Brute** and the **Ash Elite** (plain husks stay
 generic). Setting: gothic ashen-fen dark fantasy — torchlit camp and
@@ -18,7 +18,7 @@ crypt seal against a cold fen-night haze.
 - Playable greybox scene with code-owned Third-Person controller (Q1)
 - One mechanics question answered per prototype (kill/pivot/continue logged)
 - Trigger toy + toy-vs-goal loop in the same greybox scene (Q2/Q3)
-- Cinderreach session loop (S1–S4, Q9-Basis): Lantern Hold hub (campfire
+- Sloplike session loop (S1–S4, Q9-Basis): Lantern Hold hub (campfire
   heal, vendor trade for gold, potion via key 1) → Ashen Fen clear (10 husks
   + Fen Brute, Ash Elite + chest) → loot/rarity chase (Magic/Rare/Unique) →
   attribute + skill-point progression with Cleave (R) → Fen Gate extraction;
@@ -28,7 +28,7 @@ crypt seal against a cold fen-night haze.
 
 - Headless verify (`SandboxBuilder.VerifyGreybox`) green on every scene change
 - Linux player build runs the scene with zero errors
-- Save/continue: "cinderreach-save.json" (v=1, atomic tmp+rename, autosave on
+- Save/continue: "sloplike-save.json" (v=1, atomic tmp+rename, autosave on
   level-up + vendor close + quit), corrupt → `*.corrupt` backup + restart
 
 ## Could-haves

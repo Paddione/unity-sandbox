@@ -1,7 +1,7 @@
-# Map-Overlay: Windows-Performance (cinderreach-map-overlay, Kriterium 6)
+# Map-Overlay: Windows-Performance (sloplike-map-overlay, Kriterium 6)
 
 Messung: `bash scripts/shotcheck-windows.sh --autoplay` mit `SHOTCHECK_SIZE=1920x1080` auf dem WIP-Stage
-(`Games\cinderreach-wip`), Windows-GPU. Paar-Messung derselben Binärdatei (Branch nach `128b32a`):
+(`Games\sloplike-wip`), Windows-GPU. Paar-Messung derselben Binärdatei (Branch nach `128b32a`):
 Lauf A ohne Karte (`map closed`), Lauf B mit dauerhaft offener Overlay-Karte (`-autoplay-map`).
 Der Autoplay im Windows-Modus nimmt keinen Seed an; Läufe streuen deshalb (siehe „Rauschen“).
 

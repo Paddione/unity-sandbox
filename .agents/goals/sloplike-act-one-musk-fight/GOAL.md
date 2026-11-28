@@ -31,4 +31,4 @@ Der Akt-I-Bosskampf gegen Musk läuft so: Menschform im Spawn-Intro mit Voicelin
 - Andere Bosse; neue Bosssysteme.
 
 ## Abhängigkeiten
-- `cinderreach-hero-boss-redesign` (Modelle, Voicelines), `sloplike-story-rewrite` (Akt-I-Kontext).
+- `sloplike-hero-boss-redesign` (Modelle, Voicelines), `sloplike-story-rewrite` (Akt-I-Kontext).

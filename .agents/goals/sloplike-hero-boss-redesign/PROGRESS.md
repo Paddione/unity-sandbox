@@ -1,4 +1,4 @@
-# Progress: cinderreach-hero-boss-redesign
+# Progress: sloplike-hero-boss-redesign
 
 Prozent: 50 %
 

@@ -3,7 +3,7 @@
 Quelle: Canvas https://claude.ai/artifact/JHgZfCWrHt6N8P1cdHwR4G, Artboard
 „Inventar (I)“ (`Inventory.dc.html`, 1920×1080). Das Artboard ist außerhalb von
 Claude.ai nicht abrufbar — **diese Datei ist die lokale Source of Truth** für
-das Design. Umsetzung: Goal `cinderreach-inventory-redesign` (100 %),
+das Design. Umsetzung: Goal `sloplike-inventory-redesign` (100 %),
 Belege `InventoryTooltipColumnPlayTests`, `BagUpgradeMarkerTests`,
 `InventoryPaperdollPlayTests`, Shots `inventory_unique_selected.jpg`,
 `inventory_compare.jpg`, `compare.jpg` (alle in diesem Ordner). Stil/Farben/

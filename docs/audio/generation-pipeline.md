@@ -1,4 +1,4 @@
-# Audio-Generierung: Cinderreach Pipeline (GPU 0 + Addressables)
+# Audio-Generierung: Sloplike Pipeline (GPU 0 + Addressables)
 
 Alle lokalen Audio-Workflows laufen ausschließlich auf **GPU 0 (`RTX 3060 Ti`, 8 GB)** via
 `CUDA_DEVICE_ORDER=PCI_BUS_ID`; GPU 1 (`RTX 5070 Ti`, `inkling2-mini-llamacpp.service`) bleibt unberührt.

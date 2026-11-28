@@ -1,4 +1,4 @@
-"""Blender 4.0+ headless renderer for Cinderreach 2D sprite item icons.
+"""Blender 4.0+ headless renderer for Sloplike 2D sprite item icons.
 
 Run headless from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P docs/menu-art/build_icons.py
@@ -10,8 +10,8 @@ Outputs 256x256 RGBA PNG sprites into sandbox/Assets/AddressableAssets/MenuArt/:
     Lantern, HoodedLantern, EmberCenser,
     HealingPotion, GoldCoin
 
-Also writes a quick review contact sheet to $TMP/cinderreach_icons_sheet.png when
-CINDERREACH_PREVIEW_SHEET is set (used during art authoring, never shipped).
+Also writes a quick review contact sheet to $TMP/sloplike_icons_sheet.png when
+SLOPLIKE_PREVIEW_SHEET is set (used during art authoring, never shipped).
 """
 import math
 import os
@@ -29,8 +29,8 @@ if os.path.isdir(BPY_HELPERS_DIR) and BPY_HELPERS_DIR not in sys.path:
 import bpy_helpers as H  # noqa: E402
 
 ICON_SIZE = 256
-CYCLES_SAMPLES = int(os.environ.get("CINDERREACH_ICON_SAMPLES", "96"))
-PREVIEW_SHEET = os.environ.get("CINDERREACH_PREVIEW_SHEET", "")
+CYCLES_SAMPLES = int(os.environ.get("SLOPLIKE_ICON_SAMPLES", "96"))
+PREVIEW_SHEET = os.environ.get("SLOPLIKE_PREVIEW_SHEET", "")
 
 
 def reset_scene():
@@ -723,7 +723,7 @@ def make_contact_sheet(paths, out_path):
 
 def main():
     rendered = []
-    only = set(x.strip() for x in os.environ.get("CINDERREACH_ONLY", "").split(",") if x.strip())
+    only = set(x.strip() for x in os.environ.get("SLOPLIKE_ONLY", "").split(",") if x.strip())
     for name, fn in ITEMS:
         if only and name not in only:
             continue

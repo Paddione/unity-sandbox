@@ -1,9 +1,9 @@
-# B1-Preflight — cinderreach-voice-batch
+# B1-Preflight — sloplike-voice-batch
 
 - Datum: 2026-11-24 (UTC)
-- Branch: feature/cinderreach-voice-batch
-- Worktree: /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/cinderreach-voice-batch
-- Task: cinderreach-voice-batch-B1-preflight-retry1 (Retry nach vLLM-ECONNREFUSED; kein GPU-Eingriff, kein Render, kein Service-Stopp)
+- Branch: feature/sloplike-voice-batch
+- Worktree: /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/sloplike-voice-batch
+- Task: sloplike-voice-batch-B1-preflight-retry1 (Retry nach vLLM-ECONNREFUSED; kein GPU-Eingriff, kein Render, kein Service-Stopp)
 
 ## 1. check-voice-lines.py
 

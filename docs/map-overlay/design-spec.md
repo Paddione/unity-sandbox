@@ -3,7 +3,7 @@
 Quelle: Canvas https://claude.ai/artifact/JHgZfCWrHt6N8P1cdHwR4G, Artboard
 „Karte (M) – Overlay“ (`Map.dc.html`, 1920×1080). Das Artboard ist außerhalb
 von Claude.ai nicht abrufbar — **diese Datei ist die lokale Source of Truth**
-für das Design. Umsetzung: Goal `cinderreach-map-overlay` (100 %, gelandet
+für das Design. Umsetzung: Goal `sloplike-map-overlay` (100 %, gelandet
 `002f485`), Belege `WorldMapModePlayTests`, `WorldMapFilterTests`,
 `WorldMapZoomTests`, Shots `map_overlay.jpg`, `map_fullscreen.jpg`,
 `compare.jpg`, Perf `perf.md` (alle in diesem Ordner). Stil/Farben/Fonts siehe

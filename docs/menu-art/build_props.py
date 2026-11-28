@@ -1,4 +1,4 @@
-"""Blender 4.0+ headless renderer for Cinderreach town/menu architectural & loot props.
+"""Blender 4.0+ headless renderer for Sloplike town/menu architectural & loot props.
 
 Run headless from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P docs/menu-art/build_props.py
@@ -22,7 +22,7 @@ if os.path.isdir(BPY_HELPERS_DIR) and BPY_HELPERS_DIR not in sys.path:
 import bpy_helpers as H  # noqa: E402
 
 PROP_SIZE = 256
-CYCLES_SAMPLES = int(os.environ.get("CINDERREACH_PROP_SAMPLES", "96"))
+CYCLES_SAMPLES = int(os.environ.get("SLOPLIKE_PROP_SAMPLES", "96"))
 
 
 def reset_scene():
@@ -164,7 +164,7 @@ def build_blood_banner():
     lo, hi = H.bbox([o for o in objs if o.type == "MESH"])
     span = hi.x - lo.x
     cx, cy = (lo.x + hi.x) * 0.5, (lo.y + hi.y) * 0.5
-    # Darken red albedo into gothic Cinderreach oxblood crimson + add brass crossbar & finials
+    # Darken red albedo into gothic Sloplike oxblood crimson + add brass crossbar & finials
     for o in objs:
         if o.type != "MESH":
             continue

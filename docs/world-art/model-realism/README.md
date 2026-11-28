@@ -1,4 +1,4 @@
-# Cinderreach – Modellvergleich
+# Sloplike – Modellvergleich
 
 Die [Aufnahme vor der Überarbeitung](DiabloZone-before.webp) und die [Aufnahme danach](DiabloZone-after.webp) zeigen die eingecheckte DiabloZone aus derselben Kamera. Die folgenden Bildtafeln zeigen jedes Modell links vorher und rechts danach. Einzelansichten verwenden eine orthografische Kamera mit festem Winkel, ein gerichtetes Licht und eine neutrale Umgebung. Die Modellansichten sind auf ihre jeweiligen Grenzen eingepasst. Die Storyfunde verwenden einen festen Abbildungsmaßstab.
 
@@ -33,4 +33,4 @@ Die [Aufnahme vor der Überarbeitung](DiabloZone-before.webp) und die [Aufnahme 
 
 ## Abdeckung
 
-Die 53 importierten Modellquellen sind im [Asset-Inventar mit Einsatzorten](../../cinderreach-asset-inventory.tsv) aufgeführt. Vier zusätzliche FBX-Dateien liefern Animationen. Das ProbeSamplingDebugMesh gehört zum Render-Pipeline-Paket. Für die 53 sichtbaren Modelle stimmten vor und nach dem Import alle 129 Vergleichszeilen überein. Verglichen wurden Renderername, lokale Mesh-ID, Meshname, Submesh-Anzahl und Materialreihenfolge, bei Skinned Meshes zusätzlich die Knochenliste und bei Clips Name und Dauer.
+Die 53 importierten Modellquellen sind im [Asset-Inventar mit Einsatzorten](../../sloplike-asset-inventory.tsv) aufgeführt. Vier zusätzliche FBX-Dateien liefern Animationen. Das ProbeSamplingDebugMesh gehört zum Render-Pipeline-Paket. Für die 53 sichtbaren Modelle stimmten vor und nach dem Import alle 129 Vergleichszeilen überein. Verglichen wurden Renderername, lokale Mesh-ID, Meshname, Submesh-Anzahl und Materialreihenfolge, bei Skinned Meshes zusätzlich die Knochenliste und bei Clips Name und Dauer.

@@ -1,4 +1,4 @@
-# Goal: cinderreach-questkatalog
+# Goal: sloplike-questkatalog
 
 health_goals: [G-QUESTCOVER01]
 

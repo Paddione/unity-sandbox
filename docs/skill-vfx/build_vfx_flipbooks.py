@@ -1,7 +1,7 @@
 """Render stylized 4x4 RGBA VFX flipbooks (1024x1024) in Blender 4.2.9 LTS.
 
 Layout matches EmberGen's row-major top-left to bottom-right 4x4 convention
-so artists can drop EmberGen exports straight into `Cinderreach/VFX/AbilityFlipbook`.
+so artists can drop EmberGen exports straight into `Sloplike/VFX/AbilityFlipbook`.
 
 Run headless:
     ~/.local/blender/current/blender -b --factory-startup -P docs/skill-vfx/build_vfx_flipbooks.py -- --out sandbox/Assets/Art/SkillVfx/Textures

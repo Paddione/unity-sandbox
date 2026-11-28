@@ -8,7 +8,7 @@ Die Kampagne erzählt die Sloplike-Geschichte: Musk, Altman, Amodei und Huang ha
 ## Ist-Befunde
 - B1 Story-SSOT `docs/story-bible.md`, Quests in `sandbox/Assets/Scripts/Story/StoryModel.cs`, Texte DE/EN in `LocCatalog.Story.cs`, Katalog `docs/quest-inventory.json`.
 - B2 Akt-Bosse heute: Akt I Kilnmother (H4), Akt II Glasswright (H8), Akt III Thewes (H12); `ActBossGate` sperrt Bosse bis zur Quest-Pflichtmenge.
-- B3 Boss-Karikaturen: Goal `cinderreach-hero-boss-redesign` (A1 Musk, A2 Altman, A3 Amodei, A4 Huang).
+- B3 Boss-Karikaturen: Goal `sloplike-hero-boss-redesign` (A1 Musk, A2 Altman, A3 Amodei, A4 Huang).
 - B4 Vertonung über `scripts/voice/` (`voice_lines.py`, `render_voices.py`, `qa_transcribe.py`).
 
 ## Entscheidungen
@@ -36,4 +36,4 @@ Die Kampagne erzählt die Sloplike-Geschichte: Musk, Altman, Amodei und Huang ha
 - Intro-Cutscene (`sloplike-intro-cutscene`), Akt IV (`sloplike-act-four`), Klassen-Evolution (`sloplike-protagonist-evolution`).
 
 ## Abhängigkeiten
-- `cinderreach-hero-boss-redesign` (Boss-Identitäten, Voicelines).
+- `sloplike-hero-boss-redesign` (Boss-Identitäten, Voicelines).

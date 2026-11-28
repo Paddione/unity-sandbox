@@ -7,7 +7,7 @@ Akt IV ist spielbar: eine neue Zone von Jensen Huang, eigene Quests, Jensen als 
 
 ## Ist-Befunde
 - B1 Heute drei Akte, `ActProgress`/`ActBossGate` kennen Akt I–III; Thewes ist Finalboss (H12), danach Entscheidung H13.
-- B2 Jensen-Modelle entstehen im Goal `cinderreach-hero-boss-redesign` (Kriterium 3/6).
+- B2 Jensen-Modelle entstehen im Goal `sloplike-hero-boss-redesign` (Kriterium 3/6).
 
 ## Entscheidungen
 - D1 (Eigner 2026-11-28) Akt IV als eigenes Goal jetzt; Jensen ist Finalboss, Pointe nach seinem Sieg.
@@ -29,4 +29,4 @@ Akt IV ist spielbar: eine neue Zone von Jensen Huang, eigene Quests, Jensen als 
 - Neues Bosssystem oder neue Arena-Mechaniken.
 
 ## Abhängigkeiten
-- `cinderreach-hero-boss-redesign`, `sloplike-story-rewrite`.
+- `sloplike-hero-boss-redesign`, `sloplike-story-rewrite`.

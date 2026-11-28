@@ -1,7 +1,7 @@
-# Cinderreach — Ist-Stand und Ausgangspunkt
+# Sloplike — Ist-Stand und Ausgangspunkt
 
 Stand: 2026-11-28 (zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
-alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Cinderreach-Goals,
+alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
 eines Goals seinen Stand hier einarbeiten und das Goal-Verzeichnis samt Plan entfernen.
@@ -16,28 +16,28 @@ Keine — alle zuletzt aktiven Goals stehen in ihren `PROGRESS.md` auf 100 % (ke
 
 | Goal | Stand |
 |---|---|
-| `cinderreach-akt1-vertiefung` | 100 %, S1–S4 gelandet (Bibel + Modell `6646cff`, S2 `16833a6`, S4 `e66fc60`; EditMode 674/674, PlayMode 383/383, Autoplay `-seed 0` Exit 0 bis `complete`) |
-| `cinderreach-akt2-vertiefung` | 100 %, S1–S3 gelandet (keine Save-Migration, v16 bleibt; EditMode 690/690, PlayMode 389/389, Autoplay `-seed 0` Exit 0 bis `boss3`+`complete`) |
-| `cinderreach-inventory-ui-layout-split` | 100 %, S1–S3 gelandet (unverändert: `sandbox/Assets/Scripts/DiabloInventoryUI.Layout.cs`, 39/39 + Voll-Suiten + Shotcheck grün) |
-| `cinderreach-skills-modularization` | 100 %, S1–S4 gelandet (unverändert: Suiten, Autoplay, Koop-Paar, Shotcheck grün) |
-| `cinderreach-akt3-finale` | 100 %, S1–S4 (+S3b/S3c) gelandet (Save ohne Migration, v16 bleibt; EditMode 716/716, PlayMode 410/410, Autoplay `-seed 0` Exit 0, Quests 34/34) |
-| `cinderreach-sprache-voice` | 100 %, S1–S3 gelandet (Ton-Fortschreibung + Inventur `a5087c8`, 238 Zeilen; EditMode 727/727, PlayMode 410/410, `check-voice-lines` 244/0) |
-| `cinderreach-act-boss-gating` | 100 %, gelandet `54ae7f2`, CI-Autoplay 3/3 grün (unverändert) |
-| `cinderreach-hud-redesign` | 100 %, gelandet `7176e5a` (unverändert) |
-| `cinderreach-inventory-redesign` | 100 %, Belege gelandet `d5e7731` (Branch-Arbeit abgeschlossen, unverändert) |
-| `cinderreach-map-overlay` | 100 %, gelandet `002f485` (unverändert) |
-| `cinderreach-graph-adr-hygiene` | 100 %, S1–S5 gelandet (unverändert: `parse_partial: 0`, `missing: 0`, `ambiguous: 229`, ADR + `docs/runbook.md` aktualisiert) |
+| `sloplike-akt1-vertiefung` | 100 %, S1–S4 gelandet (Bibel + Modell `6646cff`, S2 `16833a6`, S4 `e66fc60`; EditMode 674/674, PlayMode 383/383, Autoplay `-seed 0` Exit 0 bis `complete`) |
+| `sloplike-akt2-vertiefung` | 100 %, S1–S3 gelandet (keine Save-Migration, v16 bleibt; EditMode 690/690, PlayMode 389/389, Autoplay `-seed 0` Exit 0 bis `boss3`+`complete`) |
+| `sloplike-inventory-ui-layout-split` | 100 %, S1–S3 gelandet (unverändert: `sandbox/Assets/Scripts/DiabloInventoryUI.Layout.cs`, 39/39 + Voll-Suiten + Shotcheck grün) |
+| `sloplike-skills-modularization` | 100 %, S1–S4 gelandet (unverändert: Suiten, Autoplay, Koop-Paar, Shotcheck grün) |
+| `sloplike-akt3-finale` | 100 %, S1–S4 (+S3b/S3c) gelandet (Save ohne Migration, v16 bleibt; EditMode 716/716, PlayMode 410/410, Autoplay `-seed 0` Exit 0, Quests 34/34) |
+| `sloplike-sprache-voice` | 100 %, S1–S3 gelandet (Ton-Fortschreibung + Inventur `a5087c8`, 238 Zeilen; EditMode 727/727, PlayMode 410/410, `check-voice-lines` 244/0) |
+| `sloplike-act-boss-gating` | 100 %, gelandet `54ae7f2`, CI-Autoplay 3/3 grün (unverändert) |
+| `sloplike-hud-redesign` | 100 %, gelandet `7176e5a` (unverändert) |
+| `sloplike-inventory-redesign` | 100 %, Belege gelandet `d5e7731` (Branch-Arbeit abgeschlossen, unverändert) |
+| `sloplike-map-overlay` | 100 %, gelandet `002f485` (unverändert) |
+| `sloplike-graph-adr-hygiene` | 100 %, S1–S5 gelandet (unverändert: `parse_partial: 0`, `missing: 0`, `ambiguous: 229`, ADR + `docs/runbook.md` aktualisiert) |
 
 Priorisierung (erledigt 2026-11-27/28): Die Story-Kette Akt I → II → III → Sprache ist vollständig gelandet,
 die übrigen Refactorings (Inventar, Skills, Bosse, HUD, Karte, Hygiene) ebenfalls. Es gibt kein offenes
 Umsetzungsziel mehr; die serielle Schreibsperre auf `sandbox/Assets/Scripts/Story/StoryModel.cs` und
-`docs/story-bible.md` ist damit aufgehoben. Alle 20 Rest-Goals (`cinderreach-party-roles`,
-`cinderreach-itemization`, `cinderreach-hotpath-caching` u. a.) stehen in ihren `PROGRESS.md`
+`docs/story-bible.md` ist damit aufgehoben. Alle 20 Rest-Goals (`sloplike-party-roles`,
+`sloplike-itemization`, `sloplike-hotpath-caching` u. a.) stehen in ihren `PROGRESS.md`
 auf 100 % (keine offenen Punkte) und sind oben bzw. in der Konsolidierungs-Tabelle eingearbeitet;
 ihre Goal-Verzeichnisse samt Plänen sind mit dieser Konsolidierung entfernt.
 Bewusst offen ohne Goal: Eigner- bzw. 5-Personen-Playtest, Steam-Build.
 
-Abgeschlossen: `cinderreach-akt1-vertiefung` (2026-11-27, S4 `e66fc60`): Akt-I-Bibel auf 16 Einträge erweitert
+Abgeschlossen: `sloplike-akt1-vertiefung` (2026-11-27, S4 `e66fc60`): Akt-I-Bibel auf 16 Einträge erweitert
 (H14–H17, N8–N11, Rätsel R1–R3 mit Folgezeilen-Mapping N8→H2/N9→H3/N10→H4/N11→H5); `StoryModel.cs` + 8 Quests
 und 6 Fundstück-Ids (Anker H2/H4/H5 unangetastet, h10–h13/n6–n7 für Akt III freigehalten); R1/R2 als
 Fundstück-Rätsel (7 Pickups Moor/Beinhaus), R3 als Dialog-Entscheidung (H17) mit Ofen-Fundstücken (H16),
@@ -45,65 +45,65 @@ Rußseiten (N11), Jorin-Einschmelzen (H16) und Schlackenknechten (N10); Save v15
 `docs/akt1-vertiefung-run-log.md` (EditMode 674/674, PlayMode 383/383, `VerifyDiabloZone` +
 `KayKitAssets.Verify` grün, Autoplay `-seed 0` Exit 0 / 12 Phasen bis `complete` inkl. `actboss`).
 
-Abgeschlossen: `cinderreach-akt2-vertiefung` (2026-11-27): Bibel §Akt II auf 12 Einträge (H18/H19 + N12–N15,
+Abgeschlossen: `sloplike-akt2-vertiefung` (2026-11-27): Bibel §Akt II auf 12 Einträge (H18/H19 + N12–N15,
 Rätsel R4–R6, Wendung 3 geschärft, Anker H6/H8/H9 unangetastet); `StoryModel.cs` + 6 Quests + 4 Items
 (h10–h13/n6–n7 für Akt III freigehalten, keine Save-Migration, v16 bleibt); H18/H19/N12–N15-Dialoge (29 Zeilen
 + H9-Folgen) mit Wendung-3-Barks R4/R5, 9 Brache-Pickups; Belege `docs/akt2-vertiefung-run-log.md`
 (EditMode 690/690, PlayMode 389/389, Autoplay `-seed 0` Exit 0 bis `boss3`+`complete`, Voice 211/0).
 
-Abgeschlossen: `cinderreach-akt3-finale` (2026-11-27): Bibel §Akt III „Was nach Hause will“ (H10 Letzte Nacht
+Abgeschlossen: `sloplike-akt3-finale` (2026-11-27): Bibel §Akt III „Was nach Hause will“ (H10 Letzte Nacht
 in der Wacht / H11 Glut am Moortor mit Rätsel R7 / H12 Finalboss Thewes der Heimkehrer / H13 Entscheidung;
 N6 Jorins Einschmelzen / N7 Ilsabes letztes Angebot); `ActProgressAkt3.cs` + Moortor-Gates + Thewes-Auftritt
 ab H11-Kante (Respawn nach frühem Barrens-Sweep); Save ohne Migration (v16 bleibt); Belege
 `docs/akt3-finale-run-log.md` (EditMode 716/716, PlayMode 410/410, Autoplay `-seed 0` Exit 0, 34/34 Quests,
 Voice 244/0).
 
-Abgeschlossen: `cinderreach-sprache-voice` (2026-11-27, S1 `a5087c8`): Ton-Fortschreibung in `docs/story-bible.md`
+Abgeschlossen: `sloplike-sprache-voice` (2026-11-27, S1 `a5087c8`): Ton-Fortschreibung in `docs/story-bible.md`
 (8 Glättungsregeln) + Voll-Inventur `docs/sprache-inventur.md` (238 Textzeilen, 115/115 Clips); S2-Glättung
 12 Zeilen mit CPU-Re-Render exakt dieser Clips (`SpracheTests.cs`, 11 Fälle); S3-Abnahme mit QA-Stichprobe
 (mean CER 0,013); Belege `docs/sprache-voice-run-log.md` (EditMode 727/727, PlayMode 410/410,
 `check-voice-lines` 244/0).
 
-Abgeschlossen: `cinderreach-inventory-ui-layout-split` (2026-11-27): `DiabloInventoryUI` (1.033 Zeilen, 14 Layout-Methoden)
+Abgeschlossen: `sloplike-inventory-ui-layout-split` (2026-11-27): `DiabloInventoryUI` (1.033 Zeilen, 14 Layout-Methoden)
 zum `partial`-Split — alle Layout-Methoden unverändert nach `sandbox/Assets/Scripts/DiabloInventoryUI.Layout.cs` (432 Zeilen)
 verschoben, alle 16 öffentlichen APIs und `DiabloMenuItemExt` unangetastet in `DiabloInventoryUI.cs` (611 Zeilen).
 Belege: gezielte Suites 39/39 (`ItemCompareTests`/`DiabloMenuTests`/`DiabloHdTests` 22/22,
 `InventoryPaperdollPlayTests`/`GearSlotsPlayTests`/`DiabloMenuPlayTests` 17/17), Voll-Suiten EditMode 674/674 +
-PlayMode 383/383, Shotcheck-Tabs gegen „docs/cinderreach-inventory-shots/“.
+PlayMode 383/383, Shotcheck-Tabs gegen „docs/sloplike-inventory-shots/“.
 
-Abgeschlossen: `cinderreach-skills-modularization` (2026-11-27, S1–S3-Land `71cb9eb`): `DiabloSkills.cs` 1.414 → 1.158
+Abgeschlossen: `sloplike-skills-modularization` (2026-11-27, S1–S3-Land `71cb9eb`): `DiabloSkills.cs` 1.414 → 1.158
 Zeilen (−256, Logik byte-identisch extrahiert) — neu `BowStanceVisuals.cs` (140 Zeilen, Bogenhaltung) und
 `SkillBarHud.cs` (194 Zeilen, Skillbar-HUD über schmale Delegates); `Skill`-Enum `0..19` und
 `SubmitSkillCastServerRpc`-Vertrag unverändert. Belege: Voll-Suiten EditMode 673/673 + PlayMode 383/383,
 Autoplay `-seed 0` Exit 0 mit Combo-Zählern, Koop-Paar Host+Client Exit 0 bis `boss3`/`complete`,
 Shotcheck Bogen/Skillbar.
 
-Abgeschlossen: `cinderreach-graph-adr-hygiene` (2026-11-27, u. a. `dcb2367`): S1–S5 — `parse_partial: 0`,
+Abgeschlossen: `sloplike-graph-adr-hygiene` (2026-11-27, u. a. `dcb2367`): S1–S5 — `parse_partial: 0`,
 `doc_links.unresolved.missing`: 63 → 0, `ambiguous`: 260/309 → 229 (eindeutige repo-relative Pfade);
 ADR für `home-patrick-unity-sandbox` aktualisiert, neuer Runbook-Abschnitt „Code-Graph und ADR-Pflege“
 in `docs/runbook.md`. Belege: Re-Index (`10543` nodes, `57834` edges), `pytest scripts` 34/34,
 `check-meta` + Workspace-Check grün.
 
-Abgeschlossen: `cinderreach-inventory-redesign` (2026-11-28, Belege `d5e7731`): Dreispalten-Layout
+Abgeschlossen: `sloplike-inventory-redesign` (2026-11-28, Belege `d5e7731`): Dreispalten-Layout
 (Held 456 / Tasche flex / Tooltip 360) mit Kopf-/Fußzeile, Taschen-Grid optisch 8×5 (`Capacity = 20`
 unverändert, gesperrte `BagLocked`-Rahmen), Tooltip-Spalte mit Vergleich/Aktionen statt Floater,
 Verkauf über `VendorStock.TrySell`. Belege `InventoryTooltipColumnPlayTests` + `BagUpgradeMarkerTests`,
 Voll-Suiten EditMode 767/767 + PlayMode 422/422, Shots unter `docs/inventory-redesign/`.
 
-Abgeschlossen: `cinderreach-map-overlay` (2026-11-28, gelandet `002f485`): Zonenkarte auf M mit
+Abgeschlossen: `sloplike-map-overlay` (2026-11-28, gelandet `002f485`): Zonenkarte auf M mit
 Overlay/Vollbild (`WorldMapMode`, modal nur im Vollbild), fünf Filter-Toggles (`WorldMapFilter`),
 Zoom 75–150 % (`WorldMapZoom`, Mausrad + Knöpfe), `-autoplay-map`-Schalter, Redraw-Takt 0,3 s mit Icon-Pool.
 Belege `WorldMapModePlayTests` + `WorldMapFilterTests` 3/3 + `WorldMapZoomTests` 5/5, Voll-Suiten
 EditMode 775/775 + PlayMode 426/426, Windows-Shotcheck + Perf-Paar (98,6 %, fps-gate PASS) unter
 `docs/map-overlay/`.
 
-Abgeschlossen: `cinderreach-class-kits-parity` (2026-11-27, `aaa2571`): Moorgänger und Schmuggler mit je 6 eigenen
+Abgeschlossen: `sloplike-class-kits-parity` (2026-11-27, `aaa2571`): Moorgänger und Schmuggler mit je 6 eigenen
 Skills, 7 Combos über `EnemyStatus`, Schnellschuss-Fächer als Variante, Matrix-Uniques auf Combos ausgerichtet plus
 Combo-Waffen `moorvogt-anchor`/`smugglers-fuse`, Rang-Rückerstattung beim Laden (Details unter „Klassen und Skills“
 und bei den Uniques). Belege `docs/class-kits-run-log.md` (Autoplay je Klasse Exit 0 mit Combo-Zählern,
 Windows-Shotcheck `47`–`55`, fps-gate 63 fps @1080p, Server-Image-Pin dotfiles `9fbe8bf`).
 
-Abgeschlossen: `cinderreach-group-quest-map` (2026-11-26): Koop-Story gemeinsam. Öffnet ein Held einen NPC-Dialog,
+Abgeschlossen: `sloplike-group-quest-map` (2026-11-26): Koop-Story gemeinsam. Öffnet ein Held einen NPC-Dialog,
 sehen alle anderen dieselben Zeilen mit Stimme als Zuhörerfenster („<Held> spricht mit <NPC>“, nicht blockierend,
 ausblendbar, eigener Dialog hat Vorrang; `StoryDialogShare`, `sandbox/Assets/Scripts/DiabloNetworkPlayer.Story.cs`, Host prüft Dialog-ID und
 Zeilen). Jeder vom Host angenommene Bark geht an alle Clients (`StoryBarks.Relay`, 20-s-Sperre gegen Doppelungen).
@@ -116,22 +116,22 @@ pro Zone per Top-down-Render (`ZoneMap`). Heldenklone (Begleiter, Paperdoll) tra
 mehr (vorher liefen dort doppelte Story-HUDs). Belege `GroupQuestMapTests`, `GroupQuestMapPlayTests`,
 Windows-Shots `map_*`, `dialog_shared_listener`, `quest_log_tracking`.
 
-Abgeschlossen: `cinderreach-inventory-paperdoll` (2026-11-25, `6ab5a17`): Inventar mit Live-3D-Held neben der Tasche,
+Abgeschlossen: `sloplike-inventory-paperdoll` (2026-11-25, `6ab5a17`): Inventar mit Live-3D-Held neben der Tasche,
 Umschalt-Vergleich mit ▲/▼, Drag & Drop und Rechtsklick-Tausch, gemeinsamer Tooltip für Truhe, Händler und Schmied
-(Belege Ordner `cinderreach-inventory-shots` unter `docs`).
+(Belege Ordner `sloplike-inventory-shots` unter `docs`).
 
-Abgeschlossen: `cinderreach-character-creation` (2026-11-23): Charaktererstellung im `ClassSelectUI`
+Abgeschlossen: `sloplike-character-creation` (2026-11-23): Charaktererstellung im `ClassSelectUI`
 (Klasse → Gender/Frisur/Haarfarbe/Build/Name → Start) mit zufälligem deutschen Heldennamen als
 Standard (Würfel + Editieren), rein kosmetischen Proportions-/Haar-Aufsätzen, Save v14 und
 Koop-Sync (gepackter Look + Heldname im Nameplate vor dem Accountnamen); EditMode 504/504,
-PlayMode 290/290. `cinderreach-deutsch-story` (2026-11-23, Belege `docs/story-run-log.md`). Das Spiel ist
+PlayMode 290/290. `sloplike-deutsch-story` (2026-11-23, Belege `docs/story-run-log.md`). Das Spiel ist
 vollständig deutsch (eigene Stringtabelle `Loc`, Englisch per `-lang en` als Fallback, Eigennamen laut
-Glossar in `docs/story-bible.md`; nur der Produktname „Cinderreach“ bleibt). Akt I und II haben je eine
+Glossar in `docs/story-bible.md`; nur der Produktname „Sloplike“ bleibt). Akt I und II haben je eine
 Hauptaufgabenkette (H1–H9) mit Nebenaufgaben (N1–N5) über NPC-Dialoge (Ottilie Wachs, Merle Sandkamp,
 Ilsabe Krumm, Jorin Hagedorn), Fuhrbuch (Taste J), HUD-Zielzeile und Fundstücke; Queststand im Save v13,
 im Koop per Host-Snapshot (Max-Merge) synchron.
 
-Seit `cinderreach-story-voice` (2026-11-23): Jede Nebenaufgabe ändert eine Zeile der Hauptkette (Sprecher `x|nK`
+Seit `sloplike-story-voice` (2026-11-23): Jede Nebenaufgabe ändert eine Zeile der Hauptkette (Sprecher `x|nK`
 bzw. `x|!nK`, `StoryDialog.Visible`), Bosse sprechen in Phase 2 und beim Tod, zwei Erzählzeilen markieren H4-Start
 und Wendung 3 (`StoryBarks`, Untertitel über der Aktionsleiste). Alle 115 Dialog- und Zurufzeilen sind deutsch
 vertont: acht synthetische Stimmen (`docs/audio/voices.json`, Qwen3-TTS VoiceDesign → Clone, lokal auf CPU),
@@ -151,14 +151,14 @@ die Root-Ausrichtung behält (Held: Maus, Gegner: Held). Mehr als 100° gegen di
 (Float `MoveSpeed` = −1 als Zustands-Speed auf `Run`/`Walk`, Hysterese 80°). `Moving` gilt auch bei gemessener
 Bewegung (Koop-Spiegel, Lanzer, Wirker). NPCs (`StoryNpc` mit Animator) drehen sich bei Klick oder `T` zum Helden.
 
-Abgeschlossen: `cinderreach-party-team` (2026-11-19): Ein Join/Leave-Pfad für Host und Tests
+Abgeschlossen: `sloplike-party-team` (2026-11-19): Ein Join/Leave-Pfad für Host und Tests
 (`PartyRoster.ApplyRemoteRoles`, Overfull `-1` ohne Mutation), Spawn mit `Equipment` vor `PlayerHealth` +
 Level-Mirror, `SyncCompanionLevels` im `Update`, `PartyCompanion.Gear`/`Equip` mit Klassenbindung,
 `DiabloProgression.MirrorHeroProgress` + Companion-Guards. Belege `PartyTeamLifecycleTests` 5/5 +
 `PartyGearLevelTests` 4/4, Voll-Suiten EditMode 358/358 + PlayMode 262/262, `KayKitAssets.Verify` Exit 0,
 Q12 in `docs/mechanics-questions.md`.
 
-Abgeschlossen: `cinderreach-companion-rendering` (2026-11-24): Begleiter rendern als Helden
+Abgeschlossen: `sloplike-companion-rendering` (2026-11-24): Begleiter rendern als Helden
 (`CompanionFactory.cs` neu: Klon des Live-Helden-Rigs + Gameplay-Strip; `PartyRoster` ohne
 Kapsel-Primitive; `HeroNameplates` zeigt Begleiter-Namen), Platzhalter ersetzt (`HuskModelLibrary.cs` neu:
 Builder-Modell, sonst Szenen-Template, sonst URP-Kapsel, nie bare; RiskShrine-Elite, Boss-Summons,
@@ -168,14 +168,14 @@ Kilnmother-Thralls), Gender-Basen mit stabiler Skin-Wurzel (`ClassAppearance.Ski
 539/539 + PlayMode 303/303, `VerifyDiabloZone` OK (67 Husks bewaffnet); offen nur als Follow-up (kein
 Kriterium): visueller Windows-GPU-Playtest per `shotcheck-windows.sh --autoplay`.
 
-Abgeschlossen: `cinderreach-equipment-art` (2026-11-24): Asset-Inventar mit 469 Pfaden aus 62
-Einstiegspunkten (`docs/cinderreach-asset-inventory.tsv`); einheitliche Ranger-Kleidung zurückgenommen
+Abgeschlossen: `sloplike-equipment-art` (2026-11-24): Asset-Inventar mit 469 Pfaden aus 62
+Einstiegspunkten (`docs/sloplike-asset-inventory.tsv`); einheitliche Ranger-Kleidung zurückgenommen
 (Nutzerwunsch: Klassen unterscheidbar), alle 16 sichtbaren Uniques mit eigener Geometrie an der passenden
 Körperstelle; `KayKitAssets.Verify` validiert Modellabdeckung/Slots/Geometrie/Materialien; Linux-Player
-grün, Equipment-Shotcheck mit 19 Aufnahmen („docs/cinderreach-equipment-shots/“). Belege EditMode 496/496 +
+grün, Equipment-Shotcheck mit 19 Aufnahmen („docs/sloplike-equipment-shots/“). Belege EditMode 496/496 +
 PlayMode 287/287 (Anlegen/Wechseln/Ablegen + serverseitige Item-ID).
 
-Abgeschlossen: `cinderreach-gear-slots-flask` (2026-11-25, Vollauf `710be00`): Sechs Ausrüstungsplätze
+Abgeschlossen: `sloplike-gear-slots-flask` (2026-11-25, Vollauf `710be00`): Sechs Ausrüstungsplätze
 (neu Gloves/Boots/Belt mit je 3 Basen, Affix-Pools + `FlaskHealing` nur auf Gürteln), Bone-Space-3D-Modelle
 für alle Basen und Rollen-Uniques, `HealingFlask` auf Taste 1 (40 % max. HP in 10 Ticks/5 s, 60 s Cooldown,
 Refill in Lantern Hold und an Risk-Shrines, Host-gegranted im Koop), Kauftrank entfernt, Save v15 (Pity,
@@ -184,28 +184,28 @@ Trank-Erstatung 2 Gold), 18 Uniques (`GearUniqueEffects`), Slotgewichte 25/20/15
 Exit 0 (Flasche `drank/refilled`), Koop-Paar Exit 0, Windows-Shotcheck beider Auflösungen, Ablage
 `~/unity-sandbox/artifacts/gear-slots-flask/`.
 
-Abgeschlossen: `cinderreach-inventory-stat-breakdown-tooltips` (2026-11-27): Live-Aufschlüsselung aller
+Abgeschlossen: `sloplike-inventory-stat-breakdown-tooltips` (2026-11-27): Live-Aufschlüsselung aller
 21 Charakterparameter in 4 Kategorien (`CharacterStatBreakdown.cs`, alle 17 `AffixLibrary`-Einträge) und je
 Skill (`SkillBreakdown.cs`: Basis + Waffenbonus, Rang + Gear-`SkillRank`, Fokus × Klassenfaktor, CDR,
 Wirkfläche), schwebender `InfoTooltip` auf eigenem HD-Overlay-Canvas, Item-Rollspannen `[Min–Max]` +
 Cap-Hinweise, 3-Spalten-Inventar mit Parität zu `MenuTab.Stats`, Skill-/Attribut-Tooltips im Charakterblatt
 und auf der HUD-Skillbar, DE/EN-Loc-Domäne. Belege EditMode 695/695 + PlayMode 392/392, Windows-Build +
-WIP-Stage (`Games/cinderreach-wip`) + 4 geprüfte Shots, `check-hotpath-caching.py` OK.
+WIP-Stage (`Games/sloplike-wip`) + 4 geprüfte Shots, `check-hotpath-caching.py` OK.
 
-Abgeschlossen: `cinderreach-local-art` (2026-11-19, PR #1): Lokale FLUX.2/TRELLIS.2-Pipeline bis in den
+Abgeschlossen: `sloplike-local-art` (2026-11-19, PR #1): Lokale FLUX.2/TRELLIS.2-Pipeline bis in den
 Build — S1 Generierung (Truhe/Banner/Hund/Icon, VRAM-Peaks im 16-GB-Budget, re-queuebare Workflows,
 Serving danach verifiziert wiederhergestellt), S2 Truhe→3k Tris + Banner-Stoffplane mit Alpha-Maske
 (glTFast 6.21.0, Wrapper-Prefabs + URP/Lit-Materialien), S3 Hund→12k-Tris-Retopo + FK-Rig (20 Bones) +
 Run/Attack-NLA als Fen-Brute-Kind, S4 Linux-Player-Build (140 MB) + 15 Spielkamera-Shots
 (`docs/world-art/local-art-pilot/`). Belege EditMode 344/344 + PlayMode 204/204.
 
-Abgeschlossen: `cinderreach-quest-interaktionen` (2026-11-24, `1a3d1a4`): Inventar aus Spielinhalten
+Abgeschlossen: `sloplike-quest-interaktionen` (2026-11-24, `1a3d1a4`): Inventar aus Spielinhalten
 (`scripts/check-quest-coverage.py`): 14 Quests + 24 Platzierungen, jede Zeile mit ausführbarem Testfall;
 `QuestJourneyTests` 14/14 über echte Auslöser bis zum sichtbaren Abschluss, `WorldInteractionTests` 24/24
 je Platzierung, `QuestRuleTests` 26 Fälle (Verläufe, Gates, einmalige Belohnungen, Save/Load), volle Suiten
 EditMode 565/565 + PlayMode 341/341, Health-Probe G-QUESTCOVER01 null (Negativkontrollen belegt).
 
-Abgeschlossen: `cinderreach-voice-batch` (2026-11-24): Stale-0-Befund (`check-voice-lines.py` 115/115,
+Abgeschlossen: `sloplike-voice-batch` (2026-11-24): Stale-0-Befund (`check-voice-lines.py` 115/115,
 Lock `docs/audio/voice-lines.lock.json`), lokales Qwen-TTS bestätigt (kein Cloud-TTS), B2-GPU-Fenster auf
 Eigner-Go (Inkling-Pause → `TTS_DEVICE=cuda:0`-Render `[render] 0 of 115 lines`, Exit 0 → Restart +
 `/health` ok). Belege `docs/voice-batch-preflight.md`, `docs/voice-batch-render.log`.
@@ -233,8 +233,8 @@ Seit 2578868 messen die begehbaren Quadrate zwischen den Wandinnenkanten in Ashe
 
 ## Spiel in einem Absatz
 
-Cinderreach ist ein isometrisches Co-op-ARPG (Unity 6000.0.85f2, URP, `sandbox/`), Arbeitstitel und
-`productName` „Cinderreach“. Eine Session führt von der Siedlung **Lantern Hold** durch **Ashen Fen**
+Sloplike ist ein isometrisches Co-op-ARPG (Unity 6000.0.85f2, URP, `sandbox/`), Arbeitstitel und
+`productName` „Sloplike“. Eine Session führt von der Siedlung **Lantern Hold** durch **Ashen Fen**
 und **Sunken Ossuary** (Boss **The Hollow Abbot**) in den **Cinder Kiln** (Akt-Boss **The Kilnmother**)
 und schließt Akt I ab. Der Kilnmother-Kill öffnet Akt II mit den **Glass Barrens** (Zonen-Boss
 **The Glasswright**). Spieler wählen eine von drei Klassen, sammeln Beute mit Affixen, schmieden,
@@ -336,7 +336,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 
 ### Progression, Beute und Wirtschaft
 
-- Level-Up (cinderreach-levelup-empower, 2026-11-28): 5 Attributpunkte automatisch nach Klassen-Template
+- Level-Up (sloplike-levelup-empower, 2026-11-28): 5 Attributpunkte automatisch nach Klassen-Template
   (Fenwalker 2 Stärke/2 Vitalität/1 Fokus, Rogue 2/1/2, Laternenträger 1/1/3) + 1 freier Skillpunkt
   (Rang 1–5, +20 %/Rang); Rang 5 = **Empowert** (Multiplikator ×2,5 statt ×2,0, Weiß-Gold-Burst im
   zentralen VFX-Pfad, Marker im Bogen). Manuelle Attributvergabe entfällt; freie Attributpunkte alter
@@ -372,7 +372,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   `ItemTooltip` für Inventar, Truhe, Händler und Schmied; Umschalt zeigt die angelegte Karte daneben und je
   abweichendem Wert grünes ▲ / rotes ▼ mit Delta (`ItemCompare`). Ziehen Tasche ↔ Platz bzw. auf den Helden
   (falscher Platz blinkt rot), Rechtsklick tauscht sofort; alles über den autoritativen Equip-Pfad.
-  Cursor-Item (cinderreach-inventory-cursor-item, 2026-11-28): Linksklick hebt ein Taschen- oder angelegtes Item an den
+  Cursor-Item (sloplike-inventory-cursor-item, 2026-11-28): Linksklick hebt ein Taschen- oder angelegtes Item an den
   Mauszeiger (`DiabloInventoryUI.Cursor.cs`, Item bleibt bis zur Ablage in seinem Platz). Klick auf leere Zelle schiebt
   ans Ende, auf belegte Zelle tauscht (verdrängtes Item hängt am Cursor), auf Platz oder Helden legt an (altes Item hängt
   am Cursor), falscher Platz blinkt rot. Klick außerhalb, Esc oder Schließen legen zurück (`InventoryOutsideClick`).
@@ -391,19 +391,19 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Nachtzahn vergiftet, Schattenschrittweste verkürzt die Schattenrolle (0,5 s/Treffer), Scharfer Takt
   verlängert Hinterhalt auf 4 s. Laterne-Uniques geprüft, unverändert (Docht = Combo-Waffe, Gnadentuch/Reif
   der Frühe verstärken die Heilungen). Dazu „Lantern of the Hold“.
-- Beute aufheben (cinderreach-loot-click-filter, 2026-11-28): Überlaufen hebt keine Items mehr auf (Truhen öffnen
+- Beute aufheben (sloplike-loot-click-filter, 2026-11-28): Überlaufen hebt keine Items mehr auf (Truhen öffnen
   weiter beim Betreten). Linksklick auf das Bodensymbol oder das Namensschild (`LootClick.DropAt`,
   `DiabloLootLabels.PlateAt`) hebt in Reichweite sofort auf, sonst läuft der Held hin (`DiabloClickController.OrderPickup`).
   Einstellungen (`DiabloSettings`, PlayerPrefs): Schilder immer an (Standard, sonst Alt), Beutefilter „Alles / Nur
   Unique“ (ausgefilterte Items ohne Schild, per Symbol weiter klickbar), „Nur mit Taste looten“ (Standard aus) mit
   frei belegbarer Taste (Standard Alt, `LootKeyBindButton`). Keine Goldhaufen mehr: `GoldDrop.AwardKillGold`
   schreibt Kill-Gold samt Gold Find direkt dem Töter gut (Fallback nächster Held, Koop über `GrantPickupGold`).
-- Taschenerweiterung (cinderreach-bag-quest-upgrades, 2026-11-28): Nebenquests n1, n9 (Akt I), n4 (Akt II) und n6
+- Taschenerweiterung (sloplike-bag-quest-upgrades, 2026-11-28): Nebenquests n1, n9 (Akt I), n4 (Akt II) und n6
   (Akt III) tragen `bagUpgrade` und geben je +20 Plätze (`Inventory.Slots` 20..100, wächst nur,
   `StoryDirector.SyncBagSlots` mit Toast). Save v17 speichert `bagSlots` (v16 → 20), der Koop-Snapshot
   `NetworkItemOwnership.State.bagSlots` trägt sie mit. Inventar-Raster 10×10, nicht verdiente Plätze `BagLocked`.
   Linksklick auf Taschenzellen legt nicht mehr an (Cursor-Item), Anlegen per Rechtsklick, Aktion oder Platzklick.
-- Sammelverkauf (cinderreach-vendor-sell-all, 2026-11-28): Händlerfenster-Zeile „Alle Rares verkaufen“ mit
+- Sammelverkauf (sloplike-vendor-sell-all, 2026-11-28): Händlerfenster-Zeile „Alle Rares verkaufen“ mit
   Bestätigung (Anzahl + Goldsumme), verkauft alle Rares (und Alt-Magic) der Tasche zum Einzelpreis
   (`VendorStock.SellAllRares`); Uniques, Verbrauchsgüter, Ausrüstung und Truhe bleiben. Koop über
   `ItemAction.SellRares` (Host prüft Händlerreichweite, kein Doppelverkauf).
@@ -411,7 +411,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Truhe `StashChest` mit 40 Plätzen, Schmiede `SmithStation` (Verwerten 1/3 Material, Umschmieden
   3 Material + 50 Gold, ein Affix-Slot pro Gegenstand dauerhaft, Uniques ausgenommen).
 
-- Hold-Figuren (cinderreach-town-npc-identity, 2026-11-28): eigene KayKit-Körper und Tönung je NPC
+- Hold-Figuren (sloplike-town-npc-identity, 2026-11-28): eigene KayKit-Körper und Tönung je NPC
   (`NpcAppearance`: Ilsabe Rogue_Hooded/Pflaume, Ottilie Mage/Moos, Merle Rogue/Asche, Jorin Barbarian/Ruß,
   `NpcLook` per MaterialPropertyBlock). Jorin steht als Figur `SmithFigure_jorin` hinter dem Amboss (Amboss bleibt
   Klickziel). `NpcFacing`: in 6 m dreht sich jede Figur zum nächsten Helden, sonst zurück in die Ruhepose.
@@ -421,7 +421,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 - Akt-Kette `ActProgress`: Abbot-Kill öffnet den Kiln, Kilnmother-Kill setzt „Akt I abgeschlossen“
   und öffnet die Glass Barrens (`ActProgress.Barrens = 4`, Tor südlich des Kuppelrings), der
   Glasswright-Kill setzt `ZoneBossDefeated`. Keine Aufträge für Zone 4.
-- Akt-Bosse erscheinen erst nach allen übrigen Quests ihres Akts (`ActBossGate`, cinderreach-act-boss-gating):
+- Akt-Bosse erscheinen erst nach allen übrigen Quests ihres Akts (`ActBossGate`, sloplike-act-boss-gating):
   Kilnmother (Akt I, H4) nach h1–h3/h14–h16/n1–n3/n8–n11, Glasswright (Akt II, H8) nach h6/h7/h18/n4/n5/n12–n15,
   Thewes (Akt III, H12) nach h10/h11/n6/n7. Pflichtmenge aus dem Katalog (ohne Boss-Quest und Quests hinter ihr).
   Bis dahin ist das Szenenobjekt inaktiv. Beim Freischalten erscheint der Boss genau einmal pro Lauf und spielt die
@@ -433,7 +433,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 - Beim Arena-Eintritt des Abts spielt `Resources/Cutscene_BossIntro` zwei Cinemachine-Shots,
   KayKits Idle-Animation und die deutsche Zeile `dlg.h2.offer.2`. Das Endsignal gibt die
   Steuerung frei. Der Director übernimmt im Batchmode und mit `-director-only` beide Einstellungen.
-- Im Play Mode öffnet **Cinderreach → Trailers → Preview Ossuary** den dreisekündigen Blender-Trailer.
+- Im Play Mode öffnet **Sloplike → Trailers → Preview Ossuary** den dreisekündigen Blender-Trailer.
   **Record three seconds of Game view** zeichnet den aktuellen Game View als WebM unter „Recordings/“ auf.
   Für einen neuen Trailer aus dem Zonen-Blockout im Repo-Root `blender -b -P scripts/render-ossuary-trailer.py`
   ausführen. Der Encoder wird über `FFMPEG` oder den Suchpfad gefunden.
@@ -445,7 +445,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 - `LayoutSeeder`: je 3 Varianten für Fen-Gruppen, Elites, Props, Kiln- und Barrens-Anker, Seed aus `-seed N`
   oder Run-Seed. Koop-Peers bleiben auf Variante 0.
 - Kindled (`DifficultyProfile`): HP/Schaden ×1,8, Affix-Tier 2, Unique ×2, Gold ×1,5, freigeschaltet
-  beim Thewes-Kill (Akt III, seit `cinderreach-team-autoplay` K1, vorher Abbot). Einmaliger Kindled-Finale-Anspruch auf eine klassenkompatible Rare-Waffe.
+  beim Thewes-Kill (Akt III, seit `sloplike-team-autoplay` K1, vorher Abbot). Einmaliger Kindled-Finale-Anspruch auf eine klassenkompatible Rare-Waffe.
 - Optionale Systeme: Auftragsbrett (Jagd + Bergung, einmal pro Run abholbar), Risiko-Schrein im Fen
   (Heilung oder Elite +25 % HP mit garantiertem Rare).
 
@@ -470,29 +470,29 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   vollständigem Item-Snapshot. Jeder Client speichert seinen eigenen Charakter, Join meldet Level und
   Gear (`SanitizeJoinReport`).
 - Broadcasts laufen über das Player-Objekt: dynamisch gespawnte Relay-Objekte replizieren nicht.
-- Dedizierter Server (cinderreach-dedicated-server, 2026-11-23): `-server` startet NGO ohne eigenen Helden
+- Dedizierter Server (sloplike-dedicated-server, 2026-11-23): `-server` startet NGO ohne eigenen Helden
   (`Net/DedicatedServer`, `DedicatedServerHost`): Solo-Held abgestellt, Leader = lebender Spieler mit kleinster
   ClientId (Gruppenreise), Broadcasts über ein beliebiges Spielerobjekt, kein Speichern, keine KI-Begleiter,
   60-fps-Deckel, Exit 0 nach 20 s Leere (Neustart = frischer Run). `-server-relay` veröffentlicht über Relay +
-  Lobby (`Net/ServerDirectory`, Lobby „Cinderreach Server“ mit Join-Code, Heartbeat 15 s), Clients treten per
+  Lobby (`Net/ServerDirectory`, Lobby „Sloplike Server“ mit Join-Code, Heartbeat 15 s), Clients treten per
   „Join Server“ (Startbildschirm, F7-Panel) oder `-join-server` ohne Code bei, Fehlschlag spielt solo weiter.
-  `-server-name` trennt Testläufe. Betrieb: Pod `workspace/cinderreach-server` im devmesh (dotfiles
-  `apps/cinderreach-server/k8s`, Flux `ks-cinderreach-server` in Bachelorprojekt), Image per
+  `-server-name` trennt Testläufe. Betrieb: Pod `workspace/sloplike-server` im devmesh (dotfiles
+  `apps/sloplike-server/k8s`, Flux `ks-sloplike-server` in Bachelorprojekt), Image per
   `scripts/publish-server-image.sh`, Ablauf in `docs/runbook.md`. Paketlimit 1200 Byte (`CompactPacketDriver`):
   die WireGuard-MTU 1420 des Clusters verwarf volle UTP-Pakete. Server-Build = Server-Subtarget ohne Shader,
   Laufzeit-Material-Code muss `Shader.Find` = null tolerieren. Belege: `docs/coop-run-log.md` (s1-1 bis s4-prod-1).
-- Dedizierter Server (cinderreach-dedicated-server, 2026-11-23): `-server` startet NGO ohne eigenen Helden
+- Dedizierter Server (sloplike-dedicated-server, 2026-11-23): `-server` startet NGO ohne eigenen Helden
   (`Net/DedicatedServer`, `DedicatedServerHost`): Solo-Held abgestellt, Leader = lebender Spieler mit kleinster
   ClientId (Gruppenreise), Broadcasts über ein beliebiges Spielerobjekt, kein Speichern, keine KI-Begleiter,
   60-fps-Deckel, Exit 0 nach 20 s Leere (Neustart = frischer Run). `-server-relay` veröffentlicht über Relay +
-  Lobby (`Net/ServerDirectory`, Lobby „Cinderreach Server“ mit Join-Code, Heartbeat 15 s), Clients treten per
+  Lobby (`Net/ServerDirectory`, Lobby „Sloplike Server“ mit Join-Code, Heartbeat 15 s), Clients treten per
   „Join Server“ (Startbildschirm, F7-Panel) oder `-join-server` ohne Code bei, Fehlschlag spielt solo weiter.
-  `-server-name` trennt Testläufe. Betrieb: Pod `workspace/cinderreach-server` im devmesh (dotfiles
-  `apps/cinderreach-server/k8s`, Flux `ks-cinderreach-server` in Bachelorprojekt), Image per
+  `-server-name` trennt Testläufe. Betrieb: Pod `workspace/sloplike-server` im devmesh (dotfiles
+  `apps/sloplike-server/k8s`, Flux `ks-sloplike-server` in Bachelorprojekt), Image per
   `scripts/publish-server-image.sh`, Ablauf in `docs/runbook.md`. Paketlimit 1200 Byte (`CompactPacketDriver`):
   die WireGuard-MTU 1420 des Clusters verwarf volle UTP-Pakete. Server-Build = Server-Subtarget ohne Shader,
   Laufzeit-Material-Code muss `Shader.Find` = null tolerieren. Belege: `docs/coop-run-log.md` (s1-1 bis s4-prod-1).
-- Teamkampagne auf dem dedizierten Server (cinderreach-team-autoplay, 2026-11-27): Der Server ist Story-Autorität
+- Teamkampagne auf dem dedizierten Server (sloplike-team-autoplay, 2026-11-27): Der Server ist Story-Autorität
   (`StoryDirector.ServerTick`: Refresh, Moortor, Akt-Boss-Gate, Broadcast bei Änderung), Clients leiten Funde und
   Zonenbetreten weiter (`SubmitStoryEventServerRpc`) und wenden keinen Story-Catch-up selbst an
   (`StoryDirector.CatchUpHere`). Clients verstecken Akt-Bosse erst nach deren Netz-Spawn (`ActBossGate.MayHide`,
@@ -502,7 +502,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   schaltet beim Thewes-Kill frei, für jeden Client in der Party (`BroadcastFinalBossKill`). Ein neuer Lauf auf
   anderer Schwierigkeit startet die Kampagne neu und behält den Helden (`RunProfile.StartCampaign`).
 
-### Konten, Namen und Cloud-Held (cinderreach-accounts, 2026-11-23)
+### Konten, Namen und Cloud-Held (sloplike-accounts, 2026-11-23)
 
 - Identität `Net/PlayerAccount`: UGS-Anmeldung mit Auth-Profil statt Cache-Löschen (normal `main` oder `-profile`,
   Automation/Server Wegwerf-Profil `auto<pid>`). Gäste behalten ihre anonyme Identität. `RelayJoin.EnsureUgsAsync`
@@ -553,14 +553,14 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Rect-Größe, weil die Panels mit `childControlHeight = false` stapeln; Item-Karten per `FitToBox`.
   Sprites aus Blender (`docs/menu-art/build_menu_pack.py`, `build_icons*.py`): Portraits aller drei
   Klassen, Icons für alle 20 Skills, Startbild 1920×1080. Spielernamen über `LootDrop.PrettyName`.
-- HUD (`cinderreach-hud-redesign`, 2026-11-28, Vorlage Canvas-Artboard „HUD im Spiel“): unterer Block aus
+- HUD (`sloplike-hud-redesign`, 2026-11-28, Vorlage Canvas-Artboard „HUD im Spiel“): unterer Block aus
   Lebenskugel 176 px (Zahl in Cinzel, Schild-Chip darüber), Skillplatte 604 px (6 Slots à 72 px mit Taste,
   Name, radialem Cooldown-Sweep, Heilflasche als 7. Zelle, EP-Leiste mit „Stufe N“ und „x / y EP“) und
   Gold-/Menüspalte (Goldkarte, Tasten I/C/M/Esc als echte Buttons); Geometrie in `HudLayout`, Bausteine in
   `HudChrome`. Oben: Zielbalken mit Tier-Plakette und Prozent, runde Minimap mit Zonenname, Fuhrbuch-Panel
   darunter (Text bleibt `StoryCanvas/StoryTracker`), Gruppenrahmen oben links (`PartyFramesHud`, 10 Hz;
   Netzhelden über `hpState` und neue `heroLevel`-NetworkVariable, Solo-Begleiter direkt). Fonts unter
-  `Resources/Fonts`: Cinzel Bold (`DiabloUIFactory.DisplayFont`) und „Cinderreach Sans“ (Alegreya Sans mit
+  `Resources/Fonts`: Cinzel Bold (`DiabloUIFactory.DisplayFont`) und „Sloplike Sans“ (Alegreya Sans mit
   verbreitertem Leerzeichen, `BodyFont`, `MODIFIED-AlegreyaSans.txt`). Belege `HudThemeTests`,
   `HudLayoutPlayTests`, `PartyFramesPlayTests`, Windows-Shots `hud_*` und `docs/hud-redesign/`.
   Todesschleier („YOU HAVE FALLEN“, rein präsentativ) unverändert. Charakterblatt mit Varianten-Umschalter (solo im Lantern Hold),
@@ -575,7 +575,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 
 ### Spielstand
 
-`SaveService` schreibt "cinderreach-save.json" (für Konten zusätzlich Cloud Save, siehe oben) (tmp+rename, Autosave bei Level-Up, Zonenwechsel,
+`SaveService` schreibt "sloplike-save.json" (für Konten zusätzlich Cloud Save, siehe oben) (tmp+rename, Autosave bei Level-Up, Zonenwechsel,
 Vendor-Schluss, Quit). `SaveGame.CurrentVersion = 12` (v11: `actTwoBossDefeated`, Migration öffnet die
 Barrens für Kilnmother-Bezwinger; v12: Magic-Items werden Rare), Migrationskette v1 → … → v12 in
 `SaveMigrations` mit Backup `*.vN.bak`. Neuere Versionen werden nicht geladen und bleiben unberührt.
@@ -598,7 +598,7 @@ liest für Menüs ohne Nebenwirkung.
 - Autoplay: `SessionAutoplay` (`-autoplay`, `-autoplay-god`, `-seed`, `-difficulty`, `-class`) schreibt
   "autoplay-result.json" mit den Phasen `town, zone1, gate, zone2, boss, zone3, actboss, zone4, boss3,
   complete, boss4` (Koop-Client siehe Koop-Paarlauf). Solo und Koop-Host spielen alle Story-Quests
-  (Quest-Modus immer an, `-autoplay-no-quests` entfällt seit cinderreach-act-boss-gating): vor jedem Akt-Boss
+  (Quest-Modus immer an, `-autoplay-no-quests` entfällt seit sloplike-act-boss-gating): vor jedem Akt-Boss
   spielt `QuestsUntilBoss` Questrunden, bis die Pflichtmenge des Akts erledigt ist, wartet Spawn und Cutscene ab;
   `boss4` ist der Thewes-Kill. Das Ergebnisfeld `actBossKills` (`akt:boss:offen`, `-` = nichts offen) muss für alle
   drei Akte `-` zeigen, sonst Exit 1 (`ActBossesFellLast`). `QuestRound` spricht NPCs an (Angebote,
@@ -616,13 +616,13 @@ liest für Menüs ohne Nebenwirkung.
   Solo-Lauf nur noch lokal. 4×-Welt-Beleg 2026-11-28: `-seed 0` Exit 0 bis `complete` + `boss4`, 34/34 Quests ohne Catch-up, `actBossKills` je Akt `-` (126 navPlans/4 navWarps). Koop-Paarlauf `scripts/run-coop-pair.sh` (`COOP_RELAY=1` für Relay, `COOP_CLIENTS=2` für die
   Dreiergruppe, `COOP_CLIENT_GOD=0` für sterbliche Clients). Koop-Client-Phasen: `town, zone1, zone2,
   boss, zone3, actboss, zone4, boss3` (je Zone Treffer oder Angriffs-Casts, je Boss die gebuchte Kill-Meldung).
-- Installer: `scripts/build-installer.sh` (Inno Setup 6 per winget, `scripts/installer/cinderreach.iss`) packt
-  den Windows-Build in `Cinderreach-Setup-<version>-<commit>.exe` (Installation pro Benutzer nach
-  `%LOCALAPPDATA%\Programs\Cinderreach`, Startmenü, optional Desktop, Deinstaller; Spielstände bleiben).
+- Installer: `scripts/build-installer.sh` (Inno Setup 6 per winget, `scripts/installer/sloplike.iss`) packt
+  den Windows-Build in `Sloplike-Setup-<version>-<commit>.exe` (Installation pro Benutzer nach
+  `%LOCALAPPDATA%\Programs\Sloplike`, Startmenü, optional Desktop, Deinstaller; Spielstände bleiben).
   `INSTALLER_DEST` kopiert das Setup in einen Windows-Ordner.
-- Windows: `scripts/stage-windows.sh` nach `Games\cinderreach`, Sichtprüfung `scripts/shotcheck-windows.sh`
+- Windows: `scripts/stage-windows.sh` nach `Games\sloplike`, Sichtprüfung `scripts/shotcheck-windows.sh`
   (`--autoplay`). Shotcheck/Autoplay schreiben "automation-save.json", nie den Spieler-Save. Für
-  WIP-Builds `STAGE_DEST=…/Games/cinderreach-wip`, `SHOTCHECK_GAME` gleich. 60 FPS @1080p belegt (schlechtestes Fenster 131,5 fps über die volle Route bis zum Glasswright, 2026-11-22). Performance gilt nur auf Windows mit GPU (`shotcheck-windows.sh --autoplay`, 60 FPS @1080p); das Linux-FPS-Gate (WSLg/Mesa d3d12) ist seit 2026-11-22 nur ein Hinweis.
+  WIP-Builds `STAGE_DEST=…/Games/sloplike-wip`, `SHOTCHECK_GAME` gleich. 60 FPS @1080p belegt (schlechtestes Fenster 131,5 fps über die volle Route bis zum Glasswright, 2026-11-22). Performance gilt nur auf Windows mit GPU (`shotcheck-windows.sh --autoplay`, 60 FPS @1080p); das Linux-FPS-Gate (WSLg/Mesa d3d12) ist seit 2026-11-22 nur ein Hinweis.
 - CI: `.github/workflows/unity-tests.yml` (inkl. Autoplay auf Abruf), `.github/workflows/unity-scene-captures.yml` (GPU-Runner).
 - Bekannte Grenze: Solo-Autoplay ohne `-seed` mit einem Save-Seed außerhalb 0–2 kann in einer
   seltenen Fen-Variante hängen. Der Nightly deckt nur Seeds 0–2 ab.
@@ -672,40 +672,40 @@ Alle auf 100 % abgeschlossen, Stand oben eingearbeitet.
 
 | Goal | Kern | Abschluss |
 |---|---|---|
-| `cinderreach-model-realism` | 53 importierte Modelle, 45 Ausrüstungsvarianten, 15 Storyfunde mit Bildvergleich | `c2a73e4`, `445a8aa` |
+| `sloplike-model-realism` | 53 importierte Modelle, 45 Ausrüstungsvarianten, 15 Storyfunde mit Bildvergleich | `c2a73e4`, `445a8aa` |
 | `unity-diablo-prototype` (dotfiles) | Click-to-Move, Melee, 3 Gegner, Orb-Loot | `4f00920` |
 | `unity-diablo-d2-combat-feel` | Treffer-Feel, Gegenangriff, Zielbalken | `ec7d503` |
 | `unity-diablo-feel-polish` | Husk-Animation, Leichen, Steering, Hit-Stop | 2026-11-17 |
 | `arpg-session-loop` | Identität, Gold/Save, Vendor, Punkte, Ossuary + Abbot, Autoplay | 2026-11-18 |
-| `cinderreach-loop-guard` | Nightly-Autoplay, `G-DIABLO06`, FPS-Gate | `4149cee` |
-| `cinderreach-replayability` | Kindled, Layout-Seeds, 14 Affixe, Truhe | `604b879` |
-| `cinderreach-second-class` | Lanternbearer, Klassenwahl, Klassen-Items | `3fc2fbc` |
-| `cinderreach-act-one` | Cinder Kiln, Kilnmother, Akt-Kette, Wegpunkte | 2026-11-18 |
-| `cinderreach-zone-contracts` | Jagd- und Bergungsaufträge | `9ad3b4c` |
-| `cinderreach-smithing` | Verwerten und Umschmieden | `d143229` |
-| `cinderreach-skill-variants` | Cleave- und Halo-Varianten | `218a3c1` |
-| `cinderreach-encounter-roles` | Deckung, getrennte Aggro, Prioritätsziele | `d91035a` |
-| `cinderreach-risk-shrines` | Heilung oder Elite-Kampf am Schrein | `f311561` |
-| `cinderreach-kindled-finale` | Sektor-Phase und Kindled-Belohnung | `0bdfa7e` |
-| `cinderreach-build-uniques` | `lancer-ward`, `wick-of-the-halo` | `59e9ad2` |
-| `cinderreach-melee-rework` (dotfiles) | Kegelschlag, Stoß, Block mit Reflexion | `ffbcc0a` |
-| `cinderreach-coop-session` | Koop-Parität, Direkt- und Relay-Join | `8f47c17` |
-| `cinderreach-presentation` | Licht, Audio, VFX, Menü, 60 FPS | `6325e7d` |
-| `cinderreach-menu-flow-polish` | Ein Startbildschirm, Layout-Fix, Rogue-Art, Pause/Tod/Flow, Boot-Perf-Fix | `722c8cf` |
-| `cinderreach-act-two-opening` | Akt II: Glass Barrens, Shardback/Augur/Elite, The Glasswright, Bracket 4 + 2 Zonen-Uniques, Save v11, Autoplay bis `boss3` | `c89dc40` |
-| `cinderreach-dedicated-server` | Server ohne Helden, Relay + Lobby, „Join Server“, devmesh-Pod, Paketlimit 1200 | `ae2222d` |
-| `cinderreach-accounts` | Auth-Profile, Spielernamen + Namensschilder, Konto mit Benutzer/Passwort, Cloud-Held | `02ece6d` |
-| `cinderreach-sound-audit-fix` | 35 warme SFX mit Varianten-/Material-Routing, 8 melodische 16-s-Zonenthemen, `G-DIABLO07`, Hörabnahme | `ea59d7b` |
-| `cinderreach-team-autoplay` | Kindled durch Thewes, CI-Autoplay als Team (Server + fenwalker/lanternbearer/rogue) Normal → Kindled aus Saves, `G-DIABLO06` auf Team-Verdicts | `369186f` |
-| `cinderreach-vfx-tooling` | O1+Flipbook-VFX-Pipeline (Blender 4.2.9 Meshes + 4×4-Flipbooks, Material Maker 1.8 `.ptex`, 3 URP-Basisshader unter `Assets/Art/SkillVfx/`, `docs/skill-vfx/README.md`) | `547c798` |
-| `cinderreach-class-ability-vfx` | 22 VFX-Prefabs („sandbox/Assets/AddressableAssets/SkillVfx/“, `ClassAbilityVfxBuilder.cs`, `ClassAbilityVfx.cs`, `AbilityVfxAnim.cs`), alle 18 Klassen-Skills + Varianten + Co-op-Cosmetic-Parität, Bildtafeln „docs/ability-vfx-shots/“ | 2026-11-28 |
-| `cinderreach-party-team` | Ein Join/Leave-Pfad, Spawn mit Equipment + Level-Mirror, Gear mit Klassenbindung, `MirrorHeroProgress` | 2026-11-19 |
-| `cinderreach-companion-rendering` | Begleiter als Helden-Klone, `HuskModelLibrary` (nie bare), Gender-Basen, `HeroPreviewView` | 2026-11-24 |
-| `cinderreach-equipment-art` | 469-Pfad-Inventar, klasseneigene Modelle, 16 Uniques mit Geometrie, 19 Equipment-Shots | 2026-11-24 |
-| `cinderreach-quest-interaktionen` | 14 Quests + 24 Platzierungen mit Testfall-Inventar, G-QUESTCOVER01 null | 2026-11-24 |
-| `cinderreach-voice-batch` | Stale-0-Befund, lokales Qwen-TTS-GPU-Fenster, alle 115 Clips vorhanden | 2026-11-24 |
-| `cinderreach-gear-slots-flask` | 6 Slots, 3D-Modelle, `HealingFlask`, Save v15, 18 Uniques, Pity 40 | 2026-11-25 |
-| `cinderreach-inventory-stat-breakdown-tooltips` | 21-Parameter- + Skill-Aufschlüsselung, Item-Rollspannen, 3-Spalten-Inventar, 4 Shots | 2026-11-27 |
+| `sloplike-loop-guard` | Nightly-Autoplay, `G-DIABLO06`, FPS-Gate | `4149cee` |
+| `sloplike-replayability` | Kindled, Layout-Seeds, 14 Affixe, Truhe | `604b879` |
+| `sloplike-second-class` | Lanternbearer, Klassenwahl, Klassen-Items | `3fc2fbc` |
+| `sloplike-act-one` | Cinder Kiln, Kilnmother, Akt-Kette, Wegpunkte | 2026-11-18 |
+| `sloplike-zone-contracts` | Jagd- und Bergungsaufträge | `9ad3b4c` |
+| `sloplike-smithing` | Verwerten und Umschmieden | `d143229` |
+| `sloplike-skill-variants` | Cleave- und Halo-Varianten | `218a3c1` |
+| `sloplike-encounter-roles` | Deckung, getrennte Aggro, Prioritätsziele | `d91035a` |
+| `sloplike-risk-shrines` | Heilung oder Elite-Kampf am Schrein | `f311561` |
+| `sloplike-kindled-finale` | Sektor-Phase und Kindled-Belohnung | `0bdfa7e` |
+| `sloplike-build-uniques` | `lancer-ward`, `wick-of-the-halo` | `59e9ad2` |
+| `sloplike-melee-rework` (dotfiles) | Kegelschlag, Stoß, Block mit Reflexion | `ffbcc0a` |
+| `sloplike-coop-session` | Koop-Parität, Direkt- und Relay-Join | `8f47c17` |
+| `sloplike-presentation` | Licht, Audio, VFX, Menü, 60 FPS | `6325e7d` |
+| `sloplike-menu-flow-polish` | Ein Startbildschirm, Layout-Fix, Rogue-Art, Pause/Tod/Flow, Boot-Perf-Fix | `722c8cf` |
+| `sloplike-act-two-opening` | Akt II: Glass Barrens, Shardback/Augur/Elite, The Glasswright, Bracket 4 + 2 Zonen-Uniques, Save v11, Autoplay bis `boss3` | `c89dc40` |
+| `sloplike-dedicated-server` | Server ohne Helden, Relay + Lobby, „Join Server“, devmesh-Pod, Paketlimit 1200 | `ae2222d` |
+| `sloplike-accounts` | Auth-Profile, Spielernamen + Namensschilder, Konto mit Benutzer/Passwort, Cloud-Held | `02ece6d` |
+| `sloplike-sound-audit-fix` | 35 warme SFX mit Varianten-/Material-Routing, 8 melodische 16-s-Zonenthemen, `G-DIABLO07`, Hörabnahme | `ea59d7b` |
+| `sloplike-team-autoplay` | Kindled durch Thewes, CI-Autoplay als Team (Server + fenwalker/lanternbearer/rogue) Normal → Kindled aus Saves, `G-DIABLO06` auf Team-Verdicts | `369186f` |
+| `sloplike-vfx-tooling` | O1+Flipbook-VFX-Pipeline (Blender 4.2.9 Meshes + 4×4-Flipbooks, Material Maker 1.8 `.ptex`, 3 URP-Basisshader unter `Assets/Art/SkillVfx/`, `docs/skill-vfx/README.md`) | `547c798` |
+| `sloplike-class-ability-vfx` | 22 VFX-Prefabs („sandbox/Assets/AddressableAssets/SkillVfx/“, `ClassAbilityVfxBuilder.cs`, `ClassAbilityVfx.cs`, `AbilityVfxAnim.cs`), alle 18 Klassen-Skills + Varianten + Co-op-Cosmetic-Parität, Bildtafeln „docs/ability-vfx-shots/“ | 2026-11-28 |
+| `sloplike-party-team` | Ein Join/Leave-Pfad, Spawn mit Equipment + Level-Mirror, Gear mit Klassenbindung, `MirrorHeroProgress` | 2026-11-19 |
+| `sloplike-companion-rendering` | Begleiter als Helden-Klone, `HuskModelLibrary` (nie bare), Gender-Basen, `HeroPreviewView` | 2026-11-24 |
+| `sloplike-equipment-art` | 469-Pfad-Inventar, klasseneigene Modelle, 16 Uniques mit Geometrie, 19 Equipment-Shots | 2026-11-24 |
+| `sloplike-quest-interaktionen` | 14 Quests + 24 Platzierungen mit Testfall-Inventar, G-QUESTCOVER01 null | 2026-11-24 |
+| `sloplike-voice-batch` | Stale-0-Befund, lokales Qwen-TTS-GPU-Fenster, alle 115 Clips vorhanden | 2026-11-24 |
+| `sloplike-gear-slots-flask` | 6 Slots, 3D-Modelle, `HealingFlask`, Save v15, 18 Uniques, Pity 40 | 2026-11-25 |
+| `sloplike-inventory-stat-breakdown-tooltips` | 21-Parameter- + Skill-Aufschlüsselung, Item-Rollspannen, 3-Spalten-Inventar, 4 Shots | 2026-11-27 |
 | `diablo-ability-showcases` | Boss-Showcases (Intro + Phase-2, schadlos), 10 Loc-Keys, `G-DIABLO07`-Probe erweitert | 2026-11-27 |
 
 ## Architekturgraph, 28. November 2026

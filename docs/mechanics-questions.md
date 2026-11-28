@@ -106,7 +106,7 @@ Greybox discipline: primitives only, fresh URP/Lit materials, code-owned
 
 ## Q9 — Trägt die Session-Schleife? (S6 Vollpass mit S5: JA → continue)
 
-- Question: trägt die Cinderreach-Session-Schleife (Lantern Hold → Ashen Fen
+- Question: trägt die Sloplike-Session-Schleife (Lantern Hold → Ashen Fen
   clearen → Loot/Gold → Vendor → Punkte vergeben → Fen Gate → Ossuary →
   Boss → Abschluss) als beweisbarer Lauf?
 - Setup: `Scripts/SessionAutoplay.cs` (`-autoplay`, inert ohne Flag):

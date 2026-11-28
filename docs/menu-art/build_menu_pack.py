@@ -1,4 +1,4 @@
-"""Blender 4.0+ headless renderer for Cinderreach portraits, skill icons, UI crests & startup backdrop.
+"""Blender 4.0+ headless renderer for Sloplike portraits, skill icons, UI crests & startup backdrop.
 
 Run headless from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P docs/menu-art/build_menu_pack.py
@@ -12,7 +12,7 @@ Outputs into sandbox/Assets/AddressableAssets/MenuArt/:
         SkillMireHook, SkillBogCharge, SkillMireGround, SkillIronVow,
         SkillSmokePot, SkillShadowRoll, SkillVenomVial, SkillPowderKeg
     Navigation / Badges (256x256 RGBA):
-        CrestCinderreach, WaypointSigil, StashChestIcon, SettingsCog
+        CrestSloplike, WaypointSigil, StashChestIcon, SettingsCog
     Startup Key Art Backdrop (1024x576 RGB):
         StartupBackdrop
 """
@@ -25,7 +25,7 @@ import bmesh
 from mathutils import Euler, Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT_DIR = os.environ.get("CINDERREACH_OUT_DIR") or os.path.join(REPO_ROOT, "sandbox", "Assets", "AddressableAssets", "MenuArt")
+OUT_DIR = os.environ.get("SLOPLIKE_OUT_DIR") or os.path.join(REPO_ROOT, "sandbox", "Assets", "AddressableAssets", "MenuArt")
 ADV_DIR = os.path.join(REPO_ROOT, "sandbox", "Assets", "ThirdParty", "KayKit", "Adventurers")
 DUN_DIR = os.path.join(REPO_ROOT, "sandbox", "Assets", "ThirdParty", "KayKit", "Dungeon", "Models")
 MOOR_DIR = os.path.join(REPO_ROOT, "sandbox", "Assets", "Art", "BloodMoor")
@@ -35,9 +35,9 @@ if os.path.isdir(BPY_HELPERS_DIR) and BPY_HELPERS_DIR not in sys.path:
 import bpy_helpers as H  # noqa: E402
 
 ICON_SIZE = 256
-BACKDROP_SIZE = (int(os.environ.get("CINDERREACH_BACKDROP_W", "1920")), int(os.environ.get("CINDERREACH_BACKDROP_H", "1080")))
-SAMPLES = int(os.environ.get("CINDERREACH_PACK_SAMPLES", "84"))
-BACKDROP_SAMPLES = int(os.environ.get("CINDERREACH_BACKDROP_SAMPLES", "96"))
+BACKDROP_SIZE = (int(os.environ.get("SLOPLIKE_BACKDROP_W", "1920")), int(os.environ.get("SLOPLIKE_BACKDROP_H", "1080")))
+SAMPLES = int(os.environ.get("SLOPLIKE_PACK_SAMPLES", "84"))
+BACKDROP_SAMPLES = int(os.environ.get("SLOPLIKE_BACKDROP_SAMPLES", "96"))
 
 
 def reset_scene(size=(ICON_SIZE, ICON_SIZE), transparent=True, samples=SAMPLES, world_col="#120e16", world_strength=0.35):
@@ -598,7 +598,7 @@ def build_skill_renewing_circle():
 
 # --------------------------------------------------------------------------- 4 NAVIGATION / CREST / SETTINGS ICONS
 
-def build_crest_cinderreach():
+def build_crest_sloplike():
     m = make_materials()
     parts = []
     shield_pts = [(0.0, 0.34), (0.30, 0.28), (0.28, -0.04), (0.16, -0.26), (0.0, -0.40), (-0.16, -0.26), (-0.28, -0.04), (-0.30, 0.28)]
@@ -614,7 +614,7 @@ def build_crest_cinderreach():
     parts.append(gem)
     for dx, h in [(0.0, 0.14), (-0.14, 0.10), (0.14, 0.10)]:
         parts.append(H.add_cone(f"Crown{dx:.2f}", 0.036, h, radius_top=0.002, location=(dx, 0.01, 0.37 + h * 0.4), mat=m["gold"], vertices=4))
-    return render_icon_objs("CrestCinderreach", parts, azimuth=16, elevation=12, margin=1.12)
+    return render_icon_objs("CrestSloplike", parts, azimuth=16, elevation=12, margin=1.12)
 
 
 def build_waypoint_sigil():
@@ -968,7 +968,7 @@ TASKS = [
     ("SkillShadowRoll", build_skill_shadow_roll),
     ("SkillVenomVial", build_skill_venom_vial),
     ("SkillPowderKeg", build_skill_powder_keg),
-    ("CrestCinderreach", build_crest_cinderreach),
+    ("CrestSloplike", build_crest_sloplike),
     ("WaypointSigil", build_waypoint_sigil),
     ("StashChestIcon", build_stash_chest_icon),
     ("SettingsCog", build_settings_cog),
@@ -978,7 +978,7 @@ TASKS = [
 
 def main():
     rendered = []
-    only = set(x.strip() for x in os.environ.get("CINDERREACH_ONLY", "").split(",") if x.strip())
+    only = set(x.strip() for x in os.environ.get("SLOPLIKE_ONLY", "").split(",") if x.strip())
     for name, fn in TASKS:
         if only and name not in only:
             continue
