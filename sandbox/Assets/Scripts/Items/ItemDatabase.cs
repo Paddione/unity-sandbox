@@ -113,7 +113,7 @@ public static class ItemDatabase
     public static List<string> GetBaseTypes(ItemSlot slot, string classId)
     {
         if (slot != ItemSlot.Weapon) return GetBaseTypes(slot);
-        string id = ClassCatalog.Get(classId).id;
+        string id = WeaponPool(classId);
         if (id == ClassCatalog.LanternbearerId) return new List<string>(LanternbearerWeapons);
         if (id == ClassCatalog.RogueId) return new List<string>(RogueWeapons);
         return new List<string>(FenwalkerWeapons);
@@ -493,7 +493,7 @@ public static class ItemDatabase
     /// <summary>Kindled-finale reward weapon (S2): class-compatible Rare with Kindled affixes.</summary>
     public static ItemInstance CreateKindledFinaleWeapon(string classId)
     {
-        string id = ClassCatalog.Get(classId).id;
+        string id = WeaponPool(classId);
         string baseType = id == ClassCatalog.LanternbearerId ? LanternbearerWeapons[0]
             : id == ClassCatalog.RogueId ? RogueWeapons[0] : FenwalkerWeapons[0];
         const int itemLevel = ItemLevelRules.KindledFinaleRewardLevel;
@@ -645,6 +645,12 @@ public static class ItemDatabase
     }
 
     /// <summary>Zone pieces of an old slot that may drop at this item level (S5 gate).</summary>
+    /// <summary>
+    /// single-hero P4: weapons still come in the three former class families;
+    /// a legacy id picks its family, anything else (hero, empty) the Fenwalker one.
+    /// </summary>
+    public static string WeaponPool(string classId) => ClassCatalog.LegacyById(classId)?.id ?? ClassCatalog.FenwalkerId;
+
     public static List<string> ZoneUniquesFor(ItemSlot slot, int itemLevel, string classId = null)
     {
         var all = slot == ItemSlot.Armor ? ZoneArmors : slot == ItemSlot.Helmet ? ZoneHelmets
@@ -667,7 +673,7 @@ public static class ItemDatabase
     /// <summary>Class-bound zone weapon (S5): Fenwalker cleaver, Lanternbearer thurible, Rogue bow.</summary>
     public static string ZoneWeaponFor(string classId)
     {
-        string own = ClassCatalog.Get(classId).id;
+        string own = WeaponPool(classId);
         if (own == ClassCatalog.LanternbearerId) return OssuaryThuribleId;
         if (own == ClassCatalog.RogueId) return GlassthornBowId;
         return CinderfangCleaverId;
@@ -701,7 +707,7 @@ public static class ItemDatabase
             return CreateUnique(zone);
         bool build = rng != null && rng.NextDouble() < DroptableDatabase.BuildUniqueWeaponShare;
         string id;
-        string own = ClassCatalog.Get(classId).id;
+        string own = WeaponPool(classId);
         if (own == ClassCatalog.LanternbearerId)
             id = build ? WickOfHaloId : "Lantern of the Hold";
         else if (own == ClassCatalog.RogueId)

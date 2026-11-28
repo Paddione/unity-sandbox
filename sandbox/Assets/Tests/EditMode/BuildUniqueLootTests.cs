@@ -10,61 +10,8 @@ using UnityEngine;
 /// </summary>
 public class BuildUniqueLootTests
 {
-    [Test]
-    public void BuildUniques_AreClassBoundWeapons()
-    {
-        var ward = ItemDatabase.CreateUnique(ItemDatabase.LancerWardId);
-        var wick = ItemDatabase.CreateUnique(ItemDatabase.WickOfHaloId);
-        Assert.AreEqual(ItemSlot.Weapon, ward.slot);
-        Assert.AreEqual(ItemSlot.Weapon, wick.slot);
-        Assert.AreEqual(ItemRarity.Unique, ward.rarity);
-        Assert.AreEqual(ItemRarity.Unique, wick.rarity);
-        Assert.AreEqual(ClassCatalog.FenwalkerId, ItemDatabase.ClassRestriction(ward.baseType));
-        Assert.AreEqual(ClassCatalog.LanternbearerId, ItemDatabase.ClassRestriction(wick.baseType));
-        Assert.IsTrue(Equipment.CanEquip(ward, ClassCatalog.FenwalkerId));
-        Assert.IsFalse(Equipment.CanEquip(ward, ClassCatalog.LanternbearerId));
-        Assert.IsTrue(Equipment.CanEquip(wick, ClassCatalog.LanternbearerId));
-        Assert.IsFalse(Equipment.CanEquip(wick, ClassCatalog.FenwalkerId));
-    }
 
-    [Test]
-    public void UniqueWeaponForClass_SplitsBuildAndLegacyPerClass()
-    {
-        foreach (var cls in ClassCatalog.All)
-        {
-            bool sawBuild = false, sawLegacy = false;
-            var rng = new System.Random(7);
-            for (int i = 0; i < 200; i++)
-            {
-                var item = ItemDatabase.UniqueWeaponForClass(cls.id, rng);
-                Assert.AreEqual(ItemRarity.Unique, item.rarity);
-                Assert.AreEqual(ItemSlot.Weapon, item.slot);
-                Assert.IsTrue(Equipment.CanEquip(item, cls.id), $"{item.uniqueId} must fit {cls.id}");
-                if (item.uniqueId == ItemDatabase.LancerWardId || item.uniqueId == ItemDatabase.WickOfHaloId
-                    || item.uniqueId == ItemDatabase.NightfangId)
-                    sawBuild = true;
-                else
-                    sawLegacy = true;
-            }
-            Assert.IsTrue(sawBuild, $"{cls.id} never rolled its build unique");
-            Assert.IsTrue(sawLegacy, $"{cls.id} never rolled its legacy unique");
-        }
-    }
 
-    [Test]
-    public void UniqueWeaponForClass_StaysClassCorrect()
-    {
-        var rng = new System.Random(13);
-        for (int i = 0; i < 100; i++)
-        {
-            var fen = ItemDatabase.UniqueWeaponForClass(ClassCatalog.FenwalkerId, rng);
-            var lan = ItemDatabase.UniqueWeaponForClass(ClassCatalog.LanternbearerId, rng);
-            Assert.AreNotEqual(ItemDatabase.WickOfHaloId, fen.uniqueId);
-            Assert.AreNotEqual("Lantern of the Hold", fen.uniqueId);
-            Assert.AreNotEqual(ItemDatabase.LancerWardId, lan.uniqueId);
-            Assert.AreNotEqual("Emberbrand Blade", lan.uniqueId);
-        }
-    }
 
     [Test]
     public void LootDrop_BuildItem_RoutesWeaponUniquesThroughClassSelection()

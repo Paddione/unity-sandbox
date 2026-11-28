@@ -208,7 +208,7 @@ public sealed class HealingFlask : MonoBehaviour
         Tick(Time.time);
         if (!IsLocalHero) return;
         var kb = UnityEngine.InputSystem.Keyboard.current;
-        if (kb == null || !kb.digit1Key.wasPressedThisFrame) return;
+        if (kb == null || !kb.hKey.wasPressedThisFrame) return; // single-hero: 1–6 belong to the top action bar
         if (DiabloUIFactory.IsMenuCapturingKeys(gameObject)) return;
         TryDrink();
     }

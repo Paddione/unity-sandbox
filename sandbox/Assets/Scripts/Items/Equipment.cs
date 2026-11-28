@@ -56,13 +56,11 @@ public sealed class Equipment : MonoBehaviour
                   $"(dmg={GetDamage()}, hp={GetMaxHP()}).");
     }
 
-    /// <summary>Class binding (second-class S4): restricted bases only for their class; consumables cannot equip.</summary>
-    public static bool CanEquip(ItemInstance item, string classId)
-    {
-        if (item == null || !IsGearSlot(item.slot)) return false;
-        string only = ItemDatabase.ClassRestriction(item.baseType);
-        return only == "" || only == ClassCatalog.Get(classId).id;
-    }
+    /// <summary>
+    /// single-hero P4: no class binding any more, every gear piece fits the hero;
+    /// consumables still cannot be equipped. classId stays for API compatibility.
+    /// </summary>
+    public static bool CanEquip(ItemInstance item, string classId) => item != null && IsGearSlot(item.slot);
 
     /// <summary>Currently equipped item in a slot (null when empty).</summary>
     public ItemInstance GetEquipped(ItemSlot slot)

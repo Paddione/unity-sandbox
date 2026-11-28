@@ -950,10 +950,10 @@ public sealed class ClassSelectUI : MonoBehaviour
         var skillsHdr = DiabloUIFactory.MakeText(card.transform, "SkillsHeader", Loc.T("menu.class.skills"), 13, DiabloPalette.ParchmentDim);
         DiabloUIFactory.SetLayout(skillsLblHeight(skillsHdr.gameObject), prefH: 18f, flexW: 1f);
 
-        for (int i = 0; i < cls.skills.Length; i++)
+        foreach (var (slotIndex, boundSkill) in HeroLoadout.Default().Bound()) // single-hero: start skills
         {
-            var sk = cls.skills[i];
-            var key = cls.KeyLabel(i);
+            var sk = boundSkill;
+            var key = HeroLoadout.KeyLabel(slotIndex);
             var row = DiabloUIFactory.MakeHorizontalRow(card.transform, $"SkillRow_{sk}", 10f, 30f);
             row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
 

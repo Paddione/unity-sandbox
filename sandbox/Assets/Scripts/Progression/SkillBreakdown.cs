@@ -129,12 +129,8 @@ public static class SkillBreakdown
 
     static string KeyLabelFor(ClassDefinition cls, DiabloSkills.Skill skill)
     {
-        if (cls != null && cls.skills != null)
-        {
-            for (int i = 0; i < cls.skills.Length; i++)
-                if (cls.skills[i] == skill) return cls.KeyLabel(i);
-        }
-        return "-";
+        int slot = RunProfile.Loadout.IndexOf(skill); // single-hero: key comes from the action bars
+        return slot >= 0 ? HeroLoadout.KeyLabel(slot) : "-";
     }
 
     static int BaseDamageFor(DiabloSkills.Skill skill, DiabloSkills skills, Equipment eq)

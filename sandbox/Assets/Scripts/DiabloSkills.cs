@@ -1100,20 +1100,48 @@ public sealed class DiabloSkills : MonoBehaviour
         var charUI = GetComponent<DiabloCharacterUI>();
         if (charUI != null && charUI.IsOpen) return;
 
-        // Keys come from the class: Q/E/R(/Space/F/G) map to its skill slots.
+        // Keys come from the hero's two action bars (single-hero P2): bottom bar
+        // Q/E/R/Space/F/G, top bar 1–6. Locked skills (SkillUnlocks) do nothing.
         // RMB is the melee outreach thrust (DiabloClickController), never a skill.
-        var skills = ActiveClass.skills;
-        if (kb != null && kb.qKey.wasPressedThisFrame && skills.Length > 0) Cast(skills[0]);
-        else if (kb != null && kb.eKey.wasPressedThisFrame && skills.Length > 1) Cast(skills[1]);
-        else if (kb != null && kb.rKey.wasPressedThisFrame && skills.Length > 2) Cast(skills[2]);
-        else if (kb != null && kb.spaceKey.wasPressedThisFrame && skills.Length > 3) Cast(skills[3]);
-        else if (kb != null && kb.fKey.wasPressedThisFrame && skills.Length > 4) Cast(skills[4]);
-        else if (kb != null && kb.gKey.wasPressedThisFrame && skills.Length > 5) Cast(skills[5]);
+        if (kb != null)
+        {
+            int slot = PressedSlot(kb);
+            if (slot >= 0)
+            {
+                var skill = RunProfile.Loadout.Get(slot);
+                if (skill.HasValue && SkillUnlocks.IsUnlocked(skill.Value, HeroLevel(), RunProfile.SpellbookOpen))
+                    Cast(skill.Value);
+            }
+        }
 
         UpdateHud();
     }
 
     void UpdateHud() => Hud.Update();
+
+    /// <summary>Action-bar slot pressed this frame (0–11), or -1.</summary>
+    public static int PressedSlot(Keyboard kb)
+    {
+        if (kb.qKey.wasPressedThisFrame) return 0;
+        if (kb.eKey.wasPressedThisFrame) return 1;
+        if (kb.rKey.wasPressedThisFrame) return 2;
+        if (kb.spaceKey.wasPressedThisFrame) return 3;
+        if (kb.fKey.wasPressedThisFrame) return 4;
+        if (kb.gKey.wasPressedThisFrame) return 5;
+        if (kb.digit1Key.wasPressedThisFrame) return 6;
+        if (kb.digit2Key.wasPressedThisFrame) return 7;
+        if (kb.digit3Key.wasPressedThisFrame) return 8;
+        if (kb.digit4Key.wasPressedThisFrame) return 9;
+        if (kb.digit5Key.wasPressedThisFrame) return 10;
+        if (kb.digit6Key.wasPressedThisFrame) return 11;
+        return -1;
+    }
+
+    int HeroLevel()
+    {
+        var prog = GetComponent<DiabloProgression>();
+        return prog != null ? prog.Level : 1;
+    }
 
     /// <summary>Skill bar text from the class (Fenwalker keeps "Fireball / Bow / Cleave").</summary>
     public string HudLine() => Hud.Line();

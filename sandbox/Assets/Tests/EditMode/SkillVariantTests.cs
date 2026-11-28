@@ -69,15 +69,13 @@ public class SkillVariantTests
     public void Resolve_FallsBackForMissingUnknownAndForeignIds()
     {
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
-        RunProfile.SkillVariants["fenwalker:Cleave"] = "nope";
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
+        RunProfile.SkillVariants["hero:Cleave"] = "nope";
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
-        // Class-foreign: halo ids mean nothing to the Fenwalker.
-        RunProfile.SkillVariants["fenwalker:SearingHalo"] = SkillVariantCatalog.HaloWardId;
-        Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
-        Assert.IsNull(RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.SearingHalo));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
+        // single-hero: variants belong to the skill; skills without variants resolve to null.
+        RunProfile.SkillVariants["hero:Wisps"] = SkillVariantCatalog.HaloWardId;
+        Assert.IsNull(RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Wisps));
     }
 
     [Test]
@@ -89,13 +87,13 @@ public class SkillVariantTests
         Assert.IsTrue(ui.CanChangeVariant());
         Assert.IsTrue(ui.TrySelectVariant(DiabloSkills.Skill.Cleave, SkillVariantCatalog.CleaveFrontalId));
         Assert.AreEqual(SkillVariantCatalog.CleaveFrontalId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
 
         hero.transform.position = FenPos;
         Assert.IsFalse(ui.CanChangeVariant(), "same act, but outside the camp ring");
         Assert.IsFalse(ui.TrySelectVariant(DiabloSkills.Skill.Cleave, SkillVariantCatalog.CleaveRoundId));
         Assert.AreEqual(SkillVariantCatalog.CleaveFrontalId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
     }
 
     [Test]
@@ -112,10 +110,10 @@ public class SkillVariantTests
 
         Assert.IsTrue(ui.CycleVariant(DiabloSkills.Skill.Cleave));
         Assert.AreEqual(SkillVariantCatalog.CleaveFrontalId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
         Assert.IsTrue(ui.CycleVariant(DiabloSkills.Skill.Cleave));
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
 
         hero.transform.position = FenPos;
         Assert.IsFalse(ui.CycleVariant(DiabloSkills.Skill.Cleave), "locked outside the Hold");
@@ -131,7 +129,7 @@ public class SkillVariantTests
         var ui = hero.GetComponent<DiabloCharacterUI>();
         Assert.IsFalse(ui.TrySelectVariant(DiabloSkills.Skill.Cleave, "cleave_spin"));
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
     }
 
     [Test]
@@ -167,7 +165,7 @@ public class SkillVariantTests
         hero = fresh;
         Assert.IsTrue(SaveService.TryLoad(fresh, path));
         Assert.AreEqual(SkillVariantCatalog.CleaveFrontalId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
     }
 
     [Test]
@@ -183,7 +181,7 @@ public class SkillVariantTests
         Assert.AreEqual(0, save.skillVariants.Count);
         RunProfile.SkillVariants.Clear();
         Assert.AreEqual(SkillVariantCatalog.CleaveRoundId,
-            RunProfile.GetSkillVariant(ClassCatalog.FenwalkerId, DiabloSkills.Skill.Cleave));
+            RunProfile.GetSkillVariant(ClassCatalog.HeroId, DiabloSkills.Skill.Cleave));
     }
 
     [Test]

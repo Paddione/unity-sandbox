@@ -44,6 +44,12 @@ public static class RunProfile
     /// <summary>Hero look + name (character-creation, save v14). Separate from the account name.</summary>
     public static HeroProfile Hero = HeroProfile.CreateDefault(new System.Random());
 
+    /// <summary>Two action bars (single-hero P2): which skill sits on which key.</summary>
+    public static HeroLoadout Loadout = HeroLoadout.Default();
+
+    /// <summary>Spellbook gate (single-hero P5): ladder skills unlock only after the Act I boss.</summary>
+    public static bool SpellbookOpen;
+
     /// <summary>Fresh-run defaults (New Game, headless tests).</summary>
     public static void Reset()
     {
@@ -58,6 +64,8 @@ public static class RunProfile
         BarrensLayout.ResetPlaza();
         ContractProgress.Reset();
         Story = new StoryState();
+        Loadout = HeroLoadout.Default();
+        SpellbookOpen = false;
         Finale = new ActProgressAkt3();
         StoryDirector.ResetFinaleForTests();
         ActBossGate.ResetRun();

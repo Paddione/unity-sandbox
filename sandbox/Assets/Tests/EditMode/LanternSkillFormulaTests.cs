@@ -79,29 +79,19 @@ public class LanternSkillFormulaTests
         Assert.AreEqual(3, skills.WispCountFor(5));
     }
 
-    [Test]
-    public void ClassGate_CastsOnlyOwnSkills()
-    {
-        Assert.IsFalse(skills.CastToward(DiabloSkills.Skill.SearingHalo, Vector3.forward), "Fenwalker has no halo");
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
-        Assert.IsFalse(skills.CastToward(DiabloSkills.Skill.Cleave, Vector3.forward), "Lanternbearer has no cleave");
-        Assert.IsTrue(skills.CastToward(DiabloSkills.Skill.SearingHalo, Vector3.forward));
-        Assert.Greater(skills.CooldownLeft(DiabloSkills.Skill.SearingHalo), 0f);
-        Assert.AreEqual(0f, skills.CooldownLeft(DiabloSkills.Skill.Cleave), "separate cooldown tracks");
-    }
 
     [Test]
     public void HudLine_FollowsTheClass()
     {
+        // single-hero: the line follows the action bars, not a class.
+        RunProfile.Loadout = HeroLoadout.Default();
         StringAssert.Contains("[Q] Spalten", skills.HudLine());
-        StringAssert.Contains("[E] Moorhaken", skills.HudLine());
-        StringAssert.Contains("[G] Eisenschwur", skills.HudLine());
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        RunProfile.Loadout.Set(1, DiabloSkills.Skill.Wisps);
+        RunProfile.Loadout.Set(7, DiabloSkills.Skill.SearingHalo);
         var line = skills.HudLine();
-        StringAssert.Contains("[Q] Laternenblitz", line);
         StringAssert.Contains("[E] Irrlichter", line);
-        StringAssert.Contains("[R] Sengender Kranz", line);
-        StringAssert.Contains("[Leertaste] Schleierschritt", line);
+        StringAssert.Contains("[2] Sengender Kranz", line);
+        RunProfile.Loadout = HeroLoadout.Default();
     }
 
     [Test]

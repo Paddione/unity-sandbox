@@ -42,7 +42,7 @@ public static partial class LocCatalog
         E("inv.btn.discard", "Auswahl wegwerfen", "Discard selected"),
         E("inv.notice.discardhost", "{0} weggeworfen (der Leiter bestätigt).", "Discarded {0} (host confirms)."),
         E("inv.notice.discarded", "{0} weggeworfen. Anklicken hebt es wieder auf.", "Discarded {0} — click it to pick it back up."),
-        E("inv.btn.potion", "Flasche trinken (1)", "Drink Flask (1)"),
+        E("inv.btn.potion", "Flasche trinken (H)", "Drink Flask (H)"),
         E("inv.notice.equiprejected", "Anlegen abgelehnt: {0}.", "Equip rejected: {0}."),
         E("inv.btn.equip", "Auswahl anlegen", "Equip selected"),
         E("inv.equiphint", "Ziehen dreht den Helden  •  Klick nimmt Gegenstand auf, Klick legt ab  •  Rechtsklick tauscht  •  Umschalt vergleicht", "Drag to turn the hero  •  Click picks an item up, click places it  •  Right-click swaps  •  Shift compares"),

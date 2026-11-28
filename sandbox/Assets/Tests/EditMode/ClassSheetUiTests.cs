@@ -99,12 +99,15 @@ public class ClassSheetUiTests
     {
         var ui = hero.AddComponent<DiabloCharacterUI>();
         ui.Refresh();
-        CollectionAssert.AreEqual(ClassCatalog.Fenwalker.skills, ui.RowSkills);
+        // single-hero: one row per occupied action-bar slot, in bar order.
+        CollectionAssert.AreEqual(new[] { DiabloSkills.Skill.Cleave, DiabloSkills.Skill.QuickShot, DiabloSkills.Skill.Fireball, DiabloSkills.Skill.Arrow }, ui.RowSkills);
 
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
+        RunProfile.Loadout.Set(6, DiabloSkills.Skill.Wisps);
+        RunProfile.Loadout.Set(11, DiabloSkills.Skill.PowderKeg);
         ui.Refresh();
-        CollectionAssert.AreEqual(ClassCatalog.Lanternbearer.skills, ui.RowSkills);
         Assert.AreEqual(6, ui.RowSkills.Length);
+        Assert.AreEqual(DiabloSkills.Skill.PowderKeg, ui.RowSkills[5]);
+        RunProfile.Loadout = HeroLoadout.Default();
 
         var scaler = hero.GetComponentInChildren<CanvasScaler>();
         Assert.AreEqual(CanvasScaler.ScaleMode.ScaleWithScreenSize, scaler.uiScaleMode);

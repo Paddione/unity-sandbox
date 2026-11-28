@@ -57,14 +57,12 @@ public static class SkillVariantCatalog
     public static bool CanChangeAt(Vector3 heroPos, bool solo) => solo && IsInLanternHold(heroPos);
 
     /// <summary>The two variant ids of a skill, or empty when the skill has none.</summary>
+    /// single-hero: variants belong to the skill, not a class; classId is kept for API compatibility.
     public static string[] VariantIds(string classId, DiabloSkills.Skill skill)
     {
-        if (classId == ClassCatalog.FenwalkerId && skill == DiabloSkills.Skill.Cleave)
-            return new[] { CleaveRoundId, CleaveFrontalId };
-        if (classId == ClassCatalog.LanternbearerId && skill == DiabloSkills.Skill.SearingHalo)
-            return new[] { HaloFollowId, HaloWardId };
-        if (classId == ClassCatalog.RogueId && skill == DiabloSkills.Skill.QuickShot)
-            return new[] { QuickSingleId, QuickFanId };
+        if (skill == DiabloSkills.Skill.Cleave) return new[] { CleaveRoundId, CleaveFrontalId };
+        if (skill == DiabloSkills.Skill.SearingHalo) return new[] { HaloFollowId, HaloWardId };
+        if (skill == DiabloSkills.Skill.QuickShot) return new[] { QuickSingleId, QuickFanId };
         return new string[0];
     }
 

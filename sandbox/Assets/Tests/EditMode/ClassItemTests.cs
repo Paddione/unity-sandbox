@@ -16,54 +16,8 @@ public class ClassItemTests
     [TearDown]
     public void Teardown() => RunProfile.Reset();
 
-    [Test]
-    public void Restriction_WeaponsAreClassBound_ArmorIsShared()
-    {
-        Assert.AreEqual(ClassCatalog.FenwalkerId, ItemDatabase.ClassRestriction("ShortSword"));
-        Assert.AreEqual(ClassCatalog.FenwalkerId, ItemDatabase.ClassRestriction(ItemDatabase.StarterSwordBase));
-        Assert.AreEqual(ClassCatalog.LanternbearerId, ItemDatabase.ClassRestriction("Lantern"));
-        Assert.AreEqual("", ItemDatabase.ClassRestriction("Breastplate"));
-        var lantern = ItemDatabase.CreateUnique("Lantern of the Hold");
-        Assert.IsFalse(Equipment.CanEquip(lantern, ClassCatalog.FenwalkerId));
-        Assert.IsTrue(Equipment.CanEquip(lantern, ClassCatalog.LanternbearerId));
-        var plate = ItemDatabase.CreateUnique("Cryptwarden Plate");
-        Assert.IsTrue(Equipment.CanEquip(plate, ClassCatalog.FenwalkerId));
-        Assert.IsTrue(Equipment.CanEquip(plate, ClassCatalog.LanternbearerId));
-        Assert.AreEqual(3, ItemDatabase.GetUniques().Count, "P2 three-unique contract unchanged");
-    }
 
-    [Test]
-    public void EquipFromBag_RefusesTheOtherClassWeapon()
-    {
-        var hero = new GameObject("BagHero");
-        var eq = hero.AddComponent<Equipment>();
-        var bag = hero.AddComponent<Inventory>();
-        bag.Add(ItemDatabase.CreateUnique("Lantern of the Hold"));
-        Assert.IsFalse(bag.EquipFromBag(0, eq), "Fenwalker cannot wield a lantern");
-        Assert.AreEqual(1, bag.Count);
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
-        Assert.IsTrue(bag.EquipFromBag(0, eq));
-        Assert.AreEqual("Lantern of the Hold", eq.weapon.uniqueId);
-        Object.DestroyImmediate(hero);
-    }
 
-    [Test]
-    public void WeaponDrops_FitTheFinderSeventyPercent()
-    {
-        foreach (var cls in ClassCatalog.All)
-        {
-            RunProfile.ClassId = cls.id;
-            var rng = new System.Random(21);
-            int own = 0;
-            const int n = 1000;
-            for (int i = 0; i < n; i++)
-            {
-                var item = LootDrop.BuildItem(new LootRoll { drops = true, rarity = ItemRarity.Magic, slot = ItemSlot.Weapon }, rng);
-                if (Equipment.CanEquip(item, cls.id)) own++;
-            }
-            Assert.That(own / (float)n, Is.InRange(0.65f, 0.75f), cls.id);
-        }
-    }
 
     [Test]
     public void ShouldShow_SkipsAutomationAndExplicitClass()

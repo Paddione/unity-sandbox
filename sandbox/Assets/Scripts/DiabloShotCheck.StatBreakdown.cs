@@ -15,8 +15,8 @@ public sealed partial class DiabloShotCheck
             // cinderreach-levelup-empower: attributes come from the class template,
             // only skill ranks are still spent manually (D2/D3).
             for (int i = 0; i < 4; i++) prog.Sheet.AwardLevel(RunProfile.Class);
-            prog.Sheet.SpendSkill(RunProfile.Class.skills[0]);
-            prog.Sheet.SpendSkill(RunProfile.Class.skills[2]);
+            prog.Sheet.SpendSkill(RunProfile.Loadout.Get(0) ?? DiabloSkills.Skill.Cleave);
+            prog.Sheet.SpendSkill(RunProfile.Loadout.Get(2) ?? DiabloSkills.Skill.Fireball);
         }
 
         var prevWeapon = eq != null ? eq.weapon : null;
@@ -74,8 +74,8 @@ public sealed partial class DiabloShotCheck
         charUi.SetOpen(true);
         charUi.Refresh();
         yield return Wait(0.35f);
-        var skillData = SkillBreakdown.BuildFor(hero.gameObject, RunProfile.Class.skills[2]);
-        var skillRow = hero.transform.Find("CharacterCanvas/Panel/SkillRowsContainer/Row" + RunProfile.Class.keys[2]) as RectTransform;
+        var skillData = SkillBreakdown.BuildFor(hero.gameObject, RunProfile.Loadout.Get(2) ?? DiabloSkills.Skill.Fireball);
+        var skillRow = hero.transform.Find("CharacterCanvas/Panel/SkillRowsContainer/Row" + HeroLoadout.Keys[2]) as RectTransform;
         infoTip.PinnedScreen = skillRow != null ? (Vector2)skillRow.position - new Vector2(390f, -60f) : new Vector2(Screen.width * 0.45f, Screen.height * 0.55f);
         infoTip.Show(skillData.title, skillData.meta, skillData.body, skillRow != null ? skillRow.gameObject : null);
         yield return Wait(0.35f);

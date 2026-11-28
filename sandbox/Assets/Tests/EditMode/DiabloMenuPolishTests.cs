@@ -236,7 +236,7 @@ public class DiabloMenuPolishTests
             SaveService.WriteSave(save, path);
             var before = System.IO.File.ReadAllText(path);
             string label = ClassSelectUI.ContinueLabel(path);
-            StringAssert.Contains("SCHMUGGLER", label);
+            StringAssert.Contains("HELD", label); // single-hero: every save is the hero
             StringAssert.Contains("STUFE 7", label);
             StringAssert.Contains("321 GOLD", label);
             Assert.AreEqual(before, System.IO.File.ReadAllText(path), "peek must not rewrite the save");

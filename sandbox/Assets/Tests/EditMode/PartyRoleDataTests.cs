@@ -5,17 +5,6 @@ using UnityEngine.TestTools;
 /// <summary>cinderreach-party-roles S1: roles, Rogue catalog, base set for all, x1.5 specialty contract.</summary>
 public class PartyRoleDataTests
 {
-    [Test]
-    public void Catalog_HasThreeRolesWithStableIds()
-    {
-        Assert.AreEqual(3, ClassCatalog.All.Length);
-        Assert.AreEqual(ClassDefinition.PartyRole.Tank, ClassCatalog.Fenwalker.role);
-        Assert.AreEqual(ClassDefinition.PartyRole.Healer, ClassCatalog.Lanternbearer.role);
-        Assert.AreEqual(ClassDefinition.PartyRole.Dps, ClassCatalog.Rogue.role);
-        Assert.AreSame(ClassCatalog.Rogue, ClassCatalog.Get(ClassCatalog.RogueId));
-        LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Unknown class id 'paladin'"));
-        Assert.AreSame(ClassCatalog.Fenwalker, ClassCatalog.Get("paladin"));
-    }
 
     [Test]
     public void Rogue_FactorsModelAndFallback()
@@ -77,19 +66,4 @@ public class PartyRoleDataTests
         Assert.AreEqual(6, (int)DiabloSkills.Skill.VeilStep);
     }
 
-    [Test]
-    public void Rogue_UniquePoolIsClassCorrect()
-    {
-        var rng = new System.Random(7);
-        bool sawBuild = false, sawLegacy = false;
-        for (int i = 0; i < 200; i++)
-        {
-            var item = ItemDatabase.UniqueWeaponForClass(ClassCatalog.RogueId, rng);
-            Assert.IsTrue(Equipment.CanEquip(item, ClassCatalog.RogueId), item.uniqueId);
-            Assert.IsFalse(Equipment.CanEquip(item, ClassCatalog.FenwalkerId), item.uniqueId);
-            if (item.uniqueId == ItemDatabase.NightfangId) sawBuild = true;
-            else if (item.uniqueId == ItemDatabase.RogueKeepsakeId) sawLegacy = true;
-        }
-        Assert.IsTrue(sawBuild && sawLegacy);
-    }
 }

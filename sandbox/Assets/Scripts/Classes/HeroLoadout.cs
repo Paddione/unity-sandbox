@@ -58,6 +58,21 @@ public sealed class HeroLoadout
         (slots[a], slots[b]) = (slots[b], slots[a]);
     }
 
+    /// <summary>Occupied slots in bar order (bottom bar first).</summary>
+    public System.Collections.Generic.IEnumerable<(int slot, Skill skill)> Bound()
+    {
+        for (int i = 0; i < SlotCount; i++)
+            if (slots[i] != Empty) yield return (i, (Skill)slots[i]);
+    }
+
+    /// <summary>Display label of a slot's key ("Space" localised).</summary>
+    public static string KeyLabel(int slot) =>
+        slot < 0 || slot >= SlotCount ? "-" : Keys[slot] == "Space" ? Loc.T("key.space") : Keys[slot];
+
+    /// <summary>Short label for the 72-px HUD slots.</summary>
+    public static string ShortKeyLabel(int slot) =>
+        slot < 0 || slot >= SlotCount ? "-" : Keys[slot] == "Space" ? Loc.T("key.space.short") : Keys[slot];
+
     public int[] ToArray() => (int[])slots.Clone();
 
     /// <summary>Loads a saved bar; unknown values and duplicates become empty slots.</summary>

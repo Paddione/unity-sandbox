@@ -20,6 +20,8 @@ public sealed class SkillBarHud
     Text hud;
     Transform slotsContainer;
     string hudBuiltFor = "";
+
+    static string LoadoutKey() => string.Join(",", RunProfile.Loadout.ToArray());
     readonly List<(DiabloSkills.Skill skill, Image frame, Image veil, Text cdText)> hudSlots =
         new List<(DiabloSkills.Skill, Image, Image, Text)>();
     // Longest cooldown seen since the slot went on cooldown: the radial sweep's 100 %.
@@ -41,7 +43,7 @@ public sealed class SkillBarHud
     {
         if (hud == null) Build();
         var cls = activeClass();
-        if (hudBuiltFor != cls.id) RebuildSlots();
+        if (hudBuiltFor != LoadoutKey()) RebuildSlots(); // single-hero: rebuild when the bars change
         hud.text = Line();
         var last = lastUsed();
         foreach (var (skill, frame, veil, cdText) in hudSlots)
@@ -70,10 +72,9 @@ public sealed class SkillBarHud
     /// <summary>Skill bar text from the class (Fenwalker keeps "Fireball / Bow / Cleave").</summary>
     public string Line()
     {
-        var cls = activeClass();
         var parts = new List<string>();
-        for (int i = 0; i < cls.skills.Length; i++)
-            parts.Add(Slot(cls.KeyLabel(i), DiabloSkills.SkillName(cls.skills[i]), cls.skills[i]));
+        foreach (var (slot, skill) in RunProfile.Loadout.Bound()) // single-hero: the action bars
+            parts.Add(Slot(HeroLoadout.KeyLabel(slot), DiabloSkills.SkillName(skill), skill));
         return string.Join("     ", parts.ToArray()) + Loc.T("hud.skillbar.thrust");
     }
 
@@ -136,12 +137,11 @@ public sealed class SkillBarHud
             else UnityEngine.Object.DestroyImmediate(c.gameObject);
         hudSlots.Clear();
 
-        var cls = activeClass();
         var last = lastUsed();
-        for (int i = 0; i < cls.skills.Length; i++)
+        foreach (var (slotIndex, boundSkill) in RunProfile.Loadout.Bound()) // single-hero: the action bars
         {
-            var sk = cls.skills[i];
-            string key = cls.keys[i] == "Space" ? Loc.T("key.space.short") : cls.keys[i];
+            var sk = boundSkill;
+            string key = HeroLoadout.ShortKeyLabel(slotIndex);
 
             var slot = new GameObject($"SkillSlot_{sk}", typeof(RectTransform));
             slot.transform.SetParent(slotsContainer, false);
@@ -195,6 +195,6 @@ public sealed class SkillBarHud
 
             hudSlots.Add((sk, frame, veil, cd));
         }
-        hudBuiltFor = cls.id;
+        hudBuiltFor = LoadoutKey();
     }
 }

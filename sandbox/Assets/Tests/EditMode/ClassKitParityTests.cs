@@ -82,28 +82,6 @@ public class ClassKitParityTests
         Assert.AreEqual(19, (int)DiabloSkills.Skill.PowderKeg);
     }
 
-    [Test]
-    public void EveryClass_CarriesSixOwnSkills_OnTheSameKeys()
-    {
-        foreach (var cls in ClassCatalog.All)
-        {
-            Assert.AreEqual(6, cls.skills.Length, cls.id);
-            CollectionAssert.AreEqual(new[] { "Q", "E", "R", "Space", "F", "G" }, cls.keys, cls.id);
-            CollectionAssert.DoesNotContain(cls.skills, DiabloSkills.Skill.Fireball, cls.id);
-            CollectionAssert.DoesNotContain(cls.skills, DiabloSkills.Skill.Arrow, cls.id);
-            CollectionAssert.AllItemsAreUnique(cls.skills, cls.id);
-        }
-        CollectionAssert.AreEqual(new[]
-        {
-            DiabloSkills.Skill.Cleave, DiabloSkills.Skill.MireHook, DiabloSkills.Skill.SeismicSlam,
-            DiabloSkills.Skill.BogCharge, DiabloSkills.Skill.MireGround, DiabloSkills.Skill.IronVow,
-        }, ClassCatalog.Fenwalker.skills);
-        CollectionAssert.AreEqual(new[]
-        {
-            DiabloSkills.Skill.QuickShot, DiabloSkills.Skill.BladeFlurry, DiabloSkills.Skill.SmokePot,
-            DiabloSkills.Skill.ShadowRoll, DiabloSkills.Skill.VenomVial, DiabloSkills.Skill.PowderKeg,
-        }, ClassCatalog.Rogue.skills);
-    }
 
     [Test]
     public void KitSkills_HaveNameDescriptionIconAndCooldown()
@@ -119,16 +97,6 @@ public class ClassKitParityTests
             }
     }
 
-    [Test]
-    public void KitSkills_ScaleWithTheClassSpecialty()
-    {
-        RunProfile.ClassId = ClassCatalog.RogueId;
-        Assert.AreEqual(9, skills.EffectiveDamage(DiabloSkills.Skill.PowderKeg), "6 x 1.5");
-        Assert.AreEqual(2, skills.EffectiveDamage(DiabloSkills.Skill.VenomVial), "1 x 1.5 -> 2");
-        RunProfile.ClassId = ClassCatalog.FenwalkerId;
-        Assert.AreEqual(3, skills.EffectiveDamage(DiabloSkills.Skill.MireHook), "tank factor is control, not damage");
-        Assert.AreEqual(0, skills.EffectiveDamage(DiabloSkills.Skill.IronVow));
-    }
 
     // ------------------------------------------------------------ formulas
 
@@ -384,26 +352,6 @@ public class ClassKitParityTests
             skills.CooldownLeft(DiabloSkills.Skill.ShadowRoll), 0.01f);
     }
 
-    [Test]
-    public void QuickShotVariants_FanTradesDamageForBolts()
-    {
-        RunProfile.ClassId = ClassCatalog.RogueId;
-        CollectionAssert.AreEqual(new[] { SkillVariantCatalog.QuickSingleId, SkillVariantCatalog.QuickFanId },
-            SkillVariantCatalog.VariantIds(ClassCatalog.RogueId, DiabloSkills.Skill.QuickShot));
-        Assert.AreEqual(SkillVariantCatalog.QuickSingleId,
-            SkillVariantCatalog.DefaultVariantId(ClassCatalog.RogueId, DiabloSkills.Skill.QuickShot), "legacy default");
-        Assert.IsTrue(skills.CastToward(DiabloSkills.Skill.QuickShot, Vector3.forward));
-        Assert.AreEqual(1, DiabloProjectile.Launched);
-        Assert.IsTrue(RunProfile.TrySetSkillVariant(ClassCatalog.RogueId, DiabloSkills.Skill.QuickShot,
-            SkillVariantCatalog.QuickFanId, SkillVariantCatalog.TownCenter, solo: true));
-        skills.ReduceCooldown(DiabloSkills.Skill.QuickShot, 10f);
-        Assert.IsTrue(skills.CastToward(DiabloSkills.Skill.QuickShot, Vector3.forward));
-        Assert.AreEqual(1 + SkillVariantCatalog.FanBolts, DiabloProjectile.Launched);
-        int single = skills.EffectiveDamage(DiabloSkills.Skill.QuickShot);
-        Assert.Less(SkillVariantCatalog.FanBoltDamage(single), single);
-        StringAssert.Contains(SkillVariantCatalog.FanBolts.ToString(),
-            SkillVariantCatalog.Describe(ClassCatalog.RogueId, DiabloSkills.Skill.QuickShot, SkillVariantCatalog.QuickFanId, skills));
-    }
 
     // ------------------------------------------------------------ uniques and saves
 
@@ -425,20 +373,6 @@ public class ClassKitParityTests
             Assert.IsFalse(BuildUniqueEffects.EffectText(id).StartsWith("unique.effect"), id);
     }
 
-    [Test]
-    public void BuildWeaponPool_DropsBothBuildWeaponsPerClass()
-    {
-        var fen = new System.Collections.Generic.HashSet<string>();
-        var rogue = new System.Collections.Generic.HashSet<string>();
-        var rng = new System.Random(7);
-        for (int i = 0; i < 400; i++)
-        {
-            fen.Add(ItemDatabase.UniqueWeaponForClass(ClassCatalog.FenwalkerId, rng).uniqueId);
-            rogue.Add(ItemDatabase.UniqueWeaponForClass(ClassCatalog.RogueId, rng).uniqueId);
-        }
-        CollectionAssert.IsSupersetOf(fen, new[] { ItemDatabase.LancerWardId, ItemDatabase.MoorvogtAnchorId });
-        CollectionAssert.IsSupersetOf(rogue, new[] { ItemDatabase.NightfangId, ItemDatabase.SmugglersFuseId });
-    }
 
     [Test]
     public void OldSave_RefundsRanksOutsideTheKit()

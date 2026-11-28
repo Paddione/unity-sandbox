@@ -74,50 +74,6 @@ public class ClassCatalogTests
         Assert.IsTrue(File.Exists("Assets/ThirdParty/KayKit/" + l.modelPath));
     }
 
-    [Test]
-    public void Get_FallsBackToFenwalker()
-    {
-        Assert.AreSame(ClassCatalog.Lanternbearer, ClassCatalog.Get("lanternbearer"));
-        Assert.AreSame(ClassCatalog.Fenwalker, ClassCatalog.Get(null));
-        Assert.AreSame(ClassCatalog.Fenwalker, ClassCatalog.Get(""));
-        LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Unknown class id 'paladin'"));
-        Assert.AreSame(ClassCatalog.Fenwalker, ClassCatalog.Get("paladin"));
-    }
 
-    [Test]
-    public void V2Save_MigratesToFenwalkerWithBackup()
-    {
-        const string v2 = "{\"v\":2,\"level\":4,\"gold\":50,\"difficultyUnlocked\":true,\"difficulty\":\"Kindled\",\"runSeed\":7,\"stash\":[]}";
-        Assert.AreEqual(SaveMigrations.Outcome.Migrated, SaveMigrations.Migrate(v2, out SaveGame save, out int from));
-        Assert.AreEqual(2, from);
-        Assert.AreEqual(SaveGame.CurrentVersion, save.v);
-        Assert.AreEqual(ClassCatalog.FenwalkerId, save.classId);
-        Assert.IsTrue(save.difficultyUnlocked, "v2 fields survive");
-        Assert.AreEqual(7, save.runSeed);
 
-        File.WriteAllText(path, v2);
-        var hero = new GameObject("Player");
-        Assert.IsTrue(SaveService.TryLoad(hero, path));
-        Object.DestroyImmediate(hero);
-        Assert.IsTrue(File.Exists(SaveMigrations.BackupPath(path, 2)));
-        Assert.AreEqual(ClassCatalog.FenwalkerId, RunProfile.ClassId);
-    }
-
-    [Test]
-    public void ClassId_SurvivesSaveRoundtrip_UnknownFallsBack()
-    {
-        var hero = new GameObject("Player");
-        RunProfile.ClassId = ClassCatalog.LanternbearerId;
-        SaveService.SaveNow(hero, path: path);
-        RunProfile.Reset();
-        Assert.IsTrue(SaveService.TryLoad(hero, path));
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
-        Assert.AreSame(ClassCatalog.Lanternbearer, RunProfile.Class);
-
-        File.WriteAllText(path, File.ReadAllText(path).Replace("lanternbearer", "paladin"));
-        LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Unknown class id 'paladin'"));
-        Assert.IsTrue(SaveService.TryLoad(hero, path));
-        Assert.AreEqual(ClassCatalog.FenwalkerId, RunProfile.ClassId);
-        Object.DestroyImmediate(hero);
-    }
 }

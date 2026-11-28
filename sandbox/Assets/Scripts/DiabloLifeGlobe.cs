@@ -247,7 +247,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         var flaskKey = MakeText(flaskFrame.transform, "FlaskKey", 13);
         flaskKey.font = DiabloUIFactory.BodyFont;
         flaskKey.fontStyle = FontStyle.Bold;
-        flaskKey.text = "1";
+        flaskKey.text = "H"; // single-hero: 1–6 belong to the top action bar
         flaskKey.alignment = TextAnchor.UpperLeft;
         flaskKey.color = DiabloPalette.TrimGold;
         Stretch(flaskKey.rectTransform, 5f);

@@ -37,6 +37,7 @@ public static partial class LocCatalog
         E("name.enemy.thewes", "Thewes, der Heimkehrer", "Thewes the Homecomer"),
 
         // Classes and roles
+        E("name.class.hero", "Held", "Hero"),
         E("name.class.fenwalker", "Moorgänger", "Fenwalker"),
         E("name.class.lanternbearer", "Laternenträgerin", "Lanternbearer"),
         E("name.class.rogue", "Schmuggler", "Rogue"),

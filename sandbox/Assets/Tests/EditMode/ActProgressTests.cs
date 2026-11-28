@@ -127,7 +127,7 @@ public class ActProgressTests
         Assert.IsTrue(SaveService.TryLoad(hero, path));
         Assert.IsTrue(File.Exists(SaveMigrations.BackupPath(path, 3)));
         Assert.IsTrue(RunProfile.Act.IsUnlocked(ActProgress.Kiln));
-        Assert.AreEqual(ClassCatalog.LanternbearerId, RunProfile.ClassId);
+        Assert.AreEqual(ClassCatalog.HeroId, RunProfile.ClassId); // single-hero: every save loads as the hero
         Object.DestroyImmediate(hero);
     }
 

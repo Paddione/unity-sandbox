@@ -71,7 +71,7 @@ public sealed class ClassDefinition
     }
 
     /// <summary>Shown key of skill slot <paramref name="i"/> ("Space" → "Leertaste").</summary>
-    public string KeyLabel(int i) => keys[i] == "Space" ? Loc.T("key.space") : keys[i];
+    public string KeyLabel(int i) => i < 0 || i >= keys.Length ? "-" : keys[i] == "Space" ? Loc.T("key.space") : keys[i];
 
     public bool Has(DiabloSkills.Skill skill) => System.Array.IndexOf(skills, skill) >= 0;
 

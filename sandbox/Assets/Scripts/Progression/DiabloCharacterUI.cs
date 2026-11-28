@@ -27,6 +27,8 @@ public sealed class DiabloCharacterUI : MonoBehaviour
     Image portraitImg;
     readonly List<(DiabloSkills.Skill skill, Text label, Button plus)> skillRows = new List<(DiabloSkills.Skill, Text, Button)>();
     string builtFor = "";
+
+    static string LoadoutKey() => string.Join(",", RunProfile.Loadout.ToArray());
     Text variantText;
     readonly List<(DiabloSkills.Skill skill, Button button, Text label)> variantButtons =
         new List<(DiabloSkills.Skill, Button, Text)>();
@@ -103,7 +105,7 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         EnsureBuilt();
         var sheet = prog != null ? prog.Sheet : CharacterSheet.For(gameObject);
         if (sheet == null) return;
-        if (builtFor != RunProfile.Class.id) BuildSkillRows();
+        if (builtFor != LoadoutKey()) BuildSkillRows(); // single-hero: rows follow the action bars
 
         if (portraitImg != null) portraitImg.sprite = DiabloMenuArt.ClassPortrait(RunProfile.ClassId);
         int lv = prog != null ? prog.Level : 1;
@@ -378,13 +380,12 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         variantButtons.Clear();
         var parent = skillSection != null ? skillSection : panelRoot;
         var cls = RunProfile.Class;
-        for (int i = 0; i < cls.skills.Length; i++)
+        foreach (var (slot, skill) in RunProfile.Loadout.Bound()) // single-hero: rows follow the action bars
         {
-            var skill = cls.skills[i];
             var spr = DiabloMenuArt.SkillIcon(skill);
             var sk = skill;
-            AddRow(parent, cls.keys[i], spr, out Text text, out Button plus, () => SpendRank(sk),
-                Loc.F("char.skill.tip", cls.KeyLabel(i), DiabloSkills.SkillName(sk), CharacterSheet.MaxSkillRank)
+            AddRow(parent, HeroLoadout.Keys[slot], spr, out Text text, out Button plus, () => SpendRank(sk),
+                Loc.F("char.skill.tip", HeroLoadout.KeyLabel(slot), DiabloSkills.SkillName(sk), CharacterSheet.MaxSkillRank)
                     + "\n" + DiabloSkills.SkillDescription(sk), 44f, () => SkillHoverData(sk));
             skillRows.Add((sk, text, plus));
             if (SkillVariantCatalog.VariantIds(cls.id, sk).Length >= 2)
@@ -395,7 +396,7 @@ public sealed class DiabloCharacterUI : MonoBehaviour
                 variantButtons.Add((sk, vBtn, vBtn.GetComponentInChildren<Text>()));
             }
         }
-        builtFor = cls.id;
+        builtFor = LoadoutKey();
     }
 
     (string title, string meta, string body, string hint) StatHoverData(string id)
