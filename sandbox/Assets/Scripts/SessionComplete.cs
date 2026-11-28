@@ -139,7 +139,7 @@ public sealed class SessionComplete : MonoBehaviour
         v.childControlWidth = true;
         v.childControlHeight = false;
 
-        var hdr = DiabloUIFactory.MakeHeader(panel.transform, ActOneTitle, DiabloMenuArt.MenuArtSprite("CrestCinderreach"));
+        var hdr = DiabloUIFactory.MakeHeader(panel.transform, ActOneTitle, DiabloMenuArt.MenuArtSprite("CrestSloplike"));
         headerTitle = hdr.transform.Find("BannerLabel")?.GetComponent<Text>();
 
         var sub = DiabloUIFactory.MakeText(panel.transform, "SessionSub", "", 16, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);

@@ -294,7 +294,7 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         layout.childControlWidth = true;
         layout.childControlHeight = false;
 
-        DiabloUIFactory.MakeHeader(panelGo.transform, Loc.T("char.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"), () => SetOpen(false));
+        DiabloUIFactory.MakeHeader(panelGo.transform, Loc.T("char.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => SetOpen(false));
 
         // Portrait + Hero Class card
         var topRow = DiabloUIFactory.MakeHorizontalRow(panelGo.transform, "HeroIdentityRow", 12f, 68f);
@@ -414,7 +414,7 @@ public sealed class DiabloCharacterUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Attribute row without a spend button (cinderreach-levelup-empower D3):
+    /// Attribute row without a spend button (sloplike-levelup-empower D3):
     /// auto-assigned values stay read-only, only the hover breakdown remains.
     /// </summary>
     void AddLabelRow(Transform parent, string key, out Text value, string tooltip,

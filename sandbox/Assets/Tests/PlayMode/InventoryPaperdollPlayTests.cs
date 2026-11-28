@@ -8,7 +8,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 /// <summary>
-/// Combined inventory (cinderreach-inventory-paperdoll): live 3D hero mirrors
+/// Combined inventory (sloplike-inventory-paperdoll): live 3D hero mirrors
 /// worn gear, right click swaps instantly, drag & drop equips into the
 /// matching slot and refuses a wrong slot without changing state.
 /// </summary>
@@ -26,7 +26,7 @@ public sealed class InventoryPaperdollPlayTests
         RunProfile.Reset();
         if (EventSystem.current == null)
             eventSys = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-        var source = Res.Get<HeroArtSource>("CinderreachHeroArt");
+        var source = Res.Get<HeroArtSource>("SloplikeHeroArt");
         Assert.IsNotNull(source);
         hero = Object.Instantiate(source.LightClothing);
         hero.name = "PaperdollHero";

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Start-screen account window (cinderreach-accounts). S1: the name other
+/// Start-screen account window (sloplike-accounts). S1: the name other
 /// players see, with rename. S2: sign in, create an account (a guest keeps
 /// its identity) and sign out. Opened from the "Playing as" button in the
 /// start screen's title row; lives on the start-screen canvas.
@@ -29,7 +29,7 @@ public sealed class AccountPanel
         v.spacing = 10f;
         v.childControlWidth = true;
         v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(p.Root.transform, Loc.T("account.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"), () => p.SetOpen(false));
+        DiabloUIFactory.MakeHeader(p.Root.transform, Loc.T("account.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => p.SetOpen(false));
 
         var hint = DiabloUIFactory.MakeText(p.Root.transform, "NameHint",
             Loc.T("account.namehint"), 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);

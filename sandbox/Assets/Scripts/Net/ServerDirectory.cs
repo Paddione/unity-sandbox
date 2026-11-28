@@ -9,7 +9,7 @@ using Unity.Services.Relay.Models;
 using UnityEngine;
 
 /// <summary>
-/// Internet reach for the dedicated server (cinderreach-dedicated-server S2) without open
+/// Internet reach for the dedicated server (sloplike-dedicated-server S2) without open
 /// ports. The Sessions SDK only starts NGO as a server for sessions without a player
 /// (server authentication), and an anonymous server would become a host. So the server
 /// talks to Relay and Lobby directly: it reserves a Relay allocation, starts NGO as a
@@ -21,7 +21,7 @@ using UnityEngine;
 public static class ServerDirectory
 {
     /// <summary>Default lobby name clients search for.</summary>
-    public const string LobbyName = "Cinderreach Server";
+    public const string LobbyName = "Sloplike Server";
     /// <summary>Command-line flag: other lobby name (test runs never meet the live server).</summary>
     public const string NameFlag = "-server-name";
 
@@ -181,7 +181,7 @@ public static class ServerDirectory
             transport.SetRelayServerData(join.ToRelayServerData(Protocol));
             if (nm.NetworkConfig.NetworkTransport == null) nm.NetworkConfig.NetworkTransport = transport;
             if (!nm.StartClient()) return Loc.T("net.err.clientstart");
-            Debug.Log($"[Net] joining Cinderreach server via relay (lobby {pick.Id}).");
+            Debug.Log($"[Net] joining Sloplike server via relay (lobby {pick.Id}).");
             return null;
         }
         catch (System.Exception e)

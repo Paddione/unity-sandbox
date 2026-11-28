@@ -49,7 +49,7 @@ public sealed partial class DiabloInventoryUI
         crestGo.transform.SetParent(headerGo.transform, false);
         DiabloUIFactory.SetLayout(crestGo, prefH: 44f, prefW: 44f);
         var crest = crestGo.AddComponent<Image>();
-        crest.sprite = DiabloMenuArt.MenuArtSprite("CrestCinderreach");
+        crest.sprite = DiabloMenuArt.MenuArtSprite("CrestSloplike");
         crest.preserveAspect = true;
         crest.raycastTarget = false;
         heroHeaderText = DiabloUIFactory.MakeText(headerGo.transform, "HeroHeaderText", "", 20, DiabloPalette.Parchment,
@@ -394,7 +394,7 @@ public sealed partial class DiabloInventoryUI
         gridCell.owner = this;
         var grid = gridGo.AddComponent<GridLayoutGroup>();
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        // 10x10 (cinderreach-bag-quest-upgrades): up to 100 slots, unearned ones render locked.
+        // 10x10 (sloplike-bag-quest-upgrades): up to 100 slots, unearned ones render locked.
         grid.constraintCount = BagGridColumns;
         grid.cellSize = new Vector2(BagCellSize, BagCellSize);
         grid.spacing = new Vector2(BagCellGap, BagCellGap);
@@ -408,7 +408,7 @@ public sealed partial class DiabloInventoryUI
 
     /// <summary>
     /// Display-only locked cell: the bag holds <see cref="Inventory.Capacity"/> items
-    /// (GOAL cinderreach-inventory-redesign, no gameplay change); the Artboard grid is
+    /// (GOAL sloplike-inventory-redesign, no gameplay change); the Artboard grid is
     /// 8x5, so remaining frames render as locked, non-interactive "BagLocked" frames.
     /// They are siblings after the usable cells, never counted as cells (tests assert
     /// BagButton*/BagEmpty == Capacity; BagLocked is intentionally distinct).

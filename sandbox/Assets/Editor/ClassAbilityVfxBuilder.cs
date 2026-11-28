@@ -17,9 +17,9 @@ public static class ClassAbilityVfxBuilder
     const string MatDir = "Assets/Art/SkillVfx/Materials";
     const string PrefabDir = "Assets/AddressableAssets/SkillVfx";
 
-    const string MeshShaderName = "Cinderreach/VFX/AbilityMesh";
-    const string FlipbookShaderName = "Cinderreach/VFX/AbilityFlipbook";
-    const string ZoneShaderName = "Cinderreach/VFX/AbilityGroundZone";
+    const string MeshShaderName = "Sloplike/VFX/AbilityMesh";
+    const string FlipbookShaderName = "Sloplike/VFX/AbilityFlipbook";
+    const string ZoneShaderName = "Sloplike/VFX/AbilityGroundZone";
 
     static readonly Color BogOchre = new Color(0.46f, 0.42f, 0.16f, 1f);
     static readonly Color BogRim = new Color(0.78f, 0.62f, 0.22f, 1f);
@@ -38,7 +38,7 @@ public static class ClassAbilityVfxBuilder
         var flipShader = Shader.Find(FlipbookShaderName);
         var zoneShader = Shader.Find(ZoneShaderName);
         if (meshShader == null || flipShader == null || zoneShader == null)
-            throw new System.Exception("Missing Cinderreach/VFX/* shader; import Goal 1 assets first.");
+            throw new System.Exception("Missing Sloplike/VFX/* shader; import Goal 1 assets first.");
 
         var noisePerlin = Tex("VfxNoise_PerlinTile.png");
         var noiseCracks = Tex("VfxNoise_VoronoiCracks.png");

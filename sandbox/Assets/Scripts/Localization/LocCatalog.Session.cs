@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'session' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'session' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Session =
@@ -7,7 +7,7 @@ public static partial class LocCatalog
         E("session.abbot.title", "DER STILLE GRUND SCHWEIGT", "EXPEDITION COMPLETE"),
         E("session.abbot.sub", "Der Abt fällt wie ein leerer Mantel. In seinem Brevier stehen Namen, und neben manchen steht kein Todestag.", "The way to the Cinder Kiln stands open. Press on, or regroup in Lantern Hold."),
         E("session.actone.title", "AKT I ABGESCHLOSSEN", "ACT I COMPLETE"),
-        E("session.actone.sub", "Zum ersten Mal seit drei Generationen kühlt der Ofen aus. Hinter ihm liegt die Glasbrache offen.", "The ash settles over Cinderreach. The Glass Barrens lie open beyond the Kiln."),
+        E("session.actone.sub", "Zum ersten Mal seit drei Generationen kühlt der Ofen aus. Hinter ihm liegt die Glasbrache offen.", "The ash settles over Sloplike. The Glass Barrens lie open beyond the Kiln."),
         E("session.barrens.title", "DIE GLASBRACHE IST STILL", "GLASS BARRENS CLEARED"),
         E("session.barrens.sub", "Das Prisma ist warm. Es wird nicht kälter.", "The Glasswright shatters. Act II goes on beyond the glass."),
         E("session.none", "keiner", "None"),

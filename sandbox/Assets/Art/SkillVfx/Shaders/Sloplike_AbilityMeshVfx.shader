@@ -1,4 +1,4 @@
-Shader "Cinderreach/VFX/AbilityMesh"
+Shader "Sloplike/VFX/AbilityMesh"
 {
     Properties
     {

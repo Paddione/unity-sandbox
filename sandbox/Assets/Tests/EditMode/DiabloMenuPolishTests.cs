@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Verifies all Cinderreach menu art sprites, 9-slice borders, layout groups,
+/// Verifies all Sloplike menu art sprites, 9-slice borders, layout groups,
 /// potion safety, settings persistence/wiring, PauseMenuUI, and SessionComplete fixes.
 /// </summary>
 public class DiabloMenuPolishTests
@@ -19,7 +19,7 @@ public class DiabloMenuPolishTests
         "PortraitFenwalker", "PortraitLanternbearer", "PortraitVendor",
         "SkillFireball", "SkillArrow", "SkillCleave",
         "SkillLanternBolt", "SkillWisps", "SkillSearingHalo", "SkillVeilStep",
-        "CrestCinderreach", "WaypointSigil", "StashChestIcon", "SettingsCog",
+        "CrestSloplike", "WaypointSigil", "StashChestIcon", "SettingsCog",
         "StartupBackdrop",
     };
 
@@ -259,7 +259,7 @@ public class DiabloMenuPolishTests
     [Test]
     public void Settings_BootLeavesAutomationAndScreenArgsAlone()
     {
-        Assert.IsTrue(DiabloSettings.BootMayTouchDisplay(new[] { "cinderreach.exe" }));
+        Assert.IsTrue(DiabloSettings.BootMayTouchDisplay(new[] { "sloplike.exe" }));
         Assert.IsFalse(DiabloSettings.BootMayTouchDisplay(new[] { "x", "-autoplay" }));
         Assert.IsFalse(DiabloSettings.BootMayTouchDisplay(new[] { "x", "-shotcheck" }));
         Assert.IsFalse(DiabloSettings.BootMayTouchDisplay(new[] { "x", "-screen-width", "1280" }));

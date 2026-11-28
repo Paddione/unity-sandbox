@@ -5,9 +5,9 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-public static class CinderreachAssetAudit
+public static class SloplikeAssetAudit
 {
-    [MenuItem("Sandbox/Cinderreach/Export Asset Inventory")]
+    [MenuItem("Sandbox/Sloplike/Export Asset Inventory")]
     public static void Export()
     {
         var roots = new SortedDictionary<string, string>(StringComparer.Ordinal);
@@ -43,13 +43,13 @@ public static class CinderreachAssetAudit
             }
         }
 
-        var output = Environment.GetEnvironmentVariable("CINDERREACH_ASSET_INVENTORY");
+        var output = Environment.GetEnvironmentVariable("SLOPLIKE_ASSET_INVENTORY");
         if (string.IsNullOrWhiteSpace(output))
-            output = Path.GetFullPath("../docs/cinderreach-asset-inventory.tsv");
+            output = Path.GetFullPath("../docs/sloplike-asset-inventory.tsv");
         File.WriteAllLines(output, usage.Select(entry =>
             $"{entry.Key}\t{Origin(entry.Key)}\t{string.Join(" | ", entry.Value)}")
             .Prepend("Asset\tHerkunft\tEinsatzort"));
-        Debug.Log($"Cinderreach asset inventory: {usage.Count} paths from {roots.Count} roots. {output}");
+        Debug.Log($"Sloplike asset inventory: {usage.Count} paths from {roots.Count} roots. {output}");
     }
 
     static void AddSettingsRoots(IDictionary<string, string> roots, string settingsPath)
@@ -75,6 +75,6 @@ public static class CinderreachAssetAudit
             return string.Join("/", path.Split('/').Take(4).Skip(2));
         if (path.StartsWith("Packages/", StringComparison.Ordinal))
             return path.Split('/')[1];
-        return path.StartsWith("Assets/", StringComparison.Ordinal) ? "Cinderreach" : "Unity";
+        return path.StartsWith("Assets/", StringComparison.Ordinal) ? "Sloplike" : "Unity";
     }
 }

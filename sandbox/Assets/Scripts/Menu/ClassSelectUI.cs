@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Full Cinderreach Startup / Expedition Select screen.
+/// Full Sloplike Startup / Expedition Select screen.
 /// Shows atmospheric 3D-rendered sanctuary key art, heraldic crest, two detailed class
 /// cards (portrait + role lore + skill icon badges), Continue saved expedition info card,
 /// Difficulty switcher, embedded Settings modal, and Quit.
@@ -582,7 +582,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         // Title Crest Row
         var brandRow = DiabloUIFactory.MakeHorizontalRow(mainContent.transform, "BrandRow", 16f, 84f);
         brandRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
-        var crestSprite = DiabloMenuArt.MenuArtSprite("CrestCinderreach");
+        var crestSprite = DiabloMenuArt.MenuArtSprite("CrestSloplike");
         if (crestSprite != null)
         {
             var crestGo = new GameObject("Crest", typeof(RectTransform));
@@ -600,7 +600,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         tv.spacing = 2f;
         tv.childControlWidth = true;
         tv.childControlHeight = false;
-        var mainTitle = DiabloUIFactory.MakeText(titleCol.transform, "GameTitle", "CINDERREACH", 40, DiabloPalette.GoldBright, TextAnchor.MiddleLeft);
+        var mainTitle = DiabloUIFactory.MakeText(titleCol.transform, "GameTitle", "SLOPLIKE", 40, DiabloPalette.GoldBright, TextAnchor.MiddleLeft);
         mainTitle.fontStyle = FontStyle.Bold;
         DiabloUIFactory.SetLayout(mainTitle.gameObject, prefH: 46f, flexW: 1f);
         var subTitle = DiabloUIFactory.MakeText(titleCol.transform, "Subtitle", Loc.T("menu.start.subtitle"), 16, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
@@ -663,7 +663,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         });
         DiabloUIFactory.SetLayout(coopBtn.gameObject, prefH: 38f, prefW: 130f);
 
-        // cinderreach-dedicated-server S2: one click into the always-on server (no code, no address).
+        // sloplike-dedicated-server S2: one click into the always-on server (no code, no address).
         var serverBtn = DiabloUIFactory.MakeButton(footerRow.transform, "JoinServerButton", Loc.T("menu.joinserver"), 15, false, null, () =>
         {
             DiabloAudio.PlayUIClick();
@@ -700,7 +700,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         cv.spacing = 12f;
         cv.childControlWidth = true;
         cv.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(confirmModal.transform, Loc.T("menu.newhero.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"), CancelNew);
+        DiabloUIFactory.MakeHeader(confirmModal.transform, Loc.T("menu.newhero.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), CancelNew);
         confirmBody = DiabloUIFactory.MakeText(confirmModal.transform, "ConfirmBody", "", 17, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
         DiabloUIFactory.SetLayout(confirmBody.gameObject, prefH: 112f, flexW: 1f);
         var crow = DiabloUIFactory.MakeHorizontalRow(confirmModal.transform, "ConfirmButtons", 14f, 46f);
@@ -759,7 +759,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         v.spacing = 10f;
         v.childControlWidth = true;
         v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(customizeModal.transform, Loc.T("menu.create.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"), CancelCustomize);
+        DiabloUIFactory.MakeHeader(customizeModal.transform, Loc.T("menu.create.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), CancelCustomize);
         customizeClassLabel = DiabloUIFactory.MakeText(customizeModal.transform, "CustomizeClass", "", 16, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
         DiabloUIFactory.SetLayout(customizeClassLabel.gameObject, prefH: 24f, flexW: 1f);
 
@@ -830,7 +830,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         v.spacing = 12f;
         v.childControlWidth = true;
         v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(heroChoiceModal.transform, Loc.T("menu.herochoice.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"));
+        DiabloUIFactory.MakeHeader(heroChoiceModal.transform, Loc.T("menu.herochoice.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"));
         heroChoiceBody = DiabloUIFactory.MakeText(heroChoiceModal.transform, "HeroChoiceBody", "", 17, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
         DiabloUIFactory.SetLayout(heroChoiceBody.gameObject, prefH: 120f, flexW: 1f);
         var row = DiabloUIFactory.MakeHorizontalRow(heroChoiceModal.transform, "HeroChoiceButtons", 14f, 46f);

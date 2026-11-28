@@ -1,4 +1,4 @@
-/// <summary>Player text, domain 'join' (cinderreach-deutsch-story).</summary>
+/// <summary>Player text, domain 'join' (sloplike-deutsch-story).</summary>
 public static partial class LocCatalog
 {
     static readonly Entry[] Join =
@@ -13,7 +13,7 @@ public static partial class LocCatalog
         E("join.status.leaving", "Sitzung wird verlassen …", "Leaving session…"),
         E("join.status.servererror", "Server: {0}", "Server: {0}"),
         E("join.status.searching", "Server: Suche läuft …", "Server: searching…"),
-        E("join.status.serverconnected", "Mit dem Cinderreach-Server verbunden", "Connected to the Cinderreach server"),
+        E("join.status.serverconnected", "Mit dem Sloplike-Server verbunden", "Connected to the Sloplike server"),
         E("join.status.serverdown", "Server nicht erreichbar ({0}), es geht allein weiter", "Server unavailable ({0}), playing solo"),
         E("join.status.relayconnecting", "Relay-Code {0}: Verbindung wird aufgebaut …", "Relay code {0}: connecting…"),
         E("join.status.relaycreating", "Relay: Sitzung wird erstellt …", "Relay: creating session…"),

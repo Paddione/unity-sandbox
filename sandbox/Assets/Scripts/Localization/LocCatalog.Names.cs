@@ -4,7 +4,7 @@ public static partial class LocCatalog
     static readonly Entry[] Names =
     {
         // Places
-        E("name.region", "Cinderreach", "Cinderreach"),
+        E("name.region", "Sloplike", "Sloplike"),
         E("name.zone.town", "Laternenwacht", "Lantern Hold"),
         E("name.zone.fen", "Aschenmoor", "Ashen Fen"),
         E("name.zone.fengate", "Moortor", "Fen Gate"),
@@ -74,7 +74,7 @@ public static partial class LocCatalog
         E("name.skill.block", "Block", "Block"),
 
         // Boss ability showcases (cutscene.ability.*) carry no captions since
-        // cinderreach-act-boss-gating: players read the abilities from the animation.
+        // sloplike-act-boss-gating: players read the abilities from the animation.
 
         // Difficulty
         E("name.difficulty.normal", "Normal", "Normal"),

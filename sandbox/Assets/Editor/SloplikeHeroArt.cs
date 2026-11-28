@@ -4,11 +4,11 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-public static class CinderreachHeroArt
+public static class SloplikeHeroArt
 {
-    const string SourcePath = "Assets/AddressableAssets/CinderreachHeroArt.asset";
+    const string SourcePath = "Assets/AddressableAssets/SloplikeHeroArt.asset";
 
-    [MenuItem("Sandbox/Cinderreach/Configure Hero Art")]
+    [MenuItem("Sandbox/Sloplike/Configure Hero Art")]
     public static void Configure()
     {
         var source = AssetDatabase.LoadAssetAtPath<HeroArtSource>(SourcePath);
@@ -29,7 +29,7 @@ public static class CinderreachHeroArt
         var source = AssetDatabase.LoadAssetAtPath<HeroArtSource>(SourcePath);
         if (source == null || source.LightClothing == null ||
             !source.LightClothing.GetComponentsInChildren<SkinnedMeshRenderer>(true).Any())
-            throw new InvalidOperationException("Cinderreach light clothing is missing or has no skin.");
+            throw new InvalidOperationException("Sloplike light clothing is missing or has no skin.");
         var signatures = new HashSet<Hash128>();
         var ids = new HashSet<string>(ItemDatabase.UniqueIds);
         // gear-slots S3/S4: hands/feet/belt uniques build on limb bones (verified via
@@ -63,6 +63,6 @@ public static class CinderreachHeroArt
             }
             finally { UnityEngine.Object.DestroyImmediate(model); }
         }
-        Debug.Log($"Cinderreach hero art verified: light outfit and {ids.Count} distinct Unique models.");
+        Debug.Log($"Sloplike hero art verified: light outfit and {ids.Count} distinct Unique models.");
     }
 }

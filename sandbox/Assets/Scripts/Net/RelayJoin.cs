@@ -6,8 +6,8 @@ using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 
 /// <summary>
-/// Relay join-code path (cinderreach-coop-session S6, UGS project
-/// "Cinderreach"). Host: UGS init → anonymous sign-in → session as host with
+/// Relay join-code path (sloplike-coop-session S6, UGS project
+/// "Sloplike"). Host: UGS init → anonymous sign-in → session as host with
 /// Relay (max 4 players); the join code goes to the JoinPanel and the pair
 /// log. Client: same init → join by code. The Sessions SDK owns transport
 /// setup and the NGO start; this file only validates input, reports failures
@@ -21,7 +21,7 @@ public static class RelayJoin
     public const int MaxPlayers = 4;
 
     /// <summary>Session name shown in the UGS dashboard.</summary>
-    public const string SessionName = "Cinderreach";
+    public const string SessionName = "Sloplike";
 
     /// <summary>Minimum join-code length we accept (relay codes are 6 chars).</summary>
     public const int MinJoinCodeLength = 4;
@@ -49,7 +49,7 @@ public static class RelayJoin
     }
 
     /// <summary>
-    /// UGS init + sign-in, once per process (cinderreach-accounts S1: identity,
+    /// UGS init + sign-in, once per process (sloplike-accounts S1: identity,
     /// profiles and names live in <see cref="PlayerAccount"/>). False when the
     /// services are unreachable; callers fall back to direct UTP with a warning.
     /// </summary>

@@ -1,4 +1,4 @@
-Shader "Cinderreach/VFX/AbilityFlipbook"
+Shader "Sloplike/VFX/AbilityFlipbook"
 {
     Properties
     {

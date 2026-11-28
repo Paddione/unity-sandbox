@@ -1,4 +1,4 @@
-Shader "Cinderreach/VFX/AbilityGroundZone"
+Shader "Sloplike/VFX/AbilityGroundZone"
 {
     Properties
     {

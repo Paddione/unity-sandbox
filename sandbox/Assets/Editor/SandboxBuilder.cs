@@ -1410,7 +1410,7 @@ public static class SandboxBuilder
         var opts = new BuildPlayerOptions
         {
             scenes = new[] { DiabloZoneScenePath },
-            locationPathName = BuildOutArg() ?? "/home/patrick/unity-sandbox/builds/cinderreach-windows/cinderreach.exe",
+            locationPathName = BuildOutArg() ?? "/home/patrick/unity-sandbox/builds/sloplike-windows/sloplike.exe",
             target = BuildTarget.StandaloneWindows64,
             subtarget = (int)StandaloneBuildSubtarget.Player,
             options = BuildOptions.None,
@@ -1428,7 +1428,7 @@ public static class SandboxBuilder
     }
 
     /// <summary>
-    /// Linux dedicated server (cinderreach-dedicated-server S3) for the container image
+    /// Linux dedicated server (sloplike-dedicated-server S3) for the container image
     /// (scripts/publish-server-image.sh), Server subtarget. Its optimizations strip every
     /// shader, so runtime material code must tolerate Shader.Find returning null (the regular
     /// Player build segfaults headless in a slim container). -buildOut overrides the path.
@@ -1438,7 +1438,7 @@ public static class SandboxBuilder
         var opts = new BuildPlayerOptions
         {
             scenes = new[] { DiabloZoneScenePath },
-            locationPathName = BuildOutArg() ?? "/home/patrick/unity-sandbox/builds/cinderreach-server/cinderreach-server",
+            locationPathName = BuildOutArg() ?? "/home/patrick/unity-sandbox/builds/sloplike-server/sloplike-server",
             target = BuildTarget.StandaloneLinux64,
             subtarget = (int)StandaloneBuildSubtarget.Server,
             options = BuildOptions.None,

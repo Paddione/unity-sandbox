@@ -206,7 +206,7 @@ public sealed class PauseMenuUI : MonoBehaviour
         v.childControlWidth = true;
         v.childControlHeight = false;
 
-        DiabloUIFactory.MakeHeader(mainCard.transform, Loc.T("menu.pause.title"), DiabloMenuArt.MenuArtSprite("CrestCinderreach"), () => SetOpen(false));
+        DiabloUIFactory.MakeHeader(mainCard.transform, Loc.T("menu.pause.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => SetOpen(false));
         // Hero banner: class portrait in a rare frame next to class, level, gold and difficulty.
         var banner = DiabloUIFactory.MakeHorizontalRow(mainCard.transform, "HeroBanner", 12f, 68f);
         var bannerRow = banner.GetComponent<HorizontalLayoutGroup>();
