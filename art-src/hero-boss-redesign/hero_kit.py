@@ -68,6 +68,9 @@ def _finish(name, bm, material, arm, bones, split_axis_z=None, bevel=0.0):
         mod.width = bevel
         mod.segments = 1
         mod.limit_method = "ANGLE"
+    if arm is None:
+        # Free prop (e.g. the car form): no rig, no weights.
+        return ob
     ob.parent = arm
     # Part coordinates are rig-local (Z up, origin at the rig root): undo only
     # the armature's FBX rotation so any rig location works.

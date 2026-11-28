@@ -23,6 +23,7 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 - D9 (2026-11-28, Eigner) Voicelines: Agent schreibt Parodie-Entwürfe DE+EN zur Auswahl, Vertonung mit generischen Stimmen der Voice-Pipeline, keine Imitation echter Stimmen, keine erfundenen Tatsachenbehauptungen über die Personen.
 - D10 (2026-11-28, Eigner) Akt IV (Zone, Quests, Story-Anschluss) wird ein eigenes Folge-Goal; hier entstehen nur Jensens Modelle und Verwandlung. Hinweis: Erkennbare Abbilder realer Personen sind bei öffentlicher oder kommerzieller Verbreitung rechtlich heikel (Persönlichkeitsrecht); der Stand gilt für private Builds.
 - D11 (Eigner 2026-11-28) Priorität: Gesichter der Menschformen zuerst deutlich erkennbarer machen, dann Monsterformen. Spiel heißt künftig „Sloplike“ (Goal `sloplike-rebrand`); Klassen-Redesign für die neue Story folgt als eigenes Goal.
+- D12 (Eigner 2026-11-28) A1-Monsterform: Musk verwandelt sich in einen eigenen Auto-Roboter (keine Transformers-Designs) und nach dem ersten Treffer in ein keilförmiges E-Auto ohne Logos; Kampfablauf im Goal `sloplike-act-one-musk-fight`.
 - D6 Blender-Quelldateien (`.blend`) und Export-FBX liegen im Repo unter „sandbox/Assets/Art/Characters/“ bzw. „art-src/“; kein Fremd-IP, keine Asset-Store-Käufe.
 
 ## Erfolgskriterien
