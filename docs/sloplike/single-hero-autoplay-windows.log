@@ -1,0 +1,2035 @@
+Mono path[0] = 'C:/Users/PatrickKorczewski/Games/cinderreach-wip/cinderreach_Data/Managed'
+Mono config path = 'C:/Users/PatrickKorczewski/Games/cinderreach-wip/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.85f2 (b028303d8e7d)
+[Subsystems] Discovering subsystems at path C:/Users/PatrickKorczewski/Games/cinderreach-wip/cinderreach_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3060 Ti (ID=0x2489)
+    Vendor:   NVIDIA
+    VRAM:     8024 MB
+    Driver:   32.0.16.2140
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.160 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.527700 ms
+Desired shader compiler platform 4 is not available in shader blob
+Desired shader compiler platform 4 is not available in shader blob
+Desired shader compiler platform 4 is not available in shader blob
+Curl error 6: Could not resolve host: config.uca.cloud.unity3d.com
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Layout] seed=0 husks=2 elite=2 brute=2 props=1 kiln=0
+[Party] Moorgänger joins the party (Tank).
+[Party] Laternenträgerin joins the party (Healer).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Net] Scene: DiabloZone (P2: Greybox + DiabloZone share this starter).
+[Net] Starting host on 127.0.0.1:7777.
+[Net] transport packet ceiling 1200 bytes.
+[Net] client 0 is StudiousPointedE (you).
+[Net] Owned hero took over 'Player' (solo hero stood down=True).
+[Net] join stats from 0: level 1 applied to mirror.
+[Net] Server started, listening for clients.
+[Net] Client connected: 0 (total=1).
+[Autoplay] start, god=off, layout seed=0 (husks=2 elite=2 brute=2 props=1 kiln=0)
+[Autoplay] quest-mode:True
+[Diablo] Entered Lantern Hold — WASD/arrows to move, aim with the mouse, click to strike (click a husk to chase it). Clear the Ashen Fen, loot the west elite, open the chest, extract at the north Fen Gate. I opens your inventory. Warning: husks strike back — watch their crouch, dodge, the campfire heals.
+RenderGraph is now enabled.
+[Perf] FPS avg 0,2 (5082,9 ms/frame) over 1 frames.
+[Loot] Equipped Rare Weapon: ShortSword (dmg=7, hp=20).
+[Autoplay] autoplay-gear:Weapon/ShortSword/Rare/dmg:7/hp:20
+[Autoplay] phase town_waypoints start (Lantern Hold: campfire, vendor, gate pillars)
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Autoplay] phase town_waypoints: Campfire reached=True
+[Perf] FPS avg 22,3 (44,8 ms/frame) over 112 frames.
+[Autoplay] phase town_waypoints: Vendor reached=True
+[Waypoint] Discovered Lantern Hold.
+[Save] Saved level 1 (0 gold, zone 1).
+[Autoplay] phase town_waypoints: WaypointShrine_Town reached=True
+Desired shader compiler platform 4 is not available in shader blob
+Desired shader compiler platform 4 is not available in shader blob
+[Diablo] Husk_1 took 3 dmg (2/5).
+[Diablo] Husk_1 took 3 dmg (0/5).
+[Diablo] Husk_1 died (kills=1).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+Desired shader compiler platform 4 is not available in shader blob
+[Autoplay] phase town_waypoints: ZGatePillar_0 reached=True
+[Autoplay] phase town_waypoints done
+[Autoplay] phase flask start (gear-slots S2 seam: HealingFlask.TryDrink)
+[Flask] Drank: +8 HP over 5 s (0/1 left).
+[Autoplay] phase flask: drank=True charges=0/1
+[Perf] FPS avg 30,8 (32,4 ms/frame) over 155 frames.
+[Flask] Refilled.
+[Autoplay] phase flask: refilled=True
+[Autoplay] phase flask done
+[Autoplay] quest talk ottilie: Offer h1 walked=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Autoplay] quest talk ottilie: Offer h14 walked=True
+[Autoplay] quest talk ottilie: Offer n8 walked=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Perf] FPS avg 28,9 (34,7 ms/frame) over 145 frames.
+[Autoplay] quest talk ilsabe: Offer n1 walked=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Autoplay] quest find fuhrfetzen: taken=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Diablo] Husk_0 took 3 dmg (2/5).
+[Autoplay] quest find siegelband: taken=True
+[Diablo] Husk_0 took 3 dmg (0/5).
+[Diablo] Husk_0 died (kills=2).
+[Gold] +6 (purse=6).
+[Gold] Credited 6 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Save] Saved level 1 (0 gold, zone 1).
+[Autoplay] quest find fuhrfetzen: taken=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Autoplay] quest find fuhrbrief: taken=True
+[Save] Saved level 1 (0 gold, zone 1).
+[Gold] +58 (purse=58).
+[Gold] Credited 58 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Destroying components immediately is not permitted during physics trigger/contact, animation event callbacks, rendering callbacks or OnValidate. You must use Destroy instead.
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Loot] Chest opened (guaranteed Rare+).
+[Perf] FPS avg 29,4 (34,0 ms/frame) over 147 frames.
+[Autoplay] quest find lieferbuch: taken=True
+[Save] Saved level 1 (58 gold, zone 1).
+[Autoplay] quest talk ilsabe: TurnIn n1 walked=True
+[Gold] +150 (purse=208).
+[Save] Saved level 1 (208 gold, zone 1).
+[Perf] FPS avg 31,8 (31,5 ms/frame) over 159 frames.
+[Autoplay] quest talk ottilie: TurnIn n8 walked=True
+[Gold] +100 (purse=308).
+[Save] Saved level 1 (308 gold, zone 1).
+[Diablo] Fen Brute took 4 dmg (8/12).
+[Diablo] Fen Brute took 7 dmg (1/12).
+[Diablo] Melee swing #1 hit Fen Brute.
+[Diablo] Fen Brute took 10 dmg (0/12).
+[Save] Saved level 2 (308 gold, zone 1).
+[Diablo] Level up: 2 (max life 33).
+[Diablo] Fen Brute died (kills=3).
+[Gold] +25 (purse=333).
+[Gold] Credited 25 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Fen Brute: killed=True
+[Save] Saved level 2 (333 gold, zone 1).
+[Perf] FPS avg 29,1 (34,3 ms/frame) over 146 frames.
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Save] Saved level 2 (333 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn h1 walked=True
+[Autoplay] quest talk ottilie: TurnIn h14 walked=True
+[Autoplay] quest talk ottilie: Offer h2 walked=True
+[Autoplay] quest talk ottilie: Offer n2 walked=True
+[Save] Saved level 2 (333 gold, zone 1).
+[Autoplay] quest talk ottilie: Offer h15 walked=True
+[Autoplay] quest talk ottilie: Talk h15 walked=True
+[Autoplay] quest talk ottilie: Offer n9 walked=True
+[Autoplay] phase combat_fen start (excludeBoss=True) hero=(2,0,12)
+[Save] Saved level 2 (333 gold, zone 1).
+[Diablo] Husk_10 took 4 dmg (1/5).
+[Diablo] Husk_10 took 3 dmg (0/5).
+[Diablo] Husk_10 died (kills=4).
+[Gold] +4 (purse=10).
+[Gold] Credited 4 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 30,7 (32,5 ms/frame) over 154 frames.
+[Diablo] Husk_11 took 11 dmg (0/5).
+[Diablo] Husk_11 died (kills=5).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_24 took 9 dmg (0/5).
+[Diablo] Husk_24 died (kills=6).
+[Gold] +4 (purse=337).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kettenhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #2 hit Husk_24.
+[Diablo] Husk_25 took 4 dmg (1/5).
+[Diablo] Husk_25 took 9 dmg (0/5).
+[Diablo] Husk_25 died (kills=7).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #3 hit Husk_25.
+[Perf] FPS avg 28,1 (35,6 ms/frame) over 141 frames.
+[Diablo] Husk_22 took 6 dmg (0/5).
+[Diablo] Husk_22 died (kills=8).
+[Gold] +3 (purse=340).
+[Gold] Credited 3 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Toy] Orb picked up (1/3): DiabloOrb_9.
+[Diablo] Husk_23 took 9 dmg (0/5).
+[Diablo] Husk_23 died (kills=9).
+[Gold] +3 (purse=343).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Nietengurt).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #4 hit Husk_23.
+[Perf] FPS avg 28,8 (34,8 ms/frame) over 144 frames.
+[Diablo] Husk_21 took 4 dmg (1/5).
+[Diablo] Husk_21 took 9 dmg (0/5).
+[Diablo] Husk_21 died (kills=10).
+[Gold] +5 (purse=348).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Kappenlaterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #5 hit Husk_21.
+[Diablo] Husk_20 took 9 dmg (0/5).
+[Save] Saved level 3 (348 gold, zone 1).
+[Diablo] Level up: 3 (max life 46).
+[Diablo] Husk_20 died (kills=11).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #6 hit Husk_20.
+[Perf] FPS avg 34,5 (29,0 ms/frame) over 173 frames.
+[Diablo] Husk_19 took 4 dmg (1/5).
+[Diablo] Husk_19 took 11 dmg (0/5).
+[Diablo] Husk_19 died (kills=12).
+[Gold] +6 (purse=354).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Wickelsandalen).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #7 hit Husk_19.
+[Diablo] Husk_18 took 6 dmg (0/5).
+[Diablo] Husk_18 died (kills=13).
+[Gold] +5 (purse=359).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Strickschärpe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_5 took 3 dmg (2/5).
+[Diablo] Ash Elite took 3 dmg (12/15).
+[Diablo] Ash Elite took 4 dmg (8/15).
+[Diablo] Husk_5 took 22 dmg (0/5).
+[Diablo] Husk_5 died (kills=14).
+[Gold] +7 (purse=366).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #8 hit Husk_5.
+[Diablo] Ash Elite took 22 dmg (0/15).
+[Diablo] Ash Elite died (kills=15).
+[Gold] +25 (purse=391).
+[Gold] Credited 25 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #9 hit Ash Elite.
+[Diablo] Husk_7 took 11 dmg (0/5).
+[Diablo] Husk_7 died (kills=16).
+[Gold] +6 (purse=397).
+[Gold] Credited 6 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #10 hit Husk_7.
+[Perf] FPS avg 34,2 (29,2 ms/frame) over 172 frames.
+[Diablo] Husk_3 took 11 dmg (0/5).
+[Diablo] Husk_3 died (kills=17).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #11 hit Husk_3.
+[Diablo] Husk_4 took 8 dmg (0/5).
+[Diablo] Husk_4 died (kills=18).
+[Gold] +8 (purse=405).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_6 took 12 dmg (0/5).
+[Diablo] Husk_6 died (kills=19).
+[Gold] +7 (purse=412).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_2 took 11 dmg (0/5).
+[Diablo] Husk_2 died (kills=20).
+[Gold] +7 (purse=419).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #12 hit Husk_2.
+[Diablo] Husk_8 took 11 dmg (0/5).
+[Diablo] Husk_8 died (kills=21).
+[Gold] +5 (purse=424).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #13 hit Husk_8.
+[Diablo] Husk_9 took 11 dmg (0/5).
+[Diablo] Husk_9 died (kills=22).
+[Gold] +6 (purse=430).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #14 hit Husk_9.
+[Perf] FPS avg 33,6 (29,8 ms/frame) over 168 frames.
+[Diablo] Glutläufer 2 took 4 dmg (8/12).
+[Diablo] Glutläufer 2 took 11 dmg (0/12).
+[Diablo] Glutläufer 2 died (kills=23).
+[Gold] +6 (purse=436).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #15 hit Glutläufer 2.
+[Diablo] Glutläufer 3 took 6 dmg (6/12).
+[Diablo] Glutläufer 3 took 11 dmg (0/12).
+[Diablo] Glutläufer 3 died (kills=24).
+[Gold] +8 (purse=444).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #16 hit Glutläufer 3.
+[Diablo] Glutläufer 4 took 4 dmg (8/12).
+[Diablo] Glutläufer 1 took 4 dmg (8/12).
+[Diablo] Moorbastion took 4 dmg (236/240).
+[Diablo] Moorbastion took 11 dmg (225/240).
+[Diablo] Melee swing #17 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (214/240).
+[Diablo] Melee swing #18 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (203/240).
+[Diablo] Melee swing #19 hit Moorbastion.
+[Diablo] Glutläufer 4 took 36 dmg (0/12).
+[Diablo] Glutläufer 4 died (kills=25).
+[Gold] +3 (purse=447).
+[Gold] Credited 3 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Moorbastion took 18 dmg (185/240).
+[Diablo] Moorbastion took 11 dmg (174/240).
+[Diablo] Melee swing #20 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (163/240).
+[Diablo] Melee swing #21 hit Moorbastion.
+[Diablo] Moorbastion took 22 dmg (141/240).
+[Diablo] Melee swing #22 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (130/240).
+[Diablo] Melee swing #23 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (119/240).
+[Diablo] Melee swing #24 hit Moorbastion.
+[Perf] FPS avg 35,2 (28,4 ms/frame) over 177 frames.
+[Diablo] Moorbastion took 11 dmg (108/240).
+[Diablo] Melee swing #25 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (97/240).
+[Diablo] Melee swing #26 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (86/240).
+[Diablo] Melee swing #27 hit Moorbastion.
+[Diablo] Glutläufer 1 took 3 dmg (5/12).
+[Diablo] Moorbastion took 3 dmg (83/240).
+[Diablo] Moorbastion took 11 dmg (72/240).
+[Diablo] Melee swing #28 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (61/240).
+[Diablo] Melee swing #29 hit Moorbastion.
+[Diablo] Glutläufer 1 took 3 dmg (2/12).
+[Diablo] Moorbastion took 3 dmg (58/240).
+[Diablo] Moorbastion took 11 dmg (47/240).
+[Diablo] Melee swing #30 hit Moorbastion.
+[Diablo] Glutläufer 1 took 12 dmg (0/12).
+[Diablo] Glutläufer 1 died (kills=26).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Moorbastion took 12 dmg (35/240).
+[Diablo] Moorbastion took 11 dmg (24/240).
+[Diablo] Melee swing #31 hit Moorbastion.
+[Diablo] Moorbastion took 3 dmg (21/240).
+[Diablo] Moorbastion took 11 dmg (10/240).
+[Diablo] Melee swing #32 hit Moorbastion.
+[Diablo] Moorbastion took 11 dmg (0/240).
+[Save] Saved level 4 (447 gold, zone 1).
+[Diablo] Level up: 4 (max life 59).
+[Diablo] Moorbastion died (kills=27).
+[Gold] +18 (purse=465).
+[Gold] Credited 18 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Kurzschwert).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #33 hit Moorbastion.
+[Perf] FPS avg 36,0 (27,8 ms/frame) over 180 frames.
+[Diablo] Husk_15 took 5 dmg (0/5).
+[Diablo] Husk_15 died (kills=28).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Toy] Orb picked up (2/3): DiabloOrb_29.
+[Diablo] Husk_14 took 6 dmg (0/5).
+[Diablo] Husk_14 died (kills=29).
+[Gold] +5 (purse=470).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Laterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_12 took 5 dmg (0/5).
+[Diablo] Husk_12 died (kills=30).
+[Gold] +6 (purse=476).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_13 took 26 dmg (0/5).
+[Diablo] Husk_13 died (kills=31).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Helm).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] phase combat_fen: clear (kills=28) census: 110 left, nearest Husk_16 44,6 m at (-25,0,-24)
+[Autoplay] phase combat_fen done (kills=28, cleared=True)
+[Autoplay] phase gate_FenGate start (expect zoneReached=2) hero=(-27,0,21)
+[Perf] FPS avg 35,9 (27,8 ms/frame) over 180 frames.
+[Toy] Orb picked up (3/3): DiabloOrb_26.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 37,5 (26,6 ms/frame) over 188 frames.
+[Save] Saved level 4 (476 gold, zone 2).
+[Zone] Gate FenGate → zone 2 (teleports=1).
+[Autoplay] phase gate_FenGate: teleports=1 zoneSaved=True (expectZone=2)
+[Autoplay] phase gate_FenGate done
+[Save] Saved level 4 (476 gold, zone 2).
+[Caster] Bone Warden fired (shots=1).
+[Caster] Bone Warden fired (shots=2).
+[Caster] Bone Warden fired (shots=3).
+[Caster] Bone Warden Elite fired (shots=4).
+[Perf] FPS avg 35,6 (28,1 ms/frame) over 179 frames.
+[Autoplay] nav stall #1: replanned (2 legs)
+[Autoplay] nav stall #2: replanned (2 legs)
+[Autoplay] nav warp #1 to (198,5,4,5)
+[Caster] Bone Warden Elite fired (shots=5).
+[Caster] Bone Warden fired (shots=6).
+[Caster] Bone Warden fired (shots=7).
+[Caster] Bone Warden fired (shots=8).
+[Caster] Bone Warden Elite fired (shots=9).
+[Perf] FPS avg 35,9 (27,9 ms/frame) over 180 frames.
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Caster] Bone Warden fired (shots=10).
+[Caster] Bone Warden fired (shots=11).
+[Waypoint] Discovered Sunken Ossuary.
+[Save] Saved level 4 (476 gold, zone 2).
+[Autoplay] quest shrine Ossuary: discovered=True
+[Diablo] Bone Warden took 6 dmg (6/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=32).
+[Gold] +6 (purse=482).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Schmugglerklinge).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #34 hit Bone Warden.
+[Autoplay] quest hunt Bone Warden: killed=True
+[Save] Saved level 4 (482 gold, zone 2).
+[Caster] Bone Warden Elite fired (shots=12).
+[Autoplay] quest find grabtafel: taken=True
+[Autoplay] quest find tafelbruch: taken=True
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=33).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Ledergürtel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #35 hit Bone Warden.
+[Autoplay] quest hunt Bone Warden: killed=True
+[Caster] Bone Warden fired (shots=13).
+[Save] Saved level 4 (482 gold, zone 2).
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Diablo] Bone Warden Elite took 3 dmg (21/24).
+[Diablo] Bone Warden took 5 dmg (4/12).
+[Diablo] Bone Warden Elite took 13 dmg (8/24).
+[Diablo] Melee swing #36 hit Bone Warden Elite.
+[Caster] Bone Warden Elite fired (shots=14).
+[Caster] Bone Warden fired (shots=15).
+[Diablo] Bone Warden took 26 dmg (0/12).
+[Diablo] Bone Warden died (kills=34).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #37 hit Bone Warden.
+[Save] Saved level 4 (482 gold, zone 2).
+[Autoplay] quest hunt Bone Warden: killed=True
+[Perf] FPS avg 35,3 (28,4 ms/frame) over 177 frames.
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=35).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #38 hit Bone Warden.
+[Save] Saved level 4 (482 gold, zone 2).
+[Autoplay] quest hunt Bone Warden: killed=True
+[Caster] Bone Warden Elite fired (shots=16).
+[Caster] Bone Warden fired (shots=17).
+[Caster] Bone Warden fired (shots=18).
+[Caster] Bone Warden fired (shots=19).
+[Caster] Bone Warden fired (shots=20).
+[Autoplay] quest find tafelbruch: taken=True
+[Save] Saved level 4 (482 gold, zone 2).
+[Diablo] Bone Warden Elite took 3 dmg (21/24).
+[Caster] Bone Warden Elite fired (shots=21).
+[Diablo] Bone Warden Elite took 3 dmg (18/24).
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Autoplay] quest find grabtafel: taken=True
+[Caster] Bone Warden fired (shots=22).
+[Save] Saved level 4 (482 gold, zone 2).
+[Caster] Bone Warden fired (shots=23).
+[Caster] Bone Warden fired (shots=24).
+[Perf] FPS avg 38,1 (26,2 ms/frame) over 191 frames.
+[Caster] Bone Warden fired (shots=25).
+[Caster] Bone Warden Elite fired (shots=26).
+[Caster] Bone Warden fired (shots=27).
+[Caster] Bone Warden fired (shots=28).
+[Caster] Bone Warden Elite fired (shots=29).
+[Caster] Bone Warden fired (shots=30).
+[Autoplay] nav stall #1: replanned (1 legs)
+[Caster] Bone Warden fired (shots=31).
+[Caster] Bone Warden fired (shots=32).
+[Perf] FPS avg 36,0 (27,8 ms/frame) over 180 frames.
+[Autoplay] nav stall #2: replanned (1 legs)
+[Caster] Bone Warden fired (shots=33).
+[Autoplay] nav warp #2 to (206,5,-4,5)
+[Caster] Bone Warden fired (shots=34).
+[Caster] Bone Warden fired (shots=35).
+[Autoplay] quest find tafelbruch: taken=True
+[Save] Saved level 4 (482 gold, zone 2).
+[Caster] Bone Warden fired (shots=36).
+[Caster] Bone Warden Elite fired (shots=37).
+[Autoplay] quest find grabtafel: taken=True
+[Caster] Bone Warden fired (shots=38).
+[Save] Saved level 4 (482 gold, zone 2).
+[Autoplay] quest find grablicht: taken=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 4 (482 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 4 (482 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn n2 walked=True
+[Autoplay] quest talk ottilie: TurnIn n9 walked=True
+[Waypoint] Travelled to Sunken Ossuary.
+[Save] Saved level 4 (482 gold, zone 2).
+[Autoplay] quest travel to Ossuary: ok=True hero=(195,1,12)
+[Loot] Bagged Rare Helmet (Helm). (1/60).
+[Gold] +60 (purse=542).
+[Save] Saved level 4 (542 gold, zone 2).
+[Autoplay] phase combat_ossuary start (excludeBoss=True) hero=(195,0,12)
+[Diablo] Bone Warden took 5 dmg (4/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=36).
+[Gold] +4 (purse=546).
+[Gold] Credited 4 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #39 hit Bone Warden.
+[Toy] Orb picked up (4/3): DiabloOrb_37.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Bone Warden took 6 dmg (3/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=37).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #40 hit Bone Warden.
+[Perf] FPS avg 31,7 (31,5 ms/frame) over 159 frames.
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=38).
+[Gold] +7 (purse=553).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #41 hit Bone Warden.
+[Caster] Bone Warden Elite fired (shots=39).
+[Diablo] Bone Warden Elite took 3 dmg (15/24).
+[Diablo] Bone Warden took 3 dmg (6/12).
+[Diablo] Bone Warden took 5 dmg (1/12).
+[Diablo] Bone Warden took 26 dmg (0/12).
+[Diablo] Bone Warden died (kills=39).
+[Gold] +7 (purse=560).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #42 hit Bone Warden.
+[Diablo] Bone Warden Elite took 13 dmg (2/24).
+[Diablo] Melee swing #43 hit Bone Warden Elite.
+[Toy] Orb picked up (5/3): DiabloOrb_40.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Bone Warden Elite took 13 dmg (0/24).
+[Diablo] Bone Warden Elite died (kills=40).
+[Gold] +23 (purse=583).
+[Gold] Credited 23 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #44 hit Bone Warden Elite.
+[Caster] Bone Warden Elite fired (shots=40).
+[Diablo] Bone Warden Elite took 13 dmg (0/24).
+[Diablo] Bone Warden Elite died (kills=41).
+[Gold] +17 (purse=600).
+[Gold] Credited 17 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Kappenlaterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #45 hit Bone Warden Elite.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 26 dmg (0/12).
+[Diablo] Bone Warden died (kills=42).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Wickelsandalen).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #46 hit Bone Warden.
+[Perf] FPS avg 41,2 (24,3 ms/frame) over 206 frames.
+[Caster] Bone Warden fired (shots=41).
+[Diablo] Bone Warden took 23 dmg (0/12).
+[Diablo] Bone Warden died (kills=43).
+[Gold] +7 (purse=607).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Bone Warden took 6 dmg (6/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=44).
+[Gold] +4 (purse=611).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #47 hit Bone Warden.
+[Caster] Bone Warden fired (shots=42).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=45).
+[Gold] +6 (purse=617).
+[Gold] Credited 6 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #48 hit Bone Warden.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=46).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Strickschärpe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #49 hit Bone Warden.
+[Perf] FPS avg 40,6 (24,7 ms/frame) over 203 frames.
+[Caster] Bone Warden fired (shots=43).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=47).
+[Gold] +3 (purse=620).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #50 hit Bone Warden.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=48).
+[Gold] +7 (purse=627).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #51 hit Bone Warden.
+[Toy] Orb picked up (6/3): DiabloOrb_49.
+[Toy] Goal pad armed (3/3 orbs).
+[Caster] Bone Warden fired (shots=44).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=49).
+[Gold] +5 (purse=632).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #52 hit Bone Warden.
+[Perf] FPS avg 39,1 (25,6 ms/frame) over 196 frames.
+[Diablo] Bone Warden took 6 dmg (6/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=50).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #53 hit Bone Warden.
+[Diablo] Bone Warden took 3 dmg (9/12).
+[Caster] Bone Warden fired (shots=45).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=51).
+[Gold] +5 (purse=637).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #54 hit Bone Warden.
+[Perf] FPS avg 42,0 (23,8 ms/frame) over 210 frames.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=52).
+[Gold] +8 (purse=645).
+[Gold] Credited 8 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #55 hit Bone Warden.
+[Toy] Orb picked up (7/3): DiabloOrb_53.
+[Toy] Goal pad armed (3/3 orbs).
+[Caster] Bone Warden fired (shots=46).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=53).
+[Gold] +5 (purse=650).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Armor (Karrenbollwerk).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #56 hit Bone Warden.
+[Perf] FPS avg 43,3 (23,1 ms/frame) over 217 frames.
+[Diablo] Bone Warden took 6 dmg (6/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Diablo] Bone Warden died (kills=54).
+[Gold] +7 (purse=657).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Wickelsandalen).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #57 hit Bone Warden.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 13 dmg (0/12).
+[Save] Saved level 5 (657 gold, zone 2).
+[Diablo] Level up: 5 (max life 72).
+[Diablo] Bone Warden died (kills=55).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #58 hit Bone Warden.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 15 dmg (0/12).
+[Diablo] Bone Warden died (kills=56).
+[Gold] +7 (purse=664).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #59 hit Bone Warden.
+[Toy] Orb picked up (8/3): DiabloOrb_57.
+[Toy] Goal pad armed (3/3 orbs).
+[Caster] Bone Warden fired (shots=47).
+[Diablo] Bone Warden took 15 dmg (0/12).
+[Diablo] Bone Warden died (kills=57).
+[Gold] +5 (purse=669).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #60 hit Bone Warden.
+[Perf] FPS avg 48,5 (20,6 ms/frame) over 243 frames.
+[Diablo] Bone Warden took 5 dmg (7/12).
+[Diablo] Bone Warden took 15 dmg (0/12).
+[Diablo] Bone Warden died (kills=58).
+[Gold] +6 (purse=675).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Laterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #61 hit Bone Warden.
+[Diablo] Bone Warden took 7 dmg (5/12).
+[Diablo] Bone Warden took 15 dmg (0/12).
+[Diablo] Bone Warden died (kills=59).
+[Gold] +8 (purse=683).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #62 hit Bone Warden.
+[Autoplay] phase combat_ossuary: clear (kills=24) census: 82 left, nearest Cinder Thrall_22 155,8 m at (376,0,0)
+[Autoplay] phase combat_ossuary done (kills=24, cleared=True)
+[Autoplay] phase boss start (The Hollow Abbot, phase 1 + 2)
+[Autoplay] phase boss: hero=(221,0,-20) boss=(197,0,-8)
+[Perf] FPS avg 47,9 (20,9 ms/frame) over 240 frames.
+[Diablo] Hollow Abbot took 5 dmg (145/150).
+[Diablo] Hollow Abbot took 15 dmg (130/150).
+[Diablo] Melee swing #63 hit Hollow Abbot.
+[Diablo] Hollow Abbot took 5 dmg (125/150).
+[Diablo] Hollow Abbot took 21 dmg (104/150).
+[Diablo] Hollow Abbot took 15 dmg (89/150).
+[Diablo] Melee swing #64 hit Hollow Abbot.
+[Diablo] Hollow Abbot took 30 dmg (59/150).
+[Diablo] Melee swing #65 hit Hollow Abbot.
+[Boss] Hollow Abbot enters phase 2 (adds=1).
+[Diablo] Hollow Abbot took 4 dmg (55/150).
+[Diablo] Husk_Summon_0_1 took 4 dmg (1/5).
+[Diablo] Husk_Summon_2_1 took 4 dmg (1/5).
+[Diablo] Hollow Abbot took 15 dmg (40/150).
+[Diablo] Melee swing #66 hit Hollow Abbot.
+[Perf] FPS avg 47,6 (21,0 ms/frame) over 238 frames.
+[Diablo] Hollow Abbot took 15 dmg (25/150).
+[Diablo] Melee swing #67 hit Hollow Abbot.
+[Diablo] Hollow Abbot took 4 dmg (21/150).
+[Diablo] Husk_Summon_0_1 took 4 dmg (0/5).
+[Diablo] Husk_Summon_0_1 died (kills=60).
+[Gold] +5 (purse=688).
+[Gold] Credited 5 gold to Player.
+[Diablo] Husk_Summon_1_1 took 4 dmg (1/5).
+[Diablo] Husk_Summon_2_1 took 4 dmg (0/5).
+[Diablo] Husk_Summon_2_1 died (kills=61).
+[Gold] +4 (purse=692).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Diablo] Hollow Abbot took 15 dmg (6/150).
+[Diablo] Melee swing #68 hit Hollow Abbot.
+[Diablo] Hollow Abbot took 15 dmg (0/150).
+[Diablo] Hollow Abbot died (kills=62).
+[Gold] +224 (purse=916).
+[Gold] Credited 224 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Boss] Hollow Abbot slain (kills=1, drop=Seltener Hort des Abts).
+[Act] Cinder Kiln unlocked.
+[Save] Saved level 5 (916 gold, zone 2).
+[Session] Complete shown (shown=1).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #69 hit Hollow Abbot.
+[Diablo] Husk_Summon_1_1 took 4 dmg (0/5).
+[Diablo] Husk_Summon_1_1 died (kills=63).
+[Gold] +5 (purse=921).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Strickschärpe).
+[Autoplay] phase boss: fight ended kills=1 hero=(198,0,-9)
+[Autoplay] phase boss: bossKills=1 phaseTwo=1 drop=Seltener Hort des Abts
+[Autoplay] phase boss done (overlay=1 summary='Zeit 152 s  •  Erschlagen 63  •  Gold 916  •  Bester Fund: Seltener Hort des Abts')
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 5 (921 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 5 (921 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn h2 walked=True
+[Autoplay] quest talk ottilie: Offer h3 walked=True
+[Save] Saved level 5 (921 gold, zone 1).
+[Autoplay] quest talk jorin: Talk h3 walked=True
+[Autoplay] quest talk jorin: Offer n3 walked=True
+[Autoplay] quest talk jorin: Offer h16 walked=True
+[Autoplay] quest talk jorin: Offer n10 walked=True
+[Save] Saved level 5 (921 gold, zone 1).
+[Perf] FPS avg 47,0 (21,3 ms/frame) over 236 frames.
+[Autoplay] quest talk ilsabe: Offer n11 walked=True
+[Waypoint] Travelled to Sunken Ossuary.
+[Save] Saved level 5 (921 gold, zone 2).
+[Autoplay] quest travel to Ossuary: ok=True hero=(195,1,12)
+[Save] Saved level 5 (921 gold, zone 2).
+[Autoplay] phase gate_KilnGate start (expect zoneReached=3) hero=(195,0,12)
+[Perf] FPS avg 46,5 (21,5 ms/frame) over 233 frames.
+[Save] Saved level 5 (921 gold, zone 3).
+[Zone] Gate KilnGate → zone 3 (teleports=2).
+[Autoplay] phase gate_KilnGate: teleports=1 zoneSaved=True (expectZone=3)
+[Autoplay] phase gate_KilnGate done
+[Save] Saved level 5 (921 gold, zone 3).
+[Waypoint] Discovered Cinder Kiln.
+[Save] Saved level 5 (921 gold, zone 3).
+[Autoplay] quest shrine Kiln: discovered=True
+[Diablo] Cinder Thrall_5 took 7 dmg (0/6).
+[Diablo] Cinder Thrall_5 died (kills=64).
+[Gold] +4 (purse=925).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Brustpanzer).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_3 took 7 dmg (0/6).
+[Diablo] Cinder Thrall_3 died (kills=65).
+[Gold] +5 (purse=930).
+[Gold] Credited 5 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Cinder Thrall_3: killed=True
+[Diablo] Cinder Thrall_4 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_4 died (kills=66).
+[Gold] +3 (purse=933).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Ledergürtel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #70 hit Cinder Thrall_4.
+[Diablo] Kiln Warden_1 took 4 dmg (8/12).
+[Diablo] Cinder Thrall_1 took 4 dmg (2/6).
+[Autoplay] quest hunt Cinder Thrall_4: killed=True
+[Diablo] Cinder Thrall_1 took 5 dmg (0/6).
+[Diablo] Cinder Thrall_1 died (kills=67).
+[Gold] +5 (purse=938).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Cinder Thrall_1: killed=True
+[Save] Saved level 5 (938 gold, zone 3).
+[Diablo] Kiln Warden_1 took 5 dmg (3/12).
+[Diablo] Ash Lancer_0 took 5 dmg (5/10).
+[Diablo] Ash Lancer_0 took 14 dmg (0/10).
+[Diablo] Ash Lancer_0 died (kills=68).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Schwere Axt).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Ash Lancer_0: killed=True
+[Save] Saved level 5 (938 gold, zone 3).
+[Diablo] Cinder Thrall_8 took 4 dmg (2/6).
+[Diablo] Ash Lancer_1 took 4 dmg (6/10).
+[Autoplay] quest find fuhrliste: taken=True
+[Save] Saved level 5 (938 gold, zone 3).
+[Diablo] Cinder Thrall_8 took 4 dmg (0/6).
+[Diablo] Cinder Thrall_8 died (kills=69).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Ash Lancer_1 took 4 dmg (2/10).
+[Diablo] Ash Lancer_5 took 4 dmg (6/10).
+[Diablo] Cinder Thrall_2 took 4 dmg (2/6).
+[Perf] FPS avg 45,3 (22,1 ms/frame) over 227 frames.
+[Caster] Kiln Warden_1 fired (shots=48).
+[Diablo] Ash Lancer_5 took 15 dmg (0/10).
+[Diablo] Ash Lancer_5 died (kills=70).
+[Gold] +4 (purse=942).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #71 hit Ash Lancer_5.
+[Autoplay] quest hunt Ash Lancer_5: killed=True
+[Save] Saved level 5 (942 gold, zone 3).
+[Diablo] Ash Lancer_1 took 4 dmg (0/10).
+[Diablo] Ash Lancer_1 died (kills=71).
+[Gold] +3 (purse=945).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Brustpanzer).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_2 took 4 dmg (0/6).
+[Diablo] Cinder Thrall_2 died (kills=72).
+[Gold] +5 (purse=950).
+[Gold] Credited 5 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Ash Lancer_1: killed=True
+[Save] Saved level 5 (950 gold, zone 3).
+[Caster] Kiln Warden_0 fired (shots=49).
+[Diablo] Ash Lancer_4 took 15 dmg (0/10).
+[Diablo] Ash Lancer_4 died (kills=73).
+[Gold] +4 (purse=954).
+[Gold] Credited 4 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #72 hit Ash Lancer_4.
+[Autoplay] quest hunt Ash Lancer_4: killed=True
+[Save] Saved level 5 (954 gold, zone 3).
+[Toy] Orb picked up (9/3): DiabloOrb_73.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Ash Lancer_3 took 4 dmg (6/10).
+[Diablo] Cinder Thrall_7 took 4 dmg (2/6).
+[Diablo] Ash Lancer_3 took 5 dmg (1/10).
+[Diablo] Ash Lancer_3 took 4 dmg (0/10).
+[Diablo] Ash Lancer_3 died (kills=74).
+[Gold] +4 (purse=958).
+[Gold] Credited 4 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_7 took 4 dmg (0/6).
+[Diablo] Cinder Thrall_7 died (kills=75).
+[Gold] +3 (purse=961).
+[Gold] Credited 3 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_0 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_0 died (kills=76).
+[Gold] +8 (purse=969).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #73 hit Cinder Thrall_0.
+[Save] Saved level 5 (969 gold, zone 3).
+[Diablo] Ash Lancer_2 took 15 dmg (0/10).
+[Diablo] Ash Lancer_2 died (kills=77).
+[Gold] +8 (purse=977).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Kappenlaterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #74 hit Ash Lancer_2.
+[Autoplay] quest hunt Ash Lancer_2: killed=True
+[Save] Saved level 5 (977 gold, zone 3).
+[Caster] Kiln Warden_0 fired (shots=50).
+[Caster] Kiln Warden_1 fired (shots=51).
+[Perf] FPS avg 43,0 (23,2 ms/frame) over 216 frames.
+[Autoplay] nav stall #1: replanned (1 legs)
+[Session] Pressing on.
+[Diablo] Kiln Elite_1 took 15 dmg (9/24).
+[Diablo] Melee swing #75 hit Kiln Elite_1.
+[Autoplay] nav stall #2: replanned (1 legs)
+[Diablo] Kiln Elite_1 took 15 dmg (0/24).
+[Diablo] Kiln Elite_1 died (kills=78).
+[Gold] +18 (purse=995).
+[Gold] Credited 18 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Nietengurt).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #76 hit Kiln Elite_1.
+[Caster] Kiln Warden_1 fired (shots=52).
+[Loot] Bagged Rare Belt (Nietengurt). (2/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Autoplay] quest find russseite: taken=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 5 (995 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 5 (995 gold, zone 1).
+[Perf] FPS avg 51,3 (19,5 ms/frame) over 257 frames.
+[Autoplay] quest talk jorin: TurnIn n3 walked=True
+[Autoplay] quest talk jorin: TurnIn h16 walked=True
+[Gold] +50 (purse=1045).
+[Save] Saved level 5 (1045 gold, zone 1).
+[Autoplay] quest talk jorin: TurnIn n10 walked=True
+[Gold] +80 (purse=1125).
+[Save] Saved level 5 (1125 gold, zone 1).
+[ActBoss] The Kilnmother erscheint (Akt 1).
+[ActBoss] Spawn-Cutscene intro.kilnmother (Akt 1, authority=True).
+[Gold] +120 (purse=1245).
+[Save] Saved level 5 (1245 gold, zone 1).
+[Autoplay] quest talk ilsabe: TurnIn n11 walked=True
+[Waypoint] Travelled to Cinder Kiln.
+[Save] Saved level 5 (1245 gold, zone 3).
+[Autoplay] quest travel to Kiln: ok=True hero=(404,1,12)
+[Autoplay] phase combat_kiln start (excludeBoss=True) hero=(404,1,12)
+[Diablo] Cinder Thrall_6 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_6 took 14 dmg (0/6).
+[Diablo] Cinder Thrall_6 died (kills=79).
+[Gold] +3 (purse=1248).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 54,9 (18,2 ms/frame) over 275 frames.
+[Autoplay] nav stall #1: replanned (3 legs)
+[Caster] Kiln Warden_1 fired (shots=53).
+[Diablo] Kiln Warden_1 took 5 dmg (0/12).
+[Diablo] Kiln Warden_1 died (kills=80).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Glutrauchfass).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] nav stall #2: replanned (2 legs)
+[Autoplay] nav warp #3 to (403,0,14,0)
+[Perf] FPS avg 53,2 (18,8 ms/frame) over 266 frames.
+[Diablo] Cinder Thrall_35 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_35 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_35 died (kills=81).
+[Gold] +4 (purse=1252).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #77 hit Cinder Thrall_35.
+[Diablo] Cinder Thrall_34 took 7 dmg (0/6).
+[Diablo] Cinder Thrall_34 died (kills=82).
+[Gold] +5 (purse=1257).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Lederhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 54,7 (18,3 ms/frame) over 274 frames.
+[Diablo] Cinder Thrall_19 took 4 dmg (2/6).
+[Diablo] Cinder Thrall_18 took 4 dmg (2/6).
+[Diablo] Cinder Thrall_19 took 5 dmg (0/6).
+[Diablo] Cinder Thrall_19 died (kills=83).
+[Gold] +8 (purse=1265).
+[Gold] Credited 8 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_18 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_18 died (kills=84).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #78 hit Cinder Thrall_18.
+[Toy] Orb picked up (11/3): DiabloOrb_84.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Cinder Thrall_11 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_11 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_11 died (kills=85).
+[Gold] +3 (purse=1268).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Glutrauchfass).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #79 hit Cinder Thrall_11.
+[Caster] Kiln Warden_0 fired (shots=54).
+[Diablo] Cinder Thrall_9 took 14 dmg (0/6).
+[Diablo] Cinder Thrall_9 died (kills=86).
+[Gold] +4 (purse=1272).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Kiln Warden_0 took 15 dmg (0/12).
+[Diablo] Kiln Warden_0 died (kills=87).
+[Gold] +3 (purse=1275).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #80 hit Kiln Warden_0.
+[Loot] Bagged Rare Armor (Leinenkittel). (3/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Cinder Thrall_10 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_10 died (kills=88).
+[Gold] +7 (purse=1282).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #81 hit Cinder Thrall_10.
+[Toy] Orb picked up (13/3): DiabloOrb_89.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Cinder Thrall_12 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_12 died (kills=89).
+[Gold] +4 (purse=1286).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #82 hit Cinder Thrall_12.
+[Perf] FPS avg 57,6 (17,4 ms/frame) over 288 frames.
+[Diablo] Cinder Thrall_14 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_14 died (kills=90).
+[Gold] +6 (purse=1292).
+[Gold] Credited 6 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #83 hit Cinder Thrall_14.
+Desired shader compiler platform 4 is not available in shader blob
+[Diablo] Cinder Thrall_13 took 4 dmg (2/6).
+[Diablo] Kiln Elite_0 took 15 dmg (9/24).
+[Diablo] Melee swing #84 hit Kiln Elite_0.
+[Diablo] Cinder Thrall_17 took 8 dmg (0/6).
+[Diablo] Cinder Thrall_17 died (kills=91).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Helm).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Loot] Bagged Rare Helmet (Helm). (4/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Cinder Thrall_13 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_13 died (kills=92).
+[Gold] +6 (purse=1298).
+[Gold] Credited 6 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #85 hit Cinder Thrall_13.
+[Diablo] Kiln Elite_0 took 15 dmg (0/24).
+[Diablo] Kiln Elite_0 died (kills=93).
+[Gold] +18 (purse=1316).
+[Gold] Credited 18 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Boots (Bastionstritt).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #86 hit Kiln Elite_0.
+[Diablo] Cinder Thrall_16 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_16 died (kills=94).
+[Gold] +8 (purse=1324).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #87 hit Cinder Thrall_16.
+[Diablo] The Kilnmother took 4 dmg (316/320).
+[Diablo] Cinder Thrall_15 took 10 dmg (0/6).
+[Diablo] Cinder Thrall_15 died (kills=95).
+[Gold] +4 (purse=1328).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kettenhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] The Kilnmother took 5 dmg (311/320).
+[Diablo] The Kilnmother took 8 dmg (303/320).
+[Diablo] Cinder Thrall_26 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_26 took 15 dmg (0/6).
+[Diablo] Cinder Thrall_26 died (kills=96).
+[Gold] +7 (purse=1335).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #88 hit Cinder Thrall_26.
+[Perf] FPS avg 64,8 (15,4 ms/frame) over 325 frames.
+[Diablo] Cinder Thrall_27 took 7 dmg (0/6).
+[Diablo] Cinder Thrall_27 died (kills=97).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Nietengurt).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_28 took 30 dmg (0/6).
+[Diablo] Cinder Thrall_28 died (kills=98).
+[Gold] +4 (purse=1339).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #89 hit Cinder Thrall_28.
+[Diablo] Cinder Thrall_29 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_29 took 30 dmg (0/6).
+[Diablo] Cinder Thrall_29 died (kills=99).
+[Gold] +8 (purse=1347).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Helmet (Reif des Sehers).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #90 hit Cinder Thrall_29.
+[Perf] FPS avg 67,7 (14,8 ms/frame) over 339 frames.
+[Diablo] Cinder Thrall_30 took 4 dmg (2/6).
+[Diablo] Cinder Thrall_31 took 4 dmg (2/6).
+[Diablo] Cinder Thrall_30 took 7 dmg (0/6).
+[Diablo] Cinder Thrall_30 died (kills=100).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Cinder Thrall_31 took 14 dmg (0/6).
+[Diablo] Cinder Thrall_31 died (kills=101).
+[Gold] +6 (purse=1353).
+[Gold] Credited 6 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Wickelsandalen).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 70,5 (14,2 ms/frame) over 353 frames.
+[Diablo] Cinder Thrall_32 took 5 dmg (1/6).
+[Diablo] Cinder Thrall_32 took 15 dmg (0/6).
+[Save] Saved level 6 (1353 gold, zone 3).
+[Diablo] Level up: 6 (max life 85).
+[Diablo] Cinder Thrall_32 died (kills=102).
+[Gold] +5 (purse=1358).
+[Gold] Credited 5 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #91 hit Cinder Thrall_32.
+[Toy] Orb picked up (15/3): DiabloOrb_103.
+[Toy] Goal pad armed (3/3 orbs).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Diablo] Cinder Thrall_33 took 17 dmg (0/6).
+[Diablo] Cinder Thrall_33 died (kills=103).
+[Gold] +4 (purse=1362).
+[Gold] Credited 4 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #92 hit Cinder Thrall_33.
+[Autoplay] phase combat_kiln: clear (kills=25) census: 42 left, nearest Cinder Thrall_21 45,2 m at (379,0,22)
+[Autoplay] phase combat_kiln done (kills=25, cleared=True)
+[Autoplay] quest gate act 1: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase actboss start (The Kilnmother, phase 1 + 2)
+[Perf] FPS avg 72,6 (13,8 ms/frame) over 364 frames.
+[Toy] Orb picked up (16/3): DiabloOrb_75.
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] The Kilnmother took 6 dmg (297/320).
+[Diablo] The Kilnmother took 8 dmg (289/320).
+[Diablo] The Kilnmother took 34 dmg (255/320).
+[Diablo] Melee swing #93 hit The Kilnmother.
+[Diablo] The Kilnmother took 6 dmg (249/320).
+[Diablo] The Kilnmother took 22 dmg (227/320).
+[Loot] Equipped Rare Armor: ClothTunic (dmg=7, hp=99).
+[Loot] Equipped Rare Armor from bag (slot was empty).
+[Diablo] The Kilnmother took 34 dmg (193/320).
+[Diablo] Melee swing #94 hit The Kilnmother.
+[Diablo] The Kilnmother took 17 dmg (176/320).
+[Diablo] Melee swing #95 hit The Kilnmother.
+[Loot] Equipped Rare Helmet: Helm (dmg=7, hp=112).
+[Loot] Equipped Rare Helmet from bag (slot was empty).
+[Loot] Equipped Rare Belt: StuddedGirdle (dmg=7, hp=112).
+[Loot] Equipped Rare Belt from bag (slot was empty).
+[Diablo] The Kilnmother took 17 dmg (159/320).
+[Diablo] Melee swing #96 hit The Kilnmother.
+[Kilnmother] Phase 2: burning ground and 4 thralls.
+[Diablo] The Kilnmother took 5 dmg (154/320).
+[Diablo] Kiln Summon_0_1 took 5 dmg (1/6).
+[Diablo] Kiln Summon_1_1 took 5 dmg (1/6).
+[Diablo] Kiln Summon_2_1 took 5 dmg (1/6).
+[Diablo] Kiln Summon_3_1 took 5 dmg (1/6).
+[Diablo] The Kilnmother took 17 dmg (137/320).
+[Diablo] Melee swing #97 hit The Kilnmother.
+[Perf] FPS avg 62,9 (15,9 ms/frame) over 315 frames.
+[Diablo] The Kilnmother took 5 dmg (132/320).
+[Diablo] Kiln Summon_0_1 took 5 dmg (0/6).
+[Diablo] Kiln Summon_0_1 died (kills=104).
+[Gold] +4 (purse=1366).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Diablo] Kiln Summon_1_1 took 5 dmg (0/6).
+[Diablo] Kiln Summon_1_1 died (kills=105).
+[Gold] +9 (purse=1375).
+[Gold] Credited 6 gold to Player.
+[Diablo] Kiln Summon_2_1 took 5 dmg (0/6).
+[Diablo] Kiln Summon_2_1 died (kills=106).
+[Gold] +6 (purse=1381).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Brustpanzer).
+[Diablo] Kiln Summon_3_1 took 5 dmg (0/6).
+[Diablo] Kiln Summon_3_1 died (kills=107).
+[Gold] +11 (purse=1392).
+[Gold] Credited 8 gold to Player.
+[Diablo] The Kilnmother took 17 dmg (115/320).
+[Diablo] Melee swing #98 hit The Kilnmother.
+[Diablo] The Kilnmother took 17 dmg (98/320).
+[Diablo] Melee swing #99 hit The Kilnmother.
+[Diablo] The Kilnmother took 5 dmg (93/320).
+[Diablo] The Kilnmother took 5 dmg (88/320).
+[Diablo] The Kilnmother took 34 dmg (54/320).
+[Diablo] Melee swing #100 hit The Kilnmother.
+[Diablo] The Kilnmother took 6 dmg (48/320).
+[Diablo] The Kilnmother took 17 dmg (31/320).
+[Diablo] Melee swing #101 hit The Kilnmother.
+[Diablo] The Kilnmother took 5 dmg (26/320).
+[Diablo] The Kilnmother took 68 dmg (0/320).
+[Diablo] The Kilnmother died (kills=108).
+[Gold] +542 (purse=1934).
+[Gold] Credited 379 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Weapon (Lanzenbann).
+[Spellbook] opened by the Act I boss kill.
+[Kilnmother] slain (kills=1, act complete=True).
+[Save] Saved level 6 (1934 gold, zone 3).
+[Session] Complete shown (shown=2).
+[Autoplay] phase actboss: fight ended kills=1 hero=(397,0,-5)
+[Autoplay] phase actboss: kills=1 phaseTwo=1 waves=6 act=True overlay=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (1934 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 6 (1934 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn h4 walked=True
+[Autoplay] quest talk ottilie: Offer h5 walked=True
+[Autoplay] quest talk ottilie: Offer h17 walked=True
+[Autoplay] quest talk ottilie: Talk h17 walked=True
+[Save] Saved level 6 (1934 gold, zone 1).
+[Save] Saved level 6 (1934 gold, zone 1).
+[Session] Returned to Lantern Hold.
+[Perf] FPS avg 66,8 (15,0 ms/frame) over 335 frames.
+[Autoplay] quest talk merle: Offer h6 walked=True
+[Autoplay] quest talk merle: Offer n4 walked=True
+[Save] Saved level 6 (1934 gold, zone 1).
+[Waypoint] Travelled to Sunken Ossuary.
+[Save] Saved level 6 (1934 gold, zone 2).
+[Perf] FPS avg 68,6 (14,6 ms/frame) over 343 frames.
+[Perf] FPS avg 67,3 (14,9 ms/frame) over 337 frames.
+[Perf] FPS avg 67,0 (14,9 ms/frame) over 335 frames.
+[Loot] Bagged Rare Boots (Eisenschuhe). (2/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Gloves (Lederhandschuhe). (3/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Boots (Eisenschuhe). (4/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 61,4 (16,3 ms/frame) over 308 frames.
+[Loot] Bagged Rare Armor (Leinenkittel). (5/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 69,4 (14,4 ms/frame) over 348 frames.
+[Loot] Bagged Rare Armor (Lederweste). (6/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 74,0 (13,5 ms/frame) over 370 frames.
+[Loot] Bagged Rare Boots (Wickelsandalen). (7/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Armor (Leinenkittel). (8/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Belt (Strickschärpe). (9/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Weapon (Kappenlaterne). (10/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Equipped Rare Boots: IronSabatons (dmg=7, hp=193).
+[Loot] Equipped Rare Boots from bag (slot was empty).
+[Loot] Equipped Rare Gloves: LeatherGloves (dmg=7, hp=193).
+[Loot] Equipped Rare Gloves from bag (slot was empty).
+[Autoplay] nav stall #1: replanned (1 legs)
+[Perf] FPS avg 70,9 (14,1 ms/frame) over 355 frames.
+[Loot] Equipped Rare Boots: WrappedSandals (dmg=7, hp=136).
+[Loot] Equipped Rare Boots from bag (swapped).
+[Loot] Equipped Rare Weapon: HoodedLantern (dmg=9, hp=136).
+[Loot] Equipped Rare Weapon from bag (swapped).
+[Autoplay] nav stall #2: replanned (1 legs)
+[Toy] Orb picked up (26/3): DiabloOrb_61.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 72,5 (13,8 ms/frame) over 363 frames.
+[Autoplay] nav stall #1: replanned (1 legs)
+[Perf] FPS avg 71,1 (14,1 ms/frame) over 356 frames.
+[Autoplay] quest talk ilsabe: Talk h5 walked=False
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (1934 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 6 (1934 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn h5 walked=True
+[Save] Saved level 6 (1934 gold, zone 1).
+[Autoplay] quest talk ilsabe: Offer n5 walked=True
+[Waypoint] Travelled to Cinder Kiln.
+[Save] Saved level 6 (1934 gold, zone 3).
+[Autoplay] quest travel to Kiln: ok=True hero=(404,1,12)
+[Autoplay] phase gate_BarrensGate start (expect zoneReached=4) hero=(404,0,12)
+[Save] Saved level 6 (1934 gold, zone 3).
+[Perf] FPS avg 62,3 (16,0 ms/frame) over 312 frames.
+[Loot] Bagged Rare Gloves (Lederhandschuhe). (9/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Helmet (Kapuze). (10/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 57,8 (17,3 ms/frame) over 289 frames.
+[Loot] Equipped Rare Gloves: LeatherGloves (dmg=9, hp=136).
+[Loot] Equipped Rare Gloves from bag (swapped).
+[Perf] FPS avg 58,5 (17,1 ms/frame) over 293 frames.
+[Toy] Orb picked up (29/3): DiabloOrb_101.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 64,6 (15,5 ms/frame) over 324 frames.
+[Loot] Bagged Rare Weapon (Glutrauchfass). (11/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 61,9 (16,2 ms/frame) over 310 frames.
+[Toy] Orb picked up (31/3): DiabloOrb_106.
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Unique Boots (Bastionstritt). (12/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Toy] Orb picked up (33/3): DiabloOrb_93.
+[Toy] Goal pad armed (3/3 orbs).
+[Toy] Orb picked up (34/3): DiabloOrb_91.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 65,2 (15,3 ms/frame) over 327 frames.
+[Loot] Bagged Unique Weapon (Lanzenbann). (13/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Save] Saved level 6 (1934 gold, zone 4).
+[Zone] Gate BarrensGate → zone 4 (teleports=3).
+[Autoplay] phase gate_BarrensGate: teleports=1 zoneSaved=True (expectZone=4)
+[Autoplay] phase gate_BarrensGate done
+[Save] Saved level 6 (1934 gold, zone 4).
+[Waypoint] Discovered Glass Barrens.
+[Save] Saved level 6 (1934 gold, zone 4).
+[Autoplay] quest shrine Barrens: discovered=True
+[Autoplay] quest find sehglas: taken=True
+[Save] Saved level 6 (1934 gold, zone 4).
+[Perf] FPS avg 59,8 (16,7 ms/frame) over 299 frames.
+[Loot] Equipped Unique Boots: bastion-treads (dmg=9, hp=142).
+[Loot] Equipped Unique Boots from bag (swapped).
+[Autoplay] quest find sehglas: taken=True
+[Save] Saved level 6 (1934 gold, zone 4).
+[Diablo] Dune Augur_0 took 8 dmg (1/9).
+[Diablo] Dune Augur_0 took 19 dmg (0/9).
+[Diablo] Dune Augur_0 died (kills=109).
+[Gold] +8 (purse=1942).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Helm).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #102 hit Dune Augur_0.
+[Autoplay] quest hunt Dune Augur_0: killed=True
+[Save] Saved level 6 (1942 gold, zone 4).
+[Diablo] Shardback_0 took 2 dmg (12/14).
+[Diablo] Shardback_1 took 2 dmg (12/14).
+[Diablo] Shardback_1 took 8 dmg (4/14).
+[Diablo] Melee swing #103 hit Shardback_1.
+[Diablo] Shardback_1 took 2 dmg (2/14).
+[Caster] Dune Augur_1 cast its payload (shots=55).
+[Diablo] Shardback_0 took 19 dmg (0/14).
+[Diablo] Shardback_0 died (kills=110).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Dolch).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #104 hit Shardback_0.
+[Diablo] Shardback_1 took 2 dmg (0/14).
+[Diablo] Shardback_1 died (kills=111).
+[Gold] +13 (purse=1955).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Shardback_2 took 2 dmg (12/14).
+[Caster] Dune Augur_3 cast its payload (shots=56).
+[Diablo] Dune Augur_1 took 10 dmg (0/9).
+[Diablo] Dune Augur_1 died (kills=112).
+[Gold] +8 (purse=1963).
+[Gold] Credited 5 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Toy] Orb picked up (36/3): DiabloOrb_113.
+[Toy] Goal pad armed (3/3 orbs).
+[Autoplay] quest hunt Dune Augur_1: killed=True
+[Save] Saved level 6 (1963 gold, zone 4).
+[Diablo] Shardback_2 took 5 dmg (7/14).
+[Caster] Dune Augur_2 cast its payload (shots=57).
+[Caster] Dune Augur_5 cast its payload (shots=58).
+[Caster] Dune Augur_4 cast its payload (shots=59).
+[Perf] FPS avg 61,9 (16,1 ms/frame) over 310 frames.
+[Diablo] Shardback_2 took 5 dmg (2/14).
+[Diablo] Shardback_7 took 2 dmg (12/14).
+[Diablo] Dune Augur_3 took 8 dmg (1/9).
+[Diablo] Dune Augur_3 took 19 dmg (0/9).
+[Diablo] Dune Augur_3 died (kills=113).
+[Gold] +12 (purse=1975).
+[Gold] Credited 7 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #105 hit Dune Augur_3.
+[Diablo] Glass Elite_1 took 6 dmg (24/30).
+[Diablo] Glass Elite_0 took 3 dmg (27/30).
+[Autoplay] quest hunt Dune Augur_3: killed=True
+[Save] Saved level 6 (1975 gold, zone 4).
+[Diablo] Shardback_2 took 5 dmg (0/14).
+[Diablo] Shardback_2 died (kills=114).
+[Gold] +13 (purse=1988).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Dune Augur_4 took 6 dmg (3/9).
+[Diablo] Shardback_6 took 6 dmg (8/14).
+[Diablo] Glass Elite_1 took 38 dmg (0/30).
+[Diablo] Glass Elite_1 died (kills=115).
+[Gold] +37 (purse=2025).
+[Gold] Credited 22 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kettenhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #106 hit Glass Elite_1.
+[Autoplay] quest hunt Glass Elite_1: killed=True
+[Save] Saved level 6 (2025 gold, zone 4).
+[Caster] Dune Augur_5 cast its payload (shots=60).
+[Caster] Dune Augur_4 cast its payload (shots=61).
+[Diablo] Dune Augur_4 took 8 dmg (0/9).
+[Diablo] Dune Augur_4 died (kills=116).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Autoplay] quest hunt Dune Augur_4: killed=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (2025 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 6 (2025 gold, zone 1).
+[Perf] FPS avg 72,5 (13,8 ms/frame) over 363 frames.
+[Loot] Bagged Rare Boots (Lederstiefel). (14/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Armor (Lederweste). (15/60).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 79,3 (12,6 ms/frame) over 397 frames.
+[Autoplay] quest talk merle: TurnIn n4 walked=True
+[Autoplay] quest talk merle: Talk h18 walked=True
+[Autoplay] quest talk merle: Offer n12 walked=True
+[Autoplay] quest talk merle: Talk n12 walked=True
+[Autoplay] quest talk merle: Offer n14 walked=True
+[Gold] +250 (purse=2275).
+[Loot] Bagged Unique Helmet (Reif des Sehers). (16/80).
+[Save] Saved level 6 (2275 gold, zone 1).
+[Stash] Chest opened.
+[Autoplay] quest talk ilsabe: Offer n13 walked=True
+[Autoplay] quest talk ilsabe: Offer n15 walked=True
+[Waypoint] Travelled to Glass Barrens.
+[Save] Saved level 6 (2275 gold, zone 4).
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] phase combat_barrens start (excludeBoss=True) hero=(605,0,14)
+[Save] Saved level 6 (2275 gold, zone 4).
+[Diablo] Shardback_8 took 8 dmg (6/14).
+[Diablo] Shardback_8 took 19 dmg (0/14).
+[Diablo] Shardback_8 died (kills=117).
+[Gold] +13 (purse=2288).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kettenhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #107 hit Shardback_8.
+[Perf] FPS avg 92,9 (10,8 ms/frame) over 465 frames.
+[Diablo] Shardback_9 took 4 dmg (10/14).
+[Diablo] Shardback_9 took 8 dmg (2/14).
+[Diablo] Melee swing #108 hit Shardback_9.
+[Diablo] Shardback_9 took 20 dmg (0/14).
+[Diablo] Shardback_9 died (kills=118).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kettenhandschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Save] Saved level 6 (2288 gold, zone 4).
+[Caster] Dune Augur_5 cast its payload (shots=62).
+[Save] Saved level 6 (2288 gold, zone 4).
+[Diablo] Shardback_7 took 3 dmg (9/14).
+[Diablo] Shardback_7 took 8 dmg (1/14).
+[Diablo] Melee swing #109 hit Shardback_7.
+[Diablo] Shardback_7 took 8 dmg (0/14).
+[Diablo] Shardback_7 died (kills=119).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #110 hit Shardback_7.
+[Caster] Dune Augur_5 cast its payload (shots=63).
+[Perf] FPS avg 93,5 (10,7 ms/frame) over 468 frames.
+[Diablo] Dune Augur_5 took 8 dmg (1/9).
+[Diablo] Dune Augur_5 took 19 dmg (0/9).
+[Diablo] Dune Augur_5 died (kills=120).
+[Gold] +8 (purse=2296).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Lederweste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #111 hit Dune Augur_5.
+[Loot] Bagged Rare Armor (Lederweste). (17/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 91,4 (10,9 ms/frame) over 458 frames.
+[Diablo] Shardback_6 took 3 dmg (5/14).
+[Diablo] Shardback_6 took 8 dmg (0/14).
+[Diablo] Shardback_6 died (kills=121).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Ledergürtel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #112 hit Shardback_6.
+[Save] Saved level 6 (2296 gold, zone 4).
+[Save] Saved level 6 (2296 gold, zone 4).
+[Diablo] Glass Elite_0 took 3 dmg (24/30).
+[Diablo] Glass Elite_0 took 8 dmg (16/30).
+[Diablo] Melee swing #113 hit Glass Elite_0.
+[Diablo] Glass Elite_0 took 10 dmg (6/30).
+[Diablo] Glass Elite_0 took 4 dmg (2/30).
+[Perf] FPS avg 96,8 (10,3 ms/frame) over 485 frames.
+[Diablo] Glass Elite_0 took 2 dmg (0/30).
+[Diablo] Glass Elite_0 died (kills=122).
+[Gold] +37 (purse=2333).
+[Gold] Credited 22 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Shardback_4 took 8 dmg (6/14).
+[Diablo] Melee swing #114 hit Shardback_4.
+[Diablo] Shardback_4 took 8 dmg (0/14).
+[Diablo] Shardback_4 died (kills=123).
+[Gold] +7 (purse=2340).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Kapuze).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #115 hit Shardback_4.
+[Diablo] Dune Augur_2 took 8 dmg (1/9).
+[Caster] Dune Augur_2 cast its payload (shots=64).
+[Diablo] Dune Augur_2 took 19 dmg (0/9).
+[Diablo] Dune Augur_2 died (kills=124).
+[Gold] +7 (purse=2347).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Laterne).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #116 hit Dune Augur_2.
+[Loot] Bagged Rare Weapon (Laterne). (18/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 95,3 (10,5 ms/frame) over 477 frames.
+[Toy] Orb picked up (41/3): DiabloOrb_114.
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Helmet (Kapuze). (19/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Shardback_5 took 3 dmg (11/14).
+[Diablo] Shardback_5 took 8 dmg (3/14).
+[Diablo] Melee swing #117 hit Shardback_5.
+[Diablo] Shardback_5 took 10 dmg (0/14).
+[Diablo] Shardback_5 died (kills=125).
+[Gold] +7 (purse=2354).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Kurzschwert).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Shardback_3 took 17 dmg (0/14).
+[Diablo] Shardback_3 died (kills=126).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 104,3 (9,6 ms/frame) over 522 frames.
+[Perf] FPS avg 106,6 (9,4 ms/frame) over 533 frames.
+[Loot] Bagged Rare Gloves (Kettenhandschuhe). (20/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 110,0 (9,1 ms/frame) over 551 frames.
+[Diablo] Shardback_11 took 6 dmg (8/14).
+[Diablo] Shardback_11 took 8 dmg (0/14).
+[Diablo] Shardback_11 died (kills=127).
+[Gold] +8 (purse=2362).
+[Gold] Credited 5 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #118 hit Shardback_11.
+[Toy] Orb picked up (44/3): DiabloOrb_128.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 105,3 (9,5 ms/frame) over 527 frames.
+[Diablo] Shardback_10 took 4 dmg (10/14).
+[Diablo] Shardback_10 took 8 dmg (2/14).
+[Diablo] Melee swing #119 hit Shardback_10.
+[Diablo] Shardback_10 took 19 dmg (0/14).
+[Diablo] Shardback_10 died (kills=128).
+[Gold] +5 (purse=2367).
+[Gold] Credited 3 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #120 hit Shardback_10.
+[Diablo] Shardback_12 took 3 dmg (11/14).
+[Diablo] Shardback_12 took 15 dmg (0/14).
+[Diablo] Shardback_12 died (kills=129).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Seidenwickel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #121 hit Shardback_12.
+[Perf] FPS avg 113,8 (8,8 ms/frame) over 569 frames.
+[Diablo] Shardback_13 took 8 dmg (6/14).
+[Diablo] Shardback_13 took 8 dmg (0/14).
+[Diablo] Shardback_13 died (kills=130).
+[Gold] +13 (purse=2380).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Loot] Bagged Rare Helmet (Stirnreif). (21/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 120,0 (8,3 ms/frame) over 601 frames.
+[Diablo] Shardback_14 took 3 dmg (11/14).
+[Diablo] Shardback_14 took 8 dmg (3/14).
+[Diablo] Melee swing #122 hit Shardback_14.
+[Diablo] Shardback_14 took 10 dmg (0/14).
+[Diablo] Shardback_14 died (kills=131).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Ledergürtel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Shardback_15 took 8 dmg (6/14).
+[Diablo] Shardback_15 took 8 dmg (0/14).
+[Diablo] Shardback_15 died (kills=132).
+[Gold] +5 (purse=2385).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #123 hit Shardback_15.
+[Perf] FPS avg 127,7 (7,8 ms/frame) over 639 frames.
+[Diablo] Shardback_16 took 3 dmg (11/14).
+[Diablo] Shardback_16 took 8 dmg (3/14).
+[Diablo] Melee swing #124 hit Shardback_16.
+[Diablo] Shardback_16 took 10 dmg (0/14).
+[Diablo] Shardback_16 died (kills=133).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Stirnreif).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Shardback_17 took 8 dmg (6/14).
+[Diablo] Shardback_17 took 19 dmg (0/14).
+[Diablo] Shardback_17 died (kills=134).
+[Gold] +12 (purse=2397).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #125 hit Shardback_17.
+[Perf] FPS avg 133,8 (7,5 ms/frame) over 670 frames.
+[Toy] Orb picked up (46/3): DiabloOrb_117.
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Boots (Eisenschuhe). (22/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Gloves (Kettenhandschuhe). (23/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 138,0 (7,2 ms/frame) over 691 frames.
+[Loot] Bagged Rare Weapon (Kurzschwert). (24/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Toy] Orb picked up (50/3): DiabloOrb_127.
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Rare Weapon (Dolch). (25/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 131,6 (7,6 ms/frame) over 658 frames.
+[Save] Saved level 6 (2397 gold, zone 4).
+[Loot] Bagged Rare Helmet (Helm). (26/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Diablo] Shardback_24 took 3 dmg (11/14).
+[Diablo] Shardback_24 took 8 dmg (3/14).
+[Diablo] Melee swing #126 hit Shardback_24.
+[Diablo] Shardback_24 took 10 dmg (0/14).
+[Diablo] Shardback_24 died (kills=135).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Eisenschuhe).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 137,0 (7,3 ms/frame) over 685 frames.
+[Diablo] Shardback_25 took 4 dmg (10/14).
+[Diablo] Shardback_25 took 8 dmg (2/14).
+[Diablo] Melee swing #127 hit Shardback_25.
+[Diablo] Shardback_25 took 38 dmg (0/14).
+[Diablo] Shardback_25 died (kills=136).
+[Gold] +13 (purse=2410).
+[Gold] Credited 8 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #128 hit Shardback_25.
+[Diablo] Shardback_22 took 6 dmg (8/14).
+[Diablo] Shardback_22 took 8 dmg (0/14).
+[Diablo] Shardback_22 died (kills=137).
+[Gold] +7 (purse=2417).
+[Gold] Credited 4 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee swing #129 hit Shardback_22.
+[Perf] FPS avg 146,4 (6,8 ms/frame) over 732 frames.
+[Diablo] Shardback_23 took 10 dmg (4/14).
+[Diablo] Shardback_23 took 4 dmg (0/14).
+[Diablo] Shardback_23 died (kills=138).
+[Gold] +10 (purse=2427).
+[Gold] Credited 6 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Toy] Orb picked up (53/3): DiabloOrb_139.
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 155,6 (6,4 ms/frame) over 778 frames.
+[Perf] FPS avg 157,1 (6,4 ms/frame) over 786 frames.
+[Perf] FPS avg 158,0 (6,3 ms/frame) over 791 frames.
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (2427 gold, zone 1).
+[Autoplay] phase combat_barrens: clear (kills=22) census: 12 left, nearest Husk_17 47,4 m at (-23,0,-24)
+[Autoplay] phase combat_barrens done (kills=22, cleared=True)
+[Autoplay] quest talk merle: TurnIn n12 walked=True
+[Autoplay] quest talk merle: TurnIn n14 walked=True
+[Gold] +150 (purse=2577).
+[Gold] +100 (purse=2677).
+[Save] Saved level 6 (2677 gold, zone 1).
+[Perf] FPS avg 154,0 (6,5 ms/frame) over 771 frames.
+[Autoplay] quest talk ilsabe: TurnIn n13 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n15 walked=True
+[ActBoss] The Glasswright erscheint (Akt 2).
+[ActBoss] Spawn-Cutscene intro.glasswright (Akt 2, authority=True).
+[Gold] +200 (purse=2877).
+[Gold] +150 (purse=3027).
+[Save] Saved level 6 (3027 gold, zone 1).
+[Autoplay] quest gate act 2: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase boss3 start (The Glasswright, phase 1 + 2)
+[Perf] FPS avg 139,5 (7,2 ms/frame) over 698 frames.
+[Perf] FPS avg 148,4 (6,7 ms/frame) over 743 frames.
+[Loot] Equipped Rare Armor: LeatherVest (dmg=9, hp=128).
+[Loot] Equipped Rare Armor from bag (swapped).
+[Perf] FPS avg 134,1 (7,5 ms/frame) over 671 frames.
+[Perf] FPS avg 128,4 (7,8 ms/frame) over 642 frames.
+[Loot] Equipped Rare Gloves: ChainGauntlets (dmg=9, hp=128).
+[Loot] Equipped Rare Gloves from bag (swapped).
+[Loot] Equipped Rare Boots: IronSabatons (dmg=9, hp=124).
+[Loot] Equipped Rare Boots from bag (swapped).
+[Loot] Equipped Rare Gloves: ChainGauntlets (dmg=9, hp=124).
+[Loot] Equipped Rare Gloves from bag (swapped).
+[Perf] FPS avg 121,2 (8,3 ms/frame) over 606 frames.
+[Loot] Equipped Rare Weapon: ShortSword (dmg=12, hp=124).
+[Loot] Equipped Rare Weapon from bag (swapped).
+[Loot] Equipped Rare Weapon: Lantern (dmg=6, hp=124).
+[Loot] Equipped Rare Weapon from bag (swapped).
+[Autoplay] nav stall #1: replanned (1 legs)
+[Perf] FPS avg 121,2 (8,2 ms/frame) over 607 frames.
+[Perf] FPS avg 137,1 (7,3 ms/frame) over 686 frames.
+[Save] Saved level 6 (3027 gold, zone 1).
+[Save] Saved level 6 (3027 gold, zone 1).
+[Save] Saved level 6 (3027 gold, zone 1).
+[Save] Saved level 6 (3027 gold, zone 1).
+[Save] Saved level 6 (3027 gold, zone 1).
+[Perf] FPS avg 136,5 (7,3 ms/frame) over 683 frames.
+[Perf] FPS avg 138,3 (7,2 ms/frame) over 692 frames.
+[Perf] FPS avg 139,3 (7,2 ms/frame) over 697 frames.
+[Loot] Bagged Rare Gloves (Lederhandschuhe). (27/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 141,6 (7,1 ms/frame) over 708 frames.
+[Perf] FPS avg 136,8 (7,3 ms/frame) over 685 frames.
+[Perf] FPS avg 130,7 (7,7 ms/frame) over 654 frames.
+[Waypoint] Discovered Ashen Fen.
+[Save] Saved level 6 (3027 gold, zone 1).
+[Waypoint] Travelled to Glass Barrens.
+[Save] Saved level 6 (3027 gold, zone 4).
+[Perf] FPS avg 134,9 (7,4 ms/frame) over 675 frames.
+[Perf] FPS avg 141,1 (7,1 ms/frame) over 706 frames.
+[Perf] FPS avg 138,2 (7,2 ms/frame) over 696 frames.
+[Diablo] The Glasswright took 8 dmg (412/420).
+[Diablo] The Glasswright took 10 dmg (402/420).
+[Diablo] The Glasswright took 16 dmg (386/420).
+[Diablo] Melee swing #130 hit The Glasswright.
+[Diablo] The Glasswright took 8 dmg (378/420).
+[Diablo] The Glasswright took 56 dmg (322/420).
+[Diablo] The Glasswright took 32 dmg (290/420).
+[Diablo] Melee swing #131 hit The Glasswright.
+[Diablo] The Glasswright took 16 dmg (274/420).
+[Diablo] Melee swing #132 hit The Glasswright.
+[Diablo] The Glasswright took 16 dmg (258/420).
+[Diablo] Melee swing #133 hit The Glasswright.
+[Diablo] The Glasswright took 13 dmg (245/420).
+[Diablo] The Glasswright took 10 dmg (235/420).
+[Diablo] The Glasswright took 8 dmg (227/420).
+[Diablo] The Glasswright took 15 dmg (212/420).
+[Perf] FPS avg 138,3 (7,2 ms/frame) over 692 frames.
+[Diablo] The Glasswright took 16 dmg (196/420).
+[Diablo] Melee swing #134 hit The Glasswright.
+[Glasswright] Phase 2: 3 glass pillars ward the boss.
+[Diablo] The Glasswright took 3 dmg (193/420).
+[Diablo] Glass Pillar_1_1 took 5 dmg (7/12).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Diablo] The Glasswright took 7 dmg (186/420).
+[Diablo] The Glasswright took 3 dmg (183/420).
+[Diablo] Glass Pillar_1_1 took 5 dmg (2/12).
+[Diablo] The Glasswright took 7 dmg (176/420).
+[Diablo] The Glasswright took 16 dmg (160/420).
+[Diablo] Melee swing #135 hit The Glasswright.
+[Diablo] The Glasswright took 5 dmg (155/420).
+[Diablo] Glass Pillar_0_1 took 10 dmg (2/12).
+[Diablo] Glass Pillar_0_1 took 25 dmg (0/12).
+[Diablo] Glass Pillar_0_1 died (kills=139).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Ledergürtel).
+[Diablo] The Glasswright took 3 dmg (152/420).
+[Diablo] Glass Pillar_1_1 took 5 dmg (0/12).
+[Diablo] Glass Pillar_1_1 died (kills=140).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Lederstiefel).
+[Diablo] The Glasswright took 3 dmg (149/420).
+[Diablo] Glass Pillar_2_1 took 8 dmg (4/12).
+[Diablo] Glass Pillar_2_1 took 16 dmg (0/12).
+[Diablo] Glass Pillar_2_1 died (kills=141).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Leinenkittel).
+[Diablo] Melee swing #136 hit Glass Pillar_2_1.
+[Diablo] The Glasswright took 5 dmg (144/420).
+[Diablo] The Glasswright took 16 dmg (128/420).
+[Diablo] The Glasswright took 16 dmg (112/420).
+[Diablo] Melee swing #137 hit The Glasswright.
+[Perf] FPS avg 138,6 (7,2 ms/frame) over 694 frames.
+[Diablo] The Glasswright took 32 dmg (80/420).
+[Diablo] Melee swing #138 hit The Glasswright.
+[Diablo] The Glasswright took 5 dmg (75/420).
+[Diablo] The Glasswright took 13 dmg (62/420).
+[Diablo] The Glasswright took 26 dmg (36/420).
+[Diablo] The Glasswright took 8 dmg (28/420).
+[Diablo] The Glasswright took 10 dmg (18/420).
+[Diablo] The Glasswright took 32 dmg (0/420).
+[Diablo] The Glasswright died (kills=142).
+[Gold] +352 (purse=3379).
+[Gold] Credited 176 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Belt (Phiolenschärpe).
+[Glasswright] slain (kills=1, zone boss defeated=True).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Helmet (Prisma des Glasmachers).
+[Glasswright] dropped glasswright-prism (ilvl 17).
+[Save] Saved level 6 (3379 gold, zone 4).
+[Session] Complete shown (shown=3).
+[Diablo] Melee swing #139 hit The Glasswright.
+[Autoplay] phase boss3: fight ended kills=1 hero=(600,0,-13)
+[Autoplay] phase boss3: kills=1 phaseTwo=1 lances=5 novas=0 fields=2 warded=7 zoneBoss=True drop=glasswright-prism overlay=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Perf] FPS avg 133,3 (7,5 ms/frame) over 667 frames.
+[Session] Pressing on.
+[Autoplay] quest find glasscherbe: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Loot] Bagged Unique Belt (Phiolenschärpe). (28/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Loot] Bagged Unique Helmet (Prisma des Glasmachers). (29/80).
+[Toy] Goal pad armed (3/3 orbs).
+[Perf] FPS avg 146,3 (6,8 ms/frame) over 732 frames.
+[Autoplay] quest find glasscherbe: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Loot] Equipped Unique Belt: vial-sash (dmg=6, hp=124).
+[Loot] Equipped Unique Belt from bag (swapped).
+[Autoplay] quest find glasscherbe: taken=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (3379 gold, zone 1).
+[Autoplay] phase waypoint_home: travelled=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: Talk h9 walked=True
+[Save] Saved level 6 (3379 gold, zone 1).
+[Loot] Equipped Rare Belt: StuddedGirdle (dmg=6, hp=124).
+[Loot] Equipped Rare Belt from bag (swapped).
+[Perf] FPS avg 131,9 (7,6 ms/frame) over 660 frames.
+[Autoplay] quest talk merle: Talk h9 walked=True
+[Autoplay] quest talk ottilie: Offer h10 walked=True
+[Autoplay] quest talk ottilie: Talk h10 walked=True
+[Autoplay] quest talk merle: Talk h10 walked=True
+[Save] Saved level 6 (3379 gold, zone 1).
+[Autoplay] quest talk ilsabe: Talk h10 walked=True
+[Autoplay] quest talk ilsabe: Offer n7 walked=True
+[Save] Saved level 6 (3379 gold, zone 1).
+[Autoplay] quest talk jorin: Talk h10 walked=True
+[Autoplay] quest talk jorin: Offer n6 walked=True
+[Save] Saved level 6 (3379 gold, zone 1).
+[Autoplay] quest talk ottilie: TurnIn h10 walked=True
+[Waypoint] Travelled to Glass Barrens.
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Save] Saved level 6 (3379 gold, zone 4).
+[Perf] FPS avg 133,2 (7,5 ms/frame) over 666 frames.
+[Autoplay] quest find lanzenspitze: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest find lanzenspitze: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Perf] FPS avg 135,2 (7,4 ms/frame) over 677 frames.
+[Autoplay] quest find lanzenspitze: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest find glutspur: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest find lanzenspitze: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest find glutspur: taken=True
+[Loot] Equipped Unique Belt: vial-sash (dmg=6, hp=124).
+[Loot] Equipped Unique Belt from bag (swapped).
+[Save] Saved level 6 (3379 gold, zone 4).
+[Autoplay] quest find glutspur: taken=True
+[Save] Saved level 6 (3379 gold, zone 4).
+[Loot] Equipped Unique Helmet: glasswright-prism (dmg=6, hp=111).
+[Loot] Equipped Unique Helmet from bag (swapped).
+[Perf] FPS avg 131,8 (7,6 ms/frame) over 659 frames.
+[Autoplay] quest find spendenseite: taken=True
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (3379 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Save] Saved level 6 (3379 gold, zone 1).
+[Flask] Refilled.
+[Loot] Equipped Unique Weapon: lancer-ward (dmg=9, hp=111).
+[Loot] Equipped Unique Weapon from bag (swapped).
+[Autoplay] quest talk jorin: TurnIn n6 walked=True
+[Save] Saved level 6 (3379 gold, zone 1).
+[Perf] FPS avg 125,9 (7,9 ms/frame) over 630 frames.
+[Autoplay] quest talk ilsabe: TurnIn n7 walked=True
+[ActBoss] Thewes erscheint (Akt 3).
+[ActBoss] Spawn-Cutscene intro.thewes (Akt 3, authority=True).
+[Gold] +200 (purse=3579).
+[Save] Saved level 6 (3579 gold, zone 1).
+[Loot] Equipped Unique Boots: bastion-treads (dmg=9, hp=115).
+[Loot] Equipped Unique Boots from bag (swapped).
+[Loot] Equipped Unique Helmet: Seer's Circlet (dmg=9, hp=115).
+[Loot] Equipped Unique Helmet from bag (swapped).
+[Loot] Equipped Unique Helmet: glasswright-prism (dmg=9, hp=115).
+[Loot] Equipped Unique Helmet from bag (swapped).
+[Autoplay] quest gate act 3: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase boss4 start (Thewes)
+[Waypoint] Travelled to Glass Barrens.
+[Save] Saved level 6 (3579 gold, zone 4).
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Perf] FPS avg 129,4 (7,7 ms/frame) over 649 frames.
+[Perf] FPS avg 138,7 (7,2 ms/frame) over 694 frames.
+[Perf] FPS avg 142,9 (7,0 ms/frame) over 715 frames.
+[Perf] FPS avg 144,0 (6,9 ms/frame) over 720 frames.
+[Perf] FPS avg 142,0 (7,0 ms/frame) over 710 frames.
+[Diablo] Thewes took 6 dmg (414/420).
+[Diablo] Thewes took 8 dmg (406/420).
+[Diablo] Thewes took 19 dmg (387/420).
+[Diablo] Melee swing #140 hit Thewes.
+[Diablo] Thewes took 6 dmg (381/420).
+[Diablo] Thewes took 36 dmg (345/420).
+[Diablo] Thewes took 4 dmg (341/420).
+[Diablo] Thewes took 11 dmg (330/420).
+[Diablo] Thewes took 19 dmg (311/420).
+[Diablo] Melee swing #141 hit Thewes.
+[Diablo] Thewes took 19 dmg (292/420).
+[Diablo] Melee swing #142 hit Thewes.
+[Diablo] Thewes took 6 dmg (286/420).
+[Perf] FPS avg 129,6 (7,7 ms/frame) over 649 frames.
+[Diablo] Thewes took 4 dmg (282/420).
+[Diablo] Thewes took 4 dmg (278/420).
+[Diablo] Thewes took 4 dmg (274/420).
+[Diablo] Thewes took 4 dmg (270/420).
+[Diablo] Thewes took 18 dmg (252/420).
+[Diablo] Thewes took 4 dmg (248/420).
+[Diablo] Thewes took 11 dmg (237/420).
+[Diablo] Thewes took 6 dmg (231/420).
+[Diablo] Thewes took 8 dmg (223/420).
+[Diablo] Thewes took 19 dmg (204/420).
+[Diablo] Melee swing #143 hit Thewes.
+[Diablo] Thewes took 6 dmg (198/420).
+[Diablo] Thewes took 19 dmg (179/420).
+[Diablo] Melee swing #144 hit Thewes.
+[Diablo] Thewes took 19 dmg (160/420).
+[Diablo] Melee swing #145 hit Thewes.
+[Diablo] Thewes took 11 dmg (149/420).
+[Perf] FPS avg 131,5 (7,6 ms/frame) over 658 frames.
+[Diablo] Thewes took 11 dmg (138/420).
+[Diablo] Thewes took 6 dmg (132/420).
+[Diablo] Thewes took 11 dmg (121/420).
+[Diablo] Thewes took 11 dmg (110/420).
+[Diablo] Thewes took 36 dmg (74/420).
+[Diablo] Thewes took 38 dmg (36/420).
+[Diablo] Melee swing #146 hit Thewes.
+[Diablo] Thewes took 11 dmg (25/420).
+[Diablo] Thewes took 8 dmg (17/420).
+[Diablo] Thewes took 19 dmg (0/420).
+[Difficulty] Kindled unlocked.
+[Diablo] Thewes died (kills=143).
+[Gold] +360 (purse=3939).
+[Gold] Credited 180 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Wickelsandalen).
+[Diablo] Melee swing #147 hit Thewes.
+[Autoplay] phase boss4: finalBoss=True h12=4
+[Waypoint] Travelled to Lantern Hold.
+[Save] Saved level 6 (3939 gold, zone 1).
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: Talk h13 walked=True
+[Waypoint] Travelled to Glass Barrens.
+[Save] Saved level 6 (3939 gold, zone 4).
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] phase quests: done=34/34 open=[] caughtUp=[]
+[Autoplay] phase actbosses: kills=[1:Kilnmother:- 2:Glasswright:- 3:Thewes:-] spawns=1,1,1 fellLast=True
+[Autoplay] DONE phases=13 huskKills=130 bossKills=1 phaseTwo=1 overlay=3 exceptions=0 party=hero,fenwalker,lanternbearer heals=0 hpRestored=0 combos=FenShackle=15,Retribution=6,Shatter=6 quests=34/34 navPlans=204 navWarps=3 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,quests
+[Autoplay] result written: autoplay\autoplay-result.json exit=0
+[Net] Client disconnected: 0 (total=0).
+[Save] Saved level 6 (3939 gold, zone 4).
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

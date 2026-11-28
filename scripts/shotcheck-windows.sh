@@ -30,9 +30,10 @@ else
   TIMEOUT="${SHOTCHECK_TIMEOUT_S:-120}"
 fi
 SIZE="${SHOTCHECK_SIZE:-1600x900}"
-# Extra game flags (e.g. -locomotion-shots); spliced into cmd.exe, so only -word tokens.
+# Extra game flags (e.g. -locomotion-shots, -seed 0); spliced into cmd.exe, so only -word tokens,
+# each optionally followed by a plain number.
 EXTRA="${SHOTCHECK_EXTRA_ARGS:-}"
-[[ -z "$EXTRA" || "$EXTRA" =~ ^(-[a-z][a-z-]*)( -[a-z][a-z-]*)*$ ]] || { echo "shotcheck: bad SHOTCHECK_EXTRA_ARGS '$EXTRA'" >&2; exit 1; }
+[[ -z "$EXTRA" || "$EXTRA" =~ ^(-[a-z][a-z-]*( [0-9]+)?)( -[a-z][a-z-]*( [0-9]+)?)*$ ]] || { echo "shotcheck: bad SHOTCHECK_EXTRA_ARGS '$EXTRA'" >&2; exit 1; }
 OUT="$PWD/artifacts/shotcheck"
 
 # SIZE is spliced into a cmd.exe command string: accept digits only.
