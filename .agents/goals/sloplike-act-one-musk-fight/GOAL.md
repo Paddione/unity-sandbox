@@ -13,7 +13,7 @@ Der Akt-I-Bosskampf gegen Musk läuft so: Menschform im Spawn-Intro mit Voicelin
 - D1 (Eigner 2026-11-28) Ablauf wie im Objective; Verfolgungsjagd in der Arena statt Flucht aus dem Akt.
 - D2 (Eigenentscheidung) Tweet-Karten als X-artige Parodie mit eigenem Logo-Zeichen (kein echtes X-Logo), Texte DE/EN, keine erfundenen Tatsachenbehauptungen über die Person; die Ladder-Prahlerei spielt satirisch auf die bekannte Account-Boosting-Geschichte an.
 - D4 (Eigner 2026-11-28) Musk-Zeilen:
-  - 1d Spawn-Intro: DE „Eine 5070 Ti? Da läuft mal Qwen 27B in 4-Bit-Quantisierung mit brauchbarem Kontext.“ / EN "A 5070 Ti? That'll run Qwen 27B at 4-bit quantization with usable context."
+  - 1d Spawn-Intro: DE „Eine 5070 Ti? Da läuft ja nicht mal Qwen 27B in 4-Bit-Quantisierung mit brauchbarem Kontext.“ / EN "A 5070 Ti? That won't even run Qwen 27B at 4-bit quantization with usable context."
   - 1e Verwandlung zum Roboter: DE „Wie schmeckt dir Mecha-Hitler?“ / EN "How do you like Mecha-Hitler?" (Anspielung auf die Grok-Entgleisung). Geste: Faust nach oben wie beim Raketenstart, Rückenleuchten zünden, dann Rammangriff auf den Spieler.
   - 1f Kollision mit dem Spieler, dann Auto-Verwandlung und Flucht: DE „Planänderung: Das tat weh. Wir sehen uns auf X.“ / EN "Change of plans: that hurt. See you on X."
   - 1g Tweet beim Wegfahren: DE „Hab letzte Season ganz oben in der Sloplike-Ladder gespielt. Persönlich. Mit meinen eigenen Händen. 🚀“ / EN "Played top of the Sloplike ladder last season. Personally. With my own hands. 🚀"
