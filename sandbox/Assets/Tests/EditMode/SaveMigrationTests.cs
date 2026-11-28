@@ -77,10 +77,10 @@ public class SaveMigrationTests
     }
 
     [Test]
-    public void CurrentVersion_IsSeventeen()
+    public void CurrentVersion_IsEighteen()
     {
-        Assert.AreEqual(17, SaveGame.CurrentVersion, "v17: bagSlots (cinderreach-bag-quest-upgrades)");
-        Assert.AreEqual(17, new SaveGame().v);
+        Assert.AreEqual(18, SaveGame.CurrentVersion, "v18: action bars, spellbook gate (single-hero)");
+        Assert.AreEqual(18, new SaveGame().v);
     }
 
     [Test]
@@ -198,7 +198,7 @@ public class SaveMigrationTests
         Assert.AreEqual(SaveMigrations.Outcome.Migrated, outcome);
         Assert.AreEqual(1, from);
         Assert.AreEqual(SaveGame.CurrentVersion, save.v, "v1 lifts through every step");
-        Assert.AreEqual(ClassCatalog.FenwalkerId, save.classId);
+        Assert.AreEqual(ClassCatalog.HeroId, save.classId); // single-hero: v18 turns every class into the hero
         Assert.AreEqual(6, save.level);
         Assert.AreEqual(340, save.xp);
         Assert.AreEqual(2, save.freeAttributePoints);

@@ -59,6 +59,7 @@ public static class SaveMigrations
         if (save.v == 14) V14ToV15(save);
         if (save.v == 15) V15ToV16(save);
         if (save.v == 16) V16ToV17(save);
+        if (save.v == 17) V17ToV18(save);
         return Outcome.Migrated;
     }
 
@@ -280,6 +281,37 @@ public static class SaveMigrations
         int held = save.bag != null ? save.bag.Count : 0;
         save.bagSlots = Mathf.Clamp(Mathf.Max(Inventory.Capacity, held), Inventory.Capacity, Inventory.MaxSlots);
         save.v = 17;
+    }
+
+    /// <summary>
+    /// v17 → v18 (single-hero P3): classes are gone. The former kit moves onto
+    /// the bottom bar (Q/E/R/Space/F/G) and stays unlocked (grandfathered), the
+    /// spellbook counts as open once Act I is done, skill variants are re-keyed
+    /// to the hero and the class id becomes "hero".
+    /// </summary>
+    static void V17ToV18(SaveGame save)
+    {
+        var legacy = ClassCatalog.LegacyById(save.classId) ?? ClassCatalog.Fenwalker;
+        var bars = new HeroLoadout();
+        for (int i = 0; i < legacy.skills.Length && i < 6; i++) bars.Set(i, legacy.skills[i]);
+        save.loadout = bars.ToArray();
+        var kept = new System.Collections.Generic.List<int>();
+        foreach (var s in legacy.skills) kept.Add((int)s);
+        save.grandfathered = kept.ToArray();
+        save.spellbookOpen = save.actOneComplete;
+        if (save.skillVariants != null)
+        {
+            var seen = new System.Collections.Generic.HashSet<string>();
+            var rekeyed = new System.Collections.Generic.List<SkillVariantEntry>();
+            foreach (var e in save.skillVariants)
+            {
+                if (e == null || e.classId != legacy.id || !seen.Add(e.skill)) continue;
+                rekeyed.Add(new SkillVariantEntry { classId = ClassCatalog.HeroId, skill = e.skill, variant = e.variant });
+            }
+            save.skillVariants = rekeyed;
+        }
+        save.classId = ClassCatalog.HeroId;
+        save.v = 18;
     }
 
     static int RemovePotions(System.Collections.Generic.List<ItemInstance> items)

@@ -193,10 +193,10 @@ public class CharacterSheetTests
             Assert.AreEqual(3, sheet.strength);
             Assert.AreEqual(1, sheet.vitality);
             Assert.AreEqual(3, sheet.focus);
-            // class-kits-parity: Fireball/Arrow left the Fenwalker kit, their 4 ranks come back as points.
-            Assert.AreEqual(2 + 4, sheet.freeSkillPoints);
-            Assert.AreEqual(0, sheet.GetRank(DiabloSkills.Skill.Fireball));
-            Assert.AreEqual(0, sheet.GetRank(DiabloSkills.Skill.Arrow));
+            // single-hero: Fireball/Arrow are start skills, their ranks stay (no refund on load).
+            Assert.AreEqual(2, sheet.freeSkillPoints);
+            Assert.AreEqual(3, sheet.GetRank(DiabloSkills.Skill.Fireball));
+            Assert.AreEqual(1, sheet.GetRank(DiabloSkills.Skill.Arrow));
             Assert.AreEqual(2, sheet.GetRank(DiabloSkills.Skill.Cleave), "kit ranks survive");
         }
         finally

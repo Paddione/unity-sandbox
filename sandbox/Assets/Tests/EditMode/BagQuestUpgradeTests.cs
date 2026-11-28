@@ -75,7 +75,7 @@ public sealed class BagQuestUpgradeTests
         StringAssert.DoesNotContain("bagSlots", json, "simulated pre-v17 file");
         Assert.AreEqual(SaveMigrations.Outcome.Migrated, SaveMigrations.Migrate(json, out var migrated, out int from));
         Assert.AreEqual(16, from);
-        Assert.AreEqual(17, migrated.v);
+        Assert.AreEqual(SaveGame.CurrentVersion, migrated.v); // single-hero: the chain now ends at v18
         Assert.AreEqual(Inventory.Capacity, migrated.bagSlots);
 
         hero.AddComponent<DiabloProgression>();

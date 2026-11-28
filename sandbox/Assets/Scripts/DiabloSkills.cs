@@ -1109,7 +1109,7 @@ public sealed class DiabloSkills : MonoBehaviour
             if (slot >= 0)
             {
                 var skill = RunProfile.Loadout.Get(slot);
-                if (skill.HasValue && SkillUnlocks.IsUnlocked(skill.Value, HeroLevel(), RunProfile.SpellbookOpen))
+                if (skill.HasValue && RunProfile.CanUse(skill.Value, HeroLevel()))
                     Cast(skill.Value);
             }
         }

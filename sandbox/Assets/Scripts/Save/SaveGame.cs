@@ -10,7 +10,7 @@ using UnityEngine;
 [System.Serializable]
 public sealed class SaveGame
 {
-    public const int CurrentVersion = 17;
+    public const int CurrentVersion = 18;
 
     public int v = CurrentVersion;
     public int level = 1;
@@ -43,6 +43,15 @@ public sealed class SaveGame
     // v4 (act-one S1): act progression, see ActProgress.
     public int highestUnlockedZone = ActProgress.Ossuary;
     public bool actOneComplete;
+
+    /// <summary>single-hero (v18): the two action bars, 12 skill ids, -1 = empty.</summary>
+    public int[] loadout;
+
+    /// <summary>single-hero (v18): spellbook opened by the Act I boss kill.</summary>
+    public bool spellbookOpen;
+
+    /// <summary>single-hero (v18): former class-kit skills kept unlocked for migrated heroes.</summary>
+    public int[] grandfathered;
     public List<string> waypoints = new List<string>();
 
     // v5 (zone-contracts S1): frozen run contract, see ContractProgress.

@@ -142,6 +142,9 @@ public static class SaveService
             waypoints = new System.Collections.Generic.List<string>(RunProfile.Act.Waypoints),
             smithingMaterial = System.Math.Max(0, RunProfile.SmithingMaterial),
             skillVariants = CaptureVariants(),
+            loadout = RunProfile.Loadout.ToArray(),
+            spellbookOpen = RunProfile.SpellbookOpen,
+            grandfathered = RunProfile.GrandfatheredArray(),
             riskShrineState = (int)RunProfile.RiskShrine.State,
             riskReward = RunProfile.RiskShrine.PendingReward,
             kindledRewardPending = RunProfile.KindledRewardPending,
@@ -237,10 +240,11 @@ public static class SaveService
         RunProfile.RunSeed = save.runSeed;
         RunProfile.Stash = Stash.FromList(save.stash);
         RunProfile.ClassId = ClassCatalog.Get(save.classId).id;
-        // class-kits-parity: ranks on skills the class no longer carries come back as points
-        // (old Fenwalker/Rogue saves with Fireball/Arrow ranks). Idempotent on later loads.
-        int refunded = prog.Sheet != null ? prog.Sheet.RefundForeignRanks(RunProfile.Class) : 0;
-        if (refunded > 0) Debug.Log($"[Save] Refunded {refunded} skill point(s) from skills outside the {RunProfile.ClassId} kit.");
+        // single-hero P3: no foreign skills any more, so no rank refund on load
+        // (RefundForeignRanks would take back Fireball/Arrow, now start skills).
+        RunProfile.Loadout = save.loadout != null ? HeroLoadout.FromArray(save.loadout) : HeroLoadout.Default();
+        RunProfile.SpellbookOpen = save.spellbookOpen;
+        RunProfile.SetGrandfathered(save.grandfathered);
         RunProfile.Hero = HeroProfile.Sanitized(new HeroProfile
         {
             heroName = save.heroName, gender = save.heroGender, hairStyle = save.heroHairStyle,

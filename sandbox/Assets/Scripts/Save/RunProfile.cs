@@ -50,6 +50,29 @@ public static class RunProfile
     /// <summary>Spellbook gate (single-hero P5): ladder skills unlock only after the Act I boss.</summary>
     public static bool SpellbookOpen;
 
+    /// <summary>Former class-kit skills a migrated hero keeps unlocked (single-hero P3).</summary>
+    public static System.Collections.Generic.HashSet<int> Grandfathered = new System.Collections.Generic.HashSet<int>();
+
+    public static void SetGrandfathered(int[] ids)
+    {
+        Grandfathered = new System.Collections.Generic.HashSet<int>();
+        if (ids == null) return;
+        foreach (var id in ids)
+            if (System.Enum.IsDefined(typeof(DiabloSkills.Skill), id)) Grandfathered.Add(id);
+    }
+
+    public static int[] GrandfatheredArray()
+    {
+        var a = new int[Grandfathered.Count];
+        Grandfathered.CopyTo(a);
+        System.Array.Sort(a);
+        return a;
+    }
+
+    /// <summary>May the local hero cast this skill (unlock ladder or migrated kit)?</summary>
+    public static bool CanUse(DiabloSkills.Skill skill, int heroLevel) =>
+        Grandfathered.Contains((int)skill) || SkillUnlocks.IsUnlocked(skill, heroLevel, SpellbookOpen);
+
     /// <summary>Fresh-run defaults (New Game, headless tests).</summary>
     public static void Reset()
     {
@@ -66,6 +89,7 @@ public static class RunProfile
         Story = new StoryState();
         Loadout = HeroLoadout.Default();
         SpellbookOpen = false;
+        Grandfathered = new System.Collections.Generic.HashSet<int>();
         Finale = new ActProgressAkt3();
         StoryDirector.ResetFinaleForTests();
         ActBossGate.ResetRun();
