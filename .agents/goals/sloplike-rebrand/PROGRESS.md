@@ -5,7 +5,7 @@ Prozent: 0 %
 ## Erledigt
 
 ## Nächste Schritte
-- Plan erstellen und umsetzen.
+- Plan `.agents/plans/sloplike-rebrand/tasks.md` ausführen (Stufe 1 Gate-Skript).
 
 ## Offene Punkte
 - Alle Kriterien offen.
