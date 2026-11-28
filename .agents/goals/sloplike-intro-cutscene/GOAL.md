@@ -12,6 +12,7 @@ Beim Start einer neuen Kampagne läuft eine Intro-Cutscene: Die vier Overlords s
 ## Entscheidungen
 - D1 (Eigner 2026-11-28) Brainrot als eigene Kreaturen im Blender-Stil (absurde Tier-Objekt-Mischwesen mit Fantasienamen und Sing-Sang-Zeilen), keine Clips aus Fremdvideos (Rechte Dritter).
 - D2 Satire-Leitplanke (Eigenentscheidung 2026-11-28): Die Pointen „Actually Indians“/„Still Indians“ zielen auf Firmen, die menschliche Klickarbeit als KI verkaufen; die Arbeiter erscheinen als normale, sympathische Leute, keine Akzent-Witze, keine ethnischen Stereotype. Reale Personen nur als erkennbare Parodie, keine erfundenen Tatsachenbehauptungen; erkennbare Abbilder realer Personen sind bei öffentlicher oder kommerzieller Verbreitung rechtlich heikel (Persönlichkeitsrecht).
+- D4 (Eigner 2026-11-28) Freudiges Detail zu Beginn: Der Protagonist bekommt die 5070 Ti für nur 700 €.
 - D3 (Eigenentscheidung) Umsetzung im vorhandenen `CutsceneDirector` mit Spielmodellen statt vorgerendertem Video; Erzählstimme über die Voice-Pipeline.
 
 ## Erfolgskriterien
