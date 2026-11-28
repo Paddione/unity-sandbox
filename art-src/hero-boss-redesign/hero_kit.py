@@ -133,11 +133,14 @@ def dome(name, material, arm, bones, center, scale, segs=8, rings=4, rot=None, b
     return _finish(name, bm, material, arm, bones, None, bevel)
 
 
-def ball(name, material, arm, bones, center, scale, segs=10, rings=6, bevel=0.0):
+def ball(name, material, arm, bones, center, scale, segs=10, rings=6, bevel=0.0, rot=None):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=1.0)
     for v in bm.verts:
-        v.co = Vector((v.co.x * scale[0], v.co.y * scale[1], v.co.z * scale[2])) + Vector(center)
+        v.co = Vector((v.co.x * scale[0], v.co.y * scale[1], v.co.z * scale[2]))
+        if rot:
+            v.co = rot @ v.co
+        v.co += Vector(center)
     return _finish(name, bm, material, arm, bones, None, bevel)
 
 

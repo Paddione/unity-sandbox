@@ -3,8 +3,8 @@
 A sad, purple, soft starburst creature: a plump core with drooping rays,
 a frowning face with tears, Amodei's round glasses kept as the link to the
 human form. Maude holds a yellow caution sign with a snail ("slow down").
-Deliberately its own shape, not a copy of any real logo: eight rays of
-equal length that hang down like wilted petals.
+Deliberately its own shape, not a copy of any real logo: eight soft,
+rounded petals that hang down like wilted flower petals (v2).
 Satire: safety lament ahead of an IPO, "let the SI figure it out slowly".
 """
 import importlib
@@ -41,20 +41,22 @@ def maude(arm, P="MD_"):
     # Plump core carried by spine and chest.
     K.ball(P + "Core", m["purple"], arm, ["chest"], (0, 0, core_z + 0.12), (0.5, 0.42, 0.42), segs=14, rings=10)
     K.ball(P + "Belly", m["purple"], arm, ["spine"], (0, 0, core_z - 0.22), (0.44, 0.38, 0.3), segs=12, rings=8)
-    # Eight drooping rays around the core (wilted petals).
+    # Eight soft petals hanging off the core like wilted flower petals: each
+    # leaves the core outward, then bends toward the ground.
     for i in range(8):
         a = i * math.pi / 4
-        dirx, dirz = math.sin(a), math.cos(a)
-        droop = 0.35 if dirz > -0.5 else 0.0
-        length = 0.42
-        cx = dirx * (0.5 + length * 0.4)
-        cz = core_z + 0.12 + dirz * (0.42 + length * 0.4) - droop * abs(dirx) * 0.4
-        tilt = -a + droop * (1 if dirx > 0 else -1) * 0.6
+        dx, dz = math.sin(a), math.cos(a)
+        out = 0.7
+        cx = dx * out
+        cz = core_z + 0.12 + dz * out * 0.85 - 0.12
+        # Point mostly outward, droop the upper petals down by 50 degrees.
+        droop = math.radians(55) * max(0.0, dz + 0.7) / 1.7 * (1 if dx >= 0 else -1)
+        tilt = a + droop
         bone = "chest" if cz > 0.97 else "spine"
-        if abs(dirx) > 0.6:
-            bone = "upperarm.l" if dirx > 0 else "upperarm.r"
-        K.box(P + f"Ray{i}", m["purple_dk"], arm, [bone], (cx, 0.02, cz), (0.16, 0.14, length), taper=0.35,
-              rot=Matrix.Rotation(tilt, 3, "Y"), bevel=0.04)
+        if abs(dx) > 0.6:
+            bone = "upperarm.l" if dx > 0 else "upperarm.r"
+        K.ball(P + f"Ray{i}", m["purple_dk"], arm, [bone], (cx, 0.04, cz), (0.14, 0.1, 0.34),
+               segs=10, rings=6, rot=Matrix.Rotation(tilt, 3, "Y"))
     # Sad face on the core: big glossy eyes, brows tilted up inward, frown, tears.
     fz, fy = core_z + 0.2, -0.4
     for side, s in (("L", 1), ("R", -1)):
