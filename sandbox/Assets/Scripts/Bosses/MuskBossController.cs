@@ -1,0 +1,253 @@
+using UnityEngine;
+
+/// <summary>
+/// Act-I Musk fight (sloplike-act-one-musk-fight D1): human form in the spawn
+/// intro with voiceline 1d, transform into the car-robot with 1e, first hit or
+/// collision transforms into the e-car with 1f plus the flight tweet (1g/1h),
+/// then an arena chase: the car rams with warn lines until 0 HP, then the
+/// victory tweet (1i) and the Act-I completion like before. Ram attacks reuse
+/// the Telegraph pattern (warn line, then charge); damage runs through
+/// <see cref="EnemyHealth"/>; no new boss system. The 1e gesture is fist-up
+/// with back glow (<see cref="FistUp"/>, <see cref="BackGlowOn"/>): never a
+/// raised-arm salute (D5). Models: human v3, robot v2, car v1; until the FBX
+/// lands the builder spawns a primitive placeholder.
+/// </summary>
+public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
+{
+    public const int MaxHP = 320;
+    public const string BossName = "Musk";
+    public const float AggroRange = 18f;
+    public const float RobotTelegraph = 0.7f;
+    public const float RobotChargeSpeed = 14f;
+    public const float CarTelegraph = 0.5f;
+    public const float CarChargeSpeed = 18f;
+    public const float ChargeLength = 9f;
+    public const float HitRadius = 1.5f;
+    public const int RamDamage = 4;
+    public const float RamRecover = 1.2f;
+    public const float IntroToRobot = 2f;
+
+    public enum Phase { Human, Robot, Car, Dead }
+    enum RamState { Idle, Telegraph, Charge, Recover }
+
+    public Phase Current { get; private set; } = Phase.Human;
+    /// <summary>1e gesture: fist up like the rocket launch (D5: no salute).</summary>
+    public bool FistUp { get; private set; }
+    /// <summary>1e effect: back glow fires before the ram.</summary>
+    public bool BackGlowOn { get; private set; }
+    /// <summary>Catalog key of the current voiceline (test seam: 1d/1e/1f).</summary>
+    public string VoicelineKey { get; private set; } = "musk.line.1d";
+    /// <summary>Resolved current voiceline in the active language.</summary>
+    public string VoicelineText => Loc.T(VoicelineKey);
+    /// <summary>Warn line currently drawn (test seam: chase rams).</summary>
+    public bool TelegraphVisible => line != null && line.gameObject.activeSelf;
+
+    public static int Kills;
+    public static int RobotEntries;
+    public static int CarEntries;
+    public static int Rams;
+    public static int HeroHits;
+
+    RamState ram;
+    float stateSince;
+    float introSince = float.NegativeInfinity;
+    bool introPlayed;
+    Vector3 ramDir;
+    float rammed;
+    bool hitThisRam;
+    bool carFromHit;
+    Transform line;
+
+    void Update()
+    {
+        if (Current == Phase.Dead) return;
+        if (CutsceneDirector.HoldBosses) return;
+        var hp = GetComponent<EnemyHealth>();
+        if (hp == null) return;
+        // First hit anywhere in robot form: transform and flee (D4 1f).
+        if (Current == Phase.Robot && hp.CurrentHP < hp.maxHP) TransformToCar(true);
+        if (Current == Phase.Human && introPlayed && Time.time - introSince >= IntroToRobot)
+            TransformToRobot();
+        if (Current == Phase.Robot || Current == Phase.Car) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
+    }
+
+    /// <summary>Spawn intro: human form with voiceline 1d; robot follows.</summary>
+    public void PlaySpawnIntro()
+    {
+        if (introPlayed || Current != Phase.Human) return;
+        introPlayed = true;
+        introSince = Time.time;
+        VoicelineKey = "musk.line.1d";
+    }
+
+    /// <summary>Transform into the car-robot: voiceline 1e, fist up, back glow.</summary>
+    public void TransformToRobot()
+    {
+        if (Current != Phase.Human) return;
+        Current = Phase.Robot;
+        RobotEntries++;
+        FistUp = true;
+        BackGlowOn = true;
+        VoicelineKey = "musk.line.1e";
+        EnterRam(RamState.Idle, Time.time);
+        Debug.Log("[Musk] transformed to robot.");
+    }
+
+    /// <summary>Hero contact during a robot ram: damage plus transform (D4 1f).</summary>
+    public void NotifyHeroContact(Transform hero)
+    {
+        if (Current != Phase.Robot) return;
+        DamageHero(hero);
+        TransformToCar(false);
+    }
+
+    /// <summary>Transform into the e-car and flee: voiceline 1f, flight tweet.</summary>
+    public void TransformToCar(bool fromHit)
+    {
+        if (Current != Phase.Robot) return;
+        Current = Phase.Car;
+        CarEntries++;
+        carFromHit = fromHit;
+        FistUp = false;
+        VoicelineKey = "musk.line.1f";
+        MuskTweetCard.ShowFlightTweet();
+        EnterRam(RamState.Idle, Time.time);
+        Debug.Log("[Musk] transformed to car.");
+    }
+
+    /// <summary>Test seam: was the car form reached by a hit (vs collision).</summary>
+    public bool CarFromHit => carFromHit;
+
+    /// <summary>State step with explicit time (headless-callable).</summary>
+    public void TickRam(float now, float dt, Transform hero)
+    {
+        if (Current != Phase.Robot && Current != Phase.Car) return;
+        float telegraph = Current == Phase.Car ? CarTelegraph : RobotTelegraph;
+        float speed = Current == Phase.Car ? CarChargeSpeed : RobotChargeSpeed;
+        switch (ram)
+        {
+            case RamState.Idle:
+                if (hero == null) return;
+                var flat = hero.position - transform.position;
+                flat.y = 0f;
+                if (flat.magnitude > AggroRange) return;
+                if (flat.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(flat);
+                EnterRam(RamState.Telegraph, now);
+                ramDir = flat.sqrMagnitude > 0.0001f ? flat.normalized : transform.forward;
+                ShowLine(true, TelegraphWidth());
+                break;
+            case RamState.Telegraph:
+                if (now - stateSince >= telegraph)
+                {
+                    EnterRam(RamState.Charge, now);
+                    rammed = 0f;
+                    hitThisRam = false;
+                    Rams++;
+                    ShowLine(false, 0f);
+                }
+                break;
+            case RamState.Charge:
+                float step = Mathf.Min(speed * dt, ChargeLength - rammed);
+                transform.position += ramDir * step;
+                rammed += step;
+                if (!hitThisRam && hero != null && Diablo.IsLocalAuthority())
+                {
+                    var d = hero.position - transform.position;
+                    d.y = 0f;
+                    if (d.magnitude <= HitRadius)
+                    {
+                        hitThisRam = true;
+                        if (Current == Phase.Robot) NotifyHeroContact(hero);
+                        else DamageHero(hero);
+                    }
+                }
+                if (rammed >= ChargeLength - 0.001f) EnterRam(RamState.Recover, now);
+                break;
+            case RamState.Recover:
+                if (now - stateSince >= RamRecover) EnterRam(RamState.Idle, now);
+                break;
+        }
+    }
+
+    void DamageHero(Transform hero)
+    {
+        if (hero == null) return;
+        HeroHits++;
+        int dmg = DifficultyProfile.Current.ScaleDamage(RamDamage);
+        var hp = hero.GetComponent<PlayerHealth>();
+        if (hp != null) hp.TakeDamage(dmg, transform.position);
+        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+    }
+
+    void EnterRam(RamState s, float now)
+    {
+        ram = s;
+        stateSince = now;
+    }
+
+    float TelegraphWidth() => Current == Phase.Car ? 0.35f : 0.2f;
+
+    void ShowLine(bool on, float width)
+    {
+        if (!Application.isPlaying) return;
+        if (on && line == null)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = "MuskRamTelegraph";
+            Destroy(go.GetComponent<Collider>());
+            var r = go.GetComponent<Renderer>();
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (r != null && shader != null)
+            {
+                var m = new Material(shader) { color = new Color(1f, 0.4f, 0.1f) };
+                m.EnableKeyword("_EMISSION");
+                m.SetColor("_EmissionColor", new Color(1f, 0.35f, 0.08f) * 1.5f);
+                r.sharedMaterial = m;
+            }
+            line = go.transform;
+        }
+        if (line == null) return;
+        line.gameObject.SetActive(on);
+        if (on)
+        {
+            line.position = transform.position + ramDir * (ChargeLength * 0.5f) + Vector3.up * 0.05f;
+            line.rotation = Quaternion.LookRotation(ramDir);
+            line.localScale = new Vector3(width, 0.02f, ChargeLength);
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (line != null) Destroy(line.gameObject);
+    }
+
+    public void OnEnemyDeath()
+    {
+        if (Current == Phase.Dead) return;
+        Current = Phase.Dead;
+        Kills++;
+        MuskTweetCard.ShowVictoryTweet();
+        var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
+        bool completed = RunProfile.Act.CompleteAct();
+        if (RunProfile.Act.ActOneComplete) SpellbookGate.OnActOneComplete();
+        Debug.Log("[Musk] slain.");
+        if (completed && hero != null && Diablo.IsLocalAuthority())
+        {
+            try { KindledFinaleReward.OnKilnmotherKill(hero); }
+            catch (System.Exception e) { Debug.LogWarning($"[Musk] reward failed: {e.Message}"); }
+            SaveService.SaveNow(hero);
+        }
+        var relay = DiabloNetworkPlayer.HostRelay();
+        if (relay != null) relay.BroadcastActBossKill();
+        SessionComplete.ShowActComplete(hero);
+    }
+
+    public static void ResetRun()
+    {
+        Kills = 0;
+        RobotEntries = 0;
+        CarEntries = 0;
+        Rams = 0;
+        HeroHits = 0;
+    }
+}

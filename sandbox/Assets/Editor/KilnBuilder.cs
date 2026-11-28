@@ -108,6 +108,9 @@ public static class KilnBuilder
 
         // S4: The Kilnmother at the north end of the ring.
         SpawnKilnmother(root.transform);
+        // sloplike-act-one-musk-fight: Musk placeholder beside the Kilnmother.
+        // The Kilnmother stays as the fallback until the story packet lands.
+        SpawnMusk(root.transform);
         IndustrialRobotBuilder.PopulateKiln(root.transform);
 
         var gate = SpawnGate(ZoneGate.KilnGateName, KilnGatePos, KilnArrival, ActProgress.Kiln, withHint: true);
@@ -196,6 +199,24 @@ public static class KilnBuilder
         Object.DestroyImmediate(boss.GetComponent<AshLancer>());
         boss.AddComponent<EnemyAttack>().damage = 3;
         boss.AddComponent<KilnmotherController>();
+    }
+
+    /// <summary>sloplike-act-one-musk-fight: Musk placeholder (human v3, robot
+    /// v2, car v1 FBX pending) east of the Kilnmother. Primitive capsule until
+    /// the models land; the Kilnmother above stays as the fallback.</summary>
+    static void SpawnMusk(Transform parent)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        go.name = MuskBossController.BossName;
+        go.tag = "Husk";
+        go.transform.SetParent(parent, true);
+        go.transform.position = KilnLayout.KilnmotherPos + new Vector3(4f, 0f, 0f);
+        go.AddComponent<Unity.Netcode.NetworkObject>();
+        var health = go.AddComponent<EnemyHealth>();
+        health.SetTier(MuskBossController.MaxHP, LootTier.ActBoss);
+        go.AddComponent<EnemyAttack>().damage = 3;
+        go.AddComponent<MuskBossController>().PlaySpawnIntro();
+        Debug.Log("[KilnBuilder] Musk placeholder spawned (FBX pending).");
     }
 
     static GameObject SpawnGate(string name, Vector3 at, Vector3 dest, int zone, bool withHint)
