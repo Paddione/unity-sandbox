@@ -93,6 +93,7 @@ public static class BarrensBuilder
         SpawnEnemies(root.transform);
         SpawnGlasswright(root.transform);
         SpawnMoortor(root.transform);
+        IndustrialRobotBuilder.PopulateBarrens(root.transform);
 
         var gate = SpawnGate(ZoneGate.BarrensGateName, BarrensLayout.BarrensGatePos, BarrensLayout.BarrensArrival,
             ActProgress.Barrens, withHint: true);

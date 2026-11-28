@@ -108,6 +108,7 @@ public static class KilnBuilder
 
         // S4: The Kilnmother at the north end of the ring.
         SpawnKilnmother(root.transform);
+        IndustrialRobotBuilder.PopulateKiln(root.transform);
 
         var gate = SpawnGate(ZoneGate.KilnGateName, KilnGatePos, KilnArrival, ActProgress.Kiln, withHint: true);
         var ossuary = GameObject.Find(OssuaryBuilder.RootName);

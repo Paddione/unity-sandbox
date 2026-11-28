@@ -15,6 +15,10 @@ public static partial class LocCatalog
         E("name.shrine.risk", "Wagnisschrein", "Risk Shrine"),
 
         // Foes
+        E("name.enemy.hauler", "Taktschlepper", "Shift Hauler"),
+        E("name.enemy.sorter", "Quotengreifer", "Quota Picker"),
+        E("name.enemy.inspector", "Prüfläufer", "Audit Walker"),
+        E("name.enemy.stacker", "Racksetzer", "Rack Stacker"),
         E("name.enemy.husk", "Hülle", "Husk"),
         E("name.enemy.fenbrute", "Moorschläger", "Fen Brute"),
         E("name.enemy.ashelite", "Aschenhüne", "Ash Elite"),
