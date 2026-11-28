@@ -39,6 +39,12 @@ public class DiabloFeelPolishTests
             if (h.GetComponent<EnemyHealth>() == null) continue;
             Assert.IsNotNull(h.GetComponent<EnemyHealth>().corpseModel,
                 $"{h.name} needs a corpse model (host-safe corpse path).");
+            if (h.TryGetComponent<IndustrialRobot>(out var robot))
+            {
+                Assert.AreSame(robot.machine.gameObject, h.GetComponent<EnemyHealth>().corpseModel);
+                if (robot.job == RobotJob.Sort || robot.job == RobotJob.Stack) Assert.IsNotNull(robot.tool);
+                continue;
+            }
             if (h.TryGetComponent<MoorbrutCombat>(out var brood))
             {
                 Assert.IsNotNull(brood.model.GetClip("Walk"), h.name);

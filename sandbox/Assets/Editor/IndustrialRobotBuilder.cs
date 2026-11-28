@@ -40,6 +40,7 @@ public static class IndustrialRobotBuilder
         robot.job = job;
         robot.machine = new GameObject("Machine").transform;
         robot.machine.SetParent(body.transform,false);
+        body.GetComponent<EnemyHealth>().corpseModel = robot.machine.gameObject;
         var armor = new List<Renderer>();
         var lamps = new List<Renderer>();
 
