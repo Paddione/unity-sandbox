@@ -1,6 +1,7 @@
 # Goal: sloplike-protagonist-evolution
 
 health_goals: [G-DIABLO02]
+plan_refs: [.agents/plans/single-hero/tasks.md]
 
 ## Objective
 Es gibt nur noch einen Helden ohne Klassen: einen ganz normalen Jungen oder ein normales Mädchen. Alle vorhandenen Skills stehen in einem Zauberbuch und werden über die Stufen freigeschaltet. Das Zauberbuch öffnet sich erst nach dem Sieg über den Akt-I-Boss in einer Story-Szene. Ausrüstung ist für jeden tragbar, die bisherigen Klassen-Combos lösen alle aus, die die passenden Skills kombinieren. Bestehende Saves spielen ohne Bruch weiter.
