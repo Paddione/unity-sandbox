@@ -7,7 +7,7 @@ Prozent: 20 %
 
 ## Nächste Schritte
 - Kriterium 2: Fenwalker v2 und Lanternbearer v1 freigegeben (2026-11-28, „awesome“). Rogue v2 (Kapuzenspitze, Fass an der Hüfte) und weibliche Varianten (Fenwalker F auf Ranger-Basis, Lanternbearer F, Rogue F auf Rogue_Hooded-Basis) gebaut, Renders `docs/hero-boss-redesign/01`–`06`; Freigabe der vier neuen Entwürfe offen.
-- Kriterium 3 (geändert, D7/D8): v1-Bosse verworfen. Menschformen v2 mit Karikatur-Gesichtsbaukasten (Kopfform, Augen mit Iris/Glanz, Brauen, Nase, Zähne, Kinngrübchen, Smirk) — `art-src/hero-boss-redesign/ceo_bosses.py`, Renders `10`–`13` (`_v2`), Nahaufnahme `14_ceo_faces_v2_closeup.png`; Eigner-Feedback zur Erkennbarkeit offen. A1-Monsterformen v1 (D12): Auto-Roboter und Keil-E-Auto (`musk_forms.py`, Renders `15_a1_musk_robot_v1.png`, `16_a1_musk_car_v1.png`).
+- Kriterium 3 (geändert, D7/D8): v1-Bosse verworfen. Menschformen v2 mit Karikatur-Gesichtsbaukasten (Kopfform, Augen mit Iris/Glanz, Brauen, Nase, Zähne, Kinngrübchen, Smirk) — `art-src/hero-boss-redesign/ceo_bosses.py`, Renders `10`–`13` (`_v2`), Nahaufnahme `14_ceo_faces_v2_closeup.png`; Eigner-Feedback zur Erkennbarkeit offen. A1 Musk final-Kandidat: Menschform v3 (hoher Haaransatz, Smirk; `10_a1_musk_human_v3.png`, Nahaufnahme `17_a1_musk_face_v3.png`), Auto-Roboter v2 mit Motorhauben-Brust, Scheinwerferpaar, Rücklichtern und Spoiler (`15_a1_musk_robot_v2.png`), Keil-E-Auto v1 (`16_a1_musk_car_v1.png`); Eigner-Freigabe offen. Nächster Boss: A2 Altman.
 - Kriterium 6 (neu): Voiceline-Entwürfe DE+EN zur Auswahl vorgelegt; Verwandlung im Spawn-Intro folgt nach Modellfreigabe.
 - Builder: `art-src/hero-boss-redesign/build_heroes.py` baut alle sechs Varianten (`build(arm, prefix, female)` je Klasse).
 

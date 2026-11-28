@@ -1,8 +1,8 @@
 """A1 Musk monster forms (goal decision D12).
 
 Robot form: an original car-robot (no Transformers designs). Car panels
-become armour: hood plates on the chest with the windscreen as a chest
-visor, wheels on shoulders and shins, door wings on the back, a light-bar
+become armour: a long hood as the chest plate with a headlight pair and the
+windscreen above it, tail lights and a rear spoiler on the back, wheels on shoulders and shins, door wings on the back, a light-bar
 visor head with a small face screen showing the smirk.
 Car form: an original wedge-shaped electric car without logos or lettering,
 a free prop the fight swaps in after the first hit (chase phase).
@@ -46,10 +46,19 @@ def robot(arm, P="EMR_"):
     m = _mats()
     # Torso: steel chassis, hood plates, windscreen chest visor, light bar.
     K.box(P + "Chassis", m["steel"], arm, ["hips", "spine", "chest"], (0, 0, 0.86), (0.78, 0.5, 0.8), taper=1.25, split=TORSO, bevel=0.04)
-    K.box(P + "Hood", m["steel"], arm, ["chest"], (0, -0.27, 1.02), (0.7, 0.08, 0.36), taper=0.85, rot=Matrix.Rotation(0.2, 3, "X"), bevel=0.02)
-    K.box(P + "Windscreen", m["glass"], arm, ["chest"], (0, -0.3, 1.18), (0.56, 0.04, 0.16), taper=0.8, bevel=0.0)
-    K.box(P + "LightBar", m["light"], arm, ["spine"], (0, -0.27, 0.8), (0.62, 0.03, 0.04), bevel=0.0)
-    K.box(P + "Grille", m["dark"], arm, ["hips"], (0, -0.22, 0.56), (0.5, 0.05, 0.14), bevel=0.01)
+    # Long hood as the chest plate, running from the windscreen down to the
+    # belt, with a headlight pair at its front edge (reads as a car front).
+    K.box(P + "Hood", m["steel"], arm, ["spine", "chest"], (0, -0.29, 0.9), (0.72, 0.08, 0.62), taper=0.82, rot=Matrix.Rotation(0.12, 3, "X"), split=[(0.97, "spine"), (9, "chest")], bevel=0.02)
+    K.box(P + "HoodCrease", m["dark"], arm, ["spine", "chest"], (0, -0.34, 0.9), (0.04, 0.02, 0.56), rot=Matrix.Rotation(0.12, 3, "X"), split=[(0.97, "spine"), (9, "chest")], bevel=0.0)
+    K.box(P + "Windscreen", m["glass"], arm, ["chest"], (0, -0.26, 1.23), (0.6, 0.04, 0.14), taper=0.8, bevel=0.0)
+    for side, s in (("L", 1), ("R", -1)):
+        K.box(P + "HeadLight" + side, m["light"], arm, ["spine"], (0.22 * s, -0.33, 0.66), (0.2, 0.03, 0.06), rot=Matrix.Rotation(0.18 * s, 3, "Y"), bevel=0.0)
+        K.box(P + "TailLight" + side, m["tail"], arm, ["hips"], (0.26 * s, 0.26, 0.58), (0.14, 0.03, 0.05), bevel=0.0)
+    K.box(P + "Grille", m["dark"], arm, ["hips"], (0, -0.26, 0.55), (0.46, 0.05, 0.1), bevel=0.01)
+    # Rear spoiler on the back.
+    K.box(P + "Spoiler", m["dark"], arm, ["chest"], (0, 0.42, 1.28), (0.8, 0.16, 0.04), bevel=0.0)
+    for side, s in (("L", 1), ("R", -1)):
+        K.box(P + "SpoilerPost" + side, m["dark"], arm, ["chest"], (0.28 * s, 0.36, 1.2), (0.04, 0.04, 0.14), bevel=0.0)
     # Door wings folded on the back.
     for side, s in (("L", 1), ("R", -1)):
         K.box(P + "Door" + side, m["steel"], arm, ["chest"], (0.32 * s, 0.34, 1.1), (0.08, 0.44, 0.5), rot=Matrix.Rotation(0.5 * s, 3, "Z"), bevel=0.02)

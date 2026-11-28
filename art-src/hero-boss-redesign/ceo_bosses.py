@@ -98,9 +98,10 @@ def musk(arm, P="EM_"):
     hair = K.mat("em_hair", K.hexrgb("#3b2a20"), 0.6)
     blazer = K.mat("em_blazer", K.hexrgb("#222326"), 0.7)
     _body(P, arm, m["black"], blazer, m["black"], m["shoe"], m["skin"], slim=1.08, jacket=blazer)
-    _head(P, arm, m, m["skin"], hair, jaw=1.0, eye_scale=0.8, smile=0.4, smirk=0.8, shape=(1.08, 1.0, 1.02), eye_h=0.6, brow=(1.6, -0.05, 0.08), nose=1.25, cleft=True)
+    _head(P, arm, m, m["skin"], hair, jaw=1.05, eye_scale=0.8, smile=0.5, smirk=1.2, shape=(1.04, 1.0, 1.12), eye_h=0.6, brow=(1.6, -0.05, 0.08), nose=1.25, cleft=True)
     # Swept-back hair, high hairline (starts well behind the forehead).
-    K.dome(P + "Hair", hair, arm, ["head"], (0, 0.05, HEAD_Z + 0.07), (0.4, 0.36, 0.34), segs=12)
+    # Hair cap set back for a high forehead (receding hairline).
+    K.dome(P + "Hair", hair, arm, ["head"], (0, 0.12, HEAD_Z + 0.1), (0.4, 0.34, 0.34), segs=12)
     # Voluminous swept-back top with a slight front quiff.
     K.box(P + "HairSweep", hair, arm, ["head"], (0, -0.04, HEAD_Z + 0.36), (0.6, 0.5, 0.18), taper=0.75, rot=Matrix.Rotation(0.18, 3, "X"), bevel=0.06)
     K.box(P + "HairQuiff", hair, arm, ["head"], (0.04, -0.26, HEAD_Z + 0.4), (0.36, 0.16, 0.12), taper=0.7, rot=Matrix.Rotation(-0.3, 3, "X"), bevel=0.04)
