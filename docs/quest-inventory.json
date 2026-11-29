@@ -6,7 +6,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die dunkle Tür",
+      "title": "Der letzte Frachtkarren",
       "prereq": null,
       "prereqStatus": null,
       "gate": "None",
@@ -20,7 +20,7 @@
           "type": "Collect",
           "target": "Fuhrbrief",
           "count": 1,
-          "label": "Den Fuhrbrief am Totenkarren im Aschenmoor finden"
+          "label": "Den Frachtbrief am Chip-Karren im Aschenmoor finden"
         },
         {
           "type": "Kill",
@@ -35,7 +35,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die Siegel vom Stillen Grund",
+      "title": "Das stille Archiv",
       "prereq": "H1",
       "prereqStatus": "Done",
       "gate": "None",
@@ -90,7 +90,7 @@
           "type": "Enter",
           "target": "ZoneKiln",
           "count": 1,
-          "label": "Den Glutofen betreten"
+          "label": "Musks Fabrik betreten"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Asche schuldet niemand",
+      "title": "Der Mann im Ofen",
       "prereq": "H3",
       "prereqStatus": "Done",
       "gate": "None",
@@ -113,7 +113,7 @@
           "type": "Kill",
           "target": "Kilnmother",
           "count": 1,
-          "label": "Die Ofenmutter bezwingen"
+          "label": "Musk in seinem Ofen bezwingen"
         }
       ]
     },
@@ -205,7 +205,7 @@
           "type": "Kill",
           "target": "AshLancer",
           "count": 6,
-          "label": "Aschenlanzer im Glutofen erschlagen"
+          "label": "Aschenlanzer in Musks Fabrik erschlagen"
         }
       ]
     },
@@ -260,7 +260,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Nicht loslassen",
+      "title": "RAM",
       "prereq": "H7",
       "prereqStatus": "Done",
       "gate": "None",
@@ -274,7 +274,7 @@
           "type": "Kill",
           "target": "Glasswright",
           "count": 1,
-          "label": "Den Glasmacher bezwingen"
+          "label": "Altman, den Widder aus Speicherriegeln, bezwingen"
         }
       ]
     },
@@ -372,7 +372,7 @@
           "type": "Collect",
           "target": "Fuhrfetzen",
           "count": 2,
-          "label": "Fuhrfetzen am zweiten Karren im Aschenmoor finden"
+          "label": "Fuhrfetzen am zweiten Chip-Karren im Aschenmoor finden"
         },
         {
           "type": "Kill",
@@ -430,13 +430,13 @@
           "type": "Collect",
           "target": "Fuhrliste",
           "count": 1,
-          "label": "Die Fuhrliste im Glutofen finden"
+          "label": "Die Fuhrliste in Musks Fabrik finden"
         },
         {
           "type": "Kill",
           "target": "AshLancer",
           "count": 2,
-          "label": "Aschenlanzer im Glutofen erschlagen"
+          "label": "Aschenlanzer in Musks Fabrik erschlagen"
         }
       ]
     },
@@ -497,7 +497,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Thewes' Licht",
+      "title": "Das wache Licht",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -511,7 +511,7 @@
           "type": "Collect",
           "target": "Grablicht",
           "count": 1,
-          "label": "Thewes' Grablicht im Beinhaus bergen"
+          "label": "Das Grablicht am Sarkophag im Beinhaus bergen"
         }
       ]
     },
@@ -534,7 +534,7 @@
           "type": "Kill",
           "target": "CinderThrall",
           "count": 4,
-          "label": "Schlackenknechte im Glutofen erschlagen"
+          "label": "Schlackenknechte in Musks Fabrik erschlagen"
         }
       ]
     },
@@ -557,7 +557,7 @@
           "type": "Collect",
           "target": "Russseite",
           "count": 1,
-          "label": "Die lose Rußseite im Glutofen bergen"
+          "label": "Die lose Bestellseite in Musks Fabrik bergen"
         }
       ]
     },
@@ -826,7 +826,7 @@
       "act": 3,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die Heimkehr",
+      "title": "Die Warnerin",
       "prereq": "H11",
       "prereqStatus": "Done",
       "gate": "None",
@@ -840,7 +840,7 @@
           "type": "Kill",
           "target": "Thewes",
           "count": 1,
-          "label": "Thewes, den Heimkehrer, am Moortor bezwingen"
+          "label": "Maude am Moortor bezwingen"
         }
       ]
     },

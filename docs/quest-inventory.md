@@ -6,19 +6,19 @@ Bei den Aktbossen kommt die Freigabe durch `ActBossGate.RequiredQuests` hinzu. D
 
 ## Akt 1
 
-### H1 · Die dunkle Tür
+### H1 · Der letzte Frachtkarren
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: keine
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Den Fuhrbrief am Totenkarren im Aschenmoor finden
+  - Den Frachtbrief am Chip-Karren im Aschenmoor finden
   - Den Moorschläger am Karren erschlagen
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H2 · Die Siegel vom Stillen Grund
+### H2 · Das stille Archiv
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
@@ -39,18 +39,18 @@ Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 - Questbelohnung: keine
 - Ziele und Schauplätze:
   - Mit Jorin Hagedorn an der Schmiede sprechen
-  - Den Glutofen betreten
+  - Musks Fabrik betreten
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ActOneComplete
 
-### H4 · Asche schuldet niemand
+### H4 · Der Mann im Ofen
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H3 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Die Ofenmutter bezwingen
+  - Musk in seinem Ofen bezwingen
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über ActOneComplete
 
@@ -91,7 +91,7 @@ Nebenquest · Questgeber Jorin · Annahme bei Jorin
 - Voraussetzungen: KilnOpen
 - Questbelohnung: SmithKit, 50 Gold
 - Ziele und Schauplätze:
-  - Aschenlanzer im Glutofen erschlagen (×6)
+  - Aschenlanzer in Musks Fabrik erschlagen (×6)
 - Abschluss: Abgabe bei Jorin
 
 ### H14 · Der zweite Karren
@@ -101,7 +101,7 @@ Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Fuhrfetzen am zweiten Karren im Aschenmoor finden (×2)
+  - Fuhrfetzen am zweiten Chip-Karren im Aschenmoor finden (×2)
   - Den Moorschläger am zweiten Karren erschlagen
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
@@ -125,8 +125,8 @@ Hauptquest · Questgeber Jorin · Annahme bei Jorin
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Die Fuhrliste im Glutofen finden
-  - Aschenlanzer im Glutofen erschlagen (×2)
+  - Die Fuhrliste in Musks Fabrik finden
+  - Aschenlanzer in Musks Fabrik erschlagen (×2)
 - Abschluss: Abgabe bei Jorin
 - Nachträglicher Abschluss über ActOneComplete
 
@@ -151,14 +151,14 @@ Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
   - Das Siegelband am zweiten Karren bergen
 - Abschluss: Abgabe bei Ottilie
 
-### N9 · Thewes' Licht
+### N9 · Das wache Licht
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: 60 Gold
 - Ziele und Schauplätze:
-  - Thewes' Grablicht im Beinhaus bergen
+  - Das Grablicht am Sarkophag im Beinhaus bergen
 - Abschluss: Abgabe bei Ottilie
 
 ### N10 · Schlackeglut
@@ -168,7 +168,7 @@ Nebenquest · Questgeber Jorin · Annahme bei Jorin
 - Voraussetzungen: KilnOpen
 - Questbelohnung: 80 Gold
 - Ziele und Schauplätze:
-  - Schlackenknechte im Glutofen erschlagen (×4)
+  - Schlackenknechte in Musks Fabrik erschlagen (×4)
 - Abschluss: Abgabe bei Jorin
 
 ### N11 · Ilsabes Preis
@@ -178,7 +178,7 @@ Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: 120 Gold
 - Ziele und Schauplätze:
-  - Die lose Rußseite im Glutofen bergen
+  - Die lose Bestellseite in Musks Fabrik bergen
 - Abschluss: Abgabe bei Ilsabe
 
 ## Akt 2
@@ -205,14 +205,14 @@ Hauptquest · Questgeber Merle · Annahme automatisch
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H8 · Nicht loslassen
+### H8 · RAM
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H7 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Den Glasmacher bezwingen
+  - Altman, den Widder aus Speicherriegeln, bezwingen
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
@@ -356,14 +356,14 @@ Hauptquest · Questgeber Merle · Annahme automatisch
   - Drei Glutspuren am Moortor deuten (×3)
 - Abschluss: automatisch nach den Zielen
 
-### H12 · Die Heimkehr
+### H12 · Die Warnerin
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H11 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Thewes, den Heimkehrer, am Moortor bezwingen
+  - Maude am Moortor bezwingen
 - Abschluss: automatisch nach den Zielen
 
 ### H13 · Zerschlagen oder halten
