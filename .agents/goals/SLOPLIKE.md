@@ -12,7 +12,13 @@ Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
 
 ## Aktive Goals
 
-Keine — alle zuletzt aktiven Goals stehen in ihren `PROGRESS.md` auf 100 % (keine offenen Punkte):
+Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom Repo-Root zeigt dieser Befehl ihre Pfade und Fortschrittsangaben:
+
+```sh
+rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
+```
+
+## Abgeschlossene Ziele vom 27. und 28. November
 
 | Goal | Stand |
 |---|---|
@@ -29,8 +35,8 @@ Keine — alle zuletzt aktiven Goals stehen in ihren `PROGRESS.md` auf 100 % (ke
 | `sloplike-graph-adr-hygiene` | 100 %, S1–S5 gelandet (unverändert: `parse_partial: 0`, `missing: 0`, `ambiguous: 229`, ADR + `docs/runbook.md` aktualisiert) |
 
 Priorisierung (erledigt 2026-11-27/28): Die Story-Kette Akt I → II → III → Sprache ist vollständig gelandet,
-die übrigen Refactorings (Inventar, Skills, Bosse, HUD, Karte, Hygiene) ebenfalls. Es gibt kein offenes
-Umsetzungsziel mehr; die serielle Schreibsperre auf `sandbox/Assets/Scripts/Story/StoryModel.cs` und
+die übrigen Refactorings (Inventar, Skills, Bosse, HUD, Karte, Hygiene) ebenfalls. Für diese Story-Kette blieb damals kein offenes
+Umsetzungsziel; die serielle Schreibsperre auf `sandbox/Assets/Scripts/Story/StoryModel.cs` und
 `docs/story-bible.md` ist damit aufgehoben. Alle 20 Rest-Goals (`sloplike-party-roles`,
 `sloplike-itemization`, `sloplike-hotpath-caching` u. a.) stehen in ihren `PROGRESS.md`
 auf 100 % (keine offenen Punkte) und sind oben bzw. in der Konsolidierungs-Tabelle eingearbeitet;

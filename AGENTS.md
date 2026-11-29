@@ -31,10 +31,10 @@ Repo-Zustand und die versionierten Belege unter `docs/`.
   letzten PROGRESS-Änderung, die älter als 7 Tage ist, wird gelb. Signal:
   Prozent aus `PROGRESS.md`, `git log -1 --format=%ct -- PROGRESS.md`, danach
   Code-Commits im selben Repo seit diesem Zeitpunkt.
-- **R4 Test-Gate.** Der letzte Eintrag je Plattform in `docs/test-runs.jsonl`
-  hat `failed == 0` und ein `commit`, das nicht älter ist als der letzte Commit
-  unter `sandbox/Assets/Scripts`. Signal: JSONL-Zeile plus `git log -1
-  --format=%ct -- sandbox/Assets/Scripts`.
+- **R4 Test-Gate.** Der letzte ungefilterte Volllauf je Plattform in `docs/test-runs.jsonl`
+  enthält Tests und hat `failed == 0`. Der letzte Commit unter
+  `sandbox/Assets/Scripts` muss im getesteten Commit enthalten sein. Prüfung
+  mit `git merge-base --is-ancestor <script-commit> <test-commit>`.
 - **R5 Abschluss per `land` (ff).** Kein Merge-Commit auf `main` seit
   2026-11-27. Signal: `git log --merges --oneline main` ist leer.
 - **R6 Accelerator opt-in.** Kein Accelerator-Endpunkt steht fest in
