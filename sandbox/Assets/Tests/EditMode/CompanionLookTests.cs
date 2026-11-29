@@ -31,10 +31,10 @@ public class CompanionLookTests
         Assert.AreEqual(ClassAppearance.RogueHoodedModelPath, ClassAppearance.SkinModelPath(rog, HeroGender.Female));
         foreach (HeroGender g in System.Enum.GetValues(typeof(HeroGender)))
             Assert.AreEqual(ClassCatalog.Lanternbearer.modelPath, ClassAppearance.SkinModelPath(lan, g));
-        // single-hero P5: a missing class is the hero (placeholder bases Rogue / hooded Rogue).
-        Assert.AreEqual(ClassCatalog.Rogue.modelPath, ClassAppearance.SkinModelPath(null, HeroGender.Male));
-        Assert.AreEqual(ClassCatalog.Rogue.modelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.NonBinary));
-        Assert.AreEqual(ClassAppearance.RogueHoodedModelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.Female));
+        // single-hero P5: a missing class is the hero (own Normalo Blender models, 3f05401).
+        Assert.AreEqual(ClassAppearance.NormaloBoyModelPath, ClassAppearance.SkinModelPath(null, HeroGender.Male));
+        Assert.AreEqual(ClassAppearance.NormaloBoyModelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.NonBinary));
+        Assert.AreEqual(ClassAppearance.NormaloGirlModelPath, ClassAppearance.SkinModelPath(ClassCatalog.Hero, HeroGender.Female));
     }
 
     [Test]

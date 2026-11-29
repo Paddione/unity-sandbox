@@ -19,6 +19,8 @@ public sealed class HeroEquipmentAppearanceTests
         var inventory = hero.AddComponent<Inventory>();
         var appearance = hero.AddComponent<ClassAppearance>();
         appearance.lanternbearerModel = source.LightClothing; // any rig-compatible model stands in for the Mage
+        appearance.normaloBoyModel = source.LightClothing; // Eigner-Go 3f05401: the hero wears own Normalo models
+        appearance.normaloGirlModel = source.LightClothing;
         // A second, distinct asset for the (female) Rogue: Mage -> Rogue is a direct skin-to-skin switch.
         altModel = Object.Instantiate(source.LightClothing);
         altModel.SetActive(false);
