@@ -217,6 +217,16 @@ Belege `CutsceneDirectorTests` 13/13, volle Suiten EditMode 619/620 + PlayMode 3
 als Basis-Befunde belegt: Allowlist-Fix bereits auf `origin/main`, 1 vorbestehender PlayMode-Fehlschlag
 laut CI-Artefakt), `check-voice-lines` 115/0, Dotfiles `test_diablo_unity_health` 30 grün.
 
+Abgeschlossen: `sloplike-robot-roster` (2026-11-29, `e75acb5`): Sieben reguläre Robotertypen im Planinventar
+(`docs/sloplike/robot-roster/tasks.md`) — vier Bestand (Taktschlepper, Quotengreifer, Prüfläufer, Racksetzer)
+plus drei Neue als Einzelbegegnungen außerhalb gegenseitiger Aktivierungsreichweite (Taktmeister/Shift Boxer
+Glutofen-Nordwestflanke mit zwei Sektor-Schlägen, Lastenriese/Load Hound Glutofen-Südostflanke mit Stampfkreis,
+Pulsdrohne/Pulse Drone Glasbrache-Nordwestflanke mit offenem Expansionsring und Lücke) und Nordost-Rudel via
+`RobotGroupGate` (aktiv erst nach allen drei Einzelsiegen, in Szene aktiv gespeichert, zur Laufzeit über
+`ActBossGate.MayHide` versteckt). Loc-Namen `name.enemy.boxer/hound/drone`, 7 Vorgänger-Konzeptbilder gelöscht.
+Belege EditMode 806/806 + PlayMode 467/467, `IndustrialRobotSceneTests` (7 Jobs + Pack + Abstände),
+`IndustrialRobotTests`/`RobotGroupGateTests`, `check-meta` OK.
+
 ## Gebietsgrößen und Begegnungen
 
 Seit 2578868 messen die begehbaren Quadrate zwischen den Wandinnenkanten in Ashen Fen 70 m, in Sunken Ossuary und Cinder Kiln je 56 m und in Glass Barrens 76 m pro Seite. Lantern Holds Palisadenring hat 12 m Radius. In bisher freien Kampfabschnitten und auf den neuen Außenflächen stehen 35 zusätzliche Gegnerpaare (8/9/9/9). Ihre Aufstellung hält die Aggro-Reichweiten zu Toren, Ankünften, Wegpunkten und Händlern ein. Die Regressionen stehen in WorldEdgeTests und LayoutSeedTests. Encounter-Sicherheit ist per Regression gesperrt (2026-11-28): WorldEdgeTests 7/7, Voll-Suiten EditMode 791/791 + PlayMode 432/432.
