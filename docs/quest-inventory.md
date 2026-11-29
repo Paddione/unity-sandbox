@@ -375,3 +375,25 @@ Hauptquest · Questgeber Ottilie · Annahme automatisch
 - Ziele und Schauplätze:
   - In die Wacht zurückkehren und entscheiden
 - Abschluss: automatisch nach den Zielen
+
+## Akt 4
+
+### H20 · Die Schmelze
+
+Hauptquest · Questgeber Ottilie · Annahme automatisch
+
+- Voraussetzungen: H13 mindestens Done
+- Questbelohnung: keine
+- Ziele und Schauplätze:
+  - Jensens Schmelze betreten
+- Abschluss: automatisch nach den Zielen
+
+### H21 · Die Lederjacke
+
+Hauptquest · Questgeber Ottilie · Annahme automatisch
+
+- Voraussetzungen: H20 mindestens Done
+- Questbelohnung: keine
+- Ziele und Schauplätze:
+  - Jensen bezwingen
+- Abschluss: automatisch nach den Zielen

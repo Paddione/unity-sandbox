@@ -10,6 +10,7 @@ using UnityEngine.TestTools;
 /// glow per hit, defeat pointe flag 4d "Still Indians", completion, and the
 /// act-4 boss gate (h20 releases Jensen exactly once).
 /// </summary>
+// quest:h20 quest:h21
 public class ActFourPlayTests
 {
     GameObject hero;

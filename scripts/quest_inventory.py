@@ -75,9 +75,15 @@ def parse_quests(model_text, localization_text):
     return quests
 
 
+LOCALIZATION_ACTFOUR = SCRIPTS / "Localization/LocCatalog.ActFour.cs"
+
+
 def load_quests():
     """Strukturierte Datensätze aus den Spielquellen im Repo."""
-    return parse_quests(STORY_MODEL.read_text(), LOCALIZATION.read_text())
+    loc_text = LOCALIZATION.read_text()
+    if LOCALIZATION_ACTFOUR.is_file():
+        loc_text += "\n" + LOCALIZATION_ACTFOUR.read_text()
+    return parse_quests(STORY_MODEL.read_text(), loc_text)
 
 
 def render(quests=None):

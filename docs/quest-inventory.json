@@ -866,6 +866,52 @@
           "label": "In die Wacht zurückkehren und entscheiden"
         }
       ]
+    },
+    "h20": {
+      "id": "h20",
+      "act": 4,
+      "main": true,
+      "giver": "Ottilie",
+      "title": "Die Schmelze",
+      "prereq": "H13",
+      "prereqStatus": "Done",
+      "gate": "None",
+      "autoAccept": true,
+      "turnIn": false,
+      "catchUp": "None",
+      "reward": "None",
+      "rewardGold": 0,
+      "objectives": [
+        {
+          "type": "Enter",
+          "target": "ZoneCrucible",
+          "count": 1,
+          "label": "Jensens Schmelze betreten"
+        }
+      ]
+    },
+    "h21": {
+      "id": "h21",
+      "act": 4,
+      "main": true,
+      "giver": "Ottilie",
+      "title": "Die Lederjacke",
+      "prereq": "H20",
+      "prereqStatus": "Done",
+      "gate": "None",
+      "autoAccept": true,
+      "turnIn": false,
+      "catchUp": "None",
+      "reward": "None",
+      "rewardGold": 0,
+      "objectives": [
+        {
+          "type": "Kill",
+          "target": "Jensen",
+          "count": 1,
+          "label": "Jensen bezwingen"
+        }
+      ]
     }
   }
 }
