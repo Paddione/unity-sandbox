@@ -147,6 +147,7 @@ public static class HudLayout
     public const float XpBarWidth = PanelWidth - 36f;
     public const float SlotNameY = 72f;
     public const float SlotY = 92f;
+    public const float TopBarY = 198f;
     public const float ClusterGap = 28f;
     public const float GlobeSize = 176f;
     public const float SideWidth = 176f;

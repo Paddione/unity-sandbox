@@ -13,6 +13,7 @@ Der Spieler öffnet ein Zauberbuch mit allen freigeschalteten Skills und zieht b
 - D1 (Eigner 2026-11-28) Zwei Leisten, 12 Slots: unten Q/E/R/Leertaste/F/G wie bisher, darüber 1–6; beide frei belegbar per Drag & Drop aus dem Zauberbuch.
 - D2 (Eigenentscheidung) Zauberbuch als Panel im HUD-Stil (`HudChrome.Panel` mit Gold-Oberkante, Cinzel-Überschrift, Skillkacheln 72 px mit Rang und Tooltip), Taste `B`; zweite Leiste über der Skillplatte mit gleicher Slotoptik, EP-Leiste bleibt in der unteren Platte; Slots tauschen per Ziehen, Rechtsklick leert. Ein Design-Entwurf im Canvas-Artefakt ist optional, die Spec wird um einen Abschnitt „Zauberbuch“ ergänzt.
 - D3 (Eigenentscheidung) Belegung im Save (Teil der v18-Migration aus `sloplike-protagonist-evolution`), Koop überträgt nur die gewirkten Skills wie bisher.
+- D4 (Eigenentscheidung 2026-11-29) Umsetzung: `SpellbookUI` (MonoBehaviour am Helden, Overlay 11, 860×560, 10-spaltiges Kachelraster, Rang-Pips bzw. Sperrgrund, Drag-Quellen `SpellbookTileDrag`), zweite Leiste als `SkillSlotsRowTop` über der Platte (`HudLayout.TopBarY`, gleiche 72-px-Optik, `BuildRow` für beide Reihen, Drop-/Rechtsklick-Ziele `SpellbookBarDrop`), Buch offen blockt Skilltasten (`DiabloSkills`, `DiabloUIFactory`), Öffnungsmoment über `SpellbookGate.JustOpened` mit Auto-Öffnen; Tests `SpellbookSaveTests` + `SpellbookHudPlayTests`, Loc-Domäne `spellbook`.
 
 ## Erfolgskriterien
 1. Zauberbuch (Taste B) zeigt freigeschaltete und gesperrte Skills mit Rang und Tooltip — Nachweis: PlayMode-Test, Windows-Shot unter `docs/sloplike/`.

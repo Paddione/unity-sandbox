@@ -85,6 +85,8 @@ public static class DiabloUIFactory
             if (inv != null && inv.IsOpen) return true;
             var ch = hero.GetComponent<DiabloCharacterUI>();
             if (ch != null && ch.IsOpen) return true;
+            var book = hero.GetComponent<SpellbookUI>();
+            if (book != null && book.IsOpen) return true;
             var log = hero.GetComponent<StoryQuestUI>();
             if (log != null && log.IsOpen) return true;
             var ven = hero.GetComponent<DiabloVendorUI>();
@@ -116,6 +118,8 @@ public static class DiabloUIFactory
             if (inv != null && inv.IsOpen) return true;
             var ch = hero.GetComponent<DiabloCharacterUI>();
             if (ch != null && ch.IsOpen) return true;
+            var book = hero.GetComponent<SpellbookUI>();
+            if (book != null && book.IsOpen) return true;
         }
         return PauseMenuUI.AnyOpen;
     }
@@ -127,6 +131,8 @@ public static class DiabloUIFactory
         if (inv != null && inv != except && inv.IsOpen) inv.SetOpen(false);
         var ch = hero.GetComponent<DiabloCharacterUI>();
         if (ch != null && ch != except && ch.IsOpen) ch.SetOpen(false);
+        var book = hero.GetComponent<SpellbookUI>();
+        if (book != null && book != except && book.IsOpen) book.SetOpen(false);
         var ven = hero.GetComponent<DiabloVendorUI>();
         if (ven != null && ven != except && ven.IsOpen) ven.SetOpen(false);
         var st = hero.GetComponent<DiabloStashUI>();

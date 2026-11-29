@@ -56,3 +56,29 @@ das Design. Umsetzung: Goal `sloplike-hud-redesign` (100 %, gelandet
   `hpState`), max. 4, Tote gedimmt. Solo nur eigener Rahmen. Refresh 10 Hz,
   keine Stencil-Masken. Replikation: `heroLevel`-NetworkVariable
   (`DiabloNetworkPlayer.cs`).
+
+## Zauberbuch (sloplike-spellbook-hud, D2)
+
+- **Zauberbuch-Panel** (`SpellbookUI`, Taste `B`): `HudChrome.Panel` mit
+  Gold-Oberkante und Cinzel-Überschrift wie die Skillplatte, 860×560,
+  zentriert, Overlay-Sortierung 11. Kopfzeile mit Freischaltzähler
+  („n/m frei, Stufe …“), Hinweis- und Fußzeile in ParchmentDim.
+- **Skillkacheln** 72 px im Slot-Raster (`HudLayout.SlotSize`, 10 Spalten):
+  Skill-Icon aus `DiabloMenuArt`, darunter Rang-Pips (●/○ je
+  `CharacterSheet.MaxSkillRank`) oder Sperrgrund („Öffnet sich nach Akt I“ /
+  „Stufe N“). Gesperrte Kacheln gedimmt + dunkler Schleier. Tooltip pro
+  Kachel über `HoverInfoSource`/`SkillBreakdown` wie bei den
+  Aktionsleisten-Slots.
+- **Zweite Leiste**: Slots 6–11 (Tasten 1–6) in eigener Reihe
+  (`SkillSlotsRowTop`) über der Skillplatte, gleiche Slotoptik (72 px,
+  Gold-Tastenbadge, Skillname, radialer Cooldown-Sweep); die EP-Leiste
+  bleibt in der unteren Platte. Beide Reihen teilen sich
+  `SkillBarHud.BuildRow`.
+- **Drag & Drop**: Kachel → Slot belegt (freigeschaltete Skills wandern,
+  je Skill max. ein Slot), Slot → Slot tauscht, Rechtsklick auf einen Slot
+  leert (`SpellbookUI.Assign/ClearSlot/SwapSlots`, Pointer-Komponenten
+  `SpellbookTileDrag`/`SpellbookBarDrop`). Belegung in `HeroLoadout`
+  (12 Slots), Tastenzweig in `DiabloSkills` (Q/E/R/Leertaste/F/G + 1–6),
+  Buch offen blockt Skilltasten. Koop überträgt nur gewirkte Skills
+  (`SubmitSkillCastServerRpc`: Skill-Id + Ursprung + Richtung), nie die
+  Belegung.

@@ -1099,6 +1099,8 @@ public sealed class DiabloSkills : MonoBehaviour
             return;
         var charUI = GetComponent<DiabloCharacterUI>();
         if (charUI != null && charUI.IsOpen) return;
+        var book = GetComponent<SpellbookUI>();
+        if (book != null && book.IsOpen) return;
 
         // Keys come from the hero's two action bars (single-hero P2): bottom bar
         // Q/E/R/Space/F/G, top bar 1–6. Locked skills (SkillUnlocks) do nothing.

@@ -19,11 +19,12 @@ public sealed class SkillBarHud
 
     Text hud;
     Transform slotsContainer;
+    Transform slotsContainerTop;
     string hudBuiltFor = "";
 
     static string LoadoutKey() => string.Join(",", RunProfile.Loadout.ToArray());
-    readonly List<(DiabloSkills.Skill skill, Image frame, Image veil, Text cdText)> hudSlots =
-        new List<(DiabloSkills.Skill, Image, Image, Text)>();
+    readonly List<(int slot, DiabloSkills.Skill skill, Image frame, Image veil, Text cdText)> hudSlots =
+        new List<(int, DiabloSkills.Skill, Image, Image, Text)>();
     // Longest cooldown seen since the slot went on cooldown: the radial sweep's 100 %.
     readonly Dictionary<DiabloSkills.Skill, float> cdSpan = new Dictionary<DiabloSkills.Skill, float>();
 
@@ -46,7 +47,7 @@ public sealed class SkillBarHud
         if (hudBuiltFor != LoadoutKey()) RebuildSlots(); // single-hero: rebuild when the bars change
         hud.text = Line();
         var last = lastUsed();
-        foreach (var (skill, frame, veil, cdText) in hudSlots)
+        foreach (var (slot, skill, frame, veil, cdText) in hudSlots)
         {
             float left = cooldownLeft(skill);
             bool onCd = left > 0f;
@@ -110,6 +111,21 @@ public sealed class SkillBarHud
         hz.childControlHeight = false;
         slotsContainer = rowGo.transform;
 
+        // Zweite Leiste (Slots 6–11, Tasten 1–6) über der Skillplatte, gleiche
+        // Slotoptik; die EP-Leiste bleibt in der unteren Platte.
+        var topGo = new GameObject("SkillSlotsRowTop", typeof(RectTransform));
+        topGo.transform.SetParent(canvasGo.transform, false);
+        var trt = topGo.GetComponent<RectTransform>();
+        trt.anchorMin = trt.anchorMax = trt.pivot = new Vector2(0.5f, 0f);
+        trt.sizeDelta = new Vector2(HudLayout.SkillSlots * HudLayout.SlotSize + (HudLayout.SkillSlots - 1) * HudLayout.SlotGap, HudLayout.SlotSize);
+        trt.anchoredPosition = new Vector2(HudLayout.SkillRowCenterX, HudLayout.TopBarY);
+        var thz = topGo.AddComponent<HorizontalLayoutGroup>();
+        thz.spacing = HudLayout.SlotGap;
+        thz.childAlignment = TextAnchor.MiddleLeft;
+        thz.childControlWidth = false;
+        thz.childControlHeight = false;
+        slotsContainerTop = topGo.transform;
+
         var go = new GameObject("SkillBar");
         go.transform.SetParent(canvasGo.transform, false);
         hud = go.AddComponent<Text>();
@@ -135,57 +151,76 @@ public sealed class SkillBarHud
         foreach (Transform c in slotsContainer)
             if (Application.isPlaying) UnityEngine.Object.Destroy(c.gameObject);
             else UnityEngine.Object.DestroyImmediate(c.gameObject);
+        if (slotsContainerTop != null)
+            foreach (Transform c in slotsContainerTop)
+                if (Application.isPlaying) UnityEngine.Object.Destroy(c.gameObject);
+                else UnityEngine.Object.DestroyImmediate(c.gameObject);
         hudSlots.Clear();
 
+        BuildRow(0, 6, slotsContainer);
+        if (slotsContainerTop != null) BuildRow(6, 12, slotsContainerTop);
+        hudBuiltFor = LoadoutKey();
+    }
+
+    void BuildRow(int from, int to, Transform parent)
+    {
         var last = lastUsed();
-        foreach (var (slotIndex, boundSkill) in RunProfile.Loadout.Bound()) // single-hero: the action bars
+        var book = owner != null ? owner.GetComponent<SpellbookUI>() : null;
+        for (int slotIndex = from; slotIndex < to; slotIndex++)
         {
-            var sk = boundSkill;
+            var bound = RunProfile.Loadout.Get(slotIndex);
             string key = HeroLoadout.ShortKeyLabel(slotIndex);
 
-            var slot = new GameObject($"SkillSlot_{sk}", typeof(RectTransform));
-            slot.transform.SetParent(slotsContainer, false);
+            var slot = new GameObject(bound.HasValue ? $"SkillSlot_{bound.Value}" : $"SkillSlotEmpty_{slotIndex}", typeof(RectTransform));
+            slot.transform.SetParent(parent, false);
             slot.GetComponent<RectTransform>().sizeDelta = new Vector2(HudLayout.SlotSize, HudLayout.SlotSize);
             var frame = slot.AddComponent<Image>();
-            frame.sprite = DiabloMenuArt.SlotBackground(sk == last ? ItemRarity.Rare : (ItemRarity?)null, 96);
+            frame.sprite = DiabloMenuArt.SlotBackground(bound.HasValue && bound.Value == last ? ItemRarity.Rare : (ItemRarity?)null, 96);
             frame.type = Image.Type.Sliced;
             frame.raycastTarget = true;
 
-            var capturedSkill = sk;
-            var hover = slot.AddComponent<HoverInfoSource>();
-            hover.Bind(owner != null ? owner.gameObject : null, () =>
+            if (bound.HasValue)
             {
-                var data = SkillBreakdown.BuildFor(owner != null ? owner.gameObject : null, capturedSkill);
-                return (data.title, data.meta, data.body, "");
-            });
+                var sk = bound.Value;
+                var capturedSkill = sk;
+                var hover = slot.AddComponent<HoverInfoSource>();
+                hover.Bind(owner != null ? owner.gameObject : null, () =>
+                {
+                    var data = SkillBreakdown.BuildFor(owner != null ? owner.gameObject : null, capturedSkill);
+                    return (data.title, data.meta, data.body, "");
+                });
 
-            var spr = DiabloMenuArt.SkillIcon(sk);
-            if (spr != null)
-            {
-                var iImg = HudChrome.Img(slot.transform, "Icon", spr, Color.white);
-                iImg.preserveAspect = true;
-                HudChrome.Stretch(iImg.rectTransform, 6f);
+                var spr = DiabloMenuArt.SkillIcon(sk);
+                if (spr != null)
+                {
+                    var iImg = HudChrome.Img(slot.transform, "Icon", spr, Color.white);
+                    iImg.preserveAspect = true;
+                    HudChrome.Stretch(iImg.rectTransform, 6f);
+                }
+
+                // Radial cooldown sweep (canvas: dark wedge shrinking clockwise) instead of a flat veil.
+                var veil = HudChrome.Img(slot.transform, "CooldownVeil", HudChrome.WhiteSprite(), DiabloPalette.CooldownVeil);
+                veil.type = Image.Type.Filled;
+                veil.fillMethod = Image.FillMethod.Radial360;
+                veil.fillOrigin = (int)Image.Origin360.Top;
+                veil.fillClockwise = false;
+                HudChrome.Stretch(veil.rectTransform, 3f);
+                veil.enabled = false;
+
+                var cd = DiabloUIFactory.MakeText(slot.transform, "CdText", "", 24, Color.white, TextAnchor.MiddleCenter, font: DiabloUIFactory.DisplayFont);
+                cd.fontStyle = FontStyle.Bold;
+                HudChrome.Stretch(cd.rectTransform, 0f);
+                cd.enabled = false;
+
+                hudSlots.Add((slotIndex, sk, frame, veil, cd));
             }
-
-            // Radial cooldown sweep (canvas: dark wedge shrinking clockwise) instead of a flat veil.
-            var veil = HudChrome.Img(slot.transform, "CooldownVeil", HudChrome.WhiteSprite(), DiabloPalette.CooldownVeil);
-            veil.type = Image.Type.Filled;
-            veil.fillMethod = Image.FillMethod.Radial360;
-            veil.fillOrigin = (int)Image.Origin360.Top;
-            veil.fillClockwise = false;
-            HudChrome.Stretch(veil.rectTransform, 3f);
-            veil.enabled = false;
-
-            var cd = DiabloUIFactory.MakeText(slot.transform, "CdText", "", 24, Color.white, TextAnchor.MiddleCenter, font: DiabloUIFactory.DisplayFont);
-            cd.fontStyle = FontStyle.Bold;
-            HudChrome.Stretch(cd.rectTransform, 0f);
-            cd.enabled = false;
 
             var keyLbl = DiabloUIFactory.MakeText(slot.transform, "KeyBadge", key, 13, DiabloPalette.TrimGold, TextAnchor.UpperLeft, font: DiabloUIFactory.BodyFont);
             keyLbl.fontStyle = FontStyle.Bold;
             HudChrome.Stretch(keyLbl.rectTransform, 5f);
 
-            var nameLbl = DiabloUIFactory.MakeText(slot.transform, "SkillName", DiabloSkills.SkillName(sk), 13, DiabloPalette.ParchmentDim,
+            var nameLbl = DiabloUIFactory.MakeText(slot.transform, "SkillName",
+                bound.HasValue ? DiabloSkills.SkillName(bound.Value) : "", 13, DiabloPalette.ParchmentDim,
                 TextAnchor.MiddleCenter, shadow: false, font: DiabloUIFactory.BodyFont);
             nameLbl.horizontalOverflow = HorizontalWrapMode.Overflow;
             var nr = nameLbl.rectTransform;
@@ -193,8 +228,8 @@ public sealed class SkillBarHud
             nr.sizeDelta = new Vector2(HudLayout.SlotSize + HudLayout.SlotGap, 16f);
             nr.anchoredPosition = new Vector2(0f, HudLayout.SlotNameY - HudLayout.SlotY);
 
-            hudSlots.Add((sk, frame, veil, cd));
+            var drop = slot.AddComponent<SpellbookBarDrop>();
+            drop.Bind(book, slotIndex);
         }
-        hudBuiltFor = LoadoutKey();
     }
 }
