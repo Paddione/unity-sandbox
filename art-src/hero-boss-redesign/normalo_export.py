@@ -2,7 +2,9 @@
 import bpy
 import os
 
-OUT = os.path.expanduser("~/unity-sandbox/sandbox/Assets/Art/Characters/")
+# Repo-relative (works from any worktree); the .blend lives beside this script.
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                   "sandbox/Assets/Art/Characters/")
 os.makedirs(OUT, exist_ok=True)
 
 def export_rig(rig_name, filename):
@@ -22,6 +24,8 @@ def export_rig(rig_name, filename):
         use_selection=True,
         add_leaf_bones=False,
         bake_anim=False,
+        # Bones at scale 1 like the KayKit rigs ClassAppearance rebinds onto.
+        apply_scale_options="FBX_SCALE_ALL",
     )
     print(f"normalo export: {path}")
 
