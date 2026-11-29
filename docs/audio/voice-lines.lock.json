@@ -115,16 +115,16 @@
    "seconds": 4.06
   },
   "boss.altman.spawn": {
-   "hash": "7e9902445a16",
+   "hash": "a345749609e9",
    "speaker": "altman",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 0.32
+   "seconds": 9.17
   },
   "boss.amodei.spawn": {
-   "hash": "7d4f5694dc5e",
+   "hash": "4026844c85ff",
    "speaker": "amodei",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 0.32
+   "seconds": 7.04
   },
   "dlg.h1.done.1": {
    "hash": "295a325f1a9a",
@@ -1519,22 +1519,22 @@
    "seconds": 5.02
   },
   "musk.line.1d": {
-   "hash": "d5c1150d97b4",
+   "hash": "9b893549783f",
    "speaker": "musk",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 0.32
+   "seconds": 8.93
   },
   "musk.line.1e": {
-   "hash": "d5c1150d97b4",
+   "hash": "4e63fdb1fb63",
    "speaker": "musk",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 0.64
+   "seconds": 2.05
   },
   "musk.line.1f": {
-   "hash": "d5c1150d97b4",
+   "hash": "896696c3a33f",
    "speaker": "musk",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 0.56
+   "seconds": 3.96
   }
  }
 }
