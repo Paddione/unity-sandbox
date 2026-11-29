@@ -10,6 +10,8 @@ Prozent: 80 %
 - `sandbox/Assets/Tests/PlayMode/MuskFightPlayTests.cs` (neu): Phasenfolge (Intro→Roboter→Treffer→Auto→Tweet), Kollision→Auto+Flucht+Tweet (3 Retweets, Logo ≠ X), Verfolgung bis HP 0 (Sieg-Tweet, Akt I komplett), Katalog DE/EN.
 - Neue Dateien enthalten keine Alt-Strings (Rebrand bleibt grün).
 
+- 2026-11-29 (Paket `sloplike-boss-forms`): Musk trägt die FBX-Formen Mensch v3, Roboter v2, Auto v1 (`Assets/Art/Characters/Bosses/Musk*.fbx`, `BossForms`); `MuskBossController` schaltet je Phase die Form; Zeilen `musk.line.1d`–`1f` vertont (generische Stimme `musk`, CER 0,03/0,04/0,00). Windows-Shots `docs/hero-boss-redesign/30_ingame_a1_musk_human.png`, `31_…_robot.png`, `32_…_car.png`.
+
 ## Nachweise
 - `python3 scripts/loc_lint.py sandbox/Assets/Scripts`: keine Findings in `Bosses/Musk*`, `LocCatalog.Musk.cs`, `MuskFightPlayTests.cs`, `KilnBuilder.cs` (377 Zeilen nur Bestand, über Allowlist abgedeckt).
 - `grep -ri alter-name` über alle neuen/geänderten Dateien im Write-Set: keine Treffer.
@@ -17,7 +19,6 @@ Prozent: 80 %
 
 ## Nächste Schritte
 - CI: EditMode + `MuskFightPlayTests` grün bestätigen; Autoplay `-seed 0` bis `complete` prüfen.
-- FBX-Modelle (human v3, robot v2, car v1) einspielen und Platzhalter in `SpawnMusk()` ersetzen.
 - Story-Paket: Bark-Registrierung + Untertitel-Hookup (`musk.line.*`), danach Kilnmother-Fallback entfernen.
 
 ## Offene Punkte

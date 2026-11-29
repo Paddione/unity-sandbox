@@ -1,6 +1,7 @@
 # Goal: sloplike-hero-boss-redesign
 
 health_goals: [G-DIABLO02]
+plan_refs: [.agents/plans/sloplike-boss-forms/tasks.md]
 
 ## Objective
 Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnmother, Glasswright, Thewes) bekommen eigene, sofort unterscheidbare 3D-Modelle statt KayKit-Standardfiguren. Entworfen wird live in einem sichtbaren Blender-Fenster über das Blender-MCP, damit der Eigner jede Iteration mitverfolgt und freigibt. Freigegebene Modelle laufen im Spiel mit den bestehenden Animationen.
@@ -28,6 +29,8 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 - D14 (Eigner 2026-11-28) A3-Monsterform „Maude“: traurige, lila Variante eines Claude-artigen Funkenwesens (eigene Form, kein echtes Logo), behält Darios Drahtbrille, hält ein Warnschild mit Schnecke; klagt vor dem Börsengang über Sicherheitsbedenken und bittet alle, langsamer zu machen und die SI das in Ruhe herausfinden zu lassen.
 - D15 (Eigner 2026-11-28) A4-Monsterform „Lederjacken-Leviathan“: riesiges muskulöses Biest in viel zu enger glänzender Lederjacke, auf dem Rücken eine Reihe Grafikkarten mit drehenden, grün glühenden Lüftern; bei jedem Treffer heizt er sich auf (Lüfter drehen schneller, Glühen steigt). Karten ohne Markenlogos.
 - D16 (Eigner 2026-11-28) Klassensystem gestrichen (ein Held mit Zauberbuch, Goals `sloplike-protagonist-evolution`, `sloplike-spellbook-hud`); die Klassenmodelle werden nicht ins Spiel übernommen, Kriterium 2 entsprechend geändert. Kriterium 5 zeigt statt drei Klassenbildern den Normalo-Helden.
+- D17 (Eigner 2026-11-29) Spawn-Zeilen der Menschformen: Altman „Lager-Zeile“ (`boss.altman.spawn`), Amodei „Papier-Zeile“ (`boss.amodei.spawn`); Musk spricht `musk.line.1d`, Jensen `intro.jensen.4a`. Generische Parodiestimmen `musk` und `amodei` ergänzt (keine Imitation, D9).
+- D18 (2026-11-29) Kriterium 5 für A4: Jensen steht erst mit der Akt-IV-Zone in der Szene (D10, Goal `sloplike-act-four`). Hier belegt A4 das Prefab `JensenBoss.prefab` (Menschform, Leviathan, Spawn-Verwandlung) per PlayMode-Test plus Blender-Renders `13`/`20`/`21`; der Windows-Shot im Spiel wandert ins Akt-IV-Goal. Grund: Jensen ist im Spiel noch nicht erreichbar.
 - D6 Blender-Quelldateien (`.blend`) und Export-FBX liegen im Repo unter „sandbox/Assets/Art/Characters/“ bzw. „art-src/“; kein Fremd-IP, keine Asset-Store-Käufe.
 
 ## Erfolgskriterien
@@ -36,7 +39,7 @@ Die drei Klassen (Fenwalker, Lanternbearer, Rogue) und die drei Akt-Bosse (Kilnm
 3. Je Akt-Boss (A1–A4) eine Menschform und eine Monsterform auf dem Skeleton-Rig, vom Eigner freigegeben (Kriterium geändert 2026-11-28, siehe D7/D8) — Nachweis: Eigner-Abnahme + Blender-Render unter „docs/hero-boss-redesign/“.
 6. Spawn-Intro je Boss A1–A3 zeigt Menschform, Voiceline (DE+EN, vertont) und Verwandlung in die Monsterform; A4 ist als Prefab mit gleicher Verwandlung vorbereitet (neu 2026-11-28, siehe D8–D10) — Nachweis: PlayMode-Test der Verwandlung, Windows-Shot je Boss vor/nach der Verwandlung, Voice-QA (`scripts/voice/qa_transcribe.py`).
 4. Spiel nutzt die neuen Modelle mit funktionierenden Animationen, Haar, Build-Proportionen und Uniques — Nachweis: EditMode/PlayMode grün, `KayKitAssets.Verify` und `G-DIABLO02` grün, Autoplay `-seed 0` Exit 0 bis `complete`.
-5. Im Spiel sichtbar — Nachweis: Windows-Shot je Boss (Mensch- und Monsterform) unter „docs/hero-boss-redesign/“.
+5. Im Spiel sichtbar — Nachweis: Windows-Shot je Boss (Mensch- und Monsterform) unter „docs/hero-boss-redesign/“ (A4 siehe D18).
 
 ## Nicht-Ziele
 - Neue Skelette oder Animationen.

@@ -8,6 +8,8 @@ Prozent: 90 %
 - 2026-11-29: Kriterium 4 — Beleg: `SaveMigrationV18Tests` (Rogue-/Fenwalker-/Unbekannt-Fixtures: Kit auf die untere Leiste, `grandfathered`, `spellbookOpen` aus Akt I, Varianten auf `hero`), `CharacterSheetTests.Points_SurviveSaveRoundtrip` (Fireball/Arrow-Ränge bleiben).
 - 2026-11-29: Kriterium 5 — Beleg: EditMode 805/805, PlayMode 457/457 (ungefiltert, `docs/test-runs.jsonl`); Windows-Autoplay `-seed 0` auf der RTX 5070 Ti Exit 0, 13 Phasen bis `complete`, 34/34 Quests, Party `hero,fenwalker,lanternbearer`, 131 FPS; Koop-Paar (Xvfb) Host und Client Exit 0, Host mit `complete` und 34/34 Quests.
 
+- 2026-11-29 (Paket `sloplike-boss-forms`): `NormaloBoy.fbx`/`NormaloGirl.fbx` neu exportiert mit Knochen-Skalierung 1 (`normalo_export.py`, `FBX_SCALE_ALL`); vorher standen die Knochen in Unity auf 100, sodass `ClassAppearance.MapSkin` die Teile am Knight-Rig auf Zentimetergröße schrumpfte. Test `BossFormsTests.HeroModels_HaveUnitScaleBones` 2/2.
+
 ## Nächste Schritte
 - Kriterium 2: Freischaltregel und Gate sind umgesetzt und per EditMode belegt (`SkillUnlocksTests`, `HeroClassTests.SpellbookGateOpensOnceAndFlagsTheMoment`); der PlayMode-Teil ist über `sloplike-spellbook-hud` belegt (`SpellbookHudPlayTests.Bars_HaveTwoRowsWithHudOptics_AndOpeningMomentOpensTheBook`, 100 % gelandet). Eigner-Entscheid 2026-11-29 („freigabe erteilt“): das automatische Öffnen gilt als „Story-Szene“ im Sinne von D3 — keine zusätzliche Dialog-Szene nötig.
 - Kriterium 1: Modelle sind drin (Eigner-Go, FBX + Verdrahtung, siehe Erledigt); offen nur noch der Windows-Shot einer neuen Kampagne.
