@@ -138,9 +138,10 @@ public static class BarrensBuilder
         var attack = thewes.AddComponent<EnemyAttack>();
         attack.damage = 3;
         attack.encounterGroup = EncounterLayout.FrontGroup;
-        // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude.
+        // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude (rams, barks 3e/3f).
+        thewes.AddComponent<MaudeBossController>();
         BossFormsBuilder.Dress(thewes, BossFormAssets.AmodeiHuman, BossFormAssets.Maude, null,
-            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AmodeiSpawnLine);
+            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AmodeiSpawnLine, "npc.amodei.name");
         SandboxBuilder.WireHuskAnimator(thewes);
     }
 
@@ -173,12 +174,13 @@ public static class BarrensBuilder
         var attack = boss.AddComponent<EnemyAttack>();
         attack.damage = 3;
         attack.encounterGroup = EncounterLayout.FrontGroup;
-        boss.AddComponent<GlasswrightController>();
-        boss.AddComponent<GlassWard>();
+        // sloplike-boss-fixes F3: RAM Altman fights (rams), the Glasswright brain only books the kill.
+        boss.AddComponent<GlasswrightController>().altmanFight = true;
+        boss.AddComponent<AltmanBossController>();
         // sloplike-hero-boss-redesign: Altman appears, says his line and becomes RAM Altman
         // (the memory-stick horns replace the former glass crown).
         BossFormsBuilder.Dress(boss, BossFormAssets.AltmanHuman, BossFormAssets.RamAltman, null,
-            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AltmanSpawnLine);
+            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AltmanSpawnLine, "npc.altman.name");
         SandboxBuilder.WireHuskAnimator(boss);
     }
 
@@ -332,8 +334,10 @@ public static class BarrensBuilder
                     && eh != null && eh.tier == LootTier.Elite) elites++;
                 if (n.StartsWith(BarrensLayout.AugurPrefix) && t.GetComponent<DuneAugur>() != null
                     && t.GetComponent<RangedCaster>() != null) augurs++;
+                // sloplike-boss-fixes F3: RAM Altman fights, the Glasswright brain books the kill.
                 if (n == GlasswrightController.BossName && t.GetComponent<GlasswrightController>() != null
-                    && t.GetComponent<GlassWard>() != null && eh != null && eh.tier == LootTier.Boss) glasswright = true;
+                    && t.GetComponent<AltmanBossController>() != null && t.GetComponent<BossForms>() != null
+                    && eh != null && eh.tier == LootTier.Boss) glasswright = true;
                 var ws = t.GetComponent<WaypointShrine>();
                 if (ws != null && ws.shrineId == "Barrens" && ws.zone == ActProgress.Barrens) shrine = true;
             }

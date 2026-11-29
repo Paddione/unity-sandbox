@@ -90,6 +90,7 @@ public class BossFormsTests
         Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.glasswright", 0f));
         Assert.AreEqual(BossForms.Form.Human, forms.Current, "human form first");
         StringAssert.Contains(Loc.T("boss.altman.spawn"), CutsceneDirector.BannerText);
+        forms.speakerKey = "npc.altman.name";
         CutsceneDirector.Tick(1f);
         Assert.AreEqual(BossForms.Form.Human, forms.Current, "still talking");
         CutsceneDirector.Tick(9f * forms.transformAt + 0.1f);
@@ -98,6 +99,35 @@ public class BossFormsTests
         CutsceneDirector.Tick(20f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.AreEqual(1, BossForms.Transforms, "exactly once");
+    }
+
+    [Test]
+    public void SpawnIntroCaption_NamesTheSpeaker()
+    {
+        var forms = Boss(GlasswrightController.BossName, "boss.altman.spawn");
+        forms.speakerKey = "npc.altman.name";
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.glasswright", 0f));
+        StringAssert.Contains(Loc.T("name.enemy.glasswright"), CutsceneDirector.BannerText);
+        StringAssert.Contains(Loc.T("npc.altman.name") + ": „" + Loc.T("boss.altman.spawn"), CutsceneDirector.BannerText);
+    }
+
+    [Test]
+    public void SpawnTransform_StartsTheAltmanAndMaudeFightPhase()
+    {
+        var forms = Boss(GlasswrightController.BossName, "boss.altman.spawn");
+        var altman = boss.AddComponent<AltmanBossController>();
+        forms.BeginIntro();
+        Assert.AreEqual(AltmanBossController.Phase.Human, altman.Current);
+        forms.TransformToMonster();
+        Assert.AreEqual(AltmanBossController.Phase.Ram, altman.Current, "RAM Altman fights after the transform");
+        Object.DestroyImmediate(boss);
+        var maudeForms = Boss(StoryIds.Thewes, "boss.amodei.spawn");
+        var maude = boss.AddComponent<MaudeBossController>();
+        maudeForms.BeginIntro();
+        maudeForms.TransformToMonster();
+        Assert.AreEqual(MaudeBossController.Phase.Beast, maude.Current);
+        maude.TransformToBeast();
+        Assert.AreEqual(BossForms.Form.Monster, maudeForms.Current);
     }
 
     [Test]
@@ -162,13 +192,36 @@ public class BossFormsTests
         Assert.AreEqual(1f, hips.lossyScale.x, 0.01f, path + " hips scale");
     }
 
-    [TestCase("Assets/Art/Characters/NormaloBoy.fbx")]
-    [TestCase("Assets/Art/Characters/NormaloGirl.fbx")]
-    public void HeroModels_HaveUnitScaleBones(string path)
+    /// <summary>F1 guard: every own model under Assets/Art that carries KayKit bone names
+    /// (rebound onto KayKit rigs by ClassAppearance or BossFormsBuilder) imports with
+    /// unit-scale bones; Blender's default FBX unit scale (100) shrinks rebound parts.</summary>
+    [Test]
+    public void ArtModelsOnKayKitBones_HaveUnitScaleBones()
     {
-        var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-        Assert.IsNotNull(model, path);
-        AssertUnitBones(model, path);
+        int checkedModels = 0;
+        foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Art" }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (model == null || !model.GetComponentsInChildren<Transform>(true).Any(t => t.name == "hips")) continue;
+            AssertUnitBones(model, path);
+            checkedModels++;
+        }
+        Assert.GreaterOrEqual(checkedModels, 10, "Normalo boy/girl and the eight rigged boss forms");
+    }
+
+    /// <summary>F4 guard: the committed player prefab must carry every hero component and no
+    /// missing script (a Library copied without rebinding saved Wallet as a missing script).</summary>
+    [TestCase("Assets/AddressableAssets/NetworkPlayerDiablo.prefab")]
+    [TestCase(BossFormAssets.JensenPrefab)]
+    public void BuiltPrefabs_HaveNoMissingScripts(string path)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        Assert.IsNotNull(prefab, path);
+        var missing = prefab.GetComponentsInChildren<Transform>(true)
+            .Where(t => t.GetComponents<Component>().Any(c => c == null)).Select(t => t.name).ToArray();
+        Assert.IsEmpty(missing, path + " has missing scripts on: " + string.Join(", ", missing));
+        if (path.Contains("NetworkPlayerDiablo")) Assert.IsNotNull(prefab.GetComponent<Wallet>(), "hero purse");
     }
 
     [Test]

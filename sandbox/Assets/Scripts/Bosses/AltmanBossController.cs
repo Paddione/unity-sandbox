@@ -12,7 +12,7 @@ using UnityEngine;
 /// reveal targets firms selling human click-work as AI; the workers appear
 /// as normal, competent people, no accent jokes, no ethnic stereotypes.
 /// </summary>
-public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook
+public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBossFormListener
 {
     public const string BossName = "Altman";
     public const int MaxHP = 380;
@@ -50,6 +50,23 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook
     Vector3 ramDir;
     float rammed;
     bool hitThisRam;
+
+    /// <summary>sloplike-boss-fixes F3: a boss whose spawn intro already played (earlier
+    /// session) loads in the monster form and fights at once.</summary>
+    void Start()
+    {
+        var forms = GetComponent<BossForms>();
+        if (forms != null && forms.Current == BossForms.Form.Monster) TransformToRam();
+    }
+
+    /// <summary>The spawn intro transformed the human form (<see cref="BossForms"/>).</summary>
+    public void OnBossTransformed() => TransformToRam();
+
+    void ShowMonster()
+    {
+        var forms = GetComponent<BossForms>();
+        if (forms != null && forms.Current != BossForms.Form.Monster) forms.Show(BossForms.Form.Monster);
+    }
 
     void Update()
     {
@@ -100,6 +117,7 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook
         if (Current != Phase.Human) return;
         Current = Phase.Ram;
         RamEntries++;
+        ShowMonster();
         EnterRam(RamState.Idle, Time.time);
         Debug.Log("[Altman] transformed to RAM.");
     }

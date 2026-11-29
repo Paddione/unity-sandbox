@@ -1,6 +1,20 @@
 /// <summary>Proper names: places, foes, classes, skills (glossary in docs/story-bible.md).</summary>
 public static partial class LocCatalog
 {
+    /// <summary>
+    /// Internal scene names whose display name no longer matches their English
+    /// text (sloplike-boss-fixes F5: the Glasswright and Thewes bodies show the
+    /// story bosses RAM Altman and Maude; ids, kill targets and saves keep the
+    /// old names). <see cref="Loc.Display"/> checks these before the English texts.
+    /// </summary>
+    public static readonly System.Collections.Generic.Dictionary<string, string> NameAliases =
+        new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+        {
+            { "The Glasswright", "name.enemy.glasswright" },
+            { "Glasswright", "name.enemy.glasswright" },
+            { "Thewes", "name.enemy.thewes" },
+        };
+
     static readonly Entry[] Names =
     {
         // Places
@@ -36,8 +50,8 @@ public static partial class LocCatalog
         E("name.enemy.augur", "Dünenseher", "Dune Augur"),
         E("name.enemy.glasselite", "Glasvogt", "Glass Elite"),
         E("name.enemy.glasspillar", "Glassäule", "Glass Pillar"),
-        E("name.enemy.glasswright", "Der Glasmacher", "The Glasswright"),
-        E("name.enemy.thewes", "Thewes, der Heimkehrer", "Thewes the Homecomer"),
+        E("name.enemy.glasswright", "RAM Altman", "RAM Altman"),
+        E("name.enemy.thewes", "Maude", "Maude"),
 
         // Classes and roles
         E("name.class.hero", "Held", "Hero"),

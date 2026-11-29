@@ -120,4 +120,20 @@ public class BossFormsPlayTests
         Assert.AreEqual(BossForms.Form.Car, forms.Current);
         Assert.IsTrue(forms.car[0].enabled && !forms.monster[0].enabled);
     }
+
+    [UnityTest]
+    public IEnumerator BossLoadedInMonsterForm_FightsAtOnce()
+    {
+        // Spawn intro played in an earlier session: the boss wakes in the monster form.
+        boss = new GameObject(AltmanBossController.BossName);
+        boss.transform.position = new Vector3(0f, 0f, 30f);
+        boss.AddComponent<EnemyHealth>().SetTier(AltmanBossController.MaxHP, LootTier.Boss);
+        var forms = boss.AddComponent<BossForms>();
+        forms.human = new[] { Part(boss.transform, "H") };
+        forms.monster = new[] { Part(boss.transform, "M") };
+        var altman = boss.AddComponent<AltmanBossController>();
+        yield return null;
+        Assert.AreEqual(BossForms.Form.Monster, forms.Current);
+        Assert.AreEqual(AltmanBossController.Phase.Ram, altman.Current);
+    }
 }

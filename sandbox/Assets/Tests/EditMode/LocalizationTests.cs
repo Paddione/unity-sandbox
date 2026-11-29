@@ -114,6 +114,9 @@ public class LocalizationTests
         Assert.AreEqual("Glassäule", Loc.Display("Glass Pillar_2"));
         Assert.AreEqual("Der Hohle Abt", Loc.Display("Hollow Abbot"));
         Assert.AreEqual("Laternenwacht", Loc.Display("Lantern Hold"));
+        // sloplike-boss-fixes F5: renamed story bosses keep their internal scene names.
+        Assert.AreEqual("RAM Altman", Loc.Display("The Glasswright"));
+        Assert.AreEqual("Maude", Loc.Display(StoryIds.Thewes));
         Assert.AreEqual("Entfacht", Loc.Display(RunProfile.Kindled));
         Assert.AreEqual("Laterne der Wacht", LootDrop.PrettyName("Lantern of the Hold"));
         Assert.AreEqual("Kurzschwert", LootDrop.PrettyName("ShortSword"));

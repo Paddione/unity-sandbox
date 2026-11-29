@@ -1310,7 +1310,16 @@ public static class SandboxBuilder
             || edges != 4 || patches < 4
             || !light || !camera || !listener || !net || !transport || !autostart || !prefab
             || layoutRoots != LayoutSeeder.VariantCount || !stash || !board || !smith || !classLook)
-            throw new System.Exception("DiabloZone verify failed: zone inventory incomplete.");
+        {
+            // Name every missing piece: the summary line above omits the hero components.
+            var missing = new System.Collections.Generic.List<string>();
+            void Need(bool ok, string what) { if (!ok) missing.Add(what); }
+            Need(clicker, "clicker"); Need(melee, "melee"); Need(equip, "equip"); Need(inv, "inv");
+            Need(wallet, "wallet"); Need(health, "health"); Need(ui, "ui"); Need(vui, "vui"); Need(vendor, "vendor");
+            Need(light, "light"); Need(camera, "camera"); Need(transport, "transport"); Need(autostart, "autostart");
+            Need(prefab, "prefab");
+            throw new System.Exception("DiabloZone verify failed: zone inventory incomplete. missing=" + string.Join(",", missing));
+        }
         Debug.Log("[SandboxBuilder] VerifyDiabloZone: OK (ashen fen + loot + netcode present).");
     }
 
@@ -1321,9 +1330,14 @@ public static class SandboxBuilder
         // act-one S3: Ash Lancers fight with their own charge instead of EnemyAttack.
         // act-two-opening S2: Dune Augurs cast shard fields through RangedCaster.
         bool attacks = g.GetComponent<EnemyAttack>() != null || g.GetComponent<AshLancer>() != null
-            || (g.GetComponent<DuneAugur>() != null && g.GetComponent<RangedCaster>() != null);
-        return attacks && g.GetComponent<HuskAnimator>() != null
-            && a != null && a.runtimeAnimatorController != null;
+            || (g.GetComponent<DuneAugur>() != null && g.GetComponent<RangedCaster>() != null)
+            || g.GetComponent<IndustrialRobot>() != null; // robots strike through their own tool
+        // Own motion instead of the husk animator (sloplike-boss-fixes F4): industrial robots
+        // animate procedurally, the Moorbrut play legacy Walk/Strike clips on their model.
+        bool ownMotion = g.GetComponent<IndustrialRobot>() != null
+            || (g.GetComponent<MoorbrutCombat>() != null && g.GetComponentInChildren<Animation>(true) != null);
+        return attacks && (ownMotion || (g.GetComponent<HuskAnimator>() != null
+            && a != null && a.runtimeAnimatorController != null));
     }
 
     static void CountZoneRecursive(Transform t, ref bool player, ref bool clicker,

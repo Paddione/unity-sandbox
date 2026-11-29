@@ -29,7 +29,7 @@ public static class BossFormsBuilder
     /// <paramref name="deathForm"/> is listed first (corpse model).
     /// </summary>
     public static BossForms Dress(GameObject boss, string humanPath, string monsterPath, string carPath,
-        BossForms.Form deathForm, BossForms.Form initial, string spawnLineKey)
+        BossForms.Form deathForm, BossForms.Form initial, string spawnLineKey, string speakerKey = "")
     {
         if (PrefabUtility.IsPartOfPrefabInstance(boss))
             PrefabUtility.UnpackPrefabInstance(PrefabUtility.GetOutermostPrefabInstanceRoot(boss),
@@ -52,6 +52,7 @@ public static class BossFormsBuilder
         }
         forms.initial = initial;
         forms.spawnLineKey = spawnLineKey ?? "";
+        forms.speakerKey = speakerKey ?? "";
         forms.Show(initial);
         var health = boss.GetComponent<EnemyHealth>();
         if (health != null)
@@ -105,7 +106,7 @@ public static class BossFormsBuilder
     {
         var body = (GameObject)PrefabUtility.InstantiatePrefab(Load(Warrior));
         body.name = "Jensen";
-        Dress(body, BossFormAssets.HuangHuman, BossFormAssets.Leviathan, null, BossForms.Form.Monster, BossForms.Form.Monster, "intro.jensen.4a");
+        Dress(body, BossFormAssets.HuangHuman, BossFormAssets.Leviathan, null, BossForms.Form.Monster, BossForms.Form.Monster, "intro.jensen.4a", "npc.huang.name");
         PrefabUtility.SaveAsPrefabAsset(body, BossFormAssets.JensenPrefab);
         Object.DestroyImmediate(body);
         Debug.Log($"[BossFormsBuilder] saved {BossFormAssets.JensenPrefab}");

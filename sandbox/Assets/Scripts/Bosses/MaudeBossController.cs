@@ -10,7 +10,7 @@ using UnityEngine;
 /// chased SI, not AI). Damage runs through <see cref="EnemyHealth"/>; no new
 /// boss system. Satire guard D2 applies (no invented claims about the person).
 /// </summary>
-public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook
+public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossFormListener
 {
     public const string BossName = "Maude";
     public const int MaxHP = 460;
@@ -51,6 +51,23 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook
     float rammed;
     bool hitThisRam;
 
+    /// <summary>sloplike-boss-fixes F3: a boss whose spawn intro already played (earlier
+    /// session) loads in the monster form and fights at once.</summary>
+    void Start()
+    {
+        var forms = GetComponent<BossForms>();
+        if (forms != null && forms.Current == BossForms.Form.Monster) TransformToBeast();
+    }
+
+    /// <summary>The spawn intro transformed the human form (<see cref="BossForms"/>).</summary>
+    public void OnBossTransformed() => TransformToBeast();
+
+    void ShowMonster()
+    {
+        var forms = GetComponent<BossForms>();
+        if (forms != null && forms.Current != BossForms.Form.Monster) forms.Show(BossForms.Form.Monster);
+    }
+
     void Update()
     {
         if (Current == Phase.Dead) return;
@@ -83,6 +100,7 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook
         if (Current != Phase.Human) return;
         Current = Phase.Beast;
         Transformed = true;
+        ShowMonster();
         BeastEntries++;
         VoicelineKey = "bark.maude.3e";
         StoryBarks.Say(VoicelineKey);

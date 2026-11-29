@@ -45,6 +45,14 @@ public sealed class GlasswrightController : NetworkBehaviour, IEnemyDeathHook
     public static int NovasFired;
     public static int FieldsCalled;
 
+    /// <summary>
+    /// sloplike-boss-fixes F3: the act-2 boss fights as RAM Altman
+    /// (<see cref="AltmanBossController"/>); this controller then only books
+    /// the zone-boss kill, the Barrens unique and the clear screen. No lances,
+    /// no pillars, no fields.
+    /// </summary>
+    public bool altmanFight;
+
     public bool PhaseTwo { get; private set; }
     public bool Engaged { get; private set; }
     bool dead;
@@ -85,7 +93,7 @@ public sealed class GlasswrightController : NetworkBehaviour, IEnemyDeathHook
 
     void Update()
     {
-        if (dead || !Authority) return;
+        if (dead || !Authority || altmanFight) return;
         if (CutsceneDirector.HoldBosses) return; // boss intro runs: no engage, no lances
         var hp = GetComponent<EnemyHealth>();
         if (hp == null) return;

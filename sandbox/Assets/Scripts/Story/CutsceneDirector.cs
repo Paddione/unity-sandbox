@@ -309,7 +309,8 @@ public static class CutsceneDirector
                 introForms = forms;
                 forms.BeginIntro();
                 StoryVoice.Play(forms.spawnLineKey);
-                banner += "\n„" + Loc.T(forms.spawnLineKey) + "“";
+                string speaker = string.IsNullOrEmpty(forms.speakerKey) ? "" : Loc.T(forms.speakerKey) + ": ";
+                banner += "\n" + speaker + "„" + Loc.T(forms.spawnLineKey) + "“";
             }
         }
         ShowLetterbox(banner);

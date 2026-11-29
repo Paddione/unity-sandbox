@@ -223,7 +223,7 @@ public static class KilnBuilder
         health.SetTier(MuskBossController.MaxHP, LootTier.ActBoss);
         go.AddComponent<EnemyAttack>().damage = 3;
         BossFormsBuilder.Dress(go, BossFormAssets.MuskHuman, BossFormAssets.MuskRobot, BossFormAssets.MuskCar,
-            BossForms.Form.Car, BossForms.Form.Human, "musk.line.1d");
+            BossForms.Form.Car, BossForms.Form.Human, "musk.line.1d", "npc.musk.name");
         SandboxBuilder.WireHuskAnimator(go);
         go.AddComponent<MuskBossController>().PlaySpawnIntro();
     }

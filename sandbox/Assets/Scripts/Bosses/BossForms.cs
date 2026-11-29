@@ -21,6 +21,8 @@ public sealed class BossForms : MonoBehaviour
     public Form initial = Form.Monster;
     /// <summary>Loc/voice key the human form says in the spawn intro (empty: no intro line).</summary>
     public string spawnLineKey = "";
+    /// <summary>Loc key of the human form's name, shown before the spawn line (F5).</summary>
+    public string speakerKey = "";
     /// <summary>Fraction of the spawn intro after which the human form transforms.</summary>
     public float transformAt = 0.45f;
 
@@ -57,6 +59,7 @@ public sealed class BossForms : MonoBehaviour
         Show(Form.Monster);
         Transforms++;
         Puff();
+        foreach (var l in GetComponents<IBossFormListener>()) l.OnBossTransformed();
         Debug.Log($"[BossForms] {name} transformed.");
         return true;
     }
@@ -80,6 +83,13 @@ public sealed class BossForms : MonoBehaviour
     }
 
     public static void ResetRun() => Transforms = 0;
+}
+
+/// <summary>Boss brains that fight only in the monster form (Altman, Maude): the spawn
+/// intro's transform starts their fight phase.</summary>
+public interface IBossFormListener
+{
+    void OnBossTransformed();
 }
 
 /// <summary>Asset paths of the boss forms (art-src/hero-boss-redesign/boss_export.py).</summary>

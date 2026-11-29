@@ -154,15 +154,18 @@ public class GlasswrightTests
         EditorSceneManager.OpenScene("Assets/Scenes/DiabloZone.unity", OpenSceneMode.Single);
         var go = GameObject.Find(GlasswrightController.BossName);
         Assert.IsNotNull(go);
-        Assert.IsNotNull(go.GetComponent<GlassWard>());
+        // sloplike-boss-fixes F3: RAM Altman fights; the Glasswright brain only books the kill.
+        Assert.IsTrue(go.GetComponent<GlasswrightController>().altmanFight);
+        Assert.IsNotNull(go.GetComponent<AltmanBossController>());
+        Assert.IsNull(go.GetComponent<GlassWard>());
         Assert.IsNotNull(go.GetComponent<EnemyAttack>());
         Assert.AreEqual(LootTier.Boss, go.GetComponent<EnemyHealth>().tier);
         Assert.AreEqual(GlasswrightController.MaxHP, go.GetComponent<EnemyHealth>().maxHP);
         Assert.Less(Vector3.Distance(go.transform.position, BarrensLayout.GlasswrightPos), 0.01f);
         var arrival = BarrensLayout.BarrensArrival - go.transform.position;
         arrival.y = 0f;
-        Assert.Greater(arrival.magnitude, GlasswrightController.AggroRange + 10f, "no boss pull from the arrival");
-        Assert.AreEqual("Der Glasmacher", DiabloTargetBar.DisplayName(go.name));
+        Assert.Greater(arrival.magnitude, AltmanBossController.AggroRange + 10f, "no boss pull from the arrival");
+        Assert.AreEqual("RAM Altman", DiabloTargetBar.DisplayName(go.name));
         Assert.AreEqual("Glassäule", DiabloTargetBar.DisplayName("Glass Pillar_2_1"));
     }
 }

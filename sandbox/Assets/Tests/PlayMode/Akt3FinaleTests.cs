@@ -270,8 +270,8 @@ public class Akt3FinaleTests
         Assert.IsTrue(StoryDirector.BookFinalBossPhase(0.5f));
         Assert.AreEqual(1, StoryDirector.FinalBossPhaseTwoEntries);
         Assert.IsFalse(StoryDirector.BookFinalBossPhase(0.2f), "Phase 2 bleibt einmalig");
-        // Balken: jeder Boss-Rang zeigt breit; Thewes faellt generisch durch.
-        Assert.AreEqual("Thewes", DiabloTargetBar.DisplayName("Thewes"));
+        // Balken: jeder Boss-Rang zeigt breit; Thewes zeigt den Story-Boss Maude (sloplike-boss-fixes F5).
+        Assert.AreEqual(Loc.T("name.enemy.thewes"), DiabloTargetBar.DisplayName("Thewes"));
         Assert.IsTrue(DiabloTargetBar.IsBossTier(LootTier.Boss));
         Assert.AreEqual("", DiabloTargetBar.PhaseLabel(null), "ohne Boss kein Phasenlabel");
         StoryDirector.BookKill("Thewes_0");
@@ -404,7 +404,7 @@ public class Akt3FinaleTests
             Assert.IsNotNull(foe);
             Assert.AreEqual(LootTier.Boss, foe.GetComponent<EnemyHealth>().tier);
             Assert.IsTrue(DiabloTargetBar.IsBossTier(foe.GetComponent<EnemyHealth>().tier));
-            Assert.AreEqual(StoryIds.Thewes, DiabloTargetBar.DisplayName(StoryIds.Thewes));
+            Assert.AreEqual(Loc.T("name.enemy.thewes"), DiabloTargetBar.DisplayName(StoryIds.Thewes));
             // N6/N7 annehmen, dann alle 8 Funde ueber echte Trigger einsammeln.
             Assert.IsTrue(S().Accept("n6"));
             Assert.IsTrue(S().Accept("n7"));
