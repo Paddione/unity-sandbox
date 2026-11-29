@@ -75,9 +75,13 @@ public static class BrainrotCreatures
         var r = go.GetComponent<Renderer>();
         if (r != null)
         {
-            var m = new Material(Shader.Find("Standard"));
-            m.color = col;
-            r.sharedMaterial = m;
+            var shader = Shader.Find("Standard");
+            if (shader != null) // dedicated server: shaders stripped, keep the primitive tint
+            {
+                var m = new Material(shader);
+                m.color = col;
+                r.sharedMaterial = m;
+            }
         }
         var collider = go.GetComponent<Collider>();
         if (collider != null) Object.Destroy(collider);

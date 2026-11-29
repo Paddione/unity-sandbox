@@ -73,7 +73,7 @@ public class SpracheTests
     [Test]
     public void H11_ZusammenfassungGlatt()
     {
-        Assert.AreEqual("Drei Glutspuren am Moortor. Mit Ilsabes letzter Spendenseite gelesen führen sie zu Thewes' Laterne.", T("quest.h11.summary"));
+        Assert.AreEqual("Drei Glutspuren am Moortor. Mit Ilsabes letzter Spendenseite gelesen führen sie zu Maudes Warnschild.", T("quest.h11.summary"));
     }
 
     [Test]
