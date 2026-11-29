@@ -718,3 +718,5 @@ generierte Ziele sowie Assembly- und Addressables-Namen wurden geprüft.
 Fehlende Verweise und partielle Parsergebnisse liegen bei null. Der Indexer
 erkennt das Ereignis CloudHeroSync.Conflict im XML-Kommentar nicht als Ziel.
 Die Aktualisierung folgt dem Graph-Abschnitt in `docs/runbook.md`.
+
+Die Python-Testarchitektur mit Zuständigkeiten für Generatoren, Dateiprüfung, Unity-Import und Laufzeit steht in [Python-Testgrenzen](../../docs/python-test-boundaries.md).
