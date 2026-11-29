@@ -1,6 +1,6 @@
 # Progress: sloplike-rebrand
 
-Prozent: 85 %
+Prozent: 90 %
 
 ## Erledigt
 
@@ -37,6 +37,21 @@ Prozent: 85 %
   (R2 für ProjectSettings-/SandboxBuilder-Commits), Push, `land`.
 - S7 (Windows-Build/Stage/Server-Publish) ist explizit OUT OF SCOPE.
 
+## Belege (lokale Verifikation)
+
+- `python3 scripts/check_no_cinderreach.py --count` = `0`, Exit 0.
+- `python3 -m pytest scripts -q`: 75 passed. `python3 scripts/check-meta.py`: OK.
+- `PLATFORMS=EditMode TEST_FILTER=LegacyDataMigrationTests`: 5/5 (Exit 0).
+- `PLATFORMS=EditMode TEST_FILTER=SloplikeBrandingTests`: erst 3/4
+  (`CrestSprite_Loads` null, Adresse fehlte); nach `AddressablesSetup.Ensure`
+  (Commit `527bb8d`, nur via Ensure nach R7): 4/4.
+- Voller Gate-Lauf: EditMode 815/815, PlayMode 461/461, Zeilen in
+  `docs/test-runs.jsonl` (Commit `527bb8d`, R4).
+- `measure-build.py --targets linux-player`: 355 s, 211 MB, Zeile in
+  `docs/build-metrics.jsonl` (R2). `KayKitAssets.Verify` (repo.yaml):
+  „Sloplike hero art verified“, Exit 0.
+
 ## Offene Punkte
 
-- Unity-Batchmode-Verifikation steht aus (Lock wartet); kein 100 % ohne S7.
+- S7: Windows-Build, `stage-windows.sh` nach `Games\sloplike`, Shotcheck,
+  `publish-server-image.sh` + Digest, Installer — OUT OF SCOPE, kein 100 %.
