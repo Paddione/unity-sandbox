@@ -1,11 +1,48 @@
 # Progress: sloplike-story-rewrite
 
-Prozent: 0 %
+Prozent: 80 %
 
 ## Erledigt
 
-## Nächste Schritte
-- Plan erstellen und umsetzen.
+- `sandbox/Assets/Scripts/Story/StoryModel.cs`: `StoryFlags` neu (Boss je Akt:
+  musk/altman/amodei/huang, `AltmanVisits` 2a/2b/2c, `ActuallyIndians`,
+  `AmodeiSiTwist`, `BossForAct`). Katalog unverändert (IDs/Mechanik/Save-Vertrag
+  stabil, D3).
+- `sandbox/Assets/Scripts/Localization/LocCatalog.Story.cs`: Questtitel und
+  -summaries auf Sloplike umgeschrieben; Bossziele h4/h8/h12 nennen
+  Musk/Altman/Maude. Neu: `npc.musk/altman/maude/huang`, `story.act1-4.name`,
+  `bark.altman.2a/2b/2c`, `bark.altman.reveal`, `bark.maude.3d/3e/3f`
+  (exakt GOAL D4/D5/D6), `story.twist.indians/si`.
+- `scripts/voice/voice_lines.py`: `STATIC_LINES` mit den 7 neuen Beats.
+- `docs/audio/voices.json`: generische Parodiestimmen `altman`, `maude`.
+- `docs/story-bible.md`: auf Sloplike umgeschrieben (beide Wendungen, D2).
+- `sandbox/Assets/Tests/EditMode/StoryModelTests.cs`: neu, 6 Tests.
+- Satire-Guard D2 eingehalten.
 
-## Offene Punkte
-- Alle Kriterien offen.
+## Belege
+
+- EditMode 81/81 grün (`StoryModelTests, StoryStateTests, LocalizationTests,
+  StoryVoiceTests, Akt1/2/3ModellTests, CutsceneDirectorTests`):
+  `/tmp/opencode/editmode-story.log` (EXIT=0; `StoryModelTests` 6/6 auch
+  einzeln: `/tmp/opencode/editmode-storymodel.log`).
+- `python3 scripts/loc_sync.py`: pending 0, unlisted 0, stale allow 0.
+- Voice-Render CPU-only `--only` 7 Keys fehlerfrei (7/7 Clips + 2 Refs);
+  `qa_transcribe.py`: 7 Clips, mittlere CER 0,004, 0 über 0,25
+  (`/tmp/opencode/qa-transcribe.log`, EXIT=0).
+- Autoplay `-seed 0`: Exit 0 bis `complete`, 34/34 Quests, Bosse fallen zuletzt
+  (`1:Kilnmother:- 2:Glasswright:- 3:Thewes:-`), 0 Exceptions
+  (`artifacts/autoplay/2026-11-29/autoplay-result.json`,
+  Log `/tmp/opencode/autoplay-seed0.log`). FPS-Gate fällt auf llvmpipe wie
+  erwartet (advisory; Perf-Gate ist der Windows-GPU-Shotcheck).
+
+## Offene Punkte (20 %, Fremd-Scope)
+
+- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1).
+- `LocCatalog.Dialog.cs` spricht teils noch alte Namen — separater Dialog-Pass.
+- PlayMode-Staging (Altman-3×-Auftritte, SI-Wende) und Windows-Shots gehören
+  den Staging-Paketen (`CutsceneDirector` u.a.); Flags, Texte, Clips liegen hier.
+
+## Nichts zu tun
+
+- Build-Artefakte (`addressables_content_state.bin`, `link.xml`) bewusst nicht
+  committet (vgl. 7d8171c).

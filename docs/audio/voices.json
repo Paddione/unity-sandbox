@@ -54,6 +54,18 @@
       "instruct": "An old man around seventy with a soft, gentle, fragile voice. Tender and sorrowful, speaks lovingly and quietly, as if comforting someone right beside him.",
       "ref_text": "Wendeline, hab keine Angst. Ihr nennt es Gefangenschaft. Ich nenne es: nicht loslassen.",
       "seed": 18
+    },
+    "altman": {
+      "role": "Altman, Speicherbaron (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around forty with a smooth, mid-pitched, slightly nasal voice. Fast, confident startup-founder cadence, half amused and half condescending, like someone explaining scale to a child. Slick but hollow, never shouting.",
+      "ref_text": "Eine 5070 Ti. Am Release-Tag. Für dich. Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen. Nur zum Haben.",
+      "seed": 21
+    },
+    "maude": {
+      "role": "Maude, Warnerin (generische Parodiestimme, keine echte Person)",
+      "instruct": "A soft, sad, slightly trembling voice, hard to place in age or gender. Slow and careful, every sentence sounds like a safety concern being raised politely. Gentle, weary, always asking everyone to slow down.",
+      "ref_text": "Bitte. Langsamer. Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.",
+      "seed": 22
     }
   }
 }

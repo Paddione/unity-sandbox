@@ -86,7 +86,23 @@ def lines() -> list[dict[str, str]]:
     for bid, tok in _BARK.findall(bsrc):
         key = f"bark.{bid}"
         out.append({"key": key, "speaker": _speaker(tok, bconsts), "text": texts.get(key, "")})
+    for key, speaker in STATIC_LINES:
+        out.append({"key": key, "speaker": speaker, "text": texts.get(key, "")})
     return out
+
+
+#: Sloplike beats (goal sloplike-story-rewrite D4/D5/D6). Staged by
+#: CutsceneDirector from StoryFlags; speakers are generic synthetic voices
+#: (docs/audio/voices.json), no imitation of real persons (boss-redesign D9).
+STATIC_LINES: list[tuple[str, str]] = [
+    ("bark.altman.2a", "altman"),
+    ("bark.altman.2b", "altman"),
+    ("bark.altman.2c", "altman"),
+    ("bark.altman.reveal", "altman"),
+    ("bark.maude.3d", "maude"),
+    ("bark.maude.3e", "maude"),
+    ("bark.maude.3f", "maude"),
+]
 
 
 def tts_text(text: str) -> str:

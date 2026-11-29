@@ -12,6 +12,30 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 9.84
   },
+  "bark.altman.2a": {
+   "hash": "e466302d48f7",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 15.52
+  },
+  "bark.altman.2b": {
+   "hash": "c63052244f34",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 10.36
+  },
+  "bark.altman.2c": {
+   "hash": "297de896a830",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 10.88
+  },
+  "bark.altman.reveal": {
+   "hash": "9275f7c594a2",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 16.3
+  },
   "bark.glasswright.death": {
    "hash": "9bb9cedf4c2a",
    "speaker": "glasswright",
@@ -53,6 +77,24 @@
    "speaker": "narrator",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 2.32
+  },
+  "bark.maude.3d": {
+   "hash": "36e5023b98f8",
+   "speaker": "maude",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 11.85
+  },
+  "bark.maude.3e": {
+   "hash": "e2d0fa601a02",
+   "speaker": "maude",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.45
+  },
+  "bark.maude.3f": {
+   "hash": "5c83d66fd807",
+   "speaker": "maude",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 8.5
   },
   "bark.scherben.find": {
    "hash": "36880c114844",

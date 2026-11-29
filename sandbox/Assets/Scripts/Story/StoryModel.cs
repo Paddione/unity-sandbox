@@ -66,6 +66,52 @@ public static class StoryIds
     }
 }
 
+/// <summary>
+/// Sloplike story flags (goal sloplike-story-rewrite D1/D4/D5/D6).
+/// Boss identities are fixed by cinderreach-hero-boss-redesign D7-D15:
+/// Akt I Musk (A1), Akt II Altman (A2), Akt III Amodei (A3), Akt IV Huang (A4).
+/// Quest mechanics, zones and the save contract are untouched (D3); these
+/// flags only mark narrative beats so CutsceneDirector/Autoplay can stage
+/// them. Flag strings ride StoryState.Flags (persisted), never a new field.
+/// Satire guard (D2): the "Actually Indians" beat targets firms that sell
+/// human click-work as AI; the workers appear as normal, competent people.
+/// </summary>
+public static class StoryFlags
+{
+    /// <summary>Akt-boss realm per act (boss identity, not scene object names).</summary>
+    public const string BossAct1 = "musk";
+    public const string BossAct2 = "altman";
+    public const string BossAct3 = "amodei";
+    public const string BossAct4 = "huang";
+
+    /// <summary>Altman walks through Akt II three times, no fight (D4).</summary>
+    public const string AltmanVisit1 = "altman.2a";
+    public const string AltmanVisit2 = "altman.2b";
+    public const string AltmanVisit3 = "altman.2c";
+
+    /// <summary>Altman speaks the reveal himself after his defeat, end of Akt II (D5).</summary>
+    public const string ActuallyIndians = "actually.indians";
+
+    /// <summary>Amodei convinces the hero in Akt III: the world should have chased SI, not AI (D6 context).</summary>
+    public const string AmodeiSiTwist = "amodei.si";
+
+    /// <summary>The three no-fight Altman appearances in order.</summary>
+    public static readonly string[] AltmanVisits = { AltmanVisit1, AltmanVisit2, AltmanVisit3 };
+
+    /// <summary>Realm owner of an act (1-4), "" for unknown acts.</summary>
+    public static string BossForAct(int act)
+    {
+        switch (act)
+        {
+            case 1: return BossAct1;
+            case 2: return BossAct2;
+            case 3: return BossAct3;
+            case 4: return BossAct4;
+            default: return "";
+        }
+    }
+}
+
 public enum StoryObjectiveType { Talk, Collect, Kill, Enter }
 
 /// <summary>Quest lifecycle; values are persisted (save v13) and merged by max in co-op.</summary>
