@@ -259,6 +259,14 @@ public static class SandboxBuilder
         return prefab;
     }
 
+    static GameObject LoadArtModel(string assetPath)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+        if (prefab == null)
+            throw new System.Exception($"Diablo build: art model missing: {assetPath}");
+        return prefab;
+    }
+
     static float Footprint(GameObject prefab)
     {
         var mf = prefab.GetComponentInChildren<MeshFilter>();
@@ -1131,7 +1139,7 @@ public static class SandboxBuilder
     /// name: KayKit ships a weapon mount ("handslot.r"). Hip fallback only
     /// when the rig has neither (pinned by scene tests — never silent).
     /// </summary>
-    /// <summary>second-class S4: class look (Lanternbearer re-skin onto the Knight rig).</summary>
+    /// <summary>single-hero: normalo look (own Blender boy/girl models).</summary>
     static void AddClassAppearance(GameObject hero)
     {
         var look = hero.AddComponent<ClassAppearance>();
@@ -1139,6 +1147,8 @@ public static class SandboxBuilder
         look.rogueModel = LoadModel(ClassCatalog.Rogue.modelPath);
         look.rangerModel = LoadModel(ClassAppearance.RangerModelPath);
         look.rogueHoodedModel = LoadModel(ClassAppearance.RogueHoodedModelPath);
+        look.normaloBoyModel = LoadArtModel(ClassAppearance.NormaloBoyModelPath);
+        look.normaloGirlModel = LoadArtModel(ClassAppearance.NormaloGirlModelPath);
     }
 
     static void AttachStarterSword(GameObject hero)

@@ -26,11 +26,21 @@ public sealed class ClassAppearance : MonoBehaviour
     /// <summary>Hooded Rogue model asset, the female Rogue base (assigned by the builder).</summary>
     public GameObject rogueHoodedModel;
 
+    /// <summary>Normalo boy model asset, the male hero base (assigned by the builder).</summary>
+    public GameObject normaloBoyModel;
+
+    /// <summary>Normalo girl model asset, the female hero base (assigned by the builder).</summary>
+    public GameObject normaloGirlModel;
+
     /// <summary>Ranger base path (no ClassDefinition carries it).</summary>
     public const string RangerModelPath = "Adventurers/Characters/Ranger.fbx";
 
     /// <summary>Hooded Rogue base path (no ClassDefinition carries it).</summary>
     public const string RogueHoodedModelPath = "Adventurers/Characters/Rogue_Hooded.fbx";
+
+    /// <summary>Normalo boy/girl FBX (own Blender models, P5-K1).</summary>
+    public const string NormaloBoyModelPath = "Assets/Art/Characters/NormaloBoy.fbx";
+    public const string NormaloGirlModelPath = "Assets/Art/Characters/NormaloGirl.fbx";
 
     /// <summary>
     /// Scene boot applies the run profile here (hero). Factory clones
@@ -48,10 +58,9 @@ public sealed class ClassAppearance : MonoBehaviour
     public static string SkinModelPath(ClassDefinition cls, HeroGender gender)
     {
         if (cls == null) cls = ClassCatalog.Hero;
-        // single-hero P5: the normal boy/girl. Placeholder bases until the own
-        // Blender models land (goal sloplike-protagonist-evolution D5).
+        // single-hero P5: the normal boy/girl (own Blender models, P5-K1).
         if (cls.id == ClassCatalog.HeroId)
-            return gender == HeroGender.Female ? RogueHoodedModelPath : ClassCatalog.Rogue.modelPath;
+            return gender == HeroGender.Female ? NormaloGirlModelPath : NormaloBoyModelPath;
         if (cls.id == ClassCatalog.LanternbearerId) return ClassCatalog.Lanternbearer.modelPath;
         if (cls.id == ClassCatalog.RogueId)
             return gender == HeroGender.Female ? RogueHoodedModelPath : ClassCatalog.Rogue.modelPath;
@@ -95,6 +104,8 @@ public sealed class ClassAppearance : MonoBehaviour
         if (path == ClassCatalog.Rogue.modelPath) return rogueModel;
         if (path == RangerModelPath) return rangerModel;
         if (path == RogueHoodedModelPath) return rogueHoodedModel;
+        if (path == NormaloBoyModelPath) return normaloBoyModel;
+        if (path == NormaloGirlModelPath) return normaloGirlModel;
         return null;
     }
 
