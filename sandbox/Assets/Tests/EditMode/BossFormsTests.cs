@@ -12,6 +12,7 @@ public class BossFormsTests
     GameObject hero;
     GameObject boss;
     System.Collections.Generic.HashSet<GameObject> before;
+    readonly System.Collections.Generic.List<GameObject> hidden = new System.Collections.Generic.List<GameObject>();
 
     [SetUp]
     public void Setup()
@@ -30,6 +31,8 @@ public class BossFormsTests
     {
         Object.DestroyImmediate(hero);
         if (boss != null) Object.DestroyImmediate(boss);
+        foreach (var h in hidden) if (h != null) h.SetActive(true);
+        hidden.Clear();
         CutsceneDirector.ResetRun();
         // Showcase casts (lance telegraphs, puffs) linger in EditMode: drop everything this test made.
         foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -49,6 +52,13 @@ public class BossFormsTests
 
     BossForms Boss(string name, string line)
     {
+        // The full suite may leave an opened zone scene with the real anchor: hide it so
+        // CutsceneDirector's GameObject.Find lands on this test's boss.
+        for (var other = GameObject.Find(name); other != null; other = GameObject.Find(name))
+        {
+            other.SetActive(false);
+            hidden.Add(other);
+        }
         boss = new GameObject(name);
         boss.transform.position = Vector3.forward * 8f;
         var forms = boss.AddComponent<BossForms>();
