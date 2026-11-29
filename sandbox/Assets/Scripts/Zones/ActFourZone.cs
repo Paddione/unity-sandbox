@@ -6,11 +6,6 @@ using UnityEngine;
 /// the silicon crucible past the Moortor — sits at +900 m X: a black wafer
 /// floor, green server-rack rows and humming fan walls. All names are
 /// Sloplike-only.
-/// TODO(integration, after P3/P4 land): register ActFour = 5 in
-/// ActProgress (LastZone + Unlock chain after the H13 decision) and add a
-/// StoryGate for the Act IV entry. Until then EntryOpen is a pure stub the
-/// PlayMode tests drive with flags, and the builder gates keep targetZone
-/// Barrens (ZoneGate S3 save contract) so nothing breaks.
 /// </summary>
 public static class ActFourZone
 {
@@ -63,11 +58,19 @@ public static class ActFourZone
     }
 
     /// <summary>
-    /// Scaffold entry rule (pure, flag-driven): Act III is done (H13 decided)
-    /// and the Moortor stands open. Wire to
-    /// RunProfile.Finale.Decision/Finale.MoortorOpen after P3/P4 land.
+    /// Entry rule: Act III is done (H13 decided) and the Moortor stands open.
+    /// Pure and flag-driven (headless-callable); the parameterless overload
+    /// reads the live run state.
     /// </summary>
     public static bool EntryOpen(bool h13Decided, bool moortorOpen) => h13Decided && moortorOpen;
+
+    /// <summary>Live entry rule: the H13 decision opens the Crucible.</summary>
+    public static bool EntryOpen()
+    {
+        var finale = RunProfile.Finale;
+        if (finale == null) return false;
+        return EntryOpen(finale.Decision != ActProgressAkt3.NoDecision, finale.MoortorOpen);
+    }
 
     // ---- Fair-fights arrival plaza (BarrensLayout pattern) ----
     public const float ArrivalPlazaRadius = 5f;

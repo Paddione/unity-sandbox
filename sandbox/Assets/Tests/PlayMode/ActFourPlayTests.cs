@@ -4,12 +4,11 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 /// <summary>
-/// sloplike-act-four scaffold tests (P9): Act III -> Act IV reachable
-/// (flag-driven stub), Jensen transform 4b at 50 % exactly once, heat/fan
-/// glow per hit, defeat pointe flag 4d "Still Indians", and completion.
-/// Gate integration (ActProgress zone 5, ActBossGate act-4 entry,
-/// StoryDirector h20/h21) is a TODO after P3/P4 land; these tests drive the
-/// scaffold with flags so they pass now and pin the contract for later.
+/// sloplike-act-four integration tests (P9): Act III -> Act IV reachable
+/// through the H13 decision (live EntryOpen rule, zone-5 unlock via
+/// ActBossGate.Tick), Jensen transform 4b at 50 % exactly once, heat/fan
+/// glow per hit, defeat pointe flag 4d "Still Indians", completion, and the
+/// act-4 boss gate (h20 releases Jensen exactly once).
 /// </summary>
 public class ActFourPlayTests
 {
@@ -21,6 +20,7 @@ public class ActFourPlayTests
     {
         RunProfile.Reset();
         ActFourZone.ResetPlaza();
+        JensenBossController.ResetStatic();
         hero = new GameObject(DiabloNetworkPlayer.HeroName);
         hero.transform.position = new Vector3(900f, 1f, 40f);
         jensen = new GameObject(JensenBossController.BossName);
@@ -33,6 +33,10 @@ public class ActFourPlayTests
     {
         if (jensen != null) Object.DestroyImmediate(jensen);
         if (hero != null) Object.DestroyImmediate(hero);
+        foreach (var s in Object.FindObjectsOfType<SessionComplete>()) Object.DestroyImmediate(s.gameObject);
+        if (SaveService.HasSave()) SaveService.DeleteSave();
+        JensenBossController.ResetStatic();
+        SessionComplete.ResetRun();
         RunProfile.Reset();
         ActFourZone.ResetPlaza();
     }
@@ -135,18 +139,84 @@ public class ActFourPlayTests
     }
 
     [UnityTest]
-    public IEnumerator Jensen_Gate_Stays_Locked_Until_Zone5_Integration()
+    public IEnumerator Jensen_Gate_Opens_After_H13_Decision()
     {
-        // TODO(integration, after P3/P4): ActProgress must know zone 5, then
-        // this gate opens on EntryOpen. Until then it stays Locked — the
-        // scaffold must not teleport anyone into an unwired zone.
-        var go = new GameObject("JensenGateScaffold");
+        // Integrated: the Crucible gate rides ActProgress zone 5, opened by
+        // the H13 decision (TryUnlockCrucible via ActBossGate.Tick).
+        var go = new GameObject("JensenGateIntegrated");
         try
         {
             var gate = go.AddComponent<ZoneGate>();
             gate.targetZone = ActFourZone.ActFour;
             gate.destination = ActFourZone.JensenArrival;
-            Assert.IsTrue(gate.Locked, "zone 5 unknown to ActProgress: gate stays shut");
+            Assert.IsTrue(gate.Locked, "no H13 decision, no Act IV");
+            Assert.IsFalse(ActFourZone.EntryOpen(), "live rule: shut before the decision");
+            DriveToH13Decision(true);
+            ActBossGate.Tick(1f);
+            Assert.IsTrue(RunProfile.Act.IsUnlocked(ActFourZone.ActFour), "H13 opens the Crucible");
+            Assert.IsTrue(ActFourZone.EntryOpen(), "live rule: open after the decision");
+            Assert.IsFalse(gate.Locked, "H13 decided + Moortor open -> crucible gate opens");
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
+        }
+        yield break;
+    }
+
+    [UnityTest]
+    public IEnumerator ActIV_BossGate_Releases_Jensen_After_H20()
+    {
+        // Act-4 gate entry: h20 is Jensen's only required quest; once Done,
+        // Jensen wakes in the scene exactly once. The fixture Jensen belongs
+        // to the other tests, so this one swaps in its own anchor.
+        DriveToH13Decision(false);
+        ActBossGate.Tick(1f);
+        CollectionAssert.AreEquivalent(new[] { "h20" }, ActBossGate.RequiredQuests(4));
+        Assert.IsFalse(ActBossGate.Ready(RunProfile.Story, 4));
+        Object.DestroyImmediate(jensen);
+        jensen = null;
+        var boss = new GameObject(JensenBossController.BossName);
+        try
+        {
+            boss.AddComponent<JensenBossController>();
+            ActBossGate.Tick(1.5f);
+            Assert.IsFalse(boss.activeSelf, "h20 open: Jensen stays dormant");
+            Assert.AreEqual(0, ActBossGate.Spawns[3]);
+            RunProfile.Story.Merge("h13:" + StoryStatus.Done + ":");
+            StoryDirector.BookEnter(StoryIds.ZoneCrucible);
+            StoryDirector.BookEnter(StoryIds.ZoneCrucible);
+            Assert.AreEqual(StoryStatus.Done, RunProfile.Story.Status("h20"), "h20 completes on crucible entry");
+            Assert.IsTrue(ActBossGate.Ready(RunProfile.Story, 4), "h20 entered -> Jensen released");
+            ActBossGate.Tick(2f);
+            Assert.IsTrue(boss.activeSelf);
+            Assert.AreEqual(1, ActBossGate.Spawns[3]);
+            ActBossGate.Tick(3f);
+            Assert.AreEqual(1, ActBossGate.Spawns[3], "wakes exactly once");
+        }
+        finally
+        {
+            Object.DestroyImmediate(boss);
+        }
+        yield break;
+    }
+
+    [UnityTest]
+    public IEnumerator Jensen_Death_Books_Pointe_Saves_And_Shows_Complete()
+    {
+        var go = new GameObject(JensenBossController.BossName);
+        try
+        {
+            go.AddComponent<EnemyHealth>().SetTier(JensenBossController.MaxHP, LootTier.Boss);
+            var boss = go.AddComponent<JensenBossController>();
+            boss.PlaySpawnIntro();
+            Assert.AreEqual(JensenBossController.IntroHuman, boss.VoicelineKey);
+            go.GetComponent<EnemyHealth>().TakeDamage(JensenBossController.MaxHP);
+            yield return null;
+            Assert.AreEqual(1, JensenBossController.Kills);
+            Assert.IsTrue(boss.PointeShown);
+            Assert.IsTrue(RunProfile.Story.Flags.Contains(JensenBossController.PointeFlag));
+            Assert.Greater(SessionComplete.Shown, 0, "final screen shows after Jensen falls");
         }
         finally
         {

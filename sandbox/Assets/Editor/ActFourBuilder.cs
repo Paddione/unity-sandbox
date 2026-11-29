@@ -4,19 +4,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// sloplike-act-four scaffold: Jensen's Crucible construction (Act IV) at
+/// sloplike-act-four: Jensen's Crucible construction (Act IV) at
 /// <see cref="ActFourZone.ZoneOffset"/> (+900 m X) in DiabloZone.unity.
 /// Layout-Builder pattern after BarrensBuilder (floor, dressing rows, glow
 /// lights, enemy anchors, boss, gate pair): a black wafer floor, green
 /// server-rack rows, humming fan walls, Silicon Husks + Fan Wardens at
 /// variant-0 anchors, and Jensen at the south end (human intro 4a, Monster
 /// controller attached, melee through EnemyAttack — no new boss system, no
-/// new arena). The gate pair keeps targetZone Barrens for the save
-/// (ZoneGate S3 contract); the Jensen gate opens via the H13 decision, not
-/// the act (finale pattern, like the Moortor).
-/// TODO(integration, after P3/P4 land): register in the SandboxBuilder menu,
-/// switch the gate pair to ActFourZone.ActFour once ActProgress knows zone
-/// 5, and add the h20/h21 quest pickups.
+/// new arena). Menu: Sloplike/ActFour/Build + Verify. Standalone by design:
+/// SandboxBuilder stays untouched (parallel S7 packet owns it), so the
+/// builder opens DiabloZone.unity itself when run from the menu.
 /// </summary>
 public static class ActFourBuilder
 {
@@ -24,9 +21,32 @@ public static class ActFourBuilder
     public const string FanPrefix = "JensenFan_";
     public const string GlowPrefix = "JensenGlow_";
     public const string WaferPrefix = "JensenWafer_";
+    /// <summary>Boss art (sloplike-hero-boss-redesign): Leather Leviathan, KayKit fallback.</summary>
+    public const string LeviathanModel = "Assets/Art/Characters/Leviathan.fbx";
 
     static readonly Color SiliconGreen = new Color(0.3f, 0.95f, 0.45f);
     static readonly Color WaferBlack = new Color(0.08f, 0.09f, 0.11f);
+
+    [MenuItem("Sloplike/ActFour/Build Act Four")]
+    public static void BuildActFourMenu()
+    {
+        var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        bool isDiabloZone = scene.name == "DiabloZone";
+        if (!isDiabloZone)
+        {
+            scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/DiabloZone.unity");
+        }
+        BuildActFour();
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+    }
+
+    [MenuItem("Sloplike/ActFour/Verify Act Four")]
+    public static void VerifyActFourMenu()
+    {
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/DiabloZone.unity");
+        VerifyActFour(scene);
+    }
 
     public static void BuildActFour()
     {
@@ -99,14 +119,14 @@ public static class ActFourBuilder
         SpawnEnemies(root.transform);
         SpawnJensen(root.transform);
 
-        // Gate pair: crucible mouth + return. targetZone stays Barrens for
-        // the save (ZoneGate S3 contract); the H13 decision opens the gate,
-        // not the act — TODO: switch to ActFourZone.ActFour with ActProgress.
+        // Gate pair: crucible mouth + return. The Jensen gate opens via the
+        // H13 decision (ActProgress.TryUnlockCrucible through ActBossGate.Tick,
+        // finale pattern like the Moortor); the return gate stays local.
         var gate = SpawnGate(ZoneGate.MoortorGateName + "_Jensen", ActFourZone.JensenGatePos, ActFourZone.JensenArrival,
-            ActProgress.Barrens, withHint: true);
+            ActFourZone.ActFour, withHint: true);
         gate.transform.SetParent(root.transform, true);
         var ret = SpawnGate(ZoneGate.MoortorReturnGateName + "_Jensen", ActFourZone.JensenReturnPos, ActFourZone.MoortorReturnArrival,
-            ActProgress.Barrens, withHint: false);
+            ActFourZone.ActFour, withHint: false);
         ret.transform.SetParent(root.transform, true);
     }
 
@@ -121,7 +141,7 @@ public static class ActFourBuilder
     /// <summary>Jensen at the south end: boss tier for the target bar, melee through EnemyAttack, transform brain attached.</summary>
     static void SpawnJensen(Transform parent)
     {
-        var boss = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", JensenBossController.BossName,
+        var boss = SpawnBossBody(LeviathanModel, "Skeletons/Characters/Skeleton_Warrior.fbx", JensenBossController.BossName,
             ActFourZone.JensenPos, JensenBossController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = boss.AddComponent<EnemyAttack>();
         attack.damage = 3;
@@ -136,6 +156,32 @@ public static class ActFourBuilder
         jacket.transform.localScale = new Vector3(0.7f, 0.9f, 0.35f);
         PaintEmissive(jacket, new Color(0.1f, 0.35f, 0.15f));
         SandboxBuilder.WireHuskAnimator(boss);
+    }
+
+    static GameObject SpawnBossBody(string model, string fallback, string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(model);
+        if (prefab == null) prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/" + fallback);
+        GameObject e = prefab != null ? (GameObject)PrefabUtility.InstantiatePrefab(prefab)
+            : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        if (e.GetComponent<Collider>() == null)
+        {
+            var col = e.AddComponent<CapsuleCollider>();
+            col.height = 1.7f;
+            col.radius = 0.35f;
+            col.center = new Vector3(0f, 0.85f, 0f);
+        }
+        e.name = name;
+        e.tag = "Husk";
+        e.transform.SetParent(parent, true);
+        e.transform.position = pos;
+        e.transform.rotation = Quaternion.LookRotation(Vector3.forward);
+        e.transform.localScale = Vector3.one * scale;
+        e.AddComponent<Unity.Netcode.NetworkObject>();
+        var health = e.AddComponent<EnemyHealth>();
+        health.SetTier(hp, tier);
+        health.corpseModel = prefab;
+        return e;
     }
 
     static void SpawnHusk(string kind, string name, Vector3 pos, int hp, LootTier tier, float scale, int damage, Transform parent)

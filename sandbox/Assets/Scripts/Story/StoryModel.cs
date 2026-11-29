@@ -30,6 +30,11 @@ public static class StoryIds
     public const string Lanzenspitze = "lanzenspitze";
     // Akt-III-Finale (S3): Finalboss Thewes, der Heimkehrer (H12 Kill-Ziel).
     public const string Thewes = "Thewes";
+    // Akt-IV-Einstieg (sloplike-act-four): Jensen, der Finalboss (H21 Kill-Ziel,
+    // h20 betritt seine Zone). A2/A3-Killziele fuer die Einbau-Controller.
+    public const string Altman = "Altman";
+    public const string Maude = "Maude";
+    public const string Jensen = "Jensen";
     // Akt-II-Vertiefung (S1): R4 Sehglas-Kombination, R5 Scherben-Ordnung,
     // R6 behalten/abliefern-Entscheidung, Tamm-/Ilsabe-Folgen.
     public const string Sehglas = "sehglas";
@@ -41,6 +46,8 @@ public static class StoryIds
     public const string ZoneOssuary = "Ossuary";
     public const string ZoneKiln = "Kiln";
     public const string ZoneBarrens = "Barrens";
+    /// <summary>Act IV zone (sloplike-act-four h20 entry objective).</summary>
+    public const string ZoneCrucible = "Crucible";
 
     // Kill targets: scene names without index suffix and leading "The ".
     public const string FenBrute = "Fen Brute";
@@ -380,6 +387,22 @@ public static class StoryCatalog
         {
             Talk(StoryIds.Ottilie, "quest.h13.obj.heimkehr"),
         }, prereq: "h12", autoAccept: true, turnIn: false),
+
+        // ---- Akt IV (sloplike-act-four): H20-H21 ----
+        // Append-only (Save-Vertrag): haengt die H13-Entscheidung an H20 an
+        // (H13 -> H20 -> H21); keine bestehenden Kennungen angefasst, keine
+        // neuen Gates (der Einlass laeuft ueber ActFourZone.EntryOpen und
+        // ActProgress.TryUnlockCrucible, kein StoryGate). Loc-Texte
+        // (quest.h20/h21.*) in LocCatalog.ActFour.cs. h21-Turn-in entfaellt:
+        // der Jensen-Kill schliesst das Spiel (4d-Pointe).
+        new StoryQuest("h20", 4, true, StoryIds.Ottilie, new[]
+        {
+            Enter(StoryIds.ZoneCrucible, "quest.h20.obj.enter"),
+        }, prereq: "h13", autoAccept: true, turnIn: false),
+        new StoryQuest("h21", 4, true, StoryIds.Ottilie, new[]
+        {
+            Kill(StoryIds.Jensen, 1, "quest.h21.obj.jensen"),
+        }, prereq: "h20", autoAccept: true, turnIn: false),
 
     };
 

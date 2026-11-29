@@ -34,12 +34,13 @@ public static class ActBossGate
         new Boss { act = 1, quest = "h4", anchorName = KilnLayout.KilnmotherName, introId = "intro.kilnmother", killTarget = StoryIds.Kilnmother, after = StoryGate.ActOneComplete },
         new Boss { act = 2, quest = "h8", anchorName = GlasswrightController.BossName, introId = "intro.glasswright", killTarget = StoryIds.Glasswright, after = StoryGate.ZoneBossDefeated },
         new Boss { act = 3, quest = "h12", anchorName = StoryIds.Thewes, introId = "intro.thewes", killTarget = StoryIds.Thewes, after = StoryGate.None },
+        new Boss { act = 4, quest = "h21", anchorName = JensenBossController.BossName, introId = "intro.jensen", killTarget = StoryIds.Jensen, after = StoryGate.None },
     };
 
     /// <summary>Released-boss bitmask from the co-op host (bit act-1); -1 = none received yet.</summary>
     public static int HostMask = -1;
-    /// <summary>Boss wake-ups this run, per act index 0..2 (test seam).</summary>
-    public static readonly int[] Spawns = new int[3];
+    /// <summary>Boss wake-ups this run, per act index 0..3 (test seam).</summary>
+    public static readonly int[] Spawns = new int[4];
     /// <summary>
     /// Act-boss kills this run in order, "act:boss:open" where open lists the
     /// act's required quests not Done at the kill ("-" = none). Proof that
@@ -122,6 +123,7 @@ public static class ActBossGate
         {
             case 1: return RunProfile.Act != null && RunProfile.Act.ActOneComplete;
             case 2: return RunProfile.Act != null && RunProfile.Act.ZoneBossDefeated;
+            case 4: return false; // h21 above already covers Jensen; no act state follows him
             default: return RunProfile.Finale != null && RunProfile.Finale.FinalBossDefeated;
         }
     }
@@ -153,9 +155,11 @@ public static class ActBossGate
     /// Per-poll hook (StoryDirector, also on scene start). Hides unreleased
     /// bosses, wakes released ones once and starts their spawn cutscene
     /// (retried while another sequence such as the turn-in talk still runs).
+    /// Also opens the Crucible once the H13 decision lands (Act IV entry).
     /// </summary>
     public static void Tick(float now)
     {
+        if (RunProfile.Act != null) RunProfile.Act.TryUnlockCrucible(RunProfile.Finale);
         foreach (var b in Bosses)
         {
             var go = Anchor(b.anchorName);

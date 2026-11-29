@@ -1,20 +1,16 @@
 using UnityEngine;
 
 /// <summary>
-/// sloplike-act-four scaffold: Jensen, final boss of Act IV (P9, scaffold
-/// only — no balance). Three beats on the shared boss pattern (no new boss
-/// system, no new arena; melee via EnemyAttack wired by the builder):
-/// 4a human intro (Jensen in person), 4b transform at 50 % into the
-/// Leather Leviathan (scale-up + jacket glow + heat shimmer), 4c combat
-/// bark, 4d defeat pointe ("Still Indians", flag act4.pointe.stillindians).
-/// Satire guard D2 + Jensen note D5: 4d stays a Zeitungs-Anspielung ("steht
-/// doch in der Zeitung") with no invented details.
-/// TODO(integration, after P3/P4 land): register the act-4 entry in
-/// ActBossGate (act 4, quest h20+, intro.jensen), book the kill via
-/// StoryDirector.BookKill(Jensen) -> finale/ActProgress completion, and
-/// play 4a-4d through CutsceneDirector/StoryBarks.
+/// Jensen, final boss of Act IV (sloplike-act-four P9, integrated): 4a human
+/// intro (Jensen in person), 4b transform at 50 % into the Leather Leviathan
+/// (jacket glow + heat shimmer), 4c combat bark, 4d defeat pointe ("Still
+/// Indians", flag act4.pointe.stillindians). Damage runs through
+/// <see cref="EnemyHealth"/> (the kill itself books h21 there); the death
+/// hook files the pointe, saves and closes the act like the Musk precedent.
+/// No new boss system, no new arena. Satire guard D2 + Jensen note D5: 4d
+/// stays a Zeitungs-Anspielung with no invented details.
 /// </summary>
-public sealed class JensenBossController : MonoBehaviour
+public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook
 {
     public const string BossName = "Jensen";
     public const string KillTarget = "Jensen";
@@ -29,6 +25,9 @@ public sealed class JensenBossController : MonoBehaviour
     public const string BarkCombat = "boss.jensen.4c";
     public const string PointeDefeat = "pointe.jensen.4d";
 
+    public enum Phase { Human, Leviathan, Dead }
+
+    public Phase Current { get; private set; } = Phase.Human;
     /// <summary>Heat/fan glow: rises per landed hit (visual hook for the builder's shimmer light).</summary>
     public int HeatGlow { get; private set; }
     /// <summary>True once the 4b transform fired (Leather Leviathan).</summary>
@@ -37,6 +36,38 @@ public sealed class JensenBossController : MonoBehaviour
     public bool PointeShown { get; private set; }
     /// <summary>Transform announcements this run (test seam: exactly once).</summary>
     public int TransformEntries { get; private set; }
+    /// <summary>Final-boss kills this run (test seam).</summary>
+    public static int Kills;
+    /// <summary>Catalog key of the current voiceline (test seam).</summary>
+    public string VoicelineKey { get; private set; } = IntroHuman;
+    /// <summary>Resolved current voiceline in the active language.</summary>
+    public string VoicelineText => Loc.T(VoicelineKey);
+
+    bool combatBarkSaid;
+
+    void Update()
+    {
+        if (Current == Phase.Dead) return;
+        if (CutsceneDirector.HoldBosses) return;
+        var hp = GetComponent<EnemyHealth>();
+        if (hp == null) return;
+        if (!Transformed && hp.HPFraction() <= PhaseTwoFraction && CheckTransform(hp.HPFraction()))
+            StoryBarks.Say(IntroTransform);
+        if (Transformed && !combatBarkSaid)
+        {
+            combatBarkSaid = true;
+            VoicelineKey = BarkCombat;
+            StoryBarks.Say(BarkCombat);
+        }
+    }
+
+    /// <summary>Spawn intro: Jensen in person (4a), the jacket stays on.</summary>
+    public void PlaySpawnIntro()
+    {
+        if (Current != Phase.Human) return;
+        VoicelineKey = IntroHuman;
+        StoryBarks.Say(IntroHuman);
+    }
 
     /// <summary>Landed hit on Jensen: the fans spin up (heat glow per hit).</summary>
     public void NoteHit() => HeatGlow++;
@@ -50,6 +81,8 @@ public sealed class JensenBossController : MonoBehaviour
         if (Transformed || hpFraction > PhaseTwoFraction) return false;
         Transformed = true;
         TransformEntries++;
+        Current = Phase.Leviathan;
+        VoicelineKey = IntroTransform;
         return true;
     }
 
@@ -61,6 +94,26 @@ public sealed class JensenBossController : MonoBehaviour
         return true;
     }
 
+    public void OnEnemyDeath()
+    {
+        if (Current == Phase.Dead) return;
+        Current = Phase.Dead;
+        Kills++;
+        NoteDefeat();
+        if (RunProfile.Story != null) RunProfile.Story.Flags.Add(PointeFlag);
+        StoryBarks.Say(PointeDefeat);
+        Debug.Log("[Jensen] slain, pointe booked.");
+        var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
+        if (hero != null && Diablo.IsLocalAuthority())
+        {
+            try { SaveService.SaveNow(hero); }
+            catch (System.Exception e) { Debug.LogWarning($"[Jensen] save failed: {e.Message}"); }
+        }
+        var relay = DiabloNetworkPlayer.HostRelay();
+        if (relay != null) relay.BroadcastActBossKill();
+        SessionComplete.ShowActComplete(hero);
+    }
+
     /// <summary>Reset run state (scene load / headless tests).</summary>
     public void ResetRun()
     {
@@ -68,5 +121,11 @@ public sealed class JensenBossController : MonoBehaviour
         Transformed = false;
         PointeShown = false;
         TransformEntries = 0;
+        Current = Phase.Human;
+        VoicelineKey = IntroHuman;
+        combatBarkSaid = false;
     }
+
+    /// <summary>Reset static run state (scene load / headless tests).</summary>
+    public static void ResetStatic() => Kills = 0;
 }

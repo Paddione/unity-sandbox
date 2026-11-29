@@ -85,6 +85,7 @@ public class StoryModelTests
             { "n1", 1 }, { "n2", 1 }, { "n3", 1 }, { "n4", 2 }, { "n5", 2 },
             { "n6", 3 }, { "n7", 3 }, { "n8", 1 }, { "n9", 1 }, { "n10", 1 },
             { "n11", 1 }, { "n12", 2 }, { "n13", 2 }, { "n14", 2 }, { "n15", 2 },
+            { "h20", 4 }, { "h21", 4 },
         };
         Assert.AreEqual(expected.Count, StoryCatalog.All.Length, "append-only, no reorder");
         foreach (var kv in expected)

@@ -1,13 +1,12 @@
 /// <summary>
-/// Act IV text (sloplike-act-four scaffold, P9): Jensen's beats 4a-4d,
+/// Act IV text (sloplike-act-four P9, integrated): Jensen's beats 4a-4d,
 /// German and English side by side, verbatim per GOAL decision D4
 /// (Eigner 2026-11-28). Satire guard D2 + Jensen note D5: 4d stays a
 /// Zeitungs-Anspielung ("steht doch in der Zeitung") with no invented
 /// details; the workers appear as normal, sympathetic people (no accent
-/// jokes, no ethnic stereotypes).
-/// TODO(integration, after P3/P4 land): add <c>yield return ActFour;</c> to
-/// <see cref="LocCatalog.Domains"/> so <c>Loc.T</c> resolves these keys.
-/// Until then tests read <see cref="ActFour"/> directly (no shared-file edit).
+/// jokes, no ethnic stereotypes). Wired into
+/// <see cref="LocCatalog.Domains"/>; the catalog tests walk it like every
+/// other domain.
 /// </summary>
 public static partial class LocCatalog
 {
