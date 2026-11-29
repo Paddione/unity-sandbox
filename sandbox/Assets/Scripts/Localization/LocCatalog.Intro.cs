@@ -1,7 +1,7 @@
 /// <summary>
 /// Sloplike intro cutscene text (sloplike-intro-cutscene). Own domain file so
 /// <c>LocCatalog.Story.cs</c> (story packet) stays untouched. All strings are
-/// Sloplike (no Cinderreach terms) for rebrand-clean. Lookup: <see cref="IntroText"/>
+/// Sloplike-only strings for rebrand-clean. Lookup: <see cref="IntroText"/>
 /// carries its own index because <c>LocCatalog.Domains()</c> is owned by the
 /// story packet and must not be edited here.
 /// Narration follows the GOAL Objective verbatim; the 5070-Ti-fuer-700-Euro

@@ -1,6 +1,6 @@
 # Progress: sloplike-intro-cutscene
 
-Prozent: 100 %
+Prozent: 90 %
 
 ## Erledigt
 - `sandbox/Assets/Scripts/Story/IntroCutscene.cs` (neu): CutsceneDirector-Erweiterung — 5 Erzähl-Beats (4 Overlords sichern sich mit KI-Geld je ein Reich, Massen an Brainrot-Bildschirmen, Klicker als normale sympathische Leute per D2, Protagonist sieht Wahrheit + schwört 5070 Ti zum Release, D4-Freude: nur 700 €), überspringbar (Space/Esc/Klick), save-resume skippt (`resumedFromSave`, SeenFlag `intro.sloplike.seen`).
@@ -20,4 +20,4 @@ Prozent: 100 %
 - Voice-Render + QA-Ergebnis und PlayMode-Ergebnis eintragen, Eigner-Abnahme (Kriterium 1/4: Renders + Shots unter `docs/sloplike/`) einholen.
 
 ## Offene Punkte
-- Keine. (Eigner-Abnahme Kriterium 1/4 erfolgt am gemergten Stand: Renders `docs/sloplike/brainrot_*.png`; Windows-Shots der Schlüsselszenen nach Merge.)
+- Eigner-Abnahme Kriterium 1/4 (Renders `docs/sloplike/brainrot_*.png`; Windows-Shots der Schlüsselszenen nach Merge).
