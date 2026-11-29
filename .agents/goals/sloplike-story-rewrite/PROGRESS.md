@@ -35,9 +35,9 @@ Prozent: 80 %
   Log `/tmp/opencode/autoplay-seed0.log`). FPS-Gate fällt auf llvmpipe wie
   erwartet (advisory; Perf-Gate ist der Windows-GPU-Shotcheck).
 
-## Offene Punkte (20 %, Fremd-Scope)
+## Offene Punkte (Fremd-Scope)
 
-- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1).
+- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1) am 2026-11-29 erteilt („freigabe erteilt“).
 - `LocCatalog.Dialog.cs` spricht teils noch alte Namen — separater Dialog-Pass.
 - PlayMode-Staging (Altman-3×-Auftritte, SI-Wende) und Windows-Shots gehören
   den Staging-Paketen (`CutsceneDirector` u.a.); Flags, Texte, Clips liegen hier.

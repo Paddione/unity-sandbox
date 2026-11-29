@@ -9,9 +9,8 @@ Prozent: 90 %
 - 2026-11-29: Kriterium 5 — Beleg: EditMode 805/805, PlayMode 457/457 (ungefiltert, `docs/test-runs.jsonl`); Windows-Autoplay `-seed 0` auf der RTX 5070 Ti Exit 0, 13 Phasen bis `complete`, 34/34 Quests, Party `hero,fenwalker,lanternbearer`, 131 FPS; Koop-Paar (Xvfb) Host und Client Exit 0, Host mit `complete` und 34/34 Quests.
 
 ## Nächste Schritte
-- Kriterium 2: Freischaltregel und Gate sind umgesetzt und per EditMode belegt (`SkillUnlocksTests`, `HeroClassTests.SpellbookGateOpensOnceAndFlagsTheMoment`); der PlayMode-Teil ist über `sloplike-spellbook-hud` belegt (`SpellbookHudPlayTests.Bars_HaveTwoRowsWithHudOptics_AndOpeningMomentOpensTheBook`, 100 % gelandet) — offen bleibt, ob das automatische Öffnen als „Story-Szene“ im Sinne von D3 genügt (Eigner-Entscheid).
+- Kriterium 2: Freischaltregel und Gate sind umgesetzt und per EditMode belegt (`SkillUnlocksTests`, `HeroClassTests.SpellbookGateOpensOnceAndFlagsTheMoment`); der PlayMode-Teil ist über `sloplike-spellbook-hud` belegt (`SpellbookHudPlayTests.Bars_HaveTwoRowsWithHudOptics_AndOpeningMomentOpensTheBook`, 100 % gelandet). Eigner-Entscheid 2026-11-29 („freigabe erteilt“): das automatische Öffnen gilt als „Story-Szene“ im Sinne von D3 — keine zusätzliche Dialog-Szene nötig.
 - Kriterium 1: Modelle sind drin (Eigner-Go, FBX + Verdrahtung, siehe Erledigt); offen nur noch der Windows-Shot einer neuen Kampagne.
 
 ## Offene Punkte
-- Kriterium 1 (Shot): Windows-Shot einer neuen Kampagne mit Normalo-Modell unter `docs/sloplike/` (braucht Windows-Editor).
-- Kriterium 2: PlayMode-Teil erledigt (Zauberbuch-HUD); offen nur die Eigner-Frage, ob das automatische Öffnen als „Story-Szene“ (D3) genügt oder eine Dialog-Szene folgt.
+- Kriterium 1 (Shot): Windows-Shot einer neuen Kampagne mit Normalo-Modell unter `docs/sloplike/` (braucht Windows-Editor). Kriterium 2 per Eigner-Entscheid 2026-11-29 geschlossen.

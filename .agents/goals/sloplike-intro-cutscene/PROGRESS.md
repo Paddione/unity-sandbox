@@ -15,9 +15,10 @@ Prozent: 90 %
 - `qa_transcribe.py --only` intro-keys: clips 8, mean CER 0.038, above 0.25: 0 (clean).
 - PlayMode `IntroCutscenePlayTests`: erst 3/5 — `Voice/intro.*` fehlte in Addressables (Clips lagen, Einträge nicht). Fix per sanctioned `AddressablesSetup.Ensure` (batchmode, R7-konform): group `game-content` 410 entries, 8 intro-Keys drin. Re-Run: **5/5 passed, 0 failed** (`artifacts/` Testlog).
 - `scripts/check-meta.py`: OK.
+- 2026-11-29: Eigner-Freigabe Kriterium 1 („freigabe erteilt“): drei Brainrot-Renders `docs/sloplike/brainrot_*.png` abgenommen.
 
 ## Nächste Schritte
-- Eigner-Abnahme (Kriterium 1/4: Renders + Shots unter `docs/sloplike/`).
+- Windows-Shots der Schlüsselszenen nach Merge unter `docs/sloplike/` ablegen, dann Kriterium 4 (Eigner-Abnahme Sichtbar im Spiel) schließen.
 
 ## Offene Punkte
-- Eigner-Abnahme Kriterium 1/4 (Renders `docs/sloplike/brainrot_*.png`; Windows-Shots der Schlüsselszenen nach Merge).
+- Kriterium 4: Windows-Shots der Schlüsselszenen nach Merge + Eigner-Abnahme (Kriterium 1 per Freigabe 2026-11-29 geschlossen).
