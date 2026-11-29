@@ -35,6 +35,8 @@ Prozent: 80 %
   Log `/tmp/opencode/autoplay-seed0.log`). FPS-Gate fällt auf llvmpipe wie
   erwartet (advisory; Perf-Gate ist der Windows-GPU-Shotcheck).
 
+- 2026-11-29 (Paket `sloplike-boss-fixes`, Beleg zu Kriterium 3): Im Spiel bucht Altmans Niederlage `ActuallyIndians` mit `bark.altman.reveal`, Maudes Niederlage `AmodeiSiTwist`; Autoplay `-seed 0` Log `[Altman] slain, reveal booked.` und `[Maude] slain, SI twist booked.` (`artifacts/autoplay/2026-11-29/autoplay-player.log`, Commit `101543e`). Die drei Altman-Auftritte 2a–2c (Kriterium 4) sind weiterhin nicht in der Szene verdrahtet.
+
 ## Offene Punkte (Fremd-Scope)
 
 - Eigner-Abnahme der Questtexte/Bibel (Kriterium 1) am 2026-11-29 erteilt („freigabe erteilt“), am 2026-11-29 nach Ketten-Abschluss bestätigt („abnahme erteilt“): Texte, Bibel und Clips sind abgenommen.

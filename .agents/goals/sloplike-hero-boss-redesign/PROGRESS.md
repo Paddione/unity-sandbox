@@ -12,6 +12,8 @@ Prozent: 83 %
 - 2026-11-29: Kriterium 4 (Teil) — Beleg: ungefiltert EditMode 834/834, PlayMode 495/495 auf `951dd6b` (rebaster Stand) (`docs/test-runs.jsonl`); `G-DIABLO02` = 0 und `G-DIABLO07` = 0 (Probe auf dem Worktree); `check-meta` OK; `pytest scripts` 75 passed. Autoplay `-seed 0` (Xvfb, `artifacts/autoplay/2026-11-29/`): 0 Exceptions, Phasen bis `complete` und `boss4`, Akt-Bosse fallen zuletzt (`1:Kilnmother:- 2:Glasswright:- 3:Thewes:-`), 144 Husk-Kills; Player-Exit 1, weil die Akt-IV-Quests `h20`/`h21` offen bleiben (Phase `quests` fehlt).
 - 2026-11-29: Export-Fix — Boss- und Normalo-FBX mit `apply_scale_options="FBX_SCALE_ALL"` (Knochen-Skalierung 1 statt 100); vorher schrumpften umgebundene Teile auf ~2 cm (Messung: Leviathan 1,11 m mit Fußversatz statt 2,01 m).
 
+- 2026-11-29: Nachbesserung (Paket `sloplike-boss-fixes`): Glasmacher kämpft als RAM Altman (`AltmanBossController`, Rammangriffe; `GlasswrightController.altmanFight` bucht nur Kill, Unique und Abschluss), Thewes als Maude (`MaudeBossController`); `BossForms` startet die Kampfphase über `IBossFormListener`. Anzeige „RAM Altman“/„Maude“ (`LocCatalog.NameAliases`), Intro-Untertitel mit Sprecher. Belege: ungefiltert EditMode 837/837, PlayMode 496/496 auf `101543e`; `VerifyDiabloZone: OK`; Autoplay `-seed 0`: `[Altman] transformed to RAM`, `reveal booked`, `[Maude] … SI twist booked`, `lances=0`, Akt-Bosse fallen zuletzt, 0 Exceptions (Exit 1 weiterhin nur wegen `h20`/`h21`).
+
 ## Nächste Schritte
 - Autoplay-Exit 0 nachholen, sobald der Autoplay die Akt-IV-Quests `h20`/`h21` spielt (Goal `sloplike-act-four`), dann Kriterium 4 schließen.
 
