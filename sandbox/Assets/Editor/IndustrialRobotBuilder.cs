@@ -14,25 +14,55 @@ public static class IndustrialRobotBuilder
         EditorSceneManager.SaveScene(scene);
     }
 
-    public static void PopulateKiln(Transform root) =>
+    public const string PackName = "Robot Pack";
+
+    public static void PopulateKiln(Transform root)
+    {
         Build(root, RobotJob.Haul, "Shift Hauler", new Vector3(-8,.05f,5));
+        Build(root, RobotJob.Boxer, "Shift Boxer", new Vector3(-14,.05f,11));
+        Build(root, RobotJob.Hound, "Load Hound", new Vector3(10,.05f,-9));
+    }
 
     public static void PopulateBarrens(Transform root)
     {
         Build(root, RobotJob.Sort, "Quota Picker", new Vector3(10,.05f,3));
         Build(root, RobotJob.Inspect, "Audit Walker", new Vector3(-8,.05f,-15));
         Build(root, RobotJob.Stack, "Rack Stacker", new Vector3(12,.05f,-22));
+        Build(root, RobotJob.Drone, "Pulse Drone", new Vector3(-11,.05f,9));
+        var pack = root.Find(PackName);
+        if (pack == null)
+        {
+            pack = new GameObject(PackName).transform;
+            pack.SetParent(root, false);
+            pack.localPosition = Vector3.zero;
+        }
+        var boxer = Build(pack, RobotJob.Boxer, "Shift Boxer \u00b7 Rudel", new Vector3(9,.05f,10));
+        var hound = Build(pack, RobotJob.Hound, "Load Hound \u00b7 Rudel", new Vector3(11,.05f,9));
+        var drone = Build(pack, RobotJob.Drone, "Pulse Drone \u00b7 Rudel", new Vector3(10,.05f,12));
+        var gate = pack.GetComponent<RobotGroupGate>();
+        if (gate == null) gate = pack.gameObject.AddComponent<RobotGroupGate>();
+        gate.singles = new System.Collections.Generic.List<IndustrialRobot>
+        {
+            root.Find("Shift Boxer")?.GetComponent<IndustrialRobot>(),
+            root.Find("Load Hound")?.GetComponent<IndustrialRobot>(),
+            root.Find("Pulse Drone")?.GetComponent<IndustrialRobot>(),
+        };
+        gate.members = new System.Collections.Generic.List<GameObject>
+            { boxer.gameObject, hound.gameObject, drone.gameObject };
+        // Saved active: NGO only spawns active in-scene objects; RobotGroupGate hides them at runtime.
+        foreach (var member in gate.members) member.SetActive(true);
     }
 
-    static void Build(Transform root, RobotJob job, string name, Vector3 offset)
+    static IndustrialRobot Build(Transform root, RobotJob job, string name, Vector3 offset)
     {
-        if (root.Find(name)) return;
+        var existing = root.Find(name);
+        if (existing != null) return existing.GetComponent<IndustrialRobot>();
         var body = new GameObject(name);
         body.tag = "Husk";
         body.transform.SetParent(root,false);
         body.transform.localPosition = offset;
         var hit = body.AddComponent<BoxCollider>();
-        hit.size = job == RobotJob.Haul ? new Vector3(1.6f,.9f,2) : new Vector3(1.3f,1.6f,1.5f);
+        hit.size = job == RobotJob.Haul ? new Vector3(1.6f,.9f,2) : job == RobotJob.Hound ? new Vector3(1.2f,.9f,2.2f) : new Vector3(1.3f,1.6f,1.5f);
         hit.center = Vector3.up * hit.size.y/2;
         body.AddComponent<NetworkObject>();
         body.AddComponent<EnemyHealth>().SetTier(18,LootTier.Normal);
@@ -80,6 +110,39 @@ public static class IndustrialRobotBuilder
             cabinet.transform.localPosition = offset + new Vector3(2,1,2);
             cabinet.transform.localScale = new Vector3(1.5f,2,1.5f);
         }
+        else if (job == RobotJob.Boxer)
+        {
+            Part("Torso",new Vector3(0,1.15f,0),new Vector3(.9f,1.1f,.55f));
+            Part("Head",new Vector3(0,2f,0),Vector3.one*.4f,false,PrimitiveType.Sphere);
+            Part("Shoulders",new Vector3(0,1.6f,0),new Vector3(1.7f,.3f,.4f));
+            for (int i=0;i<2;i++)
+            {
+                float side = i==0 ? -1 : 1;
+                Part("Leg",new Vector3(side*.25f,.45f,0),new Vector3(.28f,.9f,.32f));
+                Part("Glove",new Vector3(side*.95f,1.1f,.2f),Vector3.one*.45f,true,PrimitiveType.Sphere);
+            }
+        }
+        else if (job == RobotJob.Hound)
+        {
+            Part("Hull",new Vector3(0,.85f,0),new Vector3(1f,.7f,2f));
+            Part("Snout",new Vector3(0,1f,1.1f),new Vector3(.5f,.4f,.4f));
+            for (int i=0;i<4;i++)
+            {
+                float x = i%2==0 ? -.4f : .4f, z = i<2 ? .7f : -.7f;
+                Part("Leg",new Vector3(x,.42f,z),new Vector3(.22f,.85f,.28f));
+                Part("Foot",new Vector3(x,.06f,z),new Vector3(.45f,.12f,.55f));
+            }
+            Part("Crate left",new Vector3(-.25f,1.45f,-.4f),new Vector3(.45f,.5f,.7f));
+            Part("Crate right",new Vector3(.25f,1.45f,.4f),new Vector3(.45f,.5f,.7f));
+            Part("Beacon",new Vector3(0,1.35f,-.9f),Vector3.one*.3f,true,PrimitiveType.Sphere);
+        }
+        else if (job == RobotJob.Drone)
+        {
+            Part("Ring outer",new Vector3(0,1.6f,0),new Vector3(2.2f,.12f,2.2f),false,PrimitiveType.Cylinder);
+            Part("Ring middle",new Vector3(0,1.75f,0),new Vector3(1.5f,.12f,1.5f),false,PrimitiveType.Cylinder);
+            Part("Ring inner",new Vector3(0,1.9f,0),new Vector3(.8f,.12f,.8f),false,PrimitiveType.Cylinder);
+            Part("Core",new Vector3(0,1.75f,0),Vector3.one*.5f,true,PrimitiveType.Sphere);
+        }
         else
         {
             Part("Base",Vector3.up*.28f,new Vector3(1.4f,.55f,1.45f));
@@ -111,5 +174,6 @@ public static class IndustrialRobotBuilder
         }
         robot.armor = armor.ToArray();
         robot.lamps = lamps.ToArray();
+        return robot;
     }
 }

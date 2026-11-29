@@ -84,6 +84,68 @@ public class IndustrialRobotTests
     }
 
     [UnityTest]
+    public IEnumerator BoxerFacesTargetAndHitsTheFirstSector()
+    {
+        StartJob(RobotJob.Boxer);
+        hero.transform.position = body.transform.position + Vector3.left*2f;
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        yield return new WaitForSeconds(2.6f);
+        Assert.That(hp.CurrentHP, Is.EqualTo(before-DifficultyProfile.Current.ScaleDamage(3)));
+    }
+
+    [UnityTest]
+    public IEnumerator BoxerMissesWhoStepsBehindItsLockedFacing()
+    {
+        StartJob(RobotJob.Boxer);
+        hero.transform.position = body.transform.position + Vector3.forward*2f;
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        yield return new WaitForSeconds(.5f);
+        hero.transform.position = body.transform.position - Vector3.forward*2f;
+        yield return new WaitForSeconds(2.6f);
+        Assert.AreEqual(before, hp.CurrentHP);
+    }
+
+    [UnityTest]
+    public IEnumerator HoundCircleMustBeLeftBeforeStomp()
+    {
+        StartJob(RobotJob.Hound);
+        hero.transform.position = body.transform.position + Vector3.forward*4f;
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        yield return new WaitForSeconds(4.2f);
+        Assert.AreEqual(before, hp.CurrentHP);
+        hero.transform.position = body.transform.position + Vector3.forward*1f;
+        yield return new WaitForSeconds(6f);
+        Assert.That(hp.CurrentHP, Is.EqualTo(before-DifficultyProfile.Current.ScaleDamage(3)));
+    }
+
+    [UnityTest]
+    public IEnumerator DroneRingHitsWhoStaysInFront()
+    {
+        StartJob(RobotJob.Drone);
+        hero.transform.position = body.transform.position + Vector3.forward*3.5f;
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        yield return new WaitForSeconds(3f);
+        Assert.That(hp.CurrentHP, Is.EqualTo(before-DifficultyProfile.Current.ScaleDamage(3)));
+    }
+
+    [UnityTest]
+    public IEnumerator DroneGapBehindTheLockedFacingShelters()
+    {
+        StartJob(RobotJob.Drone);
+        hero.transform.position = body.transform.position + Vector3.forward*3.5f;
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        yield return new WaitForSeconds(.5f);
+        hero.transform.position = body.transform.position - Vector3.forward*3.5f;
+        yield return new WaitForSeconds(2.6f);
+        Assert.AreEqual(before, hp.CurrentHP);
+    }
+
+    [UnityTest]
     public IEnumerator RackCanBeInterruptedThenPlacesCoverOnNextOrder()
     {
         var robot = StartJob(RobotJob.Stack);

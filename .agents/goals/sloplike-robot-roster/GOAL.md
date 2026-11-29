@@ -14,6 +14,9 @@ Drei weitere Maschinen treten einzeln und später gemeinsam in der Kampagne auf.
 - D1 Drei getrennte Einführungen und späterer Mischkampf, vom Eigner gewählt.
 - D2 Das Inventar steht ausschließlich im Plan außerhalb des Spiels.
 - D3 Veraltete Entwürfe mit freigegebenem Nachfolger aus dem Artbestand entfernen.
+- D4 (Eigner 2026-11-29) Umsetzung freigegeben. Die opencode-Session mit dem Lock auf `feature/sloplike-robot-roster` lief nicht mehr, Claude Code übernimmt ihren unfertigen Stand.
+- D5 (Eigenentscheidung 2026-11-29) Taktmeister und Pulsdrohne richten jeden Auftrag auf ihr Ziel aus (`Destination` = Zielpunkt). Ohne Ausrichtung wäre jeder Angriff von hinten gefahrlos. Der Lastenriese stampft an Ort und Stelle.
+- D6 (Eigenentscheidung 2026-11-29) Das Rudel bleibt in der Szene aktiv gespeichert, `RobotGroupGate` versteckt es zur Laufzeit über `ActBossGate.MayHide`. NGO spawnt nur aktive In-Scene-Objekte, ein inaktiv gespeichertes Rudel bliebe für Koop-Clients unsichtbar.
 
 ## Erfolgskriterien
 1. Drei neue Silhouetten, Angriffe und Gegenreaktionen — Nachweis: EditMode- und PlayMode-Suiten.

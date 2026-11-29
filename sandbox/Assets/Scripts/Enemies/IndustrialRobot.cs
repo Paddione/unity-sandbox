@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-public enum RobotJob { Haul, Sort, Inspect, Stack }
+public enum RobotJob { Haul, Sort, Inspect, Stack, Boxer, Hound, Drone }
 
 /// <summary>The server locks a work order. All peers animate the same order against server time.</summary>
 public sealed class IndustrialRobot : NetworkBehaviour
@@ -116,7 +116,7 @@ public sealed class IndustrialRobot : NetworkBehaviour
         }
         foreach (var hero in participants)
         {
-            if (!hero || !hero.gameObject.activeInHierarchy || struck.Contains(hero) || !Hits(hero.position, spot)) continue;
+            if (!hero || !hero.gameObject.activeInHierarchy || struck.Contains(hero) || !Hits(hero.position, spot, age)) continue;
             struck.Add(hero);
             if (job == RobotJob.Inspect)
             {
@@ -134,14 +134,46 @@ public sealed class IndustrialRobot : NetworkBehaviour
         target.y = origin.y;
         if (job == RobotJob.Haul) return origin + transform.forward * 6;
         if (job == RobotJob.Stack) return origin + transform.right * (Vector3.Dot(target-origin, transform.right) < 0 ? -2.4f : 2.4f);
+        // Boxer and drone lock their facing on the target; the hound stomps where it stands.
+        if (job == RobotJob.Hound) return origin;
+        if (job == RobotJob.Boxer || job == RobotJob.Drone) return target;
         if (job == RobotJob.Inspect) return origin + (target-origin).normalized * 8;
         return target;
     }
 
-    bool Hits(Vector3 hero, Vector3 spot)
+    bool Hits(Vector3 hero, Vector3 spot, float age)
     {
         hero.y = spot.y;
         if (job == RobotJob.Haul) return (hero-machine.position).sqrMagnitude < 1.7f;
+        if (job == RobotJob.Boxer)
+        {
+            var boxDelta = hero - transform.position;
+            boxDelta.y = 0;
+            if (boxDelta.magnitude > 3.2f || boxDelta.magnitude < .01f) return boxDelta.magnitude < .01f;
+            float signed = Vector3.SignedAngle(Facing(spot), boxDelta.normalized, Vector3.up);
+            // Two blows in consecutive sectors: A first, B second. Behind the back is safe.
+            return age < Warning + Work * .5f
+                ? signed >= -90f && signed <= 0f
+                : signed >= 0f && signed <= 90f;
+        }
+        if (job == RobotJob.Hound)
+        {
+            var d = hero - spot;
+            d.y = 0;
+            return d.magnitude < 2.2f;
+        }
+        if (job == RobotJob.Drone)
+        {
+            var ringDelta = hero - transform.position;
+            ringDelta.y = 0;
+            float dist = ringDelta.magnitude;
+            if (dist > 7f) return false;
+            float work = Mathf.Clamp01((age-Warning)/Work);
+            if (Mathf.Abs(dist-(1f+5f*work)) > .6f) return false;
+            if (dist < .05f) return true;
+            // The visible gap sits behind the drone's facing.
+            return Mathf.Abs(Vector3.SignedAngle(Facing(spot), ringDelta.normalized, Vector3.up)) < 150f;
+        }
         if (job != RobotJob.Inspect) return Mathf.Abs(hero.x-spot.x) < 1 && Mathf.Abs(hero.z-spot.z) < 1;
         var delta = hero-transform.position;
         if (delta.magnitude > 8 || Vector3.Angle(spot-transform.position, delta) > 25) return false;
@@ -168,6 +200,8 @@ public sealed class IndustrialRobot : NetworkBehaviour
         }
         if (job == RobotJob.Inspect && order && (spot-origin).sqrMagnitude > .01f)
             machine.rotation = Quaternion.LookRotation(spot-origin);
+        if ((job == RobotJob.Boxer || job == RobotJob.Drone) && order)
+            machine.rotation = Quaternion.LookRotation(Facing(spot));
         foreach (var line in lines) line.enabled = false;
         if (!warn && !(job == RobotJob.Inspect && order && work < 1)) return;
         Vector3 up = Vector3.up*.08f;
@@ -184,6 +218,36 @@ public sealed class IndustrialRobot : NetworkBehaviour
             var right = Quaternion.Euler(0,25,0)*(spot-origin);
             Stroke(0, origin+up, ScanEdge(origin,left)+up, ScanEdge(origin,spot-origin)+up, ScanEdge(origin,right)+up, origin+up);
         }
+        else if (job == RobotJob.Boxer)
+        {
+            Vector3 fwd = Facing(spot);
+            // Two 90-degree sector fans: A (-90..0 deg) then B (0..90 deg).
+            Stroke(0, SectorFan(origin, fwd, -90f, 0f, 3.2f, up));
+            Stroke(1, SectorFan(origin, fwd, 0f, 90f, 3.2f, up));
+        }
+        else if (job == RobotJob.Hound)
+        {
+            var ring = new Vector3[25];
+            for (int i=0;i<ring.Length;i++)
+            {
+                float a = i/(float)(ring.Length-1)*Mathf.PI*2f;
+                ring[i] = spot+up+new Vector3(Mathf.Cos(a)*2.2f,0,Mathf.Sin(a)*2.2f);
+            }
+            Stroke(0, ring);
+        }
+        else if (job == RobotJob.Drone)
+        {
+            Vector3 fwd = Facing(spot);
+            // Open energy ring (outer radius) with a visible gap behind the facing.
+            var arc = new Vector3[31];
+            for (int i=0;i<arc.Length;i++)
+            {
+                float a = Mathf.Lerp(-150f,150f,i/(float)(arc.Length-1))*Mathf.Deg2Rad;
+                var dir = Quaternion.Euler(0,a*Mathf.Rad2Deg,0)*fwd;
+                arc[i] = transform.position+up+dir*6f;
+            }
+            Stroke(0, arc);
+        }
         else
         {
             for (int i=0;i<4;i++)
@@ -194,6 +258,30 @@ public sealed class IndustrialRobot : NetworkBehaviour
                 Stroke(i,spot+up+x+z*(1-arm),spot+up+x+z,spot+up+x*(1-arm)+z);
             }
         }
+    }
+
+    /// <summary>Flat direction from the robot to the locked order spot (its own forward if the spot is on top of it).</summary>
+    Vector3 Facing(Vector3 spot)
+    {
+        var f = spot - transform.position;
+        f.y = 0;
+        if (f.sqrMagnitude > .001f) return f.normalized;
+        f = transform.forward;
+        f.y = 0;
+        return f.sqrMagnitude > .001f ? f.normalized : Vector3.forward;
+    }
+
+    static Vector3[] SectorFan(Vector3 origin, Vector3 fwd, float fromDeg, float toDeg, float radius, Vector3 up)
+    {
+        var mid = (fromDeg+toDeg)*.5f;
+        return new[]
+        {
+            origin+up,
+            origin+up+Quaternion.Euler(0,fromDeg,0)*fwd*radius,
+            origin+up+Quaternion.Euler(0,mid,0)*fwd*radius,
+            origin+up+Quaternion.Euler(0,toDeg,0)*fwd*radius,
+            origin+up,
+        };
     }
 
     static Vector3 ScanEdge(Vector3 origin, Vector3 ray)

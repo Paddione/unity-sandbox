@@ -207,7 +207,7 @@ public static class ActBossGate
         }
     }
 
-    static bool MayHide(GameObject boss)
+    public static bool MayHide(GameObject boss)
     {
         if (!ProcessIsClient) return true;
         var net = boss.GetComponent<Unity.Netcode.NetworkObject>();
