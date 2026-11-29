@@ -46,9 +46,12 @@ mkdir -p "$DEST"
 rsync -a --delete "$SRC/" "$DEST/"
 cmp -s "$SRC/${EXE%.exe}_Data/level0" "$DEST/${EXE%.exe}_Data/level0"
 # sloplike-rebrand D4: the old folder served the Cinderreach product name;
-# remove it after a successful stage so one game lives in one folder.
+# remove it after a successful stage so one game lives in one folder. Only a
+# stage into the installed game folder (…/sloplike) replaces it: WIP or
+# shotcheck stages (…/sloplike-wip, custom STAGE_DEST) never delete an install
+# (sloplike-boss-fixes, 2026-11-29: a -wip stage had removed Games\cinderreach).
 LEGACY_DEST="$(dirname "$DEST")/cinderreach"
-if [[ "$DEST" != "$LEGACY_DEST" && -d "$LEGACY_DEST" ]]; then
+if [[ "$(basename "$DEST")" == "sloplike" && -d "$LEGACY_DEST" ]]; then
   rm -rf "$LEGACY_DEST"
   echo "stage-windows: removed legacy folder $LEGACY_DEST."
 fi
