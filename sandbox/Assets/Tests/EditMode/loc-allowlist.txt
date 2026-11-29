@@ -210,6 +210,9 @@ ZoneEntryHint.cs	click to strike (click a husk to chase it).
 ZoneEntryHint.cs	Clear the Ashen Fen, loot the west elite, open the chest, 
 ZoneEntryHint.cs	extract at the north Fen Gate. I opens your inventory. 
 ZoneEntryHint.cs	Warning: husks strike back — watch their crouch, dodge, the campfire heals.
+Zones/ActFourZone.cs	Fan Warden_
+Zones/ActFourZone.cs	Jensen's Crucible
+Zones/ActFourZone.cs	Silicon Husk_
 Zones/BarrensLayout.cs	Dune Augur_
 Zones/BarrensLayout.cs	Glass Barrens
 Zones/BarrensLayout.cs	Glass Elite_
