@@ -5,7 +5,7 @@ using UnityEngine;
 /// shared by the editor-side ActFourBuilder and runtime/tests. Zone 5 —
 /// the silicon crucible past the Moortor — sits at +900 m X: a black wafer
 /// floor, green server-rack rows and humming fan walls. All names are
-/// Sloplike-named; no Cinderreach strings.
+/// Sloplike-only.
 /// TODO(integration, after P3/P4 land): register ActFour = 5 in
 /// ActProgress (LastZone + Unlock chain after the H13 decision) and add a
 /// StoryGate for the Act IV entry. Until then EntryOpen is a pure stub the
