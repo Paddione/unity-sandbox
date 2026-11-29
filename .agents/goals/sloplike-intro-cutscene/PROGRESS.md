@@ -5,7 +5,7 @@ Prozent: 90 %
 ## Erledigt
 - `sandbox/Assets/Scripts/Story/IntroCutscene.cs` (neu): CutsceneDirector-Erweiterung — 5 Erzähl-Beats (4 Overlords sichern sich mit KI-Geld je ein Reich, Massen an Brainrot-Bildschirmen, Klicker als normale sympathische Leute per D2, Protagonist sieht Wahrheit + schwört 5070 Ti zum Release, D4-Freude: nur 700 €), überspringbar (Space/Esc/Klick), save-resume skippt (`resumedFromSave`, SeenFlag `intro.sloplike.seen`).
 - `sandbox/Assets/Scripts/Enemies/BrainrotCreatures.cs` (neu): 3 eigene Tier-Objekt-Mischwesen (Tutenfante Brüllo / Kaffeemöwe Krawallina / Turnschuhtiger Schlappo) mit Fantasienamen + Sing-Sang-Zeilen, Primitive-Composite-Spawns, keine Fremdclips (D1).
-- `sandbox/Assets/Scripts/Localization/LocCatalog.Intro.cs` (neu, DE/EN): Erzählung GOAL-Objective + D4 wörtlich, alle Strings Sloplike (kein Cinderreach). Eigener `IntroText`-Lookup; `LocCatalog.Story.cs` unberührt.
+- `sandbox/Assets/Scripts/Localization/LocCatalog.Intro.cs` (neu, DE/EN): Erzählung GOAL-Objective + D4 wörtlich, alle Strings Sloplike (kein alter Name). Eigener `IntroText`-Lookup; `LocCatalog.Story.cs` unberührt.
 - `art-src/intro/brainrot_*.py` (neu, 3 Builder + `brainrot_common.py`): Blender headless (xvfb) → FBX unter `art-src/intro/out/`, Renders unter `docs/sloplike/`.
 - `scripts/voice/voice_lines_intro.py` (neu): 8 Narrator-Zeilen (5 Beats + 3 Sing-Sang); `voice_lines.py` unberührt.
 - `sandbox/Assets/Tests/PlayMode/IntroCutscenePlayTests.cs` (neu): neue Kampagne zeigt skipbare Cutscene (+Komplettlauf), Save-Resume skippt, SeenFlag skippt, Kreaturen-Spawns.

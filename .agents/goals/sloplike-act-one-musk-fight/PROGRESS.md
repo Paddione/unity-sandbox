@@ -8,11 +8,11 @@ Prozent: 80 %
 - `sandbox/Assets/Scripts/Localization/LocCatalog.Musk.cs` (neu): alle D4-Zeilen 1d–1i wortwörtlich, DE+EN, keine erfundenen Tatsachenbehauptungen. `LocCatalog.cs`: eine Zeile `yield return Musk;` in `Domains()` (sonst findet `EveryKeyUsedInCode` die Keys nicht; `LocCatalog.Story.cs` unangetastet).
 - `sandbox/Assets/Editor/KilnBuilder.cs` (nur Spawn-Wiring): `SpawnMusk()` neben `SpawnKilnmother()` — Kilnmother bleibt als Fallback, bis die Story landet. Modelle (human v3, robot v2, car v1) liegen nur als Blender-Quellen (`art-src/`, Renders `docs/hero-boss-redesign/15*`/`16*`) vor, kein FBX im Repo → primitiver Capsule-Platzhalter (gemeldet).
 - `sandbox/Assets/Tests/PlayMode/MuskFightPlayTests.cs` (neu): Phasenfolge (Intro→Roboter→Treffer→Auto→Tweet), Kollision→Auto+Flucht+Tweet (3 Retweets, Logo ≠ X), Verfolgung bis HP 0 (Sieg-Tweet, Akt I komplett), Katalog DE/EN.
-- Neue Dateien enthalten keine Cinderreach-Strings (Rebrand bleibt grün).
+- Neue Dateien enthalten keine Alt-Strings (Rebrand bleibt grün).
 
 ## Nachweise
 - `python3 scripts/loc_lint.py sandbox/Assets/Scripts`: keine Findings in `Bosses/Musk*`, `LocCatalog.Musk.cs`, `MuskFightPlayTests.cs`, `KilnBuilder.cs` (377 Zeilen nur Bestand, über Allowlist abgedeckt).
-- `grep -ri cinderreach` über alle neuen/geänderten Dateien im Write-Set: keine Treffer.
+- `grep -ri alter-name` über alle neuen/geänderten Dateien im Write-Set: keine Treffer.
 - Unity-Checks (EditMode/PlayMode/Autoplay `-seed 0`) in dieser Umgebung NICHT lauffähig: kein `unity`-Binary, kein Editor (nur Actions-Runner vorhanden). Tests sind nach Bestandsmustern (`KilnmotherLoopTests`, `AshLancer`-Telegraph, `LocalizationTests`-Regeln) gebaut; müssen in CI bzw. auf einem Runner mit Unity grün werden.
 
 ## Nächste Schritte

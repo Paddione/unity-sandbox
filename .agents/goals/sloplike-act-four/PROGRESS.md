@@ -5,7 +5,7 @@ Prozent: 40 % (Scaffolding steht, Tests grün, Integration offen)
 ## Erledigt
 - `sandbox/Assets/Scripts/Zones/ActFourZone.cs` (neu): Jensen's Crucible, Zone 5, +900 m X; Wafer-Floor, Server-Rack-/Fan-Wall-Anker, Husk-/Warden-Anker, Gate-Paar-Koordinaten, Arrival-Plaza (BarrensLayout-Muster), flag-getriebene `EntryOpen(h13Decided, moortorOpen)`-Regel.
 - `sandbox/Assets/Scripts/Bosses/JensenBossController.cs` (neu): Jensen (MaxHP 600 Scaffold), 4a-Human-Intro-Key, 4b-Transform bei 50 % genau 1x (Leather-Leviathan), HeatGlow pro Treffer, 4d-Pointe `act4.pointe.stillindians` genau 1x. Kein neues Bosssystem, keine Arena.
-- `sandbox/Assets/Scripts/Localization/LocCatalog.ActFour.cs` (neu): 4a–4d DE/EN wortwörtlich nach D4, plus h20/h21-Questzeilen (Sloplike-Namen, keine Cinderreach-Strings). D2/D5-Leitplanken eingehalten (Zeitungs-Anspielung ohne erfundene Details).
+- `sandbox/Assets/Scripts/Localization/LocCatalog.ActFour.cs` (neu): 4a–4d DE/EN wortwörtlich nach D4, plus h20/h21-Questzeilen (nur Sloplike-Namen, keine Alt-Strings). D2/D5-Leitplanken eingehalten (Zeitungs-Anspielung ohne erfundene Details).
 - `sandbox/Assets/Editor/ActFourBuilder.cs` (neu): BuildActFour + VerifyActFour nach BarrensBuilder-Muster (Wafer-Grid, Racks, Fans, Glows, Husks, Wardens, Jensen mit LeatherJacket-Glow, Gate-Paar mit Hint). Keine Änderung an BarrensBuilder.
 - `sandbox/Assets/Tests/PlayMode/ActFourPlayTests.cs` (neu): 6 Tests — ActIII→ActIV erreichbar, Transform 4b, Pointe-Flag 4d, Complete, 4a–4d wortwörtlich, Gate bleibt locked bis Zone-5-Integration.
 - EditMode 9/9 grün, PlayMode ActFourPlayTests 6/6 grün (Unity 6000.0.85f2).

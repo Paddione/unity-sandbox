@@ -68,7 +68,7 @@ public static class StoryIds
 
 /// <summary>
 /// Sloplike story flags (goal sloplike-story-rewrite D1/D4/D5/D6).
-/// Boss identities are fixed by cinderreach-hero-boss-redesign D7-D15:
+/// Boss identities are fixed by sloplike-hero-boss-redesign D7-D15:
 /// Akt I Musk (A1), Akt II Altman (A2), Akt III Amodei (A3), Akt IV Huang (A4).
 /// Quest mechanics, zones and the save contract are untouched (D3); these
 /// flags only mark narrative beats so CutsceneDirector/Autoplay can stage
