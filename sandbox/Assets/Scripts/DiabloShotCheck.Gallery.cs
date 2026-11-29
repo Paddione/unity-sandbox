@@ -47,6 +47,46 @@ public sealed partial class DiabloShotCheck
         if (wallet != null) wallet.SetGold(goldBefore);
         if (hp != null) hp.Heal(hp.MaxHP);
         yield return Wait(0.2f);
+        yield return SpellbookShots(hero);
+    }
+
+    /// <summary>
+    /// sloplike-spellbook-hud K1/K4: the spellbook (B) with locked and
+    /// unlocked skills, then both action bars (Q/E/R/Space/F/G + 1-6) in the
+    /// HUD-redesign optics. Restores level, loadout and gate afterwards.
+    /// </summary>
+    IEnumerator SpellbookShots(DiabloClickController hero)
+    {
+        var book = hero.GetComponent<SpellbookUI>();
+        if (book == null) book = hero.gameObject.AddComponent<SpellbookUI>();
+        var prog = hero.GetComponent<DiabloProgression>();
+        var prevBars = RunProfile.Loadout.ToArray();
+        bool prevOpen = RunProfile.SpellbookOpen;
+        int prevLevel = prog != null ? prog.Level : 1;
+        try
+        {
+            RunProfile.SpellbookOpen = true;
+            if (prog != null) prog.SetState(DiabloProgression.MaxLevel, 0, 0, 5, 0, 0, 0, null);
+            var all = SpellbookUI.AllSkills;
+            for (int i = 0; i < all.Length && i < HeroLoadout.SlotCount; i++)
+                RunProfile.Loadout.Set(i, all[i]);
+            book.Refresh();
+            book.SetOpen(true);
+            yield return Wait(0.4f);
+            yield return Shot("spellbook_open");
+            book.SetOpen(false);
+            yield return Wait(0.3f);
+            yield return Shot("spellbook_bars");
+        }
+        finally
+        {
+            RunProfile.Loadout = HeroLoadout.FromArray(prevBars);
+            RunProfile.SpellbookOpen = prevOpen;
+            if (prog != null) prog.SetState(prevLevel, 0, 0, 0, 0, 0, 0, null);
+            book.SetOpen(false);
+            book.Refresh();
+        }
+        yield return Wait(0.2f);
     }
 
     IEnumerator TownAndUiGalleryShots(DiabloClickController hero)
