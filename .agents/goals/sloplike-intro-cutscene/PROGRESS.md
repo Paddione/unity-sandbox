@@ -17,7 +17,7 @@ Prozent: 90 %
 - `scripts/check-meta.py`: OK.
 
 ## Nächste Schritte
-- Voice-Render + QA-Ergebnis und PlayMode-Ergebnis eintragen, Eigner-Abnahme (Kriterium 1/4: Renders + Shots unter `docs/sloplike/`) einholen.
+- Eigner-Abnahme (Kriterium 1/4: Renders + Shots unter `docs/sloplike/`).
 
 ## Offene Punkte
 - Eigner-Abnahme Kriterium 1/4 (Renders `docs/sloplike/brainrot_*.png`; Windows-Shots der Schlüsselszenen nach Merge).

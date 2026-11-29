@@ -13,7 +13,7 @@ Prozent: 80 %
 ## Nachweise
 - `python3 scripts/loc_lint.py sandbox/Assets/Scripts`: keine Findings in `Bosses/Musk*`, `LocCatalog.Musk.cs`, `MuskFightPlayTests.cs`, `KilnBuilder.cs` (377 Zeilen nur Bestand, über Allowlist abgedeckt).
 - `grep -ri alter-name` über alle neuen/geänderten Dateien im Write-Set: keine Treffer.
-- Unity-Checks (EditMode/PlayMode/Autoplay `-seed 0`) in dieser Umgebung NICHT lauffähig: kein `unity`-Binary, kein Editor (nur Actions-Runner vorhanden). Tests sind nach Bestandsmustern (`KilnmotherLoopTests`, `AshLancer`-Telegraph, `LocalizationTests`-Regeln) gebaut; müssen in CI bzw. auf einem Runner mit Unity grün werden.
+- Unity-Checks (EditMode/PlayMode) in dieser Umgebung: PlayMode `MuskFightPlayTests` 4/4 grün (Unity 6000.0.85f2, 2026-11-29) — Phasenfolge, Kollision→Auto+Flucht+Tweet, Verfolgung bis HP 0 mit Akt-I-Abschluss, Katalog DE/EN. Autoplay/Koop-Belege sowie Windows-Shots stehen noch aus (siehe Offene Punkte).
 
 ## Nächste Schritte
 - CI: EditMode + `MuskFightPlayTests` grün bestätigen; Autoplay `-seed 0` bis `complete` prüfen.
@@ -21,5 +21,5 @@ Prozent: 80 %
 - Story-Paket: Bark-Registrierung + Untertitel-Hookup (`musk.line.*`), danach Kilnmother-Fallback entfernen.
 
 ## Offene Punkte
-- PlayMode/CI-Beleg ausstehend (kein Unity-Editor in dieser Umgebung).
-- Autoplay-`complete`-Beleg ausstehend.
+- Autoplay-`complete`-Beleg und Koop-Beleg ausstehend.
+- Windows-Shots (Spawn-Intro, Tweet-Karte) ausstehend.
