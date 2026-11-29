@@ -27,7 +27,9 @@ LOCK_JSON = REPO / "docs" / "audio" / "voice-lines.lock.json"
 _CONST = re.compile(r"const string ([^;]+);")
 _DIALOG = re.compile(r'new StoryDialog\("([^"]+)"((?:,\s*[^,)]+)*)\)')
 _BARK = re.compile(r'new StoryBark\("([^"]+)",\s*([^)]+)\)')
-_ENTRY = re.compile(r'E\("((?:dlg|bark|musk|boss)\.[^"]+)",\s*"((?:[^"\\]|\\.)*)"')
+# Every catalog key: STATIC_LINES may name any domain (musk.*, boss.*, intro.*);
+# a narrower prefix list silently rendered empty text for new domains.
+_ENTRY = re.compile(r'E\("([a-z0-9_]+\.[^"]+)",\s*"((?:[^"\\]|\\.)*)"')
 _STRING_CONST = re.compile(r'(\w+)\s*=\s*(?:StoryIds\.(\w+)|"([^"]*)")')
 _CS_ESC = re.compile(r'\\(u[0-9a-fA-F]{4}|["\\ntr])')
 

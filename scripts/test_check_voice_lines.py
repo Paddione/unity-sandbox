@@ -48,3 +48,18 @@ def test_catalog_texts_decode_unicode_escapes():
 
 def test_repository_clips_are_complete():
     assert check.problems() == []
+
+
+def test_static_lines_of_every_domain_resolve_catalog_text():
+    texts = vl.catalog_texts()
+    for key, _speaker in vl.STATIC_LINES:
+        assert texts.get(key), key
+
+
+def test_qa_cer_fails_a_line_without_reference_text():
+    qa_spec = importlib.util.spec_from_file_location("qa_transcribe", HERE / "voice" / "qa_transcribe.py")
+    qa = importlib.util.module_from_spec(qa_spec)
+    qa_spec.loader.exec_module(qa)
+    assert qa.cer("", "") == 1.0
+    assert qa.cer("", "irgendwas") == 1.0
+    assert qa.cer("Hallo Welt", "hallo welt") == 0.0

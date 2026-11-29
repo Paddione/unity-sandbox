@@ -33,7 +33,8 @@ def norm(s: str) -> str:
 def cer(a: str, b: str) -> float:
     a, b = norm(a), norm(b)
     if not a:
-        return 0.0 if not b else 1.0
+        # No reference text is a broken line, never a perfect match.
+        return 1.0
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
         cur = [i]
