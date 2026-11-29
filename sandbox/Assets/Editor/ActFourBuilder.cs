@@ -21,8 +21,9 @@ public static class ActFourBuilder
     public const string FanPrefix = "JensenFan_";
     public const string GlowPrefix = "JensenGlow_";
     public const string WaferPrefix = "JensenWafer_";
-    /// <summary>Boss art (sloplike-hero-boss-redesign): Leather Leviathan, KayKit fallback.</summary>
-    public const string LeviathanModel = "Assets/Art/Characters/Leviathan.fbx";
+    /// <summary>Boss art (sloplike-hero-boss-redesign): Leather Leviathan on the KayKit Rig_Medium
+    /// (husk clips bind); human form + spawn transform: <see cref="BossFormAssets.JensenPrefab"/>.</summary>
+    public const string LeviathanModel = BossFormAssets.Leviathan;
 
     static readonly Color SiliconGreen = new Color(0.3f, 0.95f, 0.45f);
     static readonly Color WaferBlack = new Color(0.08f, 0.09f, 0.11f);
