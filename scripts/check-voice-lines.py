@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "voice"))
 import voice_lines as vl  # noqa: E402
+import voice_lines_intro as vil  # noqa: E402
 
 BUDGET_BYTES = 25 * 1024 * 1024
 
@@ -22,9 +23,9 @@ def problems(repo: Path | None = None) -> list[str]:
     voices = vl.load_voices()
     lock = vl.load_lock()
     entries = vl.lines()
-    keys = set()
+    keys = {e["key"] for e in entries}
+    keys.update(e["key"] for e in vil.lines())  # intro packet owns its lines file
     for e in entries:
-        keys.add(e["key"])
         if not e["text"]:
             out.append(f"{e['key']}: no German text in the catalog")
             continue
