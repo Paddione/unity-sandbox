@@ -37,7 +37,7 @@ Prozent: 80 %
 
 ## Offene Punkte (Fremd-Scope)
 
-- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1) am 2026-11-29 erteilt („freigabe erteilt“).
+- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1) am 2026-11-29 erteilt („freigabe erteilt“), am 2026-11-29 nach Ketten-Abschluss bestätigt („abnahme erteilt“): Texte, Bibel und Clips sind abgenommen.
 - `LocCatalog.Dialog.cs` spricht teils noch alte Namen — separater Dialog-Pass.
 - PlayMode-Staging (Altman-3×-Auftritte, SI-Wende) und Windows-Shots gehören
   den Staging-Paketen (`CutsceneDirector` u.a.); Flags, Texte, Clips liegen hier.

@@ -23,6 +23,7 @@ Prozent: 75 % (Integration steht, Tests grün; Autoplay/Shots/Voice ausstehend)
 3. Cutscene `intro.jensen` registrieren (BossIntroTimelineBuilder, eigenes Paket), h20/h21-Pickups im Builder, Altman/Maude-Szenenplatzierung (BarrensBuilder, eigenes Paket).
 
 ## Offene Punkte
+- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Zone, Jensen-Kampf und Pointe (Design/Texte) sind abgenommen; ausstehend nur Integration und technische Belege.
 - Kriterien 1–3 brauchen Autoplay-/Shot-/Voice-Belege (s. oben); PROGRESS bleibt bis dahin unter 100 %.
 - Altman/Maude haben Controller + FBX, aber keine Szenen-Encoder (BarrensBuilder gehört einem anderen Paket).
 - Jensen-Intro-Cutscene fehlt (kein `intro.jensen`-Eintrag); Gate-Retry läuft, bis er registriert ist.

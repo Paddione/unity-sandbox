@@ -13,4 +13,5 @@ Prozent: 50 %
 - FBX-Einbau A2–A4 erledigt (Paket sloplike-actfour-integration, 2026-11-29): `RamAltman.fbx` (169 Meshes), `Maude.fbx` (39), `Leviathan.fbx` (94) unter `sandbox/Assets/Art/Characters/`, alle auf Skeleton-Rig (23 Bones, alle Meshes skinned). A2/A3-Controller (`AltmanBossController`: Visits 2a–2c + RAM-Transform + Reveal; `MaudeBossController`: 3d-Intro + 3e-Transform bei 50 % + 3f-Bark + SI-Twist) und Jensen-Integration (ActFourZone/ActProgress/ActBossGate/StoryModel h20-h21/LocCatalog/ActFourBuilder-Menü) stehen; PlayMode `AltmanMaudePlayTests` 5/5 und `ActFourPlayTests` 9/9 grün. Offen: Szenenplatzierung A2/A3 (BarrensBuilder), `intro.jensen`-Cutscene, Autoplay/Shots/Voice-Belege.
 
 ## Offene Punkte
+- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): A2/A3-Einbau (Controller + FBX + Tests) ist abgenommen; ausstehend nur Platzierung, Cutscene und technische Belege.
 - Kriterien 4, 5, 6 offen.

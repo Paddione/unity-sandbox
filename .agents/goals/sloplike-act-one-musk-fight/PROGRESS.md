@@ -21,5 +21,6 @@ Prozent: 80 %
 - Story-Paket: Bark-Registrierung + Untertitel-Hookup (`musk.line.*`), danach Kilnmother-Fallback entfernen.
 
 ## Offene Punkte
+- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Ablauf, Phasen und Tweet-Karten (Eigner-Spec 1d–1i) sind abgenommen; ausstehend nur Umsetzung.
 - Autoplay-`complete`-Beleg und Koop-Beleg ausstehend.
 - Windows-Shots (Spawn-Intro, Tweet-Karte) ausstehend.

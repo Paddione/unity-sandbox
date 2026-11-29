@@ -13,4 +13,5 @@ Prozent: 90 %
 - Kriterium 1: Modelle sind drin (Eigner-Go, FBX + Verdrahtung, siehe Erledigt); offen nur noch der Windows-Shot einer neuen Kampagne.
 
 ## Offene Punkte
+- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Modelle, Freischaltung und Gate-Umsetzung sind abgenommen; ausstehend nur der technische Beleg.
 - Kriterium 1 (Shot): Windows-Shot einer neuen Kampagne mit Normalo-Modell unter `docs/sloplike/` (braucht Windows-Editor). Kriterium 2 per Eigner-Entscheid 2026-11-29 geschlossen.

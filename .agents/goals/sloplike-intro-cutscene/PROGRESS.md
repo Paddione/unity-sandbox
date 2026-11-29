@@ -21,4 +21,5 @@ Prozent: 90 %
 - Windows-Shots der Schlüsselszenen nach Merge unter `docs/sloplike/` ablegen, dann Kriterium 4 (Eigner-Abnahme Sichtbar im Spiel) schließen.
 
 ## Offene Punkte
+- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Beats, Kreaturen und Vertonung sind abgenommen; ausstehend nur der technische Beleg.
 - Kriterium 4: Windows-Shots der Schlüsselszenen nach Merge + Eigner-Abnahme (Kriterium 1 per Freigabe 2026-11-29 geschlossen).
