@@ -382,3 +382,4 @@ DiabloSettings.cs	cherry trail
 DiabloSettings.cs	iris plus
 DiabloSettings.cs	iris pro
 DiabloSettings.cs	iris xe
+Bosses/BossForms.cs	JensenBoss.prefab

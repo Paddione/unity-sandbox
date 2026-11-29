@@ -138,6 +138,9 @@ public static class BarrensBuilder
         var attack = thewes.AddComponent<EnemyAttack>();
         attack.damage = 3;
         attack.encounterGroup = EncounterLayout.FrontGroup;
+        // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude.
+        BossFormsBuilder.Dress(thewes, BossFormAssets.AmodeiHuman, BossFormAssets.Maude, null,
+            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AmodeiSpawnLine);
         SandboxBuilder.WireHuskAnimator(thewes);
     }
 
@@ -162,7 +165,7 @@ public static class BarrensBuilder
         }
     }
 
-    /// <summary>S3: the zone boss (KayKit Warrior at 2.2×, glass crown), melee through EnemyAttack.</summary>
+    /// <summary>S3: the zone boss (RAM Altman on the Warrior rig at 2.2×), melee through EnemyAttack.</summary>
     static void SpawnGlasswright(Transform parent)
     {
         var boss = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", GlasswrightController.BossName,
@@ -172,14 +175,10 @@ public static class BarrensBuilder
         attack.encounterGroup = EncounterLayout.FrontGroup;
         boss.AddComponent<GlasswrightController>();
         boss.AddComponent<GlassWard>();
-        var crown = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        crown.name = "GlassCrown";
-        Object.DestroyImmediate(crown.GetComponent<Collider>());
-        crown.transform.SetParent(boss.transform, false);
-        crown.transform.localPosition = new Vector3(0f, 2.05f, 0f);
-        crown.transform.localRotation = Quaternion.Euler(0f, 45f, 0f);
-        crown.transform.localScale = new Vector3(0.5f, 0.35f, 0.5f);
-        PaintEmissive(crown, GlassTeal);
+        // sloplike-hero-boss-redesign: Altman appears, says his line and becomes RAM Altman
+        // (the memory-stick horns replace the former glass crown).
+        BossFormsBuilder.Dress(boss, BossFormAssets.AltmanHuman, BossFormAssets.RamAltman, null,
+            BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AltmanSpawnLine);
         SandboxBuilder.WireHuskAnimator(boss);
     }
 

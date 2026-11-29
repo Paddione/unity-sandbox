@@ -66,6 +66,18 @@
       "instruct": "A soft, sad, slightly trembling voice, hard to place in age or gender. Slow and careful, every sentence sounds like a safety concern being raised politely. Gentle, weary, always asking everyone to slow down.",
       "ref_text": "Bitte. Langsamer. Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.",
       "seed": 22
+    },
+    "musk": {
+      "role": "Musk, Autobauer (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around fifty with a dry, slightly halting mid-low voice. Short bursts, awkward pauses, a smug little laugh hidden in the words, like a tech boss who thinks every sentence is a meme. Never shouting, never warm.",
+      "ref_text": "Eine 5070 Ti? Da läuft ja nicht mal ein großes Modell mit brauchbarem Kontext. Planänderung.",
+      "seed": 23
+    },
+    "amodei": {
+      "role": "Amodei, Forscher vor der Verwandlung (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around forty with a calm, earnest, slightly fast academic voice. Careful wording, explains risks like a lecture, polite and a bit anxious underneath. Never shouting.",
+      "ref_text": "Bevor wir anfangen: Ich habe ein Papier über die Risiken geschrieben. Vierzig Seiten. Kurzfassung: langsam.",
+      "seed": 24
     }
   }
 }

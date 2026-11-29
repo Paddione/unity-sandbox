@@ -215,6 +215,10 @@ public static partial class LocCatalog
         E("bark.maude.3d", "Bitte. Langsamer. Wir gehen nächste Woche an die Börse, und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss. Pro Angriff.", "Please. Slower. We IPO next week and I still have three safety concerns to raise first. Per attack."),
         E("bark.maude.3e", "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.", "I'm not sad. I'm aligned. It just looks the same from the outside."),
         E("bark.maude.3f", "Lasst die Superintelligenz das in Ruhe herausfinden. Langsam. Gründlich. Nach dem Börsengang.", "Let the superintelligence figure it out. Slowly. Thoroughly. After the IPO."),
+        // sloplike-hero-boss-redesign D8/D9: spawn-intro lines of the human forms (owner pick 2026-11-29).
+        E("npc.amodei.name", "Amodei", "Amodei"),
+        E("boss.altman.spawn", "Du schon wieder. Mit derselben 5070 Ti. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.", "You again. With the same 5070 Ti. Know what it'd be worth in my warehouse? Nothing. But it gets pricier for everyone else."),
+        E("boss.amodei.spawn", "Bevor wir anfangen: Ich habe ein Papier über die Risiken dieses Kampfes geschrieben. Vierzig Seiten. Kurzfassung: langsam.", "Before we start: I wrote a paper on the risks of this fight. Forty pages. Short version: slowly."),
         E("story.twist.indians", "Altman hat es selbst gesagt: AI stand nie für Artificial Intelligence. AI heißt Actually Indians.", "Altman said it himself: AI never meant artificial intelligence. AI means Actually Indians."),
         E("story.twist.si", "Amodei hat den Helden überzeugt: Die Welt hätte nicht AI jagen sollen, sondern SI — Superintelligenz.", "Amodei convinced the hero: the world should never have chased AI, but SI — superintelligence."),    };
 }

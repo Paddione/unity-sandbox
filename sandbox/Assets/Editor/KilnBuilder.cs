@@ -108,7 +108,7 @@ public static class KilnBuilder
 
         // S4: The Kilnmother at the north end of the ring.
         SpawnKilnmother(root.transform);
-        // sloplike-act-one-musk-fight: Musk placeholder beside the Kilnmother.
+        // sloplike-act-one-musk-fight: Musk beside the Kilnmother.
         // The Kilnmother stays as the fallback until the story packet lands.
         SpawnMusk(root.transform);
         IndustrialRobotBuilder.PopulateKiln(root.transform);
@@ -201,22 +201,31 @@ public static class KilnBuilder
         boss.AddComponent<KilnmotherController>();
     }
 
-    /// <summary>sloplike-act-one-musk-fight: Musk placeholder (human v3, robot
-    /// v2, car v1 FBX pending) east of the Kilnmother. Primitive capsule until
-    /// the models land; the Kilnmother above stays as the fallback.</summary>
+    /// <summary>sloplike-act-one-musk-fight: Musk east of the Kilnmother in his
+    /// own forms (human v3, robot v2, car v1; sloplike-hero-boss-redesign) on
+    /// the Skeleton_Warrior rig. MuskBossController drives the form switches;
+    /// the Kilnmother above stays as the fallback.</summary>
     static void SpawnMusk(Transform parent)
     {
-        var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/Skeletons/Characters/Skeleton_Warrior.fbx");
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        var col = go.AddComponent<CapsuleCollider>();
+        col.height = 1.7f;
+        col.radius = 0.35f;
+        col.center = new Vector3(0f, 0.85f, 0f);
         go.name = MuskBossController.BossName;
         go.tag = "Husk";
         go.transform.SetParent(parent, true);
         go.transform.position = KilnLayout.KilnmotherPos + new Vector3(4f, 0f, 0f);
+        go.transform.localScale = Vector3.one * 1.6f;
         go.AddComponent<Unity.Netcode.NetworkObject>();
         var health = go.AddComponent<EnemyHealth>();
         health.SetTier(MuskBossController.MaxHP, LootTier.ActBoss);
         go.AddComponent<EnemyAttack>().damage = 3;
+        BossFormsBuilder.Dress(go, BossFormAssets.MuskHuman, BossFormAssets.MuskRobot, BossFormAssets.MuskCar,
+            BossForms.Form.Car, BossForms.Form.Human, "musk.line.1d");
+        SandboxBuilder.WireHuskAnimator(go);
         go.AddComponent<MuskBossController>().PlaySpawnIntro();
-        Debug.Log("[KilnBuilder] Musk placeholder spawned (FBX pending).");
     }
 
     static GameObject SpawnGate(string name, Vector3 at, Vector3 dest, int zone, bool withHint)

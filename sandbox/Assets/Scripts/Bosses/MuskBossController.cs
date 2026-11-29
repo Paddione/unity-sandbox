@@ -9,8 +9,9 @@ using UnityEngine;
 /// the Telegraph pattern (warn line, then charge); damage runs through
 /// <see cref="EnemyHealth"/>; no new boss system. The 1e gesture is fist-up
 /// with back glow (<see cref="FistUp"/>, <see cref="BackGlowOn"/>): never a
-/// raised-arm salute (D5). Models: human v3, robot v2, car v1; until the FBX
-/// lands the builder spawns a primitive placeholder.
+/// raised-arm salute (D5). Models: human v3, robot v2, car v1 as
+/// <see cref="BossForms"/> groups (human, monster = robot, car); every phase
+/// change shows the matching group.
 /// </summary>
 public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
 {
@@ -89,6 +90,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         FistUp = true;
         BackGlowOn = true;
         VoicelineKey = "musk.line.1e";
+        ShowForm(BossForms.Form.Monster);
         EnterRam(RamState.Idle, Time.time);
         Debug.Log("[Musk] transformed to robot.");
     }
@@ -110,6 +112,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         carFromHit = fromHit;
         FistUp = false;
         VoicelineKey = "musk.line.1f";
+        ShowForm(BossForms.Form.Car);
         MuskTweetCard.ShowFlightTweet();
         EnterRam(RamState.Idle, Time.time);
         Debug.Log("[Musk] transformed to car.");
@@ -177,6 +180,12 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         var hp = hero.GetComponent<PlayerHealth>();
         if (hp != null) hp.TakeDamage(dmg, transform.position);
         DiabloJuice.OnPlayerHurt(hero.position, dmg);
+    }
+
+    void ShowForm(BossForms.Form f)
+    {
+        var forms = GetComponent<BossForms>();
+        if (forms != null) forms.Show(f);
     }
 
     void EnterRam(RamState s, float now)

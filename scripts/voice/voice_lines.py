@@ -102,6 +102,12 @@ STATIC_LINES: list[tuple[str, str]] = [
     ("bark.maude.3d", "maude"),
     ("bark.maude.3e", "maude"),
     ("bark.maude.3f", "maude"),
+    # sloplike-hero-boss-redesign D8: spawn-intro lines of the human forms.
+    ("musk.line.1d", "musk"),
+    ("musk.line.1e", "musk"),
+    ("musk.line.1f", "musk"),
+    ("boss.altman.spawn", "altman"),
+    ("boss.amodei.spawn", "amodei"),
 ]
 
 

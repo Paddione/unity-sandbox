@@ -96,6 +96,8 @@ public static class CutsceneDirector
     static float lineWindow = 2f;
     static bool roared;
     static BossIntroTimeline timeline;
+    /// <summary>Boss whose human form waits for its spawn transform (sloplike-hero-boss-redesign D8).</summary>
+    static BossForms introForms;
     static Camera ownedCamera;
     static bool movementEnabled, meleeEnabled;
     static bool introVoice;
@@ -138,6 +140,7 @@ public static class CutsceneDirector
         SpawnMode = false;
         showcaseStep = 0;
         played.Clear();
+        introForms = null;
     }
 
     /// <summary>Per-frame hook (called from StoryDirector). Never throws into the caller.</summary>
@@ -295,7 +298,21 @@ public static class CutsceneDirector
             introVoice = true;
             StoryVoice.Play(BossIntroTimeline.VoiceKey);
         }
-        ShowLetterbox(Loc.T(intro.bannerKey));
+        string banner = Loc.T(intro.bannerKey);
+        introForms = null;
+        if (!phaseTwo && SpawnMode)
+        {
+            // D8: the human form appears, says its line, then transforms (TickBossIntro).
+            var forms = anchor.GetComponent<BossForms>();
+            if (forms != null && forms.Has(BossForms.Form.Human) && !string.IsNullOrEmpty(forms.spawnLineKey))
+            {
+                introForms = forms;
+                forms.BeginIntro();
+                StoryVoice.Play(forms.spawnLineKey);
+                banner += "\n„" + Loc.T(forms.spawnLineKey) + "“";
+            }
+        }
+        ShowLetterbox(banner);
     }
 
     static void TickBossIntro(float now)
@@ -336,6 +353,11 @@ public static class CutsceneDirector
         var aim = SpawnMode || hero == null ? bossPos + anchor.transform.forward * 5f : hero.position;
         TickShowcaseSteps(intro, bossPos, aim, now);
         float duration = phaseTwoMode ? intro.phaseTwoDuration : intro.duration;
+        if (introForms != null && now - t0 >= intro.duration * introForms.transformAt)
+        {
+            introForms.TransformToMonster();
+            introForms = null;
+        }
         if (SkipPressed() || (timeline && timeline.Finished) || now - t0 >= duration) End(SkipPressed());
     }
 
@@ -487,6 +509,9 @@ public static class CutsceneDirector
     {
         if (skipped) Skips++;
         else Completes++;
+        // Skip or cut short: the fight still only sees the monster form.
+        if (introForms != null) introForms.TransformToMonster();
+        introForms = null;
         RestoreControl();
         HideLetterbox();
         Active = false;

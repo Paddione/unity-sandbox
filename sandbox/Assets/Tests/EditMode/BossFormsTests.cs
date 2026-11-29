@@ -1,0 +1,187 @@
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>
+/// sloplike-hero-boss-redesign K4/K6: boss forms (human, monster, car) on the
+/// Skeleton_Warrior rig, the spawn-intro transform and the Jensen prefab.
+/// </summary>
+public class BossFormsTests
+{
+    GameObject hero;
+    GameObject boss;
+    System.Collections.Generic.HashSet<GameObject> before;
+
+    [SetUp]
+    public void Setup()
+    {
+        CutsceneDirector.ResetRun();
+        BossForms.ResetRun();
+        RunProfile.Reset();
+        before = new System.Collections.Generic.HashSet<GameObject>(
+            Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None));
+        hero = new GameObject("Player");
+        hero.AddComponent<PlayerHealth>();
+    }
+
+    [TearDown]
+    public void Teardown()
+    {
+        Object.DestroyImmediate(hero);
+        if (boss != null) Object.DestroyImmediate(boss);
+        CutsceneDirector.ResetRun();
+        // Showcase casts (lance telegraphs, puffs) linger in EditMode: drop everything this test made.
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (go != null && go.transform.parent == null && !before.Contains(go)) Object.DestroyImmediate(go);
+        BossForms.ResetRun();
+        RunProfile.Reset();
+    }
+
+    static Renderer Part(GameObject parent, string name)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = name;
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.transform.SetParent(parent.transform, false);
+        return go.GetComponent<Renderer>();
+    }
+
+    BossForms Boss(string name, string line)
+    {
+        boss = new GameObject(name);
+        boss.transform.position = Vector3.forward * 8f;
+        var forms = boss.AddComponent<BossForms>();
+        forms.human = new[] { Part(boss, "H0"), Part(boss, "H1") };
+        forms.monster = new[] { Part(boss, "M0") };
+        forms.spawnLineKey = line;
+        forms.Show(BossForms.Form.Monster);
+        return forms;
+    }
+
+    [Test]
+    public void Show_EnablesExactlyOneGroup()
+    {
+        var forms = Boss("FormsProbe", "");
+        forms.car = new[] { Part(boss, "C0") };
+        foreach (BossForms.Form f in System.Enum.GetValues(typeof(BossForms.Form)))
+        {
+            forms.Show(f);
+            Assert.AreEqual(f, forms.Current);
+            foreach (BossForms.Form g in System.Enum.GetValues(typeof(BossForms.Form)))
+                Assert.IsTrue(forms.Group(g).All(r => r.enabled == (g == f)), $"{g} while {f}");
+        }
+    }
+
+    [Test]
+    public void SpawnIntro_ShowsHumanWithLineThenTransformsOnce()
+    {
+        var forms = Boss(GlasswrightController.BossName, "boss.altman.spawn");
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.glasswright", 0f));
+        Assert.AreEqual(BossForms.Form.Human, forms.Current, "human form first");
+        StringAssert.Contains(Loc.T("boss.altman.spawn"), CutsceneDirector.BannerText);
+        CutsceneDirector.Tick(1f);
+        Assert.AreEqual(BossForms.Form.Human, forms.Current, "still talking");
+        CutsceneDirector.Tick(9f * forms.transformAt + 0.1f);
+        Assert.AreEqual(BossForms.Form.Monster, forms.Current, "transformed mid-intro");
+        Assert.AreEqual(1, BossForms.Transforms);
+        CutsceneDirector.Tick(20f);
+        Assert.IsFalse(CutsceneDirector.Active);
+        Assert.AreEqual(1, BossForms.Transforms, "exactly once");
+    }
+
+    [Test]
+    public void SpawnIntroEndingInOneFrame_StillEndsInMonsterForm()
+    {
+        var forms = Boss(StoryIds.Thewes, "boss.amodei.spawn");
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.thewes", 0f));
+        Assert.AreEqual(BossForms.Form.Human, forms.Current);
+        CutsceneDirector.Tick(30f);
+        Assert.IsFalse(CutsceneDirector.Active);
+        Assert.AreEqual(BossForms.Form.Monster, forms.Current);
+        Assert.AreEqual(1, BossForms.Transforms);
+    }
+
+    [Test]
+    public void BossWithoutIntroLine_StaysInFightForm()
+    {
+        var forms = Boss(GlasswrightController.BossName, "");
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.glasswright", 0f));
+        Assert.AreEqual(BossForms.Form.Monster, forms.Current);
+        CutsceneDirector.Tick(30f);
+        Assert.AreEqual(0, BossForms.Transforms);
+    }
+
+    [TestCase("boss.altman.spawn")]
+    [TestCase("boss.amodei.spawn")]
+    [TestCase("musk.line.1d")]
+    public void SpawnLines_HaveGermanEnglishAndVoice(string key)
+    {
+        Assert.IsTrue(LocCatalog.TryGet(key, "de", out var de) && de.Length > 10, key + " de");
+        Assert.IsTrue(LocCatalog.TryGet(key, "en", out var en) && en.Length > 10, key + " en");
+        Assert.AreNotEqual(de, en);
+        Assert.IsNotNull(StoryVoice.Clip(key), key + " voiced");
+    }
+
+    [Test]
+    public void FormModels_ImportOnTheSkeletonRig()
+    {
+        foreach (var path in BossFormAssets.Models)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.IsNotNull(model, path);
+            if (path == BossFormAssets.MuskCar)
+            {
+                Assert.Greater(model.GetComponentsInChildren<MeshRenderer>(true).Length, 5, path);
+                continue;
+            }
+            var skins = model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            Assert.Greater(skins.Length, 10, path);
+            var bones = skins.SelectMany(s => s.bones).Where(b => b != null).Select(b => b.name).ToHashSet();
+            Assert.IsTrue(bones.Contains("head") && bones.Contains("hips"), path + " bound to KayKit bones");
+            Assert.IsNotNull(model.transform.Find("Rig_Medium"), path + " keeps the KayKit armature name");
+            AssertUnitBones(model, path);
+        }
+    }
+
+    /// <summary>Bones at scale 1 like the KayKit rigs: the bind poses then fit the rig the parts
+    /// are rebound to (a Blender unit scale of 100 shrinks rebound parts to centimetres).</summary>
+    static void AssertUnitBones(GameObject model, string path)
+    {
+        var hips = model.GetComponentsInChildren<Transform>(true).First(t => t.name == "hips");
+        Assert.AreEqual(1f, hips.lossyScale.x, 0.01f, path + " hips scale");
+    }
+
+    [TestCase("Assets/Art/Characters/NormaloBoy.fbx")]
+    [TestCase("Assets/Art/Characters/NormaloGirl.fbx")]
+    public void HeroModels_HaveUnitScaleBones(string path)
+    {
+        var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        Assert.IsNotNull(model, path);
+        AssertUnitBones(model, path);
+    }
+
+    [Test]
+    public void JensenPrefab_CarriesHumanAndLeviathanWithIntroLine()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BossFormAssets.JensenPrefab);
+        Assert.IsNotNull(prefab);
+        var forms = prefab.GetComponent<BossForms>();
+        Assert.IsNotNull(forms);
+        Assert.Greater(forms.human.Length, 10);
+        Assert.Greater(forms.monster.Length, 10);
+        Assert.AreEqual(BossForms.Form.Monster, forms.initial);
+        Assert.AreEqual("intro.jensen.4a", forms.spawnLineKey);
+        Assert.IsTrue(forms.human.Concat(forms.monster).All(r => r != null && r.transform.IsChildOf(prefab.transform)));
+        var go = Object.Instantiate(prefab);
+        try
+        {
+            var live = go.GetComponent<BossForms>();
+            live.BeginIntro();
+            Assert.AreEqual(BossForms.Form.Human, live.Current);
+            Assert.IsTrue(live.TransformToMonster());
+            Assert.IsTrue(live.monster.All(r => r.enabled) && live.human.All(r => !r.enabled));
+        }
+        finally { Object.DestroyImmediate(go); }
+    }
+}
