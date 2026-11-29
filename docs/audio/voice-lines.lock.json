@@ -114,6 +114,24 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 4.06
   },
+  "brainrot.krawallina.line": {
+   "hash": "238ab09e2146",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 6.38
+  },
+  "brainrot.schlappo.line": {
+   "hash": "714df83b9b56",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.84
+  },
+  "brainrot.tutenfante.line": {
+   "hash": "8e03713eb9e4",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.4
+  },
   "dlg.h1.done.1": {
    "hash": "295a325f1a9a",
    "speaker": "ottilie",
@@ -1505,6 +1523,36 @@
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 5.02
+  },
+  "intro.beat1.line": {
+   "hash": "4f892d69bb0a",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 7.5
+  },
+  "intro.beat2.line": {
+   "hash": "6c3351724748",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 7.67
+  },
+  "intro.beat3.line": {
+   "hash": "2aac03187151",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 8.1
+  },
+  "intro.beat4.line": {
+   "hash": "3a69bb054f39",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 7.63
+  },
+  "intro.beat5.line": {
+   "hash": "cf7f7b572906",
+   "speaker": "narrator",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 10.46
   }
  }
 }
