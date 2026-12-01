@@ -67,6 +67,38 @@ public static class AddressablesSetup
         Debug.Log("[AddressablesSetup] content build done.");
     }
 
+    /// <summary>
+    /// Runs a Linux Server-subtarget player build with Addressables content. The player-build
+    /// hook cannot build content for the Server subtarget (SBP CanBuildPlayer: "Unable to build
+    /// with the current configuration"), so the server image shipped without
+    /// StreamingAssets/aa. Content is built up front with the Linux Player subtarget active;
+    /// the hook then only copies it, with its own content build switched off for this call.
+    /// </summary>
+    public static UnityEditor.Build.Reporting.BuildReport BuildLinuxServerWithContent(BuildPlayerOptions opts)
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneLinux64)
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneLinux64);
+        var subtarget = EditorUserBuildSettings.standaloneBuildSubtarget;
+        EditorUserBuildSettings.standaloneBuildSubtarget = StandaloneBuildSubtarget.Player;
+        var settings = AddressableAssetSettingsDefaultObject.GetSettings(false);
+        var playerBuildOption = settings.BuildAddressablesWithPlayerBuild;
+        try
+        {
+            AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult content);
+            if (!string.IsNullOrEmpty(content?.Error))
+                throw new System.Exception("AddressablesSetup: Linux content build failed: " + content.Error);
+            Debug.Log("[AddressablesSetup] Linux content build done for the server build.");
+            settings.BuildAddressablesWithPlayerBuild =
+                AddressableAssetSettings.PlayerBuildOption.DoNotBuildWithPlayer;
+            return BuildPipeline.BuildPlayer(opts);
+        }
+        finally
+        {
+            settings.BuildAddressablesWithPlayerBuild = playerBuildOption;
+            EditorUserBuildSettings.standaloneBuildSubtarget = subtarget;
+        }
+    }
+
     /// <summary>Content-update build from a previous state .bin.
     /// Pass the state path via command line: -updateState &lt;path&gt;.</summary>
     public static void BuildUpdate()

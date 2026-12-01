@@ -1473,11 +1473,19 @@ public static class SandboxBuilder
             subtarget = (int)StandaloneBuildSubtarget.Server,
             options = BuildOptions.None,
         };
-        var report = BuildPipeline.BuildPlayer(opts);
-        Debug.Log($"[SandboxBuilder] DiabloZone server build result: {report.summary.result} " +
+        var report = AddressablesSetup.BuildLinuxServerWithContent(opts);
+        // Without StreamingAssets/aa every Addressables load on the server throws (InvalidKeyException).
+        string aaSettings = System.IO.Path.Combine(
+            System.IO.Path.GetDirectoryName(opts.locationPathName),
+            System.IO.Path.GetFileName(opts.locationPathName) + "_Data", "StreamingAssets", "aa", "settings.json");
+        bool hasContent = System.IO.File.Exists(aaSettings);
+        Debug.Log($"[SandboxBuilder] DiabloZone server build result: " +
+                  $"{(hasContent ? report.summary.result.ToString() : "MissingAddressables")} " +
                   $"in {report.summary.totalTime.TotalSeconds:F1}s, {report.summary.totalSize / 1048576} MB");
         if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
             throw new System.Exception("DiabloZone server build failed; see log.");
+        if (!hasContent)
+            throw new System.Exception("DiabloZone server build has no Addressables content: " + aaSettings);
     }
 
     public static void BuildDiabloZoneBuild()
