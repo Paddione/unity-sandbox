@@ -32,10 +32,13 @@ Branch `feature/sloplike-goal-closeout`. Belege: Tests ungefiltert EditMode 844/
 | `sloplike-rebrand` | 100 %: Gate `--count` 0; Migration liest Alt-Saves aus dem Nachbarordner des alten Produktnamens (`LegacyDataMigration.LegacyFolderName`, `LegacyDirFor`), echter Alt-Save byte-identisch übernommen (Shot 17); Titel/Menü aus `Games\sloplike` (Shots 01/02) |
 | `sloplike-story-rewrite` | 100 %: `AltmanVisitor` zeigt 2a/2b/2c ohne Kampf (Shots 09–11); Altman-/Maude-/Jensen-Barks in `StoryBarks.All` registriert (wurden vorher still verworfen) |
 
-Folgepunkte ohne Goal (nicht Teil der Kriterien):
-- Vertonte, abgenommene Dialogzeilen nennen noch die alten Bossnamen „Ofenmutter“/„Glasmacher“ (`LocCatalog.Dialog.cs`, z. B. `dlg.h3.talk.jorin.2`, `dlg.h6.offer.4`, `dlg.n13.hint.1`); ein Dialog-Pass braucht Eigner-Texte und neue Clips.
-- Dedizierter Server: `H13ChoiceUI` öffnet nur bei lokaler Autorität mit `StoryDirector`; auf einem Dedicated Server ohne Helden bucht niemand die Entscheidung.
-- Szenen-Rebuild (`SandboxBuilder.BuildDiabloZone`) löscht und erzeugt `HuskLocomotion`/`DiabloLocomotion`/`VendorIdle` neu, dabei fallen sie aus `game-content`; nach jedem Rebuild `AddressablesSetup.Ensure` laufen lassen und den Gruppen-Diff prüfen.
+Folgepunkte, erledigt am 1. Dezember (Branch `feature/sloplike-r1-r3`):
+- Dialoge: sechs vertonte Zeilen nennen jetzt Musk bzw. Altman statt „Meisterin/Ofenmutter“ und „Glasmacher“ (`dlg.h3.talk.jorin.2`, `dlg.h5.talk.ilsabe.3`, `dlg.h6.offer.4`, `dlg.n13.hint.1`, `dlg.h16.offer.1`, `dlg.h17.offer.1`), neu vertont, Voice-QA mittlere CER 0,006, `check-voice-lines` 260/0. Bewusst unverändert: der Kilnmother-Bossname selbst (`name.enemy.kilnmother`, Barks `kilnmother.*`), weil der Kilnmother-Körper im Spiel noch als Akt-I-Gate-Boss neben Musk steht, und Gegenstände wie „Prisma des Glasmachers“.
+- H13 im Koop und auf dem Dedicated Server: jeder Spieler sieht die Auswahl; ein Client leitet seine Wahl per `StoryDirector.StoryEventDecide` an Host/Server, der bucht und per `NotifyDecisionClientRpc` an alle verteilt. Beleg: Team-Lauf mit Dedicated Server und drei Clients, `docs/sloplike/team-normal-2026-12-01.{json,log}` (Verdict PASS, Lead 36/36, `[Net] story event 2:shatter … moved=True`, `[Jensen] slain` auf dem Server). Dabei `team_autoplay_verdict.py` auf den Einzelhelden umgestellt (erwartete noch drei Klassen).
+- Szenen-Rebuild: `SandboxBuilder.BuildDiabloZone` ruft am Ende `AddressablesSetup.Ensure`; nach einem Rebuild blieb `game-content` unverändert (429 Einträge inkl. Husk-/Diablo-/Vendor-Controller).
+
+Weiter offen ohne Goal:
+- Akt I hat zwei Bosse: der Kilnmother-Körper (Gate-Boss für `h4`, Kill-Ziel `Kilnmother`) und Musk daneben (`KilnBuilder.SpawnMusk`, „Fallback, bis die Story landet“). Laut Story-Bibel ist Musk der einzige Akt-I-Boss; das Zusammenlegen ändert Kill-Ziel und Quest-Gate und braucht ein eigenes Goal.
 - Sicherungen der Windows-Spielstände vor dem Migrationslauf: in `LocalLow/Unity Technologies/` je Ordner eine Kopie mit Suffix `-backup-2026-12-01`.
 
 ## Abgeschlossene Ziele vom 27. und 28. November
