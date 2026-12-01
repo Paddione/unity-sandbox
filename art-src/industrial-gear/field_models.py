@@ -227,14 +227,19 @@ def export_asset(path,directory,character):
                              path_mode='STRIP', apply_scale_options='FBX_SCALE_ALL')
 
 
-with TemporaryDirectory() as temporary:
-    directory=Path(temporary)
-    inventory=(ROOT/"docs/sloplike-asset-inventory.tsv").read_text().splitlines()
-    paths={ROOT/'sandbox'/line.split('\t',1)[0] for line in inventory[1:]}
-    for path in sorted(paths):
-        if KITS not in path.parents:
-            continue
-        if path.name.endswith(('_texture.png', '_surface.png')):
-            paint_atlas(path,directory)
-        if path.suffix=='.fbx' and "CharacterAnimations" not in path.parts and "--maps-only" not in sys.argv:
-            export_asset(path,directory,"Characters" in path.parts)
+def main():
+    with TemporaryDirectory() as temporary:
+        directory=Path(temporary)
+        inventory=(ROOT/"docs/sloplike-asset-inventory.tsv").read_text().splitlines()
+        paths={ROOT/'sandbox'/line.split('\t',1)[0] for line in inventory[1:]}
+        for path in sorted(paths):
+            if KITS not in path.parents:
+                continue
+            if path.name.endswith(('_texture.png', '_surface.png')):
+                paint_atlas(path,directory)
+            if path.suffix=='.fbx' and "CharacterAnimations" not in path.parts and "--maps-only" not in sys.argv:
+                export_asset(path,directory,"Characters" in path.parts)
+
+
+if __name__ == "__main__":
+    main()
