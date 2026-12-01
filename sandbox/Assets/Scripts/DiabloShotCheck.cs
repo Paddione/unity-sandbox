@@ -246,6 +246,18 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
         yield return Shot("melee_thrust_whiff");
         yield return Wait(0.4f);
 
+        // 5c) Leap slam (sloplike-melee-leap-slam): real LMB strike toward a
+        // cursor point 4 m out, once at the apex and once on the landing circle.
+        hero.SetAimPoint(hero.transform.position - camRight * 4f);
+        yield return Wait(0.6f); // swing cooldown from earlier poses
+        hero.Strike();
+        yield return Wait(DiabloMelee.LeapDuration * 0.5f);
+        yield return Shot("melee_leap_air");
+        while (hero.IsLeaping) yield return null;
+        yield return Wait(0.06f);
+        yield return Shot("melee_slam_land");
+        yield return Wait(0.4f);
+
         // 6) Level-up moment (banner at its overshoot, pillar rising).
         var prog = hero.GetComponent<DiabloProgression>();
         if (prog != null)
