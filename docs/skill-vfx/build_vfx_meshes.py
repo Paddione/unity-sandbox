@@ -306,13 +306,9 @@ def build_lantern_orb():
     bm = bmesh.new()
     uv_layer, col_layer = ensure_uv_and_vc(bm)
     bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.35)
-    for v in bm.verts:
-        # Teardrop flame elongation along Z (Unity +Y)
-        if v.co.z > 0:
-            t = v.co.z / 0.35
-            v.co.x *= 1.0 - 0.35 * t
-            v.co.y *= 1.0 - 0.35 * t
-            v.co.z *= 1.35
+    # Flatten the poles into the facets of a hovering emitter.
+    for vertex in bm.verts:
+        vertex.co.z = max(-0.25, min(0.25, vertex.co.z))
     for f in bm.faces:
         for loop in f.loops:
             p = loop.vert.co
@@ -347,16 +343,17 @@ def build_bolt_streak():
 def build_powder_keg():
     bm = bmesh.new()
     uv_layer, col_layer = ensure_uv_and_vc(bm)
-    # Low-poly barrel (material 0=Wood, 1=Iron, 2=Fuse)
-    segs = 12
+    # Octagonal pulse cell with recessed body, clamps and a luminous status cap.
+    segs = 8
     profile = [
-        (0.22, 0.00, 0),
-        (0.28, 0.14, 1),
-        (0.29, 0.22, 1),
-        (0.31, 0.36, 0),
-        (0.29, 0.50, 1),
-        (0.28, 0.58, 1),
-        (0.22, 0.72, 0),
+        (0.27, 0.00, 1),
+        (0.31, 0.06, 1),
+        (0.31, 0.13, 1),
+        (0.25, 0.14, 0),
+        (0.25, 0.53, 0),
+        (0.31, 0.54, 1),
+        (0.31, 0.64, 1),
+        (0.24, 0.72, 0),
     ]
     rings = []
     for j, (r, z, mat_idx) in enumerate(profile):
@@ -393,11 +390,11 @@ def build_powder_keg():
             for idx, loop in enumerate(f.loops):
                 set_loop(loop, uv_layer, col_layer, 0.5, 0.5, 1.0)
 
-    # Fuse cylinder sticking out top
+    # Status lens at the prefab’s spark anchor
     ret = bmesh.ops.create_cone(
         bm, cap_ends=True, cap_tris=False, segments=6,
-        radius1=0.025, radius2=0.015, depth=0.18,
-        matrix=Matrix.Translation((0.04, 0.0, 0.80)) @ Matrix.Rotation(0.25, 4, "Y")
+        radius1=0.092, radius2=0.073, depth=0.18,
+        matrix=Matrix.Translation((0.04, 0.0, 0.80))
     )
     for vert in ret["verts"]:
         for f in vert.link_faces:
@@ -411,14 +408,12 @@ def build_powder_keg():
 def build_flask_projectile():
     bm = bmesh.new()
     uv_layer, col_layer = ensure_uv_and_vc(bm)
-    segs = 10
+    # Sealed chemical cartridge with two protective end caps.
+    segs = 8
     profile = [
-        (0.08, 0.00, 1),
-        (0.15, 0.09, 1),
-        (0.14, 0.19, 1),
-        (0.06, 0.25, 0),
-        (0.07, 0.32, 0),
-        (0.04, 0.35, 0),
+        (0.12, 0.00, 0), (0.14, 0.025, 0), (0.14, 0.055, 0),
+        (0.105, 0.060, 1), (0.105, 0.265, 1),
+        (0.14, 0.270, 0), (0.14, 0.315, 0), (0.09, 0.350, 0),
     ]
     rings = []
     for j, (r, z, m_idx) in enumerate(profile):

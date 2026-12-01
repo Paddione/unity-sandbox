@@ -332,7 +332,7 @@ public static class ClassAbilityVfxBuilder
         foreach (var col in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(col);
 
         var urpLit = Shader.Find("Universal Render Pipeline/Lit") ?? meshShader;
-        var woodMat = LitMat("Mat_Rogue_KegWood", urpLit, new Color(0.38f, 0.22f, 0.12f, 1f), Color.black);
+        var woodMat = LitMat("Mat_Rogue_KegWood", urpLit, new Color(0.14f, 0.26f, 0.30f, 1f), Color.black);
         var ironMat = LitMat("Mat_Rogue_KegIron", urpLit, new Color(0.24f, 0.25f, 0.28f, 1f), Color.black);
         var fuseMat = MeshMat("Mat_Rogue_KegFuse", meshShader, Tex("VfxMask_SoftGlow.png"), noisePerlin,
             EmberOrange, DiabloPalette.GoldBright, 2.6f, new Vector4(0f, 1.5f, 0f, 0f), additive: true);

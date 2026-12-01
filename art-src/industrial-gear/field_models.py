@@ -7,6 +7,7 @@ already converted armature, atlas or mesh back into the importer.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
+import sys
 
 import bpy
 import numpy as np
@@ -34,13 +35,21 @@ def paint_atlas(path, directory):
     w,h=image.size
     values=np.empty((h,w,4),dtype=np.float32)
     image.pixels.foreach_get(values.ravel())
-    # Retain original UV contrast for accessories sharing this material.
-    luma=values[:,:,:3] @ np.array([.2126,.7152,.0722],dtype=np.float32)
-    for channel,tint in enumerate((.66,.86,.92)):
-        values[:,:,channel]=.015+tint*luma
-    for i,color in enumerate(COLORS.values()):
-        values[:12,16*i:16*i+16,:3]=color
-        values[:12,16*i:16*i+16,3]=1
+    # Albedo and URP metallic/smoothness use the same normalized UVs.
+    # Preserve the surrounding surface mask for equipment sharing the atlas.
+    surface_map = path.name.endswith("_surface.png")
+    if not surface_map:
+        luma = values[:,:,:3] @ np.array([.2126,.7152,.0722], dtype=np.float32)
+        for channel,tint in enumerate((.66,.86,.92)):
+            values[:,:,channel] = .015 + tint*luma
+    swatch_width, swatch_height = w//16, 3*h//64
+    for i,(name,color) in enumerate(COLORS.items()):
+        swatch = values[:swatch_height, i*swatch_width:(i+1)*swatch_width]
+        if surface_map:
+            metallic, smoothness = (.75,.61) if name == "steel" else (.16,.46)
+            swatch[:] = metallic, 0, 0, smoothness
+        else:
+            swatch[:] = *color, 1
     image.pixels.foreach_set(values.ravel())
     image.filepath_raw=str(path)
     image.file_format='PNG'
@@ -225,7 +234,7 @@ with TemporaryDirectory() as temporary:
     for path in sorted(paths):
         if KITS not in path.parents:
             continue
-        if path.name.endswith('_surface.png'):
+        if path.name.endswith(('_texture.png', '_surface.png')):
             paint_atlas(path,directory)
-        if path.suffix=='.fbx' and "CharacterAnimations" not in path.parts:
+        if path.suffix=='.fbx' and "CharacterAnimations" not in path.parts and "--maps-only" not in sys.argv:
             export_asset(path,directory,"Characters" in path.parts)
