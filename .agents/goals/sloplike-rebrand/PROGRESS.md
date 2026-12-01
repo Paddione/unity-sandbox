@@ -1,8 +1,12 @@
 # Progress: sloplike-rebrand
 
-Prozent: 90 %
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01: Kriterium 1 — `check_no_cinderreach.py --count` = 0 (`scripts/test_stage_windows.py` begründet erlaubt: testet den D4-Altordner-Cleanup).
+- 2026-12-01: Kriterium 3 — Migration las nur `…/Sloplike/cinderreach-save.json`; echte Alt-Saves liegen im Nachbarordner `…/Cinderreach` (alter productName). Fix `LegacyDataMigration.LegacyDirFor` + Test `ReadsTheOldProductFolder_BesideTheNewOne`. Windows-Lauf aus `Games\sloplike` mit echtem Alt-Save (Sicherung `LocalLow/Unity Technologies/Cinderreach-backup-2026-12-01`): `sloplike-save.json` byte-identisch zur alten `cinderreach-save.json` (Held Benno, Stufe 5), Original gelöscht; Menü-Shot `docs/sloplike/shots-2026-12-01/17_legacy_save_menu.png` („Fortsetzen — Held • Stufe 5 • 591 Gold“).
+- 2026-12-01: Kriterium 4 — Stage nach `Games\sloplike` (`stage-windows.sh`), Titel/Wappen/Hauptmenü `docs/sloplike/shots-2026-12-01/01_sloplike_title_menu.png`, Pause `02_sloplike_pause_menu.png`.
+- 2026-12-01: Kriterium 5 — ungefiltert EditMode 844/844, PlayMode 503/503 auf `5501310` (`docs/test-runs.jsonl`); Autoplay `-seed 0` (Xvfb-GPU, `docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`, Commit `9d2d2b4`): Exit 0, 15 Phasen inkl. `complete`, `boss4`, `boss5`, `quests`; Quests 36/36; Akt-Bosse fallen zuletzt; 0 Exceptions; Build-Metrik `windows-player` Commit `9d2d2b4` (58,1 s, 211 MB) in `docs/build-metrics.jsonl`; `check-meta` OK. Kriterium 6 unverändert belegt (Digest oben).
 
 - S1 Gate: `scripts/check_no_cinderreach.py` + pytest-Test, Commit `dbb0640`
   (Basis: 343 Pfade). Aktuell: `--count` = 1 (nur
@@ -28,14 +32,7 @@ Prozent: 90 %
 
 ## Nächste Schritte
 
-- Auf Editor-Lock warten (derzeit CI-PlayMode-Lauf pid 515705): dann
-  `PLATFORMS=EditMode TEST_FILTER=LegacyDataMigrationTests` und
-  `TEST_FILTER=SloplikeBrandingTests`, danach `AddressablesSetup.Ensure`
-  (Batchmode, R7) → `game-content.asset`-Diff committen, Gate auf 0 prüfen.
-- Danach: voller `run-unity-tests.sh` (EditMode+PlayMode), Zeilen in
-  `docs/test-runs.jsonl` (R4), `run-unity-build.sh` + Metrikzeile
-  (R2 für ProjectSettings-/SandboxBuilder-Commits), Push, `land`.
-- S7 (Windows-Build/Stage/Server-Publish) ist explizit OUT OF SCOPE.
+Keine.
 
 ## Belege (lokale Verifikation)
 
@@ -53,8 +50,7 @@ Prozent: 90 %
 
 ## Offene Punkte
 
-- S7: Windows-Build, `stage-windows.sh` nach `Games\sloplike`, Shotcheck,
-  `publish-server-image.sh` + Digest, Installer — OUT OF SCOPE, kein 100 %.
+Keine.
 
 ## S7 Linux-Belege (Branch feature/sloplike-s7-deploy, Basis 28e72f7)
 

@@ -1,8 +1,11 @@
 # Progress: sloplike-act-one-musk-fight
 
-Prozent: 80 %
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01: Kriterium 1 — Phasenfolge PlayMode `MuskFightPlayTests` 4/4 (Bestand), Windows-Shots `docs/hero-boss-redesign/30_ingame_a1_musk_human.png`/`31_…_robot.png`/`32_…_car.png`.
+- 2026-12-01: Kriterium 2 — Tweet-Karte war nur Zustand ohne Anzeige; neu `MuskTweetCardView` (eigenes S-Zeichen, Fluchtkarte mit drei Antworten, Siegkarte), PlayMode `SloplikeViewsPlayTests.TweetCard_DrawsFlightThenVictory`. Windows-Shotcheck `-sloplike-shots` (Build `5501310`, 1920×1080): `docs/sloplike/shots-2026-12-01/07_a1_musk_tweet_flight.png`, `08_a1_musk_tweet_victory.png`.
+- 2026-12-01: Kriterium 3 — Autoplay `-seed 0` Exit 0 bis `complete` (`docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`, 36/36 Quests, 0 Exceptions); Koop-Paar (Xvfb-GPU) Host Exit 0 (13 Phasen, 36/36, Akt-Bosse `1:Kilnmother:- … 4:Jensen:-`) und Client Exit 0 (8 Phasen inkl. `actboss`, 0 Exceptions), `docs/sloplike/coop-pair-2026-12-01.log`.
 - `sandbox/Assets/Scripts/Bosses/MuskBossController.cs` (neu): Phasen Human → Robot → Car → Dead; Spawn-Intro mit Voiceline-Key `musk.line.1d`; `TransformToRobot()` mit 1e, Faust-nach-oben (`FistUp`) + Rückenleuchten (`BackGlowOn`), kein Hitlergruss (D5); Rammangriff mit Telegraph-Linie + Charge (Ash-Lancer-Muster, 0,7 s/14 m/s Robot, 0,5 s/18 m/s Car, 4 Schaden via `PlayerHealth`, Treffer über `EnemyHealth` — kein neues Bosssystem); erster Treffer ODER Ramm-Kollision löst `TransformToCar()` mit 1f + Flight-Tweet aus; `OnEnemyDeath()` zeigt Sieg-Tweet (1i) und schließt Akt I wie bisher (`RunProfile.Act.CompleteAct`, `SpellbookGate`, Save, `BroadcastActBossKill`, `SessionComplete`).
 - `sandbox/Assets/Scripts/Bosses/MuskTweetCard.cs` (neu): X-Parodie mit eigenem Mark `S` (kein X-Logo), `ShowFlightTweet()` (1g + 3 Retweets 1h), `ShowVictoryTweet()` (1i), headless-Statik mit Seams (`FlightShown`, `VictoryShown`, `LastFlightText`, ...).
 - `sandbox/Assets/Scripts/Localization/LocCatalog.Musk.cs` (neu): alle D4-Zeilen 1d–1i wortwörtlich, DE+EN, keine erfundenen Tatsachenbehauptungen. `LocCatalog.cs`: eine Zeile `yield return Musk;` in `Domains()` (sonst findet `EveryKeyUsedInCode` die Keys nicht; `LocCatalog.Story.cs` unangetastet).
@@ -18,10 +21,9 @@ Prozent: 80 %
 - Unity-Checks (EditMode/PlayMode) in dieser Umgebung: PlayMode `MuskFightPlayTests` 4/4 grün (Unity 6000.0.85f2, 2026-11-29) — Phasenfolge, Kollision→Auto+Flucht+Tweet, Verfolgung bis HP 0 mit Akt-I-Abschluss, Katalog DE/EN. Autoplay/Koop-Belege sowie Windows-Shots stehen noch aus (siehe Offene Punkte).
 
 ## Nächste Schritte
-- CI: EditMode + `MuskFightPlayTests` grün bestätigen; Autoplay `-seed 0` bis `complete` prüfen.
-- Story-Paket: Bark-Registrierung + Untertitel-Hookup (`musk.line.*`), danach Kilnmother-Fallback entfernen.
+
+Keine.
 
 ## Offene Punkte
-- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Ablauf, Phasen und Tweet-Karten (Eigner-Spec 1d–1i) sind abgenommen; ausstehend nur Umsetzung.
-- Autoplay-`complete`-Beleg und Koop-Beleg ausstehend.
-- Windows-Shots (Spawn-Intro, Tweet-Karte) ausstehend.
+
+Keine.

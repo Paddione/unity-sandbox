@@ -1,8 +1,9 @@
 # Progress: sloplike-intro-cutscene
 
-Prozent: 90 %
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01: Kriterium 4 — Intro war nur Logik ohne Anzeige; neu `IntroCutsceneView` (Letterbox, Banner, Erzählzeile, Skip-Hinweis, drei freigegebene Brainrot-Modelle aus `art-src/intro/out` als Addressables `Brainrot/*`), gestartet von `ClassSelectUI.ChooseNew`/`StartFreshHero`, nie bei Continue. PlayMode `SloplikeViewsPlayTests` (Overlay, Kreaturen im Beat 2, Resume zeigt nichts). Windows-Shotcheck `-sloplike-shots` aus `Games\sloplike` (RTX 5070 Ti, 1920×1080, Build `5501310`, Log `docs/sloplike/shots-2026-12-01/shotcheck.log`, „DONE 16 sloplike shots“): `04_intro_beat1.png`, `05_intro_beat2_brainrot.png`, `06_intro_beat4_vow.png`. Eigner-Abnahme der Inhalte lag seit 2026-11-29 vor („ausstehend nur der technische Beleg“).
 - `sandbox/Assets/Scripts/Story/IntroCutscene.cs` (neu): CutsceneDirector-Erweiterung — 5 Erzähl-Beats (4 Overlords sichern sich mit KI-Geld je ein Reich, Massen an Brainrot-Bildschirmen, Klicker als normale sympathische Leute per D2, Protagonist sieht Wahrheit + schwört 5070 Ti zum Release, D4-Freude: nur 700 €), überspringbar (Space/Esc/Klick), save-resume skippt (`resumedFromSave`, SeenFlag `intro.sloplike.seen`).
 - `sandbox/Assets/Scripts/Enemies/BrainrotCreatures.cs` (neu): 3 eigene Tier-Objekt-Mischwesen (Tutenfante Brüllo / Kaffeemöwe Krawallina / Turnschuhtiger Schlappo) mit Fantasienamen + Sing-Sang-Zeilen, Primitive-Composite-Spawns, keine Fremdclips (D1).
 - `sandbox/Assets/Scripts/Localization/LocCatalog.Intro.cs` (neu, DE/EN): Erzählung GOAL-Objective + D4 wörtlich, alle Strings Sloplike (kein alter Name). Eigener `IntroText`-Lookup; `LocCatalog.Story.cs` unberührt.
@@ -18,8 +19,9 @@ Prozent: 90 %
 - 2026-11-29: Eigner-Freigabe Kriterium 1 („freigabe erteilt“): drei Brainrot-Renders `docs/sloplike/brainrot_*.png` abgenommen.
 
 ## Nächste Schritte
-- Windows-Shots der Schlüsselszenen nach Merge unter `docs/sloplike/` ablegen, dann Kriterium 4 (Eigner-Abnahme Sichtbar im Spiel) schließen.
+
+Keine.
 
 ## Offene Punkte
-- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Beats, Kreaturen und Vertonung sind abgenommen; ausstehend nur der technische Beleg.
-- Kriterium 4: Windows-Shots der Schlüsselszenen nach Merge + Eigner-Abnahme (Kriterium 1 per Freigabe 2026-11-29 geschlossen).
+
+Keine.

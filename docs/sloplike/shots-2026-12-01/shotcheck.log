@@ -1,0 +1,130 @@
+Mono path[0] = 'C:/Users/PatrickKorczewski/Games/sloplike/sloplike_Data/Managed'
+Mono config path = 'C:/Users/PatrickKorczewski/Games/sloplike/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.85f2 (b028303d8e7d)
+[Subsystems] Discovering subsystems at path C:/Users/PatrickKorczewski/Games/sloplike/sloplike_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3060 Ti (ID=0x2489)
+    Vendor:   NVIDIA
+    VRAM:     8024 MB
+    Driver:   32.0.16.2140
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.179 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.571900 ms
+Curl error 6: Could not resolve host: config.uca.cloud.unity3d.com
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Layout] seed=143778992 husks=2 elite=2 brute=1 props=2 kiln=2
+[Party] Moorgänger joins the party (Tank).
+[Party] Laternenträgerin joins the party (Healer).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Net] Scene: DiabloZone (P2: Greybox + DiabloZone share this starter).
+[Net] Starting host on 127.0.0.1:7777.
+[Net] transport packet ceiling 1200 bytes.
+[Net] client 0 is Wanderer (you).
+[Net] Owned hero took over 'Player' (solo hero stood down=True).
+[Net] join stats from 0: level 1 applied to mirror.
+[Net] Server started, listening for clients.
+[Net] Client connected: 0 (total=1).
+[ShotCheck] start, output C:\Users\PatrickKorczewski\Games\sloplike\shotcheck
+[Diablo] Entered Lantern Hold — WASD/arrows to move, aim with the mouse, click to strike (click a husk to chase it). Clear the Ashen Fen, loot the west elite, open the chest, extract at the north Fen Gate. I opens your inventory. Warning: husks strike back — watch their crouch, dodge, the campfire heals.
+RenderGraph is now enabled.
+[Perf] FPS avg 5,8 (172,7 ms/frame) over 29 frames.
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Account] signed in profile=auto26720 player=FSp1sSEEnKsX8PQjJLyxsSKXkemF guest=True
+[Account] display name: OutgoingDivingMa
+[Net] client 0 is OutgoingDivingMa (you).
+[ShotCheck] sloplike menu: product=Sloplike saved=True hero=Benno
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\01_sloplike_title_menu.png
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\02_sloplike_pause_menu.png
+[ShotCheck] sloplike new campaign: class=hero gender=2 mesh=Knight_ArmLeft
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\03_new_campaign_normalo.png
+[Intro] new campaign intro started.
+[ShotCheck] sloplike intro: started=True
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\04_intro_beat1.png
+[Perf] FPS avg 21,7 (46,1 ms/frame) over 110 frames.
+[ShotCheck] sloplike intro beat2: creatures=3
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\05_intro_beat2_brainrot.png
+[Perf] FPS avg 27,6 (36,3 ms/frame) over 138 frames.
+[Perf] FPS avg 29,6 (33,8 ms/frame) over 149 frames.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\06_intro_beat4_vow.png
+[Musk] transformed to robot.
+[Musk] flight tweet shown.
+[Musk] transformed to car.
+[ShotCheck] sloplike tweet: flight=1 card=True
+[Save] Saved level 1 (0 gold, zone 1).
+[ShotCheck] boss-form a1_musk_tweet_flight: form=Car scale=1,6
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\07_a1_musk_tweet_flight.png
+[Musk] victory tweet shown.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\08_a1_musk_tweet_victory.png
+[Altman] visit altman.2a at (595.18, 0.05, 17.18).
+[Perf] FPS avg 25,3 (39,6 ms/frame) over 127 frames.
+[ShotCheck] sloplike altman visit 2a: visible=True at=(593.27, 0.05, 11.88)
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\09_a2_altman_visit_2a.png
+[Altman] visit altman.2b at (613.36, 0.05, 7.36).
+[ShotCheck] sloplike altman visit 2b: visible=True at=(611.45, 0.05, 2.06)
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\10_a2_altman_visit_2b.png
+[Altman] visit altman.2c at (605.18, 0.05, -6.82).
+[Caster] Dune Augur_3 cast its payload (shots=1).
+[Caster] Dune Augur_0 cast its payload (shots=2).
+[Caster] Dune Augur_1 cast its payload (shots=3).
+[ShotCheck] sloplike altman visit 2c: visible=True at=(603.27, 0.05, -12.12)
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\11_a2_altman_visit_2c.png
+[Caster] Dune Augur_4 cast its payload (shots=4).
+[Perf] FPS avg 26,1 (38,4 ms/frame) over 131 frames.
+[Caster] Dune Augur_3 cast its payload (shots=5).
+[Caster] Dune Augur_5 cast its payload (shots=6).
+[Caster] Dune Augur_0 cast its payload (shots=7).
+[Caster] Dune Augur_1 cast its payload (shots=8).
+[Caster] Dune Augur_4 cast its payload (shots=9).
+[Caster] Dune Augur_3 cast its payload (shots=10).
+[Caster] Dune Augur_5 cast its payload (shots=11).
+[Caster] Dune Augur_0 cast its payload (shots=12).
+[Caster] Dune Augur_1 cast its payload (shots=13).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Perf] FPS avg 28,9 (34,6 ms/frame) over 145 frames.
+[Caster] Dune Augur_4 cast its payload (shots=14).
+[Caster] Dune Augur_3 cast its payload (shots=15).
+[Caster] Dune Augur_5 cast its payload (shots=16).
+[Caster] Dune Augur_0 cast its payload (shots=17).
+[Caster] Dune Augur_1 cast its payload (shots=18).
+[Save] Saved level 1 (0 gold, zone 1).
+[Altman] transformed to RAM.
+[Maude] transformed to the sad spark.
+[ShotCheck] sloplike crucible: open=True zone=5
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\12_a4_crucible_arrival.png
+[ActBoss] Jensen erscheint (Akt 4).
+[ActBoss] Spawn-Cutscene intro.jensen (Akt 4, authority=True).
+[Save] Saved level 1 (0 gold, zone 1).
+[Perf] FPS avg 27,8 (36,0 ms/frame) over 139 frames.
+[ShotCheck] boss-form a4_jensen: intro form=Human banner=Lederjacken-Leviathan|Huang: „Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben.“
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\13_a4_jensen_intro_human.png
+[BossForms] Jensen transformed.
+[ShotCheck] boss-form a4_jensen: after transform form=Monster transforms=1
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\14_a4_jensen_intro_monster.png
+[ShotCheck] boss-form a4_jensen_human: form=Human scale=2,2
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\15_a4_jensen_human.png
+[Perf] FPS avg 26,4 (37,9 ms/frame) over 132 frames.
+[ShotCheck] boss-form a4_jensen_monster: form=Monster scale=2,2
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike\shotcheck\16_a4_jensen_monster.png
+[ShotCheck] DONE 16 sloplike shots
+[Net] Client disconnected: 0 (total=0).
+[Save] Saved level 1 (0 gold, zone 1).
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

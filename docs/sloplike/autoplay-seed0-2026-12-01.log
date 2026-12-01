@@ -1,0 +1,60 @@
+[Autoplay] phase town_waypoints start (Lantern Hold: campfire, vendor, gate pillars)
+[Autoplay] phase town_waypoints: Campfire reached=True
+[Autoplay] phase town_waypoints: Vendor reached=True
+[Autoplay] phase town_waypoints: WaypointShrine_Town reached=True
+[Autoplay] phase town_waypoints: ZGatePillar_0 reached=True
+[Autoplay] phase town_waypoints done
+[Autoplay] phase flask start (gear-slots S2 seam: HealingFlask.TryDrink)
+[Autoplay] phase flask: drank=True charges=0/1
+[Autoplay] phase flask: refilled=True
+[Autoplay] phase flask done
+[Autoplay] phase combat_fen start (excludeBoss=True) hero=(2,0,12)
+[Autoplay] phase combat_fen: clear (kills=28) census: 128 left, nearest Husk_16 43.9 m at (-25,0,-24)
+[Autoplay] phase combat_fen done (kills=28, cleared=True)
+[Autoplay] phase gate_FenGate start (expect zoneReached=2) hero=(-28,0,20)
+[Autoplay] phase gate_FenGate: teleports=1 zoneSaved=True (expectZone=2)
+[Autoplay] phase gate_FenGate done
+[Autoplay] phase combat_ossuary start (excludeBoss=True) hero=(195,0,12)
+[Autoplay] phase combat_ossuary: clear (kills=24) census: 100 left, nearest Cinder Thrall_22 155.8 m at (376,0,0)
+[Autoplay] phase combat_ossuary done (kills=24, cleared=True)
+[Autoplay] phase boss start (The Hollow Abbot, phase 1 + 2)
+[Autoplay] phase boss: hero=(221,0,-20) boss=(204,0,-5)
+[Autoplay] phase boss: fight ended kills=1 hero=(205,0,-5)
+[Autoplay] phase boss: bossKills=1 phaseTwo=1 drop=Seltener Hort des Abts
+[Autoplay] phase boss done (overlay=1 summary='Zeit 153 s  •  Erschlagen 63  •  Gold 894  •  Bester Fund: Seltener Hort des Abts')
+[Autoplay] phase gate_KilnGate start (expect zoneReached=3) hero=(195,0,12)
+[Autoplay] phase gate_KilnGate: teleports=1 zoneSaved=True (expectZone=3)
+[Autoplay] phase gate_KilnGate done
+[Autoplay] phase combat_kiln start (excludeBoss=True) hero=(404,0,12)
+[Autoplay] phase combat_kiln: clear (kills=36) census: 50 left, nearest Shardback_12 188.6 m at (568,0,1)
+[Autoplay] phase combat_kiln done (kills=36, cleared=True)
+[Autoplay] phase actboss start (The Kilnmother, phase 1 + 2)
+[Autoplay] phase actboss: fight ended kills=1 hero=(401,0,-3)
+[Autoplay] phase actboss: kills=1 phaseTwo=1 waves=8 act=True overlay=True
+[Autoplay] phase gate_BarrensGate start (expect zoneReached=4) hero=(404,0,12)
+[Autoplay] phase gate_BarrensGate: teleports=1 zoneSaved=True (expectZone=4)
+[Autoplay] phase gate_BarrensGate done
+[Altman] visit altman.2a at (604.38, 0.05, 12.41).
+[Altman] visit altman.2b at (590.35, 0.05, -5.15).
+[Autoplay] phase combat_barrens start (excludeBoss=True) hero=(605,0,14)
+[Autoplay] phase combat_barrens: clear (kills=26) census: 18 left, nearest Shardback_15 55.6 m at (574,0,-27)
+[Autoplay] phase combat_barrens done (kills=26, cleared=True)
+[Autoplay] phase boss3 start (The Glasswright, phase 1 + 2)
+[Altman] visit altman.2c at (602.74, 0.05, 7.91).
+[Autoplay] phase boss3: fight ended kills=1 hero=(606,0,-5)
+[Autoplay] phase boss3: kills=1 phaseTwo=0 lances=0 novas=0 fields=0 warded=0 zoneBoss=True drop=shardback-aegis overlay=True
+[Autoplay] phase waypoint_home: travelled=True hero=(2,1,17)
+[Autoplay] phase boss4 start (Thewes)
+[Autoplay] phase boss4: finalBoss=True h12=4
+[Finale] H13 choice open.
+[Finale] H13 decided: shatter.
+[Autoplay] phase h13: decided=True open=False
+[Autoplay] phase boss5 start (Jensen)
+[Autoplay] phase gate_MoortorGate_Jensen start (expect zoneReached=5) hero=(605,0,14)
+[Autoplay] phase gate_MoortorGate_Jensen: teleports=1 zoneSaved=True (expectZone=5)
+[Autoplay] phase gate_MoortorGate_Jensen done
+[Jensen] slain, pointe booked.
+[Autoplay] phase boss5: jensen=True kills=1 h20=4 h21=4
+[Autoplay] phase quests: done=36/36 open=[] caughtUp=[]
+[Autoplay] phase actbosses: kills=[1:Kilnmother:- 2:Glasswright:- 3:Thewes:- 4:Jensen:-] spawns=1,1,1,1 fellLast=True
+[Autoplay] DONE phases=15 huskKills=146 bossKills=1 phaseTwo=1 overlay=5 exceptions=0 party=hero,fenwalker,lanternbearer heals=0 hpRestored=0 combos=FenShackle=21,Retribution=4,Shatter=9 quests=36/36 navPlans=147 navWarps=5 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests

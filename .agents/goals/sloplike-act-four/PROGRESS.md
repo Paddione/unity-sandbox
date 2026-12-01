@@ -1,8 +1,11 @@
 # Progress: sloplike-act-four
 
-Prozent: 75 % (Integration steht, Tests grün; Autoplay/Shots/Voice ausstehend)
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01 (Branch `feature/sloplike-goal-closeout`): Kriterium 1 — Zone 5 steht in `DiabloZone.unity` (`SandboxBuilder.BuildDiabloZone` ruft `ActFourBuilder.BuildActFour`, `VerifyDiabloZone: OK` inkl. `[ActFourBuilder] Verify: OK`), Schlund am Moortor in der Glasbrache (`ActFourZone.JensenGatePos`), `WorldBounds`-Zone `Crucible`, Karte, Wegschrein `Jensen`, Randmauern; H13-Auswahl `H13ChoiceUI` bucht `StoryDirector.BookDecision` (hatte keinen Aufrufer, die Schmelze blieb zu). Tests `ActFourIntegrationTests`, `WorldInteractionTests.WaypointShrine_Jensen_OpensWithTheCrucible`, `ActFourPlayTests`.
+- 2026-12-01: Kriterium 2 — Jensen trägt Huang-Menschform + Leviathan (`BossFormsBuilder.Dress`), Spawn-Intro `intro.jensen` registriert; Barks 4b/4c/4d jetzt in `StoryBarks.All` (vorher verworfen). Windows-Shots `docs/sloplike/shots-2026-12-01/12_a4_crucible_arrival.png`, `13_a4_jensen_intro_human.png`, `14_a4_jensen_intro_monster.png`, `15_a4_jensen_human.png`, `16_a4_jensen_monster.png`. Voice: generische Parodiestimme `jensen` (`docs/audio/voices.json`), Clips 4a–4d; `qa_transcribe.py --only intro.jensen.4a intro.jensen.4b boss.jensen.4c pointe.jensen.4d`: 4 Clips, mittlere CER 0,000, 0 über 0,25.
+- 2026-12-01: Kriterium 3 — Autoplay `-seed 0` (Xvfb-GPU, `docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`, Commit `9d2d2b4`): Exit 0, 15 Phasen inkl. `complete`, `boss4`, `boss5`, `quests`; Quests 36/36; Akt-Bosse fallen zuletzt; 0 Exceptions; Log `[Autoplay] phase boss5: jensen=True … h20=4 h21=4`, `[Jensen] slain, pointe booked.` ungefiltert EditMode 844/844, PlayMode 503/503 auf `5501310` (`docs/test-runs.jsonl`).
 - `sandbox/Assets/Scripts/Zones/ActFourZone.cs`: Jensen's Crucible, Zone 5, +900 m X; Wafer-Floor, Server-Rack-/Fan-Wall-Anker, Husk-/Warden-Anker, Gate-Paar-Koordinaten, Arrival-Plaza (BarrensLayout-Muster). `EntryOpen()`-Live-Regel neu (H13-Entscheidung + Moortor offen aus `RunProfile.Finale`); reine `EntryOpen(bool, bool)`-Variante bleibt für Headless-Tests.
 - `sandbox/Assets/Scripts/Zones/ActProgress.cs`: `Crucible = 5`, `LastZone = Crucible`, `ZoneName`-Fall `name.zone.jensen`. Generisches `Unlock(5)` bleibt `false` (Scaffold-Pin `ActProgressTests` hält); Zone 5 öffnet nur `TryUnlockCrucible(finale)` direkt nach den Barrens bei Moortor + H13-Entscheidung. `FromSave`-Leitplanke: Crucible ohne `ZoneBossDefeated` fällt auf Barrens zurück (Save-Vertrag: keine Migration, keine neuen Felder).
 - `sandbox/Assets/Scripts/Bosses/JensenBossController.cs` (integriert): Spawn-Intro 4a, Transform 4b bei 50 % genau 1x, HeatGlow, Combat-Bark 4c, Pointe 4d; `IEnemyDeathHook` schließt Akt IV (Pointe-Flag, Save, Act-Complete-Screen, Relay wie Musk-Präzedenz). Kill selbst läuft über `EnemyHealth` → `BookKill("Jensen")` → h21.
@@ -18,12 +21,9 @@ Prozent: 75 % (Integration steht, Tests grün; Autoplay/Shots/Voice ausstehend)
 - Keine Änderung an BarrensBuilder/SandboxBuilder/ZoneGate/StoryDirector/CutsceneDirector/Build-Metriken (S7-Grenze eingehalten); keine neuen persistierten Felder.
 
 ## Nächste Schritte
-1. `KayKitAssets.Verify` per repo.yaml-Befehl laufen lassen.
-2. Autoplay bis Jensen (`-seed 0` Exit 0 bis `complete`) + Windows-Shots (Mensch-/Monsterform je Boss) + Voice-QA.
-3. Cutscene `intro.jensen` registrieren (BossIntroTimelineBuilder, eigenes Paket), h20/h21-Pickups im Builder, Altman/Maude-Szenenplatzierung (BarrensBuilder, eigenes Paket).
+
+Keine.
 
 ## Offene Punkte
-- Eigner-Abnahme 2026-11-29 („abnahme erteilt“): Zone, Jensen-Kampf und Pointe (Design/Texte) sind abgenommen; ausstehend nur Integration und technische Belege.
-- Kriterien 1–3 brauchen Autoplay-/Shot-/Voice-Belege (s. oben); PROGRESS bleibt bis dahin unter 100 %.
-- Altman/Maude haben Controller + FBX, aber keine Szenen-Encoder (BarrensBuilder gehört einem anderen Paket).
-- Jensen-Intro-Cutscene fehlt (kein `intro.jensen`-Eintrag); Gate-Retry läuft, bis er registriert ist.
+
+Keine.

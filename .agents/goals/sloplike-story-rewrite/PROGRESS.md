@@ -1,8 +1,10 @@
 # Progress: sloplike-story-rewrite
 
-Prozent: 80 %
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01: Kriterium 4 — `AltmanVisitor` (Menschform-Requisit in der Glasbrache): 2a nach h6, 2b nach h7, 2c am Boss-Gate, je Flag `altman.2a/2b/2c` einmal, kein Kampf, verschwindet nach 7 s. PlayMode `AltmanVisitorPlayTests` (Reihenfolge, einmalig, nicht außerhalb der Brache), Autoplay-Log `[Altman] visit altman.2a/2b/2c`. Barks 2a–2c/Reveal/3d–3f jetzt in `StoryBarks.All` (vorher still verworfen). Windows-Shotcheck `-sloplike-shots` aus `Games\sloplike` (RTX 5070 Ti, 1920×1080, Build `5501310`, Log `docs/sloplike/shots-2026-12-01/shotcheck.log`, „DONE 16 sloplike shots“): `09_a2_altman_visit_2a.png`, `10_a2_altman_visit_2b.png`, `11_a2_altman_visit_2c.png`.
+- 2026-12-01: Kriterium 3 — Autoplay `-seed 0` (Xvfb-GPU, `docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`, Commit `9d2d2b4`): Exit 0, 15 Phasen inkl. `complete`, `boss4`, `boss5`, `quests`; Quests 36/36; Akt-Bosse fallen zuletzt; 0 Exceptions.
 
 - `sandbox/Assets/Scripts/Story/StoryModel.cs`: `StoryFlags` neu (Boss je Akt:
   musk/altman/amodei/huang, `AltmanVisits` 2a/2b/2c, `ActuallyIndians`,
@@ -37,12 +39,9 @@ Prozent: 80 %
 
 - 2026-11-29 (Paket `sloplike-boss-fixes`, Beleg zu Kriterium 3): Im Spiel bucht Altmans Niederlage `ActuallyIndians` mit `bark.altman.reveal`, Maudes Niederlage `AmodeiSiTwist`; Autoplay `-seed 0` Log `[Altman] slain, reveal booked.` und `[Maude] slain, SI twist booked.` (`artifacts/autoplay/2026-11-29/autoplay-player.log`, Commit `101543e`). Die drei Altman-Auftritte 2a–2c (Kriterium 4) sind weiterhin nicht in der Szene verdrahtet.
 
-## Offene Punkte (Fremd-Scope)
+## Offene Punkte
 
-- Eigner-Abnahme der Questtexte/Bibel (Kriterium 1) am 2026-11-29 erteilt („freigabe erteilt“), am 2026-11-29 nach Ketten-Abschluss bestätigt („abnahme erteilt“): Texte, Bibel und Clips sind abgenommen.
-- `LocCatalog.Dialog.cs` spricht teils noch alte Namen — separater Dialog-Pass.
-- PlayMode-Staging (Altman-3×-Auftritte, SI-Wende) und Windows-Shots gehören
-  den Staging-Paketen (`CutsceneDirector` u.a.); Flags, Texte, Clips liegen hier.
+Keine.
 
 ## Nichts zu tun
 

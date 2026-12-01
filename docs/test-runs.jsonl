@@ -124,3 +124,11 @@
 {"commit": "951dd6b", "failed": 0, "filter": "", "passed": 495, "platform": "PlayMode", "skipped": 0, "total": 495, "ts": "2026-11-29T06:04:57Z"}
 {"commit": "101543e", "failed": 0, "filter": "", "passed": 837, "platform": "EditMode", "skipped": 0, "total": 837, "ts": "2026-11-29T06:32:29Z"}
 {"commit": "101543e", "failed": 0, "filter": "", "passed": 496, "platform": "PlayMode", "skipped": 0, "total": 496, "ts": "2026-11-29T06:36:46Z"}
+{"commit": "36c2f5c", "failed": 4, "filter": "", "passed": 838, "platform": "EditMode", "skipped": 0, "total": 842, "ts": "2026-12-01T17:27:20Z"}
+{"commit": "36c2f5c", "failed": 14, "filter": "", "passed": 486, "platform": "PlayMode", "skipped": 0, "total": 500, "ts": "2026-12-01T17:31:37Z"}
+{"commit": "80d1682", "failed": 0, "filter": "", "passed": 842, "platform": "EditMode", "skipped": 0, "total": 842, "ts": "2026-12-01T17:36:05Z"}
+{"commit": "80d1682", "failed": 2, "filter": "", "passed": 501, "platform": "PlayMode", "skipped": 0, "total": 503, "ts": "2026-12-01T17:40:32Z"}
+{"commit": "b1bcaaf", "failed": 0, "filter": "", "passed": 842, "platform": "EditMode", "skipped": 0, "total": 842, "ts": "2026-12-01T17:42:37Z"}
+{"commit": "b1bcaaf", "failed": 0, "filter": "", "passed": 503, "platform": "PlayMode", "skipped": 0, "total": 503, "ts": "2026-12-01T17:47:04Z"}
+{"commit": "5501310", "failed": 0, "filter": "", "passed": 844, "platform": "EditMode", "skipped": 0, "total": 844, "ts": "2026-12-01T18:37:42Z"}
+{"commit": "5501310", "failed": 0, "filter": "", "passed": 503, "platform": "PlayMode", "skipped": 0, "total": 503, "ts": "2026-12-01T18:42:08Z"}

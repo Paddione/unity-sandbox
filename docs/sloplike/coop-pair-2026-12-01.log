@@ -1,0 +1,5 @@
+run-coop-pair: host on port 7790 (display xvfb-gpu, timeout 1200s, clients 1)
+run-coop-pair: client 1 -> -join 127.0.0.1:7790
+run-coop-pair: client exit=0 phases=town,zone1,zone2,boss,zone3,actboss,zone4,boss3 exceptions=0 duration=347s role=client class=hero difficulty=Normal quests=0/0 actBossKills=[] kindled=False/False
+run-coop-pair: host exit=0 phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests exceptions=0 duration=447s role=host class=hero difficulty=Normal quests=36/36 actBossKills=['1:Kilnmother:-', '2:Glasswright:-', '3:Thewes:-', '4:Jensen:-'] kindled=True/False
+run-coop-pair: host 0, clients 1 -> 0 (logs /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/sloplike-goal-closeout/artifacts/coop/2026-12-01/*/player.log)

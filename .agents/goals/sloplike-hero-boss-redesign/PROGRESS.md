@@ -1,8 +1,9 @@
 # Progress: sloplike-hero-boss-redesign
 
-Prozent: 83 %
+Prozent: 100 % (2026-12-01)
 
 ## Erledigt
+- 2026-12-01: Kriterium 4 — Autoplay `-seed 0` (Xvfb-GPU, `docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`, Commit `9d2d2b4`): Exit 0, 15 Phasen inkl. `complete`, `boss4`, `boss5`, `quests`; Quests 36/36; Akt-Bosse fallen zuletzt; 0 Exceptions (Blocker `h20`/`h21` über `sloplike-act-four` gelöst). ungefiltert EditMode 844/844, PlayMode 503/503 auf `5501310` (`docs/test-runs.jsonl`); `VerifyDiabloZone: OK`, `check-meta` OK, `pytest scripts` 79 passed. A4 im Spiel (D18): `docs/sloplike/shots-2026-12-01/13_a4_jensen_intro_human.png`–`16_a4_jensen_monster.png`.
 - 2026-11-28: Kriterium 1 — Beleg: `~/scripts/blender-mcp-host.sh --headed` (dotfiles `8557bc4`), MCP `get_scene_info`/`execute_blender_code` steuern die Szene, Eigner bestätigt das sichtbare Fenster („ja go on“). Screenshot aus Blender heraus ist unter WSLg schwarz, daher Eigner-Sichtbestätigung als Nachweis.
 - 2026-11-28: Kriterium 3 für A1 und A2 — Eigner-Freigabe („musk und altman are fine as we planned“). A1: Menschform v3, Auto-Roboter v2, Keil-E-Auto v1 (`10_a1_musk_human_v3.png`, `15_a1_musk_robot_v2.png`, `16_a1_musk_car_v1.png`). A2: Menschform v2, RAM Altman v1 (`11_a2_altman_human_v2.png`, `18_a2_ram_altman_v1.png`).
 - 2026-11-28: Kriterium 3 — Beleg: Eigner-Freigaben A1/A2 („musk und altman are fine as we planned“) und A3/A4 („freigabe erteilt“ für Maude v2 und Lederjacken-Leviathan v1); Menschformen A3/A4 v2 ohne Änderungswunsch übernommen. Renders `10_a1_musk_human_v3.png`, `11_a2_altman_human_v2.png`, `12_a3_amodei_human_v2.png`, `13_a4_huang_human_v2.png`, `15_a1_musk_robot_v2.png`, `16_a1_musk_car_v1.png`, `18_a2_ram_altman_v1.png`, `19_a3_maude_v2.png`, `20_a4_leviathan_v1.png`, `21_a4_leviathan_back_v1.png`.
@@ -15,7 +16,9 @@ Prozent: 83 %
 - 2026-11-29: Nachbesserung (Paket `sloplike-boss-fixes`): Glasmacher kämpft als RAM Altman (`AltmanBossController`, Rammangriffe; `GlasswrightController.altmanFight` bucht nur Kill, Unique und Abschluss), Thewes als Maude (`MaudeBossController`); `BossForms` startet die Kampfphase über `IBossFormListener`. Anzeige „RAM Altman“/„Maude“ (`LocCatalog.NameAliases`), Intro-Untertitel mit Sprecher. Belege: ungefiltert EditMode 837/837, PlayMode 496/496 auf `101543e`; `VerifyDiabloZone: OK`; Autoplay `-seed 0`: `[Altman] transformed to RAM`, `reveal booked`, `[Maude] … SI twist booked`, `lances=0`, Akt-Bosse fallen zuletzt, 0 Exceptions (Exit 1 weiterhin nur wegen `h20`/`h21`).
 
 ## Nächste Schritte
-- Autoplay-Exit 0 nachholen, sobald der Autoplay die Akt-IV-Quests `h20`/`h21` spielt (Goal `sloplike-act-four`), dann Kriterium 4 schließen.
+
+Keine.
 
 ## Offene Punkte
-- Kriterium 4: Autoplay `-seed 0` Exit 0 bis `complete` — blockiert durch `sloplike-act-four` (Autoplay erledigt `h20`/`h21` nicht; alle übrigen Phasen inkl. `complete` erreicht, 0 Exceptions).
+
+Keine.
