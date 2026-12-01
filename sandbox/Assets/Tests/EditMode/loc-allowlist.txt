@@ -251,8 +251,6 @@ Classes/HeroEquipmentAppearance.cs	Left hand art
 Classes/HeroEquipmentAppearance.cs	Right hand art
 Classes/HeroGearModels.cs	Asymmetric leather panels
 Classes/HeroGearModels.cs	Bearded axe head
-Classes/HeroGearModels.cs	Censer bowl
-Classes/HeroGearModels.cs	Censer core
 Classes/HeroGearModels.cs	Censer handle
 Classes/HeroGearModels.cs	Central prism
 Classes/HeroGearModels.cs	Corner post
@@ -263,7 +261,6 @@ Classes/HeroGearModels.cs	Fault spire
 Classes/HeroGearModels.cs	Flame edge
 Classes/HeroGearModels.cs	Forward cowl
 Classes/HeroGearModels.cs	Glass splinter
-Classes/HeroGearModels.cs	Guard clasp
 Classes/HeroGearModels.cs	Hood crest
 Classes/HeroGearModels.cs	Hooked blade
 Classes/HeroGearModels.cs	Invalid gear outline: {name}.
@@ -400,3 +397,9 @@ DiabloShotCheck.Sloplike.cs	sloplike tweet: FAIL Musk missing
 DiabloShotCheck.cs	DONE {index} sloplike shots
 SessionAutoplay.cs	phase h13: decided={H13ChoiceUI.Choose(true)} open={H13ChoiceUI.AnyOpen}
 DiabloShotCheck.Sloplike.cs	sloplike tweet: flight={MuskTweetCard.FlightShown} card={MuskTweetCard.FlightVisible}
+Classes/HeroGearModels.cs	Battery housing
+Classes/HeroGearModels.cs	Charge strip
+Classes/HeroGearModels.cs	Insulated coupler
+Classes/HeroGearModels.cs	Ion cell
+Classes/HeroGearModels.cs	Laminate panel
+Classes/HeroGearModels.cs	Telemetry bar

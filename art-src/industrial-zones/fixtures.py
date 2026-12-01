@@ -206,4 +206,6 @@ for path in baseline_files(models, ".fbx"):
     bpy.data.orphans_purge(do_recursive=True)
     prop.name = prop.data.name = path.stem
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, bake_anim=False,
-                             add_leaf_bones=False, mesh_smooth_type="FACE")
+                             add_leaf_bones=False, mesh_smooth_type="FACE",
+                                 apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL",
+                                 axis_forward="-Z", axis_up="Y", bake_space_transform=True)
