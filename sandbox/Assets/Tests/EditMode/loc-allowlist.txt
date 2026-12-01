@@ -399,3 +399,4 @@ DiabloShotCheck.Sloplike.cs	sloplike new campaign: class={RunProfile.ClassId} ge
 DiabloShotCheck.Sloplike.cs	sloplike tweet: FAIL Musk missing
 DiabloShotCheck.cs	DONE {index} sloplike shots
 SessionAutoplay.cs	phase h13: decided={H13ChoiceUI.Choose(true)} open={H13ChoiceUI.AnyOpen}
+DiabloShotCheck.Sloplike.cs	sloplike tweet: flight={MuskTweetCard.FlightShown} card={MuskTweetCard.FlightVisible}

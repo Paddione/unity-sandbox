@@ -95,12 +95,20 @@ public sealed partial class DiabloShotCheck
         }
         var ctrl = musk.GetComponent<MuskBossController>();
         if (ctrl != null) ctrl.enabled = false;
-        if (ctrl != null) ctrl.TransformToCar(true);
-        else MuskTweetCard.ShowFlightTweet();
+        int flights = MuskTweetCard.FlightShown;
+        if (ctrl != null)
+        {
+            ctrl.TransformToRobot();
+            ctrl.TransformToCar(true);
+        }
+        if (MuskTweetCard.FlightShown == flights) MuskTweetCard.ShowFlightTweet();
+        Log($"sloplike tweet: flight={MuskTweetCard.FlightShown} card={MuskTweetCard.FlightVisible}");
         yield return CloseUp(hero, musk, BossForms.Form.Car, "a1_musk_tweet_flight");
         MuskTweetCard.ShowVictoryTweet();
         yield return Wait(0.6f);
         yield return Shot("a1_musk_tweet_victory");
+        var card = Object.FindFirstObjectByType<MuskTweetCardView>();
+        if (card != null) Destroy(card.gameObject); // keep later shots clear
     }
 
     IEnumerator AltmanVisitShots(DiabloClickController hero)
@@ -124,6 +132,12 @@ public sealed partial class DiabloShotCheck
             hero.pitch = 26f;
             yield return Wait(0.4f);
             visitor.Appear(i, hero.transform);
+            // Frame him beside the hero, facing the lens (the visit spot itself lies ahead, off-screen).
+            var camRight = Quaternion.Euler(0f, hero.yaw, 0f) * Vector3.right;
+            var spot = hero.transform.position + camRight * 2.4f - camFwd * 0.6f;
+            spot.y = 0.05f;
+            visitor.transform.position = spot;
+            visitor.transform.rotation = Quaternion.LookRotation(-camFwd);
             yield return Wait(1.4f);
             Log($"sloplike altman visit {tags[i]}: visible={visitor.Visible} at={visitor.transform.position}");
             yield return Shot("a2_altman_visit_" + tags[i]);
@@ -133,6 +147,7 @@ public sealed partial class DiabloShotCheck
 
     IEnumerator JensenShots(DiabloClickController hero)
     {
+        yield return Wait(9f); // let Altman's 2c subtitle run out before the Crucible
         RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
         RunProfile.Finale.OpenMoortor(RunProfile.Act);
         RunProfile.Finale.DefeatFinalBoss();

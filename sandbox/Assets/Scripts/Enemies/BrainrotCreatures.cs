@@ -75,7 +75,8 @@ public static class BrainrotCreatures
         var r = go.GetComponent<Renderer>();
         if (r != null)
         {
-            var shader = Shader.Find("Standard");
+            // URP project: the built-in Standard shader renders magenta in the player.
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             if (shader != null) // dedicated server: shaders stripped, keep the primitive tint
             {
                 var m = new Material(shader);
