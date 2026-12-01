@@ -21,6 +21,8 @@ public static class LegacyDataMigration
     public const string LegacySettingsFileName = "cinderreach-settings.json";
     public const string LegacyPrefix = "cinderreach-";
     public const string LegacyPrefsPrefix = "cinderreach.";
+    /// <summary>Old <c>persistentDataPath</c> leaf (productName Cinderreach), sibling of the Sloplike folder.</summary>
+    public const string LegacyFolderName = "Cinderreach";
 
     static readonly string[] PrefsKeys = { "playerName", "smokeId" };
 
@@ -31,18 +33,45 @@ public static class LegacyDataMigration
     public static void Migrate(string dir = null)
     {
         string target = dir ?? Application.persistentDataPath;
+        // The rename moved persistentDataPath (…/Cinderreach → …/Sloplike): real
+        // legacy saves sit in the sibling folder, so read them from there first.
+        string legacyDir = LegacyDirFor(target);
+        if (legacyDir != null)
+        {
+            MigrateFile(legacyDir, target, LegacySaveFileName, SaveService.FileName);
+            MigrateFile(legacyDir, target, LegacySettingsFileName, GameSettings.FileName);
+        }
         MigrateFile(target, LegacySaveFileName, SaveService.FileName);
         MigrateFile(target, LegacySettingsFileName, GameSettings.FileName);
         MigrateSaveFileVariants(target);
         MigratePrefs();
     }
 
-    static void MigrateFile(string dir, string legacyName, string newName)
+    /// <summary>The old-product sibling folder of <paramref name="target"/>, null when absent or the same.</summary>
+    public static string LegacyDirFor(string target)
     {
         try
         {
-            string legacy = Path.Combine(dir, legacyName);
+            string parent = Path.GetDirectoryName(Path.GetFullPath(target).TrimEnd('/', '\\'));
+            if (string.IsNullOrEmpty(parent)) return null;
+            string legacy = Path.Combine(parent, LegacyFolderName);
+            if (!Directory.Exists(legacy)) return null;
+            if (string.Equals(Path.GetFullPath(legacy).TrimEnd('/', '\\'), Path.GetFullPath(target).TrimEnd('/', '\\'),
+                    System.StringComparison.OrdinalIgnoreCase)) return null;
+            return legacy;
+        }
+        catch { return null; }
+    }
+
+    static void MigrateFile(string dir, string legacyName, string newName) => MigrateFile(dir, dir, legacyName, newName);
+
+    static void MigrateFile(string fromDir, string dir, string legacyName, string newName)
+    {
+        try
+        {
+            string legacy = Path.Combine(fromDir, legacyName);
             if (!File.Exists(legacy)) return;
+            Directory.CreateDirectory(dir);
             string fresh = Path.Combine(dir, newName);
             if (!File.Exists(fresh)) File.Copy(legacy, fresh);
             if (File.Exists(fresh)) File.Delete(legacy);

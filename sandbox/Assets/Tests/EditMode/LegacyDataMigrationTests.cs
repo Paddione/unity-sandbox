@@ -41,6 +41,21 @@ public class LegacyDataMigrationTests
     }
 
     [Test]
+    public void ReadsTheOldProductFolder_BesideTheNewOne()
+    {
+        // productName Cinderreach → Sloplike moved persistentDataPath to a sibling folder.
+        string parent = dir;
+        string oldDir = Path.Combine(parent, LegacyDataMigration.LegacyFolderName);
+        string newDir = Path.Combine(parent, "Sloplike");
+        Directory.CreateDirectory(oldDir);
+        File.WriteAllText(Path.Combine(oldDir, "cinderreach-save.json"), "{\"level\":7}");
+        LegacyDataMigration.Migrate(newDir);
+        Assert.AreEqual("{\"level\":7}", File.ReadAllText(Path.Combine(newDir, "sloplike-save.json")));
+        Assert.IsFalse(File.Exists(Path.Combine(oldDir, "cinderreach-save.json")), "old copy goes after the move");
+        Assert.IsNull(LegacyDataMigration.LegacyDirFor(oldDir), "the old folder never migrates into itself");
+    }
+
+    [Test]
     public void DoesNotOverwriteExistingTarget()
     {
         File.WriteAllText(Path.Combine(dir, "cinderreach-save.json"), "{\"level\":3}");

@@ -81,6 +81,7 @@ public static class BrainrotCreatures
             {
                 var m = new Material(shader);
                 m.color = col;
+                if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", col); // URP Lit tint
                 r.sharedMaterial = m;
             }
         }
