@@ -31,6 +31,7 @@ Branch `feature/sloplike-goal-closeout`. Belege: Tests ungefiltert EditMode 844/
 | `sloplike-protagonist-evolution` | 100 %: neue Kampagne mit Normalo-Modell (Shot 03) |
 | `sloplike-rebrand` | 100 %: Gate `--count` 0; Migration liest Alt-Saves aus dem Nachbarordner des alten Produktnamens (`LegacyDataMigration.LegacyFolderName`, `LegacyDirFor`), echter Alt-Save byte-identisch übernommen (Shot 17); Titel/Menü aus `Games\sloplike` (Shots 01/02) |
 | `sloplike-story-rewrite` | 100 %: `AltmanVisitor` zeigt 2a/2b/2c ohne Kampf (Shots 09–11); Altman-/Maude-/Jensen-Barks in `StoryBarks.All` registriert (wurden vorher still verworfen) |
+| `sloplike-cyberpunk-abilities` | 100 %: alle 21 Fähigkeiten mit Tech-Motiven (Motivkatalog `docs/skill-vfx/README.md`): Drohnen statt Irrlichter, Plasma statt Feuer, Kühlmittel statt Sumpf, Störsender statt Rauch, Akku-Sprengsatz statt Pulverfass; Palette `AbilityPalette`, neue Meshes `VfxDroneCore`/`VfxCellCharge`, Flipbooks `PlasmaBurst`/`JammerStatic`/`CoolantSplash`; 18 Skill-SFX neu gerendert (Heal als Synth-Rezept `nanite-v2`); Kontaktbogen `docs/skill-vfx/shots/` |
 
 Folgepunkte, erledigt am 1. Dezember (Branch `feature/sloplike-r1-r3`):
 - Dialoge: sechs vertonte Zeilen nennen jetzt Musk bzw. Altman statt „Meisterin/Ofenmutter“ und „Glasmacher“ (`dlg.h3.talk.jorin.2`, `dlg.h5.talk.ilsabe.3`, `dlg.h6.offer.4`, `dlg.n13.hint.1`, `dlg.h16.offer.1`, `dlg.h17.offer.1`), neu vertont, Voice-QA mittlere CER 0,006, `check-voice-lines` 260/0. Bewusst unverändert: der Kilnmother-Bossname selbst (`name.enemy.kilnmother`, Barks `kilnmother.*`), weil der Kilnmother-Körper im Spiel noch als Akt-I-Gate-Boss neben Musk steht, und Gegenstände wie „Prisma des Glasmachers“.
@@ -38,6 +39,7 @@ Folgepunkte, erledigt am 1. Dezember (Branch `feature/sloplike-r1-r3`):
 - Szenen-Rebuild: `SandboxBuilder.BuildDiabloZone` ruft am Ende `AddressablesSetup.Ensure`; nach einem Rebuild blieb `game-content` unverändert (429 Einträge inkl. Husk-/Diablo-/Vendor-Controller).
 
 Weiter offen ohne Goal:
+- Shotcheck-Galerie: `NEW_HERO FAIL asked=True class=hero` (`DiabloShotCheck.Gallery.cs`) erwartet nach der Klassenwahl `rogue`/`fenwalker`, das Spiel startet seit dem Einzelhelden (`56c79e8`) mit `hero`. Gefunden im Windows-Shotcheck vom 1. Dezember (Branch `feature/sloplike-cyberpunk-abilities`), unabhängig von VFX/SFX.
 - Akt I hat zwei Bosse: der Kilnmother-Körper (Gate-Boss für `h4`, Kill-Ziel `Kilnmother`) und Musk daneben (`KilnBuilder.SpawnMusk`, „Fallback, bis die Story landet“). Laut Story-Bibel ist Musk der einzige Akt-I-Boss; das Zusammenlegen ändert Kill-Ziel und Quest-Gate und braucht ein eigenes Goal.
 - Sicherungen der Windows-Spielstände vor dem Migrationslauf: in `LocalLow/Unity Technologies/` je Ordner eine Kopie mit Suffix `-backup-2026-12-01`.
 

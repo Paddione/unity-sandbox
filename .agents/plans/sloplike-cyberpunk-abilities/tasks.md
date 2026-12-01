@@ -2,6 +2,7 @@
 goal: sloplike-cyberpunk-abilities
 health_goals: [G-UNITYASSETS01]
 branch: feature/sloplike-cyberpunk-abilities
+status: completed
 ---
 
 # Plan: sloplike-cyberpunk-abilities
