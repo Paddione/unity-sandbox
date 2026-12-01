@@ -1445,16 +1445,27 @@ public static class SandboxBuilder
             subtarget = (int)StandaloneBuildSubtarget.Player,
             options = BuildOptions.None,
         };
+        // The Addressables player-build hook builds content for the *active* target.
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneWindows64)
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64);
         var backend = PlayerSettings.GetScriptingBackend(BuildTargetGroup.Standalone);
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, ScriptingImplementation.Mono2x);
         UnityEditor.Build.Reporting.BuildReport report;
         try { report = BuildPipeline.BuildPlayer(opts); }
         finally { PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, backend); }
-        Debug.Log($"[SandboxBuilder] DiabloZone Windows build result: {report.summary.result} " +
+        string aaWindows = System.IO.Path.Combine(
+            System.IO.Path.GetDirectoryName(opts.locationPathName),
+            System.IO.Path.GetFileNameWithoutExtension(opts.locationPathName) + "_Data",
+            "StreamingAssets", "aa", "StandaloneWindows64");
+        bool hasContent = System.IO.Directory.Exists(aaWindows);
+        Debug.Log($"[SandboxBuilder] DiabloZone Windows build result: " +
+                  $"{(hasContent ? report.summary.result.ToString() : "MissingAddressables")} " +
                   $"in {report.summary.totalTime.TotalSeconds:F1}s, " +
                   $"{report.summary.totalSize / 1048576} MB");
         if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
             throw new System.Exception("DiabloZone Windows build failed; see log.");
+        if (!hasContent)
+            throw new System.Exception("DiabloZone Windows build has no Windows Addressables content: " + aaWindows);
     }
 
     /// <summary>

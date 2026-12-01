@@ -76,7 +76,11 @@ public static class AddressablesSetup
     /// </summary>
     public static UnityEditor.Build.Reporting.BuildReport BuildLinuxServerWithContent(BuildPlayerOptions opts)
     {
-        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneLinux64)
+        // The active target persists in Library; a later Windows build would otherwise pack
+        // Linux content (the hook builds for the active target). Restored in finally.
+        var previousTarget = EditorUserBuildSettings.activeBuildTarget;
+        var previousGroup = EditorUserBuildSettings.selectedBuildTargetGroup;
+        if (previousTarget != BuildTarget.StandaloneLinux64)
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneLinux64);
         var subtarget = EditorUserBuildSettings.standaloneBuildSubtarget;
         EditorUserBuildSettings.standaloneBuildSubtarget = StandaloneBuildSubtarget.Player;
@@ -96,6 +100,8 @@ public static class AddressablesSetup
         {
             settings.BuildAddressablesWithPlayerBuild = playerBuildOption;
             EditorUserBuildSettings.standaloneBuildSubtarget = subtarget;
+            if (EditorUserBuildSettings.activeBuildTarget != previousTarget)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(previousGroup, previousTarget);
         }
     }
 
