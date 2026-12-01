@@ -22,6 +22,11 @@ public class AltmanVisitorPlayTests
         hero = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         hero.name = DiabloNetworkPlayer.HeroName;
         hero.transform.position = BarrensLayout.BarrensOffset + new Vector3(0f, 1f, 5f);
+        hero.AddComponent<DiabloProgression>();
+        hero.AddComponent<Equipment>();
+        hero.AddComponent<Inventory>();
+        hero.AddComponent<Wallet>();
+        hero.AddComponent<PlayerHealth>(); // HeroLocator.Solo needs it
         visitor = GameObject.CreatePrimitive(PrimitiveType.Cube);
         Object.DestroyImmediate(visitor.GetComponent<Collider>());
         visitor.name = AltmanVisitor.ObjectName;

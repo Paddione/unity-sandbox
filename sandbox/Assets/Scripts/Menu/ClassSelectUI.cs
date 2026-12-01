@@ -93,6 +93,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         ApplyToHero();
         HeroInWorld = true;
         Debug.Log($"[Class] Fresh {RunProfile.Class.displayName} after the reload.");
+        if (Application.isPlaying) IntroCutsceneView.Begin(resumedFromSave: false); // sloplike-intro-cutscene
         return true;
     }
 
@@ -243,6 +244,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         Debug.Log($"[Class] New {RunProfile.Class.displayName}.");
         HeroInWorld = true;
         SetOpen(false);
+        if (Application.isPlaying) IntroCutsceneView.Begin(resumedFromSave: false); // sloplike-intro-cutscene
     }
 
     // ---- "Begin as <class>" with a hero at stake ----

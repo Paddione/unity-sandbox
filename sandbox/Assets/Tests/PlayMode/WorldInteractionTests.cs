@@ -654,10 +654,10 @@ public class WorldInteractionTests
         var go = MakeShrine(ActFourZone.ShrineId, ActFourZone.DisplayName, ActProgress.Crucible, ActFourZone.ShrinePos);
         try
         {
+            RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
             DiabloTestFixture.TeleportHero(hero, ActFourZone.ShrinePos);
             Assert.IsTrue(go.GetComponent<WaypointShrine>().TryDiscover(hero));
             Assert.IsFalse(WaypointShrine.Destinations().Contains(go.GetComponent<WaypointShrine>()), "locked before H13");
-            RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
             Assert.IsTrue(RunProfile.Finale.OpenMoortor(RunProfile.Act));
             Assert.IsTrue(RunProfile.Finale.DefeatFinalBoss());
             Assert.IsTrue(RunProfile.Finale.Decide(true));

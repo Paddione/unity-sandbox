@@ -125,6 +125,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(SloplikeFlag))
+        {
+            yield return SloplikeShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} sloplike shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(BossFormFlag))
         {
             yield return BossFormShots(hero);

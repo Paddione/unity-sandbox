@@ -43,6 +43,7 @@ public static class MuskTweetCard
     /// <summary>Boss drives off: show the bragging card (D4 1g + 1h).</summary>
     public static void ShowFlightTweet()
     {
+        if (Application.isPlaying) MuskTweetCardView.Ensure(); // before the count moves, so the view draws it
         FlightShown++;
         FlightVisible = true;
         LastFlightText = FlightText();
@@ -52,6 +53,7 @@ public static class MuskTweetCard
     /// <summary>Boss at 0 HP: dismiss flight, show the ratio card (D4 1i).</summary>
     public static void ShowVictoryTweet()
     {
+        if (Application.isPlaying) MuskTweetCardView.Ensure();
         VictoryShown++;
         FlightVisible = false;
         VictoryVisible = true;
