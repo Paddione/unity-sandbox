@@ -46,6 +46,8 @@ except ImportError:  # pragma: no cover - CLI fallback when run elsewhere
     synth_event = None  # type: ignore[assignment]
 SYNTH_EVENT_KEYS = {"Gate", "Heal", "Quest", "RareDrop", "LevelUp", "Shrine"}
 SYNTH_MODEL_TAG = "local-synth-v1"
+# Bump a cue's revision whenever its synth_events recipe changes so the lock goes stale.
+SYNTH_RECIPE_REV = {"Heal": "nanite-v2"}
 
 PEAK_CEILING_DBFS = -1.0
 PEAK_CEILING_AMP = 10.0 ** (-1.0 / 20.0)  # ~=0.8913, hard cap checked by gate
@@ -167,11 +169,30 @@ FULL_PROMPT_OVERRIDES: dict[str, str] = {
     "UIClick": "muted wooden UI tap, short soft knock, single click, clean studio recording, no background noise, no hiss, no voices, no music",
     "Hurt": "heavy body blow thud with strained exhale grunt, single hit, clean studio foley recording, no background noise, no hiss, no voices, no music",
     "PlayerDeath": "armored body collapsing onto stone with single mournful low bell toll, clean studio recording, no background noise, no hiss, no voices",
-    "Whoosh": "magical spell whoosh, airy rushing surge with deep shimmer core, single cast, clean studio foley recording, no background noise, no hiss, no voices, no music",
-    "Blast": "deep underground explosion boom with rolling rock rumble, single blast, close perspective, clean studio foley recording, no background noise, no hiss, no voices, no music",
     "HuskGrowl": "guttural undead husk growl, wet rasping snarl from deep chest, single growl, clean studio foley recording, no background noise, no hiss, no voices, no music",
-    "IronVow": "solemn low iron bell toll, deep metallic oath gong with long dark decay, single strike, clean studio recording, no background noise, no hiss, no voices, no music",
 }
+# Konzern-Cyberpunk ability cues (goal sloplike-cyberpunk-abilities): full
+# prompts replace the manifest text plus the medieval STYLE_LINE.
+SKILL_PROMPT_OVERRIDES: dict[str, str] = {
+    "Whoosh": "electric servo whoosh, charged ion air rush with low hum core, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Blast": "heavy plasma detonation, sharp electric crack over deep sub boom, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Twang": "magnetic rail launcher snap, sharp electric thwip, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Lantern": "laser pulse zap, bright synthetic beam shot, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Halo": "plasma ring ignition, rising electric hum swell, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Veil": "digital glitch teleport, stuttering data warble, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Fireball": "plasma grenade launch, electric charge-up thump, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Arrow": "rail dart fired, quick magnetic zip, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "Cleave": "vibroblade sweep, wide humming energy slash, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "MireHook": "magnetic grapple cable launch, steel cable whir and hard clamp, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "BogCharge": "hydraulic ram charge, heavy pneumatic rush and servo whine, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "MireGround": "coolant spill, pressurized steam venting hiss, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "IronVow": "hardlight shield activation, deep electric hum with metallic resonance, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "SmokePot": "signal jammer canister pop, static noise burst and gas hiss, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "ShadowRoll": "optical camo shimmer, quick electric fizz, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "VenomVial": "chemical cartridge crack, acidic fizz and hiss, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+    "PowderKeg": "battery pack overload explosion, electric arc crack and boom, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
+}
+FULL_PROMPT_OVERRIDES.update(SKILL_PROMPT_OVERRIDES)
 PILOT_DURATION_OVERRIDES: dict[str, float] = {
     # Generate short one-shots close to their 0.65 s cap so the transient
     # lands in-frame instead of somewhere in a 1.5 s bed that gets trimmed
@@ -264,7 +285,8 @@ def expected_clips(manifest: dict | None = None) -> list[dict]:
             # 1.0 s) so the transient lands in-frame.
             dur = min(dur, 1.0)
         if cue in SYNTH_EVENT_KEYS:
-            prompt = f"procedural {cue} recipe ({SYNTH_MODEL_TAG})"
+            rev = SYNTH_RECIPE_REV.get(cue)
+            prompt = f"procedural {cue} recipe ({SYNTH_MODEL_TAG}{', ' + rev if rev else ''})"
             seed = 1
             model_tag = SYNTH_MODEL_TAG
         else:

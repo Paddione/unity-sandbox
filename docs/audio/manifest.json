@@ -60,21 +60,21 @@
   },
   {
    "cue": "Whoosh",
-   "prompt": "warm spell whoosh, sweeping 2-pole lowpass noise + soft 125Hz core",
+   "prompt": "electric servo whoosh, charged ion air rush with low hum core",
    "seed": 1234,
    "synth": "Whoosh 0.34s (220->900->200Hz LP sweep)",
    "license": "free"
   },
   {
    "cue": "Blast",
-   "prompt": "deep explosion boom, phase-integrated sub + lowpass rumble",
+   "prompt": "heavy plasma detonation, sharp electric crack over deep sub boom",
    "seed": 1234,
    "synth": "Boom 0.66s (85->34Hz, LP 460Hz)",
    "license": "free"
   },
   {
    "cue": "Twang",
-   "prompt": "warm wooden bowstring pluck",
+   "prompt": "magnetic rail launcher snap, sharp electric thwip",
    "seed": 1234,
    "synth": "SynthTwang 0.24s (165Hz pluck + damped woody click, LP 1100Hz)",
    "license": "free"
@@ -95,21 +95,21 @@
   },
   {
    "cue": "Lantern",
-   "prompt": "warm bronze lantern bell chime",
+   "prompt": "laser pulse zap, bright synthetic beam shot",
    "seed": 1234,
    "synth": "WarmBell 0.44s E4 (329.6Hz + hum/fifth/oct, LP 1250Hz)",
    "license": "free"
   },
   {
    "cue": "Halo",
-   "prompt": "warm radiant halo swell with soft fifth",
+   "prompt": "plasma ring ignition, rising electric hum swell",
    "seed": 1234,
    "synth": "SynthHalo 0.42s (196->392Hz phase sweep + 293.7Hz fifth, LP 1100Hz)",
    "license": "free"
   },
   {
    "cue": "Veil",
-   "prompt": "shadowstep mist whisper, soft falling breath",
+   "prompt": "digital glitch teleport, stuttering data warble",
    "seed": 1234,
    "synth": "SynthVeil 0.28s (BP 280..1050Hz + 370->185Hz sigh)",
    "license": "free"
@@ -137,21 +137,21 @@
   },
   {
    "cue": "Fireball",
-   "prompt": "fireball cast whoosh with ember ignition thump",
+   "prompt": "plasma grenade launch, electric charge-up thump",
    "seed": 1234,
    "synth": "Whoosh 0.38s (170->780->170Hz LP sweep + 98Hz core)",
    "license": "free"
   },
   {
    "cue": "Arrow",
-   "prompt": "soft fletched arrow air-zip",
+   "prompt": "rail dart fired, quick magnetic zip",
    "seed": 1234,
    "synth": "SynthArrow 0.12s (BP 420..1400Hz + 480->240Hz breath)",
    "license": "free"
   },
   {
    "cue": "Cleave",
-   "prompt": "wide heavy cleave slash",
+   "prompt": "vibroblade sweep, wide humming energy slash",
    "seed": 1234,
    "synth": "FilteredNoise 0.24s (150..850Hz + 130->65Hz body)",
    "license": "free"
@@ -221,7 +221,7 @@
   },
   {
    "cue": "Heal",
-   "prompt": "warm D-major healing harp bloom",
+   "prompt": "nanite repair chirp, rising digital sine arpeggio",
    "seed": 1234,
    "synth": "ChordSting D4-F#4-A4 (LP 1200Hz)",
    "license": "free"
@@ -256,56 +256,56 @@
   },
   {
    "cue": "MireHook",
-   "prompt": "iron chain hook snap and rattle",
+   "prompt": "magnetic grapple cable launch, steel cable whir and hard clamp",
    "seed": 1234,
    "synth": "MetallicImpact 0.26s (210->90Hz + 520/780Hz ring, LP 1800Hz)",
    "license": "free"
   },
   {
    "cue": "BogCharge",
-   "prompt": "heavy armoured charge rush through mud",
+   "prompt": "hydraulic ram charge, heavy pneumatic rush and servo whine",
    "seed": 1234,
    "synth": "Whoosh 0.42s (LP 120->520->110Hz, body 62Hz)",
    "license": "free"
   },
   {
    "cue": "MireGround",
-   "prompt": "wet bog swell, sucking mud",
+   "prompt": "coolant spill, pressurized steam venting hiss",
    "seed": 1234,
    "synth": "FilteredNoise 0.55s (60-340Hz, body 70->38Hz)",
    "license": "free"
   },
   {
    "cue": "IronVow",
-   "prompt": "low oath gong, solemn iron bell",
+   "prompt": "hardlight shield activation, deep electric hum with metallic resonance",
    "seed": 1234,
    "synth": "WarmBell 0.70s D3 (146.8Hz, LP 900Hz)",
    "license": "free"
   },
   {
    "cue": "SmokePot",
-   "prompt": "clay pot burst and smoke hiss",
+   "prompt": "signal jammer canister pop, static noise burst and gas hiss",
    "seed": 1234,
    "synth": "FilteredNoise 0.38s (220-1600Hz, body 120->70Hz)",
    "license": "free"
   },
   {
    "cue": "ShadowRoll",
-   "prompt": "quick cloth roll whisper",
+   "prompt": "optical camo shimmer, quick electric fizz",
    "seed": 1234,
    "synth": "SynthVeil 0.22s",
    "license": "free"
   },
   {
    "cue": "VenomVial",
-   "prompt": "thin glass vial shatter and splash",
+   "prompt": "chemical cartridge crack, acidic fizz and hiss",
    "seed": 1234,
    "synth": "SynthGlassImpact 0.20s (760/1140Hz)",
    "license": "free"
   },
   {
    "cue": "PowderKeg",
-   "prompt": "black powder keg blast",
+   "prompt": "battery pack overload explosion, electric arc crack and boom",
    "seed": 1234,
    "synth": "Boom 0.70s (95->38Hz, LP 900Hz)",
    "license": "free"
