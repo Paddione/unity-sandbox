@@ -13,6 +13,8 @@
 
 Der Export folgt Unitys transitiven Asset-Referenzen. Ein `AddressableAssets`-Eintrag benennt eine verfügbare Laufzeitressource. Ob er in einer bestimmten Spielsitzung tatsächlich geladen wird, hängt von Szenario, Menüpfad und Klasse ab. Unitys eingebaute Geometrie und prozedural erzeugte Renderobjekte haben keinen eigenen importierten Dateipfad. Hierzu gehören die Würfelbasis für Ausrüstungsteile und die zur Laufzeit erzeugten Unique-Meshes aus `sandbox/Assets/Scripts/Classes/HeroGearModels.cs`. Ein Player-Build kann Shader-Varianten entfernen und weitere interne Engine-Daten hinzufügen.
 
+Der aktuelle Export umfasst 962 Pfade aus 443 Einstiegspunkten. Die [Stilprüfung](sloplike/industrial-art/README.md) dokumentiert die sichtbaren Asset-Familien und die zugehörigen Blender-Quellen.
+
 ## Laufzeit-Aufrufer
 
 - `DiabloMenuArt` löst Menü- und Gegenstandssprites unter `AddressableAssets/MenuArt` (Adressen `MenuArt/...`, via `Res.Get`) auf.
@@ -22,7 +24,7 @@ Der Export folgt Unitys transitiven Asset-Referenzen. Ein `AddressableAssets`-Ei
 
 ## Charaktere und Uniques
 
-Jede Klasse trägt ihr eigenes KayKit-Klassen- und Geschlechtsmodell (Knight, Ranger, Mage, Rogue, Rogue_Hooded). Nur der Fenwalker trägt den gelben Brustschutz als Startrüstung. Die Startwaffen-Darstellung bleibt. Das Slot-Modell wird für ein ausgerüstetes Unique anhand der stabilen Item-ID ausgewählt.
+Die Kampagne beginnt mit dem Normalo-Modell. Die Klassen- und Ausrüstungsansichten verwenden zusätzlich die umgebauten KayKit-Figuren. Der Fenwalker trägt eine Starterplatte mit drei Statusanzeigen. Das Slot-Modell wird für ein ausgerüstetes Unique anhand der stabilen Item-ID ausgewählt.
 
 | Slot | Eigenständige Modelle |
 | --- | --- |
