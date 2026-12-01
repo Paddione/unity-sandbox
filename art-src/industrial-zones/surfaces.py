@@ -48,9 +48,8 @@ def save_map(path, colors):
 
 def bake(name, construction, base, signal):
     path = textures / f"{name}_Albedo.png"
-    old = bpy.data.images.load(str(path))
-    size = old.size[0]
-    bpy.data.images.remove(old)
+    large_surfaces = {"BarrensSand", "BarrensStone", "CryptAshlar", "CryptFlagstone", "FenMoor", "KilnBasalt", "KilnBrick"}
+    size = 1024 if name in large_surfaces else 512
     y, x = np.indices((size, size)) / size
     u, v = (2 * x + .5 * np.floor(2 * y)) % 1, (2 * y) % 1
     edge = np.minimum.reduce([u, v, 1-u, 1-v])
@@ -84,7 +83,7 @@ def bake(name, construction, base, signal):
     height = .54 + grain*.4 + .12*rim - .28*recess - .15*screws
     save_map(textures/f"{name}_Height.png", height[:,:,None])
     emission = textures/f"{name}_Emission.png"
-    if emission.exists():
+    if name in {"KilnBasalt", "PortalVeil", "WaystoneRune"}:
         save_map(emission, marking[:,:,None]*rgb(signal))
 
 

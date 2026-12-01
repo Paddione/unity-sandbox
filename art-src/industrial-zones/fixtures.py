@@ -7,7 +7,7 @@ from mathutils import Vector
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from source_model import source_model
+from source_model import baseline_files, source_model
 
 models = Path(__file__).resolve().parents[2] / "sandbox/Assets/Art/BloodMoor/Models"
 
@@ -152,9 +152,12 @@ def construct(family, variant):
         raise ValueError(family)
 
 
-for path in sorted(models.glob("*.fbx")):
+for path in baseline_files(models, ".fbx"):
     # Blood decals are combat feedback independent of the setting.
     if path.stem.startswith("BloodSplat"):
+        if not path.exists():
+            with source_model(path) as source:
+                path.write_bytes(Path(source).read_bytes())
         continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with source_model(path) as source:

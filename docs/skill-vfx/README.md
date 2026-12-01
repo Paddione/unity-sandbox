@@ -1,6 +1,6 @@
 # Sloplike Skill VFX Pipeline (O1 + Flipbooks)
 
-Reproducible stylized dark-fantasy ability VFX toolchain for `unity-sandbox` (URP 17.0.4, Unity 6000.0.85f2, Linux-`llvmpipe` portable).
+Reproducible industrial science-fiction ability VFX toolchain for `unity-sandbox` (URP 17.0.4, Unity 6000.0.85f2, Linux-`llvmpipe` portable).
 
 ## Tool Stack
 

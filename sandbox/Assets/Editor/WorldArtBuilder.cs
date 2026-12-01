@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Dresses the Ashen Fen with the Blender-built props from
-/// docs/world-art/build_world_props.py (FBX under Assets/Art/BloodMoor/Models).
+/// art-src/industrial-zones/fixtures.py (FBX under Assets/Art/BloodMoor/Models).
 /// Imports map the FBX material names onto URP/Lit materials in the art bible
 /// palette; the greybox primitives keep their names, positions and colliders
 /// (tests and gameplay read them) and only hand their look to a prop.
@@ -64,7 +64,7 @@ public static class WorldArtBuilder
             var importer = AssetImporter.GetAtPath(path) as ModelImporter;
             if (importer == null)
             {
-                Debug.LogWarning($"[WorldArt] Missing {path}; rerun docs/world-art/build_world_props.py.");
+                Debug.LogWarning($"[WorldArt] Missing {path}; rerun art-src/industrial-zones/fixtures.py.");
                 continue;
             }
             importer.importCameras = false;

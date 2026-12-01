@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Textured world surfaces for all four zones (sloplike-world-textures).
-/// Maps come from docs/world-art/build_zone_textures.py under Assets/Art/Zones/Textures:
+/// Maps come from art-src/industrial-zones/surfaces.py under Assets/Art/Zones/Textures:
 /// albedo (alpha = smoothness), greyscale height imported as normal map, optional emission.
 /// <see cref="Apply"/> runs after all builders and the Fen dressing: it hands the greybox
 /// floors, pillars, domes and spires a URP/Lit surface material and a mesh copy with
@@ -92,7 +92,7 @@ public static class ZoneSurfaceBuilder
         string emissionPath = $"{Textures}/{name}_Emission.png";
         if (!File.Exists(albedoPath))
         {
-            Debug.LogWarning($"[ZoneSurfaces] Missing {albedoPath}; run docs/world-art/build_zone_textures.py.");
+            Debug.LogWarning($"[ZoneSurfaces] Missing {albedoPath}; run art-src/industrial-zones/surfaces.py.");
             return null;
         }
         ConfigureTexture(albedoPath, srgb: true, normal: false);

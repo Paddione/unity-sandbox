@@ -19,3 +19,12 @@ def source_model(path):
                 stdout=stream, check=True,
             )
         yield str(source)
+
+
+
+def baseline_files(directory, extension):
+    listing = subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", BASE, "--", str(directory.relative_to(ROOT))],
+        text=True,
+    )
+    return [ROOT / path for path in listing.splitlines() if path.endswith(extension)]
