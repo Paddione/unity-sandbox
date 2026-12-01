@@ -23,8 +23,8 @@ def _client(role, cls, difficulty="Normal", **over):
 
 def _session(tmp_path: Path, difficulty="Normal", server_log=None, **client_over) -> Path:
     s = tmp_path / "normal"
-    for name, role, cls in (("client1", "lead", "fenwalker"), ("client2", "follow", "lanternbearer"),
-                            ("client3", "follow", "rogue")):
+    for name, role, cls in (("client1", "lead", "hero"), ("client2", "follow", "hero"),
+                            ("client3", "follow", "hero")):
         (s / name).mkdir(parents=True)
         d = _client(role, cls, difficulty, **client_over.get(name, {}))
         (s / name / "autoplay-result.json").write_text(json.dumps(d))
@@ -38,10 +38,11 @@ def test_green_normal_session_passes(tmp_path):
     v = tav.judge(_session(tmp_path), "Normal")
     assert v["pass"], v["problems"]
     assert v["lead"]["fellLast"]
-    assert v["classes"] == ["fenwalker", "lanternbearer", "rogue"]
+    assert v["classes"] == ["hero"]
 
 
-def test_duplicate_class_fails(tmp_path):
+def test_legacy_class_fails(tmp_path):
+    # single hero (D16): a client still on an old class did not load the hero
     v = tav.judge(_session(tmp_path, client3={"classId": "lanternbearer"}), "Normal")
     assert not v["pass"]
     assert any("classes" in p for p in v["problems"])

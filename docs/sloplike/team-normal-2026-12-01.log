@@ -1,0 +1,13 @@
+[Finale] H13 choice open.
+[Net] H13 decision from host: shatter booked=True.
+[Finale] H13 choice open.
+[Finale] H13 decided: shatter.
+[Autoplay] phase boss5 start (Jensen)
+[Net] H13 decision from host: shatter booked=False.
+[Autoplay] phase boss5: jensen=True kills=0 h20=4 h21=4
+[Autoplay] phase quests: done=36/36 open=[] caughtUp=[]
+[Autoplay] DONE phases=15 huskKills=141 bossKills=1 phaseTwo=1 overlay=0 exceptions=0 party=hero heals=0 hpRestored=0 combos= quests=36/36 navPlans=121 navWarps=3 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
+[Finale] H13 choice open.
+[Net] H13 decision from host: shatter booked=True.
+[Net] story event 2:shatter from 1: moved=True.
+[Jensen] slain, pointe booked.

@@ -3,8 +3,8 @@
 #
 # Two sessions on one dedicated server setup (run-coop-pair.sh, COOP_SERVER=1,
 # three clients over UTP on 127.0.0.1):
-#   normal:  fresh saves; client 1 fenwalker leads with -autoplay-god, clients 2/3
-#            (lanternbearer, rogue) are mortal and follow. The team plays every
+#   normal:  fresh saves; client 1 leads with -autoplay-god, clients 2/3 are mortal
+#            and follow; all three play the single hero (the old -class flags map onto it). The team plays every
 #            quest and all act bosses up to Thewes; that kill unlocks Kindled and
 #            every client starts its next run on Kindled (campaign restarts, hero kept).
 #   kindled: the same three save files, no -difficulty flag: the clients load

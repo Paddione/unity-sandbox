@@ -6,7 +6,8 @@ Reads one session directory written by run-team-autoplay.sh:
   <session>/client1..3/autoplay-result.json (+ player.log)
 and checks the team criteria:
   - every client: exit 0, 0 exceptions, Thewes down, Kindled unlocked and saved;
-  - three different classes (fenwalker, lanternbearer, rogue), client 1 is the lead;
+  - every client plays the single hero (class `hero`, sloplike-protagonist-evolution D16:
+    the class system is gone; -class flags are grandfathered onto it), client 1 is the lead;
   - the lead: every quest Done, act bosses 1-3 fell last, boss4 reached;
   - difficulty: all clients on the expected profile; on Kindled the server log
     proves the adopted profile with its multipliers;
@@ -22,7 +23,7 @@ import json
 import sys
 from pathlib import Path
 
-CLASSES = {"fenwalker", "lanternbearer", "rogue"}
+CLASSES = {"hero"}
 CLIENTS = ("client1", "client2", "client3")
 SERVER_OVER = "[Server] session over"
 SERVER_ADOPTS = "[Difficulty] server adopts"
@@ -66,7 +67,7 @@ def judge(session: Path, difficulty: str) -> dict:
 
     classes = {d.get("classId") for d in clients.values()}
     if len(clients) == len(CLIENTS) and classes != CLASSES:
-        problems.append(f"classes {sorted(c or '?' for c in classes)} (want {sorted(CLASSES)})")
+        problems.append(f"classes {sorted(c or '?' for c in classes)} (want {sorted(CLASSES)} for every client)")
 
     lead = clients.get("client1")
     if lead is not None:
