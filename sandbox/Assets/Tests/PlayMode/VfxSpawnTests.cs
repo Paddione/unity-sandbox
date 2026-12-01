@@ -77,10 +77,13 @@ public class VfxSpawnTests
         var click = hero.GetComponent<DiabloClickController>();
         click.SetAimPoint(hero.transform.position + Vector3.forward * 3f);
         Assert.IsFalse(click.Strike(), "nothing in reach");
-        Assert.AreEqual(1, MeleeConeVfx.ConesShown, "a whiff still shows the reach");
+        yield return DiabloTestFixture.WaitLanding(click);
+        Assert.AreEqual(1, MeleeConeVfx.ConesShown, "a whiff still shows the landing circle");
         Assert.IsFalse(MeleeConeVfx.LastConeLanded);
+        Assert.AreEqual(DiabloMelee.SlamHalfAngle, MeleeConeVfx.LastConeHalfAngle, 0.0001f, "slam paints a full circle");
         Assert.IsFalse(click.Strike());
-        Assert.AreEqual(1, MeleeConeVfx.ConesShown, "click spam inside the swing cooldown paints no extra cones");
+        yield return DiabloTestFixture.WaitLanding(click);
+        Assert.AreEqual(1, MeleeConeVfx.ConesShown, "click spam inside the swing cooldown neither hops nor paints");
         click.SetAimPoint(hero.transform.position + Vector3.right * 3f);
         Assert.IsFalse(click.Thrust());
         Assert.AreEqual(DiabloMelee.OutreachRange, MeleeConeVfx.LastConeRange, 0.0001f, "thrust shows its own longer reach");

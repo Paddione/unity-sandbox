@@ -5,8 +5,8 @@ using Unity.Netcode;
 /// <summary>
 /// Isometric hero controller for the Diablo prototype (Q5 click-to-move,
 /// Sloplike rework): WASD/arrows move camera-relative with priority, the
-/// hero always faces the mouse cursor, left-click strikes a stationary
-/// frontal cone toward the cursor (no step-in, no chase), right-click thrusts
+/// hero always faces the mouse cursor, left-click hops toward the cursor and
+/// slams the ground on landing (leap slam, radial knockback), right-click thrusts
 /// past husk melee range, Shift blocks frontally. Bindings are code-defined
 /// (Input System package, no .inputactions asset), like Q1.
 /// </summary>
@@ -37,10 +37,16 @@ public sealed class DiabloClickController : MonoBehaviour
     float verticalVelocity;
     float lastNetSwing = float.NegativeInfinity;
     float lastNetThrust = float.NegativeInfinity;
-    float lastWhiffCone = float.NegativeInfinity;
     float lastWhiffThrust = float.NegativeInfinity;
     Vector3 destination;
     bool hasDestination;
+    bool leaping;
+    bool leapNet;
+    float leapT;
+    Vector3 leapStart;
+    Vector3 leapEnd;
+    Vector3 aimPoint;
+    bool hasAimPoint;
     GameObject attackTarget;
     float stepAccum;
     /// <summary>Metres between footstep cues while moving.</summary>
@@ -223,8 +229,16 @@ public sealed class DiabloClickController : MonoBehaviour
         d.y = 0f;
         if (d.sqrMagnitude < 0.0001f) return;
         AimDirection = d.normalized;
+        aimPoint = groundPoint;
+        hasAimPoint = true;
         transform.rotation = Quaternion.LookRotation(AimDirection);
     }
+
+    /// <summary>True while the LMB hop is in the air (landing slam pending).</summary>
+    public bool IsLeaping => leaping;
+
+    /// <summary>Planned landing point of the current hop (test seam).</summary>
+    public Vector3 LeapTarget => leapEnd;
 
     /// <summary>
     /// Legacy step-in distance (pre-rework D2 commitment). Kept as a constant
@@ -240,45 +254,85 @@ public sealed class DiabloClickController : MonoBehaviour
     }
 
     /// <summary>
-    /// Stationary LMB cone toward the cursor: damages every husk in the
-    /// frontal arc, never moves the hero. Relays per-target via netcode.
-    /// Blocked while blocking. Returns true when at least one husk is hit.
+    /// LMB leap slam: hop up to <see cref="DiabloMelee.LeapDistance"/> toward
+    /// the cursor, then hit every husk around the landing point. Damage lands
+    /// with the hero (<see cref="LandLeap"/>); a new strike while airborne lands
+    /// the pending hop first. Blocked while blocking. Returns true when a husk
+    /// stands inside the slam radius of the planned landing point.
     /// </summary>
     public bool Strike()
     {
         if (CutsceneDirector.OwnsCamera || IsBlocking()) return false;
         if (melee == null) melee = GetComponent<DiabloMelee>();
         if (netPlayer == null) netPlayer = GetComponent<DiabloNetworkPlayer>();
+        if (melee == null) return false;
+        if (leaping) LandLeap();
+        var nm = NetworkManager.Singleton;
+        bool net = netPlayer != null && nm != null && nm.IsListening && netPlayer.IsSpawned;
+        if (net)
+        {
+            if (Time.time - lastNetSwing < melee.cooldown) return false;
+            lastNetSwing = Time.time;
+        }
+        else if (!melee.BeginSwing()) return false;
         var driver = ResolveAnimator();
         if (driver != null) driver.OnStrike();
         SheatheBow();
         DiabloAudio.PlaySwing();
-        var targets = melee != null
-            ? DiabloMelee.FindArcTargets(transform, AimDirection, melee.attackRange, DiabloMelee.ArcHalfAngle)
-            : new System.Collections.Generic.List<GameObject>();
-        float range = melee != null ? melee.attackRange : 0f;
-        if (targets.Count == 0)
+        float length = hasAimPoint
+            ? DiabloMelee.LeapLength(transform.position, aimPoint)
+            : DiabloMelee.LeapDistance;
+        leapStart = transform.position;
+        leapEnd = leapStart + AimDirection * length;
+        leapT = 0f;
+        leapNet = net;
+        leaping = true;
+        verticalVelocity = 0f;
+        hasDestination = false;
+        pendingLoot = null;
+        attackTarget = null;
+        return DiabloMelee.FindRadiusTargets(leapEnd, melee.attackRange).Count > 0;
+    }
+
+    /// <summary>Advance the hop along its arc; land at the end.</summary>
+    void TickLeap()
+    {
+        leapT += Time.deltaTime / DiabloMelee.LeapDuration;
+        float t = Mathf.Min(1f, leapT);
+        var target = Vector3.Lerp(leapStart, leapEnd, t) + Vector3.up * DiabloMelee.LeapArc(t);
+        controller.Move(target - transform.position);
+        if (t >= 1f) LandLeap();
+    }
+
+    /// <summary>
+    /// Touch down and slam: every husk within the melee range of the landing
+    /// point takes a hit and is knocked back away from it. Relays per target
+    /// via netcode.
+    /// </summary>
+    void LandLeap()
+    {
+        if (!leaping) return;
+        leaping = false;
+        verticalVelocity = 0f;
+        // Cut short (re-strike inside the airtime): finish the hop first.
+        if (leapT < 1f)
         {
-            // Whiffs still show the reach, paced like real swings (no cone spam).
-            float swingCd = melee != null ? melee.cooldown : 0.5f;
-            if (melee != null && melee.SwingReady && Time.time - lastWhiffCone >= swingCd)
-            {
-                lastWhiffCone = Time.time;
-                MeleeConeVfx.ShowCone(transform.position, AimDirection, range, DiabloMelee.ArcHalfAngle, false);
-            }
-            return false;
+            var rest = leapEnd - transform.position;
+            if (rest.sqrMagnitude > 0.000001f) controller.Move(rest);
         }
-        var nm = NetworkManager.Singleton;
-        if (netPlayer != null && nm != null && nm.IsListening && netPlayer.IsSpawned)
+        if (melee == null) return;
+        float range = melee.attackRange;
+        var at = transform.position;
+        int hits;
+        if (leapNet && netPlayer != null)
         {
-            float cd = melee != null ? melee.cooldown : 0.5f;
-            if (Time.time - lastNetSwing < cd) return false;
-            lastNetSwing = Time.time;
-            MeleeConeVfx.ShowCone(transform.position, AimDirection, range, DiabloMelee.ArcHalfAngle, true);
+            var targets = DiabloMelee.FindRadiusTargets(at, range);
             foreach (var t in targets) netPlayer.Attack(t, melee, transform);
-            return true;
+            hits = targets.Count;
         }
-        return melee != null && melee.TryConeAttack(transform, AimDirection) > 0;
+        else hits = melee.SlamAt(transform);
+        MeleeConeVfx.ShowCone(at, AimDirection, range, DiabloMelee.SlamHalfAngle, hits > 0);
+        DiabloJuice.AddTrauma(at, hits > 0 ? 0.3f : 0.12f);
     }
 
     /// <summary>
@@ -287,7 +341,7 @@ public sealed class DiabloClickController : MonoBehaviour
     /// </summary>
     public bool Thrust()
     {
-        if (CutsceneDirector.OwnsCamera || IsBlocking()) return false;
+        if (CutsceneDirector.OwnsCamera || IsBlocking() || leaping) return false;
         if (melee == null) melee = GetComponent<DiabloMelee>();
         if (netPlayer == null) netPlayer = GetComponent<DiabloNetworkPlayer>();
         var driver = ResolveAnimator();
@@ -328,6 +382,13 @@ public sealed class DiabloClickController : MonoBehaviour
 
         var cam = ResolveCamera();
         HandleCursorInput(cam);
+
+        if (leaping)
+        {
+            TickLeap();
+            UpdateCamera(cam);
+            return;
+        }
 
         float speed = walkSpeed * (IsBlocking() ? DiabloBlock.BlockMoveMultiplier : 1f);
         // WASD/arrows win over click orders; facing stays on the cursor.

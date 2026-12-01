@@ -43,9 +43,12 @@ public class DiabloD2FeelTests
     [Test]
     public void TuningConstants_MatchPlan()
     {
-        Assert.AreEqual(0.6f, DiabloMelee.KnockbackNormal);
-        Assert.AreEqual(0.2f, DiabloMelee.KnockbackElite);
-        Assert.AreEqual(0.5f, DiabloClickController.StrikeStep, "Legacy step constant stays; strikes no longer move.");
+        Assert.AreEqual(1.5f, DiabloMelee.KnockbackNormal);
+        Assert.AreEqual(0.5f, DiabloMelee.KnockbackElite);
+        Assert.AreEqual(0.5f, DiabloClickController.StrikeStep, "Legacy step constant stays (unused).");
+        Assert.AreEqual(2f, DiabloMelee.LeapDistance, "LMB hops up to 2 m toward the cursor.");
+        Assert.Less(DiabloMelee.LeapDuration, 0.5f, "Hop lands before the 0.5 s swing cooldown ends.");
+        Assert.AreEqual(180f, DiabloMelee.SlamHalfAngle, "Landing slam is a full circle.");
         Assert.AreEqual(60f, DiabloMelee.ArcHalfAngle, "LMB cone is 120°.");
         Assert.AreEqual(3.2f, DiabloMelee.OutreachRange, "RMB outranges husk melee (2.0 m).");
         Assert.AreEqual(25f, DiabloMelee.OutreachHalfAngle, "Thrust cone is narrow.");
@@ -70,14 +73,24 @@ public class DiabloD2FeelTests
         var hp = go.AddComponent<EnemyHealth>();
         Vector3 before = go.transform.position;
         hp.ApplyKnockback(new Vector3(0f, 0f, 0f), DiabloMelee.KnockbackNormal);
-        Assert.AreEqual(0.6f, Vector3.Distance(before, go.transform.position), 0.01f,
-            "Normal husk must pop 0.6 m.");
+        Assert.AreEqual(1.5f, Vector3.Distance(before, go.transform.position), 0.01f,
+            "Normal husk must fly 1.5 m.");
         before = go.transform.position;
         hp.SetTier(12, LootTier.Elite);
         hp.ApplyKnockback(new Vector3(0f, 0f, 0f), DiabloMelee.KnockbackElite);
-        Assert.AreEqual(0.2f, Vector3.Distance(before, go.transform.position), 0.01f,
-            "Elite must resist (0.2 m).");
+        Assert.AreEqual(0.5f, Vector3.Distance(before, go.transform.position), 0.01f,
+            "Elite must resist (0.5 m).");
         Object.DestroyImmediate(go);
+    }
+
+    [Test]
+    public void Leap_LengthClampsToCursorAndArcPeaksMidway()
+    {
+        Assert.AreEqual(2f, DiabloMelee.LeapLength(Vector3.zero, new Vector3(0f, 5f, 10f)), 0.0001f);
+        Assert.AreEqual(1f, DiabloMelee.LeapLength(Vector3.zero, new Vector3(0.6f, -3f, 0.8f)), 0.0001f);
+        Assert.AreEqual(0f, DiabloMelee.LeapArc(0f), 0.0001f);
+        Assert.AreEqual(0f, DiabloMelee.LeapArc(1f), 0.0001f);
+        Assert.AreEqual(DiabloMelee.LeapHeight, DiabloMelee.LeapArc(0.5f), 0.0001f);
     }
 
     [Test]

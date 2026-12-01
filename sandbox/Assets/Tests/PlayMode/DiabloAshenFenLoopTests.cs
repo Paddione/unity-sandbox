@@ -81,7 +81,7 @@ public class DiabloAshenFenLoopTests
         var husk = SpawnHusk(new Vector3(0f, 1f, 1.5f));
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         Assert.IsTrue(husk == null, "Husk must die from one starter strike (3 dmg vs 3 HP).");
 
         // Click the dropped loot (walk-over no longer collects, loot-click-filter).

@@ -46,6 +46,23 @@ public static class DiabloTestFixture
     }
 
     /// <summary>
+    /// Wait until the hero's LMB leap slam has landed (sloplike-melee-leap-slam:
+    /// damage resolves on touch-down, not on the click). One extra frame lets
+    /// kills reach their end-of-frame Destroy.
+    /// </summary>
+    public static IEnumerator WaitLanding(DiabloClickController controller)
+    {
+        float realDeadline = Time.realtimeSinceStartup + DiabloMelee.LeapDuration + WaitRealtimeSlack;
+        while (controller != null && controller.IsLeaping)
+        {
+            if (Time.realtimeSinceStartup > realDeadline)
+                Assert.Fail($"WaitLanding exceeded its real-time bound: Time.timeScale={Time.timeScale}.");
+            yield return null;
+        }
+        yield return null;
+    }
+
+    /// <summary>
     /// Destroy at frame end (for kill asserts that must yield). Immediate variant:
     /// use Object.DestroyImmediate directly in TearDown.
     /// </summary>

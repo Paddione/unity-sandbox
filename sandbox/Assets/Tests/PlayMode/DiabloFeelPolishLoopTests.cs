@@ -77,7 +77,7 @@ public class DiabloFeelPolishLoopTests
         var husk = SpawnRiggedHusk(new Vector3(0f, 0f, 1.5f), 50);
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         Assert.AreEqual(1, husk.GetComponent<EnemyHealth>().flashCount,
             "Flash must reach the child renderer (KayKit root has none).");
         Assert.AreEqual(1, husk.GetComponent<HuskAnimator>().hitCount, "Hit must play the Hit take.");
@@ -89,7 +89,7 @@ public class DiabloFeelPolishLoopTests
         var husk = SpawnRiggedHusk(new Vector3(0f, 0f, 1.5f), 1);
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike());
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         Assert.IsTrue(husk == null, "Husk object must still be destroyed (kill contracts).");
         Assert.AreEqual(1, DiabloCorpse.Spawned);
         var corpse = Object.FindObjectOfType<DiabloCorpse>();
@@ -152,6 +152,7 @@ public class DiabloFeelPolishLoopTests
         SpawnRiggedHusk(new Vector3(0f, 0f, 1.5f), 50);
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike());
+        while (controller.IsLeaping) yield return null; // stop starts on touch-down
         Assert.AreEqual(1, HitStop.Triggered, "Landed hit must hit-stop.");
         Assert.IsTrue(HitStop.IsActive);
         Assert.Less(Time.timeScale, 0.5f, "Time must be frozen during the stop.");

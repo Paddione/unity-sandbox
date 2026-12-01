@@ -73,11 +73,11 @@ public class DiabloD2FeelLoopTests
         Vector3 before = husk.transform.position;
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         Assert.IsTrue(husk != null, "Elite (15 HP) must survive one starter strike.");
         Assert.AreEqual(DiabloMelee.KnockbackElite,
             Vector3.Distance(before, husk.transform.position), 0.05f,
-            "Hit must shove the elite 0.2 m.");
+            "Hit must shove the elite 0.5 m.");
         Assert.Greater(DiabloAudio.soundedSwings, 0, "Swing must whoosh.");
         Assert.Greater(DiabloAudio.soundedHits, 0, "Hit must thump.");
         Assert.AreSame(husk, DiabloMelee.LastStruck, "Last struck must be the hit husk.");
@@ -89,7 +89,7 @@ public class DiabloD2FeelLoopTests
         var husk = SpawnHusk(new Vector3(0f, 1f, 1.5f));
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         Assert.IsTrue(husk == null, "Starter strike (3 dmg) must kill the 3 HP husk.");
         Assert.Greater(DiabloAudio.soundedDeaths, 0, "Kill must rattle.");
     }
@@ -191,7 +191,7 @@ public class DiabloD2FeelLoopTests
         var husk = SpawnHusk(new Vector3(0f, 1f, 1.5f), 6, LootTier.Normal);
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Assert.IsTrue(controller.Strike(), "Strike must hit (3 of 6 HP).");
-        yield return null;
+        yield return DiabloTestFixture.WaitLanding(controller);
         yield return null;
         Assert.AreEqual(0.5f, husk.GetComponent<EnemyHealth>().HPFraction(), 0.01f);
         Assert.AreEqual(0.5f, bar.TestFillAmount, 0.01f, "Bar must mirror husk HP.");
@@ -199,18 +199,15 @@ public class DiabloD2FeelLoopTests
     }
 
     [UnityTest]
-    public IEnumerator Strike_StaysInPlace()
+    public IEnumerator Strike_HopsTowardCursorEvenOnWhiff()
     {
         controller.SetAimPoint(new Vector3(0f, 0f, 10f));
         Vector3 before = player.transform.position;
-        Assert.IsFalse(controller.Strike(), "Empty arc must whiff.");
-        Assert.AreEqual(0f, Vector3.Distance(before, player.transform.position), 0.001f,
-            "Rework: strikes never move the hero, not even on whiffs.");
-        var husk = SpawnHusk(new Vector3(0f, 1f, 1.5f));
-        Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        Assert.AreEqual(0f, Vector3.Distance(before, player.transform.position), 0.001f,
-            "Rework: landed strikes never move the hero either.");
-        yield return null;
-        Object.DestroyImmediate(husk);
+        Assert.IsFalse(controller.Strike(), "Empty landing circle must whiff.");
+        yield return DiabloTestFixture.WaitLanding(controller);
+        var hop = Vector3.ProjectOnPlane(player.transform.position - before, Vector3.up);
+        Assert.AreEqual(DiabloMelee.LeapDistance, hop.magnitude, 0.15f,
+            "Leap slam: every swing hops toward the cursor, whiffs included.");
+        Assert.Greater(hop.z, 0f, "Hop goes toward the cursor.");
     }
 }

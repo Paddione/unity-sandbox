@@ -295,15 +295,17 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 ### Steuerung und Nahkampf
 
 - Click-to-Move mit isometrischer Kamera (`DiabloClickController`), WASD vorhanden.
-- LMB: ortsfester Kegelschlag, alle Gegner im 120°-Kegel bis 2,2 m (`DiabloMelee.TryConeAttack`),
-  keine Positionsänderung, kein Chase. Jeder Schlag und Stoß malt seinen echten Kegel auf den Boden
-  (`Vfx/MeleeConeVfx`, gold = Treffer, blass = Fehlschlag, im Schlagtakt), jeder getroffene Gegner bekommt
+- LMB: Sprung-Slam (`sloplike-melee-leap-slam`): Hop bis 2 m Richtung Cursor (min. Cursor-Distanz,
+  0,25 s Bogen, 0,6 m Scheitel, `DiabloClickController.Strike/LandLeap`), bei Landung trifft
+  `DiabloMelee.SlamAt` alle Gegner im 2,2-m-Kreis um den Landepunkt. Whiffs hüpfen auch. Begleiter nutzen
+  weiter den 120°-Kegel (`TryConeAttack`). Landung und Stoß malen ihre Reichweite auf den Boden
+  (`Vfx/MeleeConeVfx`, Vollkreis bzw. Kegel, gold = Treffer, blass = Fehlschlag), jeder getroffene Gegner bekommt
   einen Aufprallring (`DiabloJuice.OnEnemyHit`, auch für Skill-Treffer).
 - RMB: Stoß 3,2 m im 25°-Kegel, Cooldown 1,2 s (`TryThrust`), reicht weiter als `EnemyAttack.Range` 2,0 m.
 - Shift halten: Block (`DiabloBlock`), frontal 120°, 50 % Schadensreduktion, 40 % Lauftempo, LMB/RMB
   gesperrt. Frontal geblockte feindliche Projektile kehren um und schädigen Gegner.
   `PlayerHealth.TakeDamage(amount, fromPos)` ist richtungsabhängig; Bodenfeuer und Zonen-Burns wirken voll.
-- Treffer-Feel: Animation, Impact-Sound, Hit-Flash an KayKit-Kind-Renderern, Knockback 0,6/0,2 m,
+- Treffer-Feel: Animation, Impact-Sound, Hit-Flash an KayKit-Kind-Renderern, Knockback 1,5/0,5 m radial vom Landepunkt,
   Solo-Hit-Stop (stellt `Time.timeScale` immer wieder her, aus bei Netcode), Zielbalken
   `DiabloTargetBar` oben mit 3-s-Fade, keine Schadenszahlen.
 

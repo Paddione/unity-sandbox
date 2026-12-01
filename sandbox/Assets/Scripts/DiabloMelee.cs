@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Melee swing for the Diablo hero (Q5, Sloplike rework). Stationary
-/// frontal cone + cooldown; damage goes through <see cref="EnemyHealth"/>.
-/// Driven by <see cref="DiabloClickController"/> (LMB cone, RMB outreach
-/// thrust) or tests directly. Single-target <see cref="TryAttack"/> stays
-/// for netcode/autoplay compatibility; player swings use the cone.
+/// Melee swing for the Diablo hero (Q5, Sloplike rework). Player LMB is a
+/// leap slam (sloplike-melee-leap-slam): the hero hops toward the cursor and
+/// hits every husk around the landing point (<see cref="SlamAt"/>), knocking
+/// them back radially. RMB stays the outreach thrust. The stationary cone
+/// (<see cref="TryConeAttack"/>) remains for party companions, and
+/// single-target <see cref="TryAttack"/> for netcode/autoplay compatibility.
 /// </summary>
 public sealed class DiabloMelee : MonoBehaviour
 {
@@ -40,11 +41,35 @@ public sealed class DiabloMelee : MonoBehaviour
     }
 
     /// <summary>
-    /// Knockback distance by tier (D2 pop, not punt: combos must stay in the
-    /// 2.2 m arc — 1.2 m broke the arc-kill contract, see Strike_HitsHuskInFacingArc).
+    /// Knockback distance by tier. The leap slam re-closes 2 m per swing, so
+    /// husks can fly further than the old 0.6 m cone pop without breaking combos.
     /// </summary>
-    public const float KnockbackNormal = 0.6f;
-    public const float KnockbackElite = 0.2f;
+    public const float KnockbackNormal = 1.5f;
+    public const float KnockbackElite = 0.5f;
+
+    /// <summary>Maximum hop toward the cursor per LMB swing (metres).</summary>
+    public const float LeapDistance = 2f;
+    /// <summary>Airtime of one hop (seconds, below the 0.5 s swing cooldown).</summary>
+    public const float LeapDuration = 0.25f;
+    /// <summary>Apex height of the hop arc (metres).</summary>
+    public const float LeapHeight = 0.6f;
+    /// <summary>Full circle for the landing decal (cone half-angle).</summary>
+    public const float SlamHalfAngle = 180f;
+
+    /// <summary>Planar hop distance toward an aim point: min(LeapDistance, cursor distance).</summary>
+    public static float LeapLength(Vector3 from, Vector3 aimPoint)
+    {
+        var d = aimPoint - from;
+        d.y = 0f;
+        return Mathf.Min(LeapDistance, d.magnitude);
+    }
+
+    /// <summary>Hop height at normalised time t (parabola, 0 at both ends).</summary>
+    public static float LeapArc(float t)
+    {
+        t = Mathf.Clamp01(t);
+        return 4f * LeapHeight * t * (1f - t);
+    }
 
     /// <summary>Last husk actually hit (target bar follows it; null when none).</summary>
     public static GameObject LastStruck;
@@ -112,8 +137,62 @@ public sealed class DiabloMelee : MonoBehaviour
         return found;
     }
 
+    /// <summary>All husks within <paramref name="radius"/> of a point (planar), nearest first.</summary>
+    public static List<GameObject> FindRadiusTargets(Vector3 center, float radius)
+    {
+        var found = new List<GameObject>();
+        foreach (var husk in GameObject.FindGameObjectsWithTag("Husk"))
+        {
+            if (husk.GetComponent<EnemyHealth>() == null) continue;
+            var to = husk.transform.position - center;
+            to.y = 0f;
+            if (to.magnitude <= radius) found.Add(husk);
+        }
+        found.Sort((a, b) =>
+        {
+            var da = a.transform.position - center; da.y = 0f;
+            var db = b.transform.position - center; db.y = 0f;
+            return da.sqrMagnitude.CompareTo(db.sqrMagnitude);
+        });
+        return found;
+    }
+
     /// <summary>
-    /// Stationary LMB cone: damages every husk in the 120° arc to
+    /// Consume the LMB swing cooldown at take-off. False while cooling down.
+    /// </summary>
+    public bool BeginSwing()
+    {
+        if (Time.time - lastSwing < cooldown) return false;
+        lastSwing = Time.time;
+        Swings++;
+        return true;
+    }
+
+    /// <summary>
+    /// Leap-slam landing: damages every husk within <see cref="attackRange"/>
+    /// of the attacker and knocks them back radially. Cooldown is consumed by
+    /// <see cref="BeginSwing"/> at take-off. Returns the hit count.
+    /// </summary>
+    public int SlamAt(Transform attacker)
+    {
+        if (attacker == null) return 0;
+        var targets = FindRadiusTargets(attacker.position, attackRange);
+        foreach (var t in targets)
+        {
+            var health = t.GetComponent<EnemyHealth>();
+            if (health != null) HitSingle(t, health, attacker);
+        }
+        if (targets.Count > 0)
+        {
+            LastStruck = targets[0];
+            LastStruckTime = Time.time;
+        }
+        Debug.Log($"[Diablo] Leap slam #{Swings} hit {targets.Count}.");
+        return targets.Count;
+    }
+
+    /// <summary>
+    /// Stationary cone (party companions): damages every husk in the 120° arc to
     /// <see cref="attackRange"/>. Returns the hit count (0 = whiff).
     /// </summary>
     public int TryConeAttack(Transform attacker, Vector3 dir)

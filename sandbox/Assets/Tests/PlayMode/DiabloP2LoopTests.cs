@@ -163,14 +163,16 @@ public class DiabloP2LoopTests
     [UnityTest]
     public System.Collections.IEnumerator Strike_HitsHuskInFacingArc()
     {
-        // Stationary rework: no step-in glue, so the husk starts at 0.8 m —
-        // two 0.6 m knockbacks still leave the corpse inside the 2.2 m arc
-        // for the third swing (1.5 m would strand it at 2.7 m).
-        var front = SpawnHusk(new Vector3(0f, 1f, 0.8f));
+        // Leap slam: each hop re-closes 2 m on the 1.5 m knockback, so the
+        // husk stays inside the landing circle for all three swings.
+        var front = SpawnHusk(new Vector3(0f, 1f, 1.5f));
         var behind = SpawnHusk(new Vector3(0f, 1f, -1.5f));
-        controller.SetAimPoint(new Vector3(0f, 0f, 10f));
-        for (int i = 0; i < 3; i++) Assert.IsTrue(controller.Strike(), "Strike into the arc must hit.");
-        yield return null; // Destroy applies at frame end
+        controller.SetAimPoint(new Vector3(0f, 0f, 30f));
+        for (int i = 0; i < 3 && front != null; i++)
+        {
+            Assert.IsTrue(controller.Strike(), "Strike into the landing circle must hit.");
+            yield return DiabloTestFixture.WaitLanding(controller);
+        }
         Assert.IsTrue(front == null, "Husk in the facing arc must die from 3 strikes.");
         Assert.IsTrue(behind != null, "Husk behind the hero must survive.");
         Assert.AreEqual(1, EnemyHealth.HusksKilled);
