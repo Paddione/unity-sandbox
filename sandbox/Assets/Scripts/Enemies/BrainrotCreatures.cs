@@ -43,6 +43,16 @@ public static class BrainrotCreatures
         if (!ok) return null;
         var root = new GameObject("Brainrot_" + id);
         root.transform.position = at;
+        // Owner-approved Blender models (art-src/intro, Addressables "Brainrot/brainrot_<name>");
+        // the primitive stand-in stays for headless runs and stripped builds.
+        if (Application.isPlaying && Res.TryGet<GameObject>(ModelAddress(id), out var model) && model != null)
+        {
+            var body = Object.Instantiate(model, root.transform, false);
+            body.name = "Model";
+            body.transform.localScale = Vector3.one * 1.4f;
+            foreach (var c in body.GetComponentsInChildren<Collider>()) Object.Destroy(c);
+            return root;
+        }
         Color col = Color.gray;
         ColorUtility.TryParseHtmlString(found.bodyColor, out col);
         AddPart(root.transform, "Body", PrimitiveType.Sphere, new Vector3(0f, 1f, 0f), Vector3.one, col);
@@ -50,6 +60,9 @@ public static class BrainrotCreatures
         AddPart(root.transform, "Feet", PrimitiveType.Cube, new Vector3(0f, 0.15f, 0f), new Vector3(1.2f, 0.3f, 0.8f), Color.black);
         return root;
     }
+
+    /// <summary>Addressables key of a creature's model: "brainrot.tutenfante" → "Brainrot/brainrot_tutenfante".</summary>
+    public static string ModelAddress(string id) => "Brainrot/" + id.Replace('.', '_');
 
     static Vector3 PropOffset(string id)
     {
