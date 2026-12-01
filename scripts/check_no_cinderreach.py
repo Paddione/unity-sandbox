@@ -36,8 +36,6 @@ ALLOWLIST = [
     "scripts/test_stage_windows.py",
     "scripts/check_no_cinderreach.py",
     "scripts/test_check_no_cinderreach.py",
-    ".agents/plans/sloplike-rebrand/*",
-    ".agents/goals/sloplike-rebrand/*",
 ]
 
 

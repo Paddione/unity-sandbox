@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-11-28 (zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-01 (Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -17,6 +17,26 @@ Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom 
 ```sh
 rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 ```
+
+## Abgeschlossene Ziele vom 1. Dezember
+
+Branch `feature/sloplike-goal-closeout`. Belege: Tests ungefiltert EditMode 844/844, PlayMode 503/503 (`5501310`, `docs/test-runs.jsonl`); Autoplay `-seed 0` Exit 0, 15 Phasen bis `boss5` + `quests`, 36/36 Quests (`docs/sloplike/autoplay-seed0-2026-12-01.{json,log}`); Koop-Paar Host + Client Exit 0 (`docs/sloplike/coop-pair-2026-12-01.log`); Windows-Shotcheck `-sloplike-shots` aus `Games\sloplike` (`docs/sloplike/shots-2026-12-01/`, 16 Shots + Alt-Save-Menü); Build-Metrik `windows-player` `9d2d2b4`.
+
+| Goal | Stand |
+|---|---|
+| `sloplike-act-four` | 100 %: Jensens Schmelze (Zone 5, +900 m X) steht in `DiabloZone.unity`; Schlund am Moortor in der Glasbrache; H13-Auswahl `H13ChoiceUI` öffnet Akt IV; Jensen Huang-Form → Leviathan mit Spawn-Intro `intro.jensen`; Stimme `jensen`, Clips 4a–4d (CER 0,000); Autoplay-Phase `boss5` |
+| `sloplike-hero-boss-redesign` | 100 %: Kriterium 4 per Autoplay Exit 0; A4 im Spiel (Shots 13–16) |
+| `sloplike-act-one-musk-fight` | 100 %: `MuskTweetCardView` zeigt Flucht- und Siegkarte (Shots 07/08); Autoplay + Koop-Paar Exit 0 |
+| `sloplike-intro-cutscene` | 100 %: `IntroCutsceneView` (Letterbox, Erzählzeile, freigegebene Brainrot-Modelle als Addressables `Brainrot/*`), startet nur bei neuer Kampagne (Shots 04–06) |
+| `sloplike-protagonist-evolution` | 100 %: neue Kampagne mit Normalo-Modell (Shot 03) |
+| `sloplike-rebrand` | 100 %: Gate `--count` 0; Migration liest Alt-Saves aus dem Nachbarordner des alten Produktnamens (`LegacyDataMigration.LegacyFolderName`, `LegacyDirFor`), echter Alt-Save byte-identisch übernommen (Shot 17); Titel/Menü aus `Games\sloplike` (Shots 01/02) |
+| `sloplike-story-rewrite` | 100 %: `AltmanVisitor` zeigt 2a/2b/2c ohne Kampf (Shots 09–11); Altman-/Maude-/Jensen-Barks in `StoryBarks.All` registriert (wurden vorher still verworfen) |
+
+Folgepunkte ohne Goal (nicht Teil der Kriterien):
+- Vertonte, abgenommene Dialogzeilen nennen noch die alten Bossnamen „Ofenmutter“/„Glasmacher“ (`LocCatalog.Dialog.cs`, z. B. `dlg.h3.talk.jorin.2`, `dlg.h6.offer.4`, `dlg.n13.hint.1`); ein Dialog-Pass braucht Eigner-Texte und neue Clips.
+- Dedizierter Server: `H13ChoiceUI` öffnet nur bei lokaler Autorität mit `StoryDirector`; auf einem Dedicated Server ohne Helden bucht niemand die Entscheidung.
+- Szenen-Rebuild (`SandboxBuilder.BuildDiabloZone`) löscht und erzeugt `HuskLocomotion`/`DiabloLocomotion`/`VendorIdle` neu, dabei fallen sie aus `game-content`; nach jedem Rebuild `AddressablesSetup.Ensure` laufen lassen und den Gruppen-Diff prüfen.
+- Sicherungen der Windows-Spielstände vor dem Migrationslauf: in `LocalLow/Unity Technologies/` je Ordner eine Kopie mit Suffix `-backup-2026-12-01`.
 
 ## Abgeschlossene Ziele vom 27. und 28. November
 
