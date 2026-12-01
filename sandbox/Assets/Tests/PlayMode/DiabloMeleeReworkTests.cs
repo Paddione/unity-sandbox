@@ -84,7 +84,10 @@ public class DiabloMeleeReworkTests
         Assert.IsTrue(controller.Strike(), "Cone into the arc must hit.");
         yield return null;
         yield return null;
-        Assert.AreEqual(0f, Vector3.Distance(before, player.transform.position), 0.001f,
+        // Horizontal only: the hero may settle a millimetre under gravity in
+        // these two frames (frame-time dependent), but a strike never steps.
+        Vector3 drift = player.transform.position - before;
+        Assert.AreEqual(0f, new Vector2(drift.x, drift.z).magnitude, 0.001f,
             "LMB must not move the hero.");
         Assert.AreEqual(0.5f, left.GetComponent<EnemyHealth>().HPFraction(), 0.01f,
             "Left husk in the cone takes damage.");
