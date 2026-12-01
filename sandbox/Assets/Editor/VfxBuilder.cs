@@ -7,7 +7,7 @@ using UnityEngine;
 /// ArrowTrail, CleaveBurst, BossTelegraph, PhaseTwoBurst, LevelUpPillar and
 /// RareBeam. Plain URP particle prefabs only - no VFX Graph, so
 /// Linux-llvmpipe runs stay portable. Particle materials are references to
-/// the SkillArt builder output (SkillArt/FireAdditive + FireSmoke); colors
+/// the SkillArt builder output (SkillArt/GlowAdditive + HazeAlpha); colors
 /// come from <see cref="DiabloPalette"/>, never a white default. Every
 /// velocityOverLifetime uses the same curve mode on all three axes (mixed
 /// modes flood the console - craft-game-floors vfx failure mode).
@@ -16,8 +16,8 @@ using UnityEngine;
 public static class VfxBuilder
 {
     const string Dir = "Assets/Art/Vfx";
-    const string AdditivePath = "Assets/AddressableAssets/SkillArt/FireAdditive.mat";
-    const string SmokePath = "Assets/AddressableAssets/SkillArt/FireSmoke.mat";
+    const string AdditivePath = "Assets/AddressableAssets/SkillArt/GlowAdditive.mat";
+    const string SmokePath = "Assets/AddressableAssets/SkillArt/HazeAlpha.mat";
 
     [MenuItem("Sandbox/Diablo/Build Presentation VFX")]
     public static void Build()

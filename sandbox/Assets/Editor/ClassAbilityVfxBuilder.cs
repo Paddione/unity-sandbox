@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using AP = AbilityPalette;
 using UnityEngine.Rendering;
 
 /// <summary>
@@ -21,14 +22,6 @@ public static class ClassAbilityVfxBuilder
     const string FlipbookShaderName = "Sloplike/VFX/AbilityFlipbook";
     const string ZoneShaderName = "Sloplike/VFX/AbilityGroundZone";
 
-    static readonly Color BogOchre = new Color(0.46f, 0.42f, 0.16f, 1f);
-    static readonly Color BogRim = new Color(0.78f, 0.62f, 0.22f, 1f);
-    static readonly Color HealEmerald = new Color(0.32f, 0.92f, 0.56f, 1f);
-    static readonly Color HealGold = new Color(0.96f, 0.85f, 0.36f, 1f);
-    static readonly Color ShadowIndigo = new Color(0.46f, 0.32f, 0.85f, 1f);
-    static readonly Color AshSmoke = new Color(0.55f, 0.57f, 0.64f, 1f);
-    static readonly Color EmberOrange = new Color(1.0f, 0.46f, 0.12f, 1f);
-
     [MenuItem("Sandbox/Diablo/Build Class Ability VFX")]
     public static void Build()
     {
@@ -45,148 +38,150 @@ public static class ClassAbilityVfxBuilder
         var noiseStreaks = Tex("VfxNoise_EnergyStreaks.png");
         var maskRing = Tex("VfxMask_RadialRing.png");
         var maskGlow = Tex("VfxMask_SoftGlow.png");
-        var fbFire = Tex("VfxFlipbook_FireBlast_4x4.png");
-        var fbSmoke = Tex("VfxFlipbook_SmokePuff_4x4.png");
-        var fbMire = Tex("VfxFlipbook_MireSplash_4x4.png");
+        var fbPlasma = Tex("VfxFlipbook_PlasmaBurst_4x4.png");
+        var fbJammer = Tex("VfxFlipbook_JammerStatic_4x4.png");
+        var fbCoolant = Tex("VfxFlipbook_CoolantSplash_4x4.png");
         var zeroMotion = Tex("VfxFlipbook_ZeroMotion.png");
 
         // Shared flipbook particle materials
-        var matFireFb = FlipbookMat("Mat_Flipbook_FireBlast", flipShader, fbFire, zeroMotion, EmberOrange, 2.2f, 18f, additive: true);
-        var matGoldFb = FlipbookMat("Mat_Flipbook_GoldSpark", flipShader, fbFire, zeroMotion, DiabloPalette.GoldBright, 2.0f, 18f, additive: true);
-        var matSmokeFb = FlipbookMat("Mat_Flipbook_SmokePuff", flipShader, fbSmoke, zeroMotion, new Color(0.75f, 0.78f, 0.85f, 1f), 1.65f, 12f, additive: false);
-        var matShadowFb = FlipbookMat("Mat_Flipbook_ShadowSmoke", flipShader, fbSmoke, zeroMotion, ShadowIndigo, 1.5f, 14f, additive: false);
-        var matMireFb = FlipbookMat("Mat_Flipbook_MireSplash", flipShader, fbMire, zeroMotion, BogRim, 1.75f, 16f, additive: false);
-        var matVenomFb = FlipbookMat("Mat_Flipbook_VenomSplash", flipShader, fbMire, zeroMotion, DiabloPalette.RogueVerdant, 2.1f, 18f, additive: true);
+        var matPlasmaFb = FlipbookMat("Mat_Flipbook_PlasmaBurst", flipShader, fbPlasma, zeroMotion, AP.NeonCyan, 2.3f, 20f, additive: true);
+        var matArcFb = FlipbookMat("Mat_Flipbook_ArcSpark", flipShader, fbPlasma, zeroMotion, AP.HardlightWhite, 2.1f, 22f, additive: true);
+        var matJammerFb = FlipbookMat("Mat_Flipbook_JammerStatic", flipShader, fbJammer, zeroMotion, AP.JammerGrey, 1.65f, 16f, additive: false);
+        var matCloakFb = FlipbookMat("Mat_Flipbook_CloakStatic", flipShader, fbJammer, zeroMotion, AP.CloakViolet, 1.7f, 18f, additive: true);
+        var matCoolantFb = FlipbookMat("Mat_Flipbook_CoolantSplash", flipShader, fbCoolant, zeroMotion, AP.CoolantGreen, 1.85f, 16f, additive: false);
+        var matToxinFb = FlipbookMat("Mat_Flipbook_ToxinSplash", flipShader, fbCoolant, zeroMotion, AP.AcidGreen, 2.1f, 18f, additive: true);
 
         // Shared soft-glow particle materials (fresnelInt = 0 keeps radial billboards crisp without square edges)
-        var matSteelSparks = MeshMat("Mat_Particle_SteelGold", meshShader, maskGlow, noiseStreaks,
-            DiabloPalette.FenSteel, DiabloPalette.TrimGold, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
-        var matEmberSparks = MeshMat("Mat_Particle_Ember", meshShader, maskGlow, noisePerlin,
-            DiabloPalette.LanternEmber, DiabloPalette.GoldBright, 2.4f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
-        var matHealSparks = MeshMat("Mat_Particle_Heal", meshShader, maskGlow, noisePerlin,
-            HealEmerald, HealGold, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
-        var matVenomSparks = MeshMat("Mat_Particle_Venom", meshShader, maskGlow, noisePerlin,
-            DiabloPalette.RogueVerdant, HealGold, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
+        var matHazardSparks = MeshMat("Mat_Particle_HazardSteel", meshShader, maskGlow, noiseStreaks,
+            AP.Gunmetal, AP.HazardAmber, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
+        var matPlasmaSparks = MeshMat("Mat_Particle_Plasma", meshShader, maskGlow, noisePerlin,
+            AP.NeonCyan, AP.PlasmaMagenta, 2.4f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
+        var matRepairSparks = MeshMat("Mat_Particle_Repair", meshShader, maskGlow, noisePerlin,
+            AP.RepairMint, AP.HardlightWhite, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
+        var matToxinSparks = MeshMat("Mat_Particle_Toxin", meshShader, maskGlow, noisePerlin,
+            AP.AcidGreen, AP.PlasmaMagenta, 2.2f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
+        var matTracerSparks = MeshMat("Mat_Particle_Tracer", meshShader, maskGlow, noiseStreaks,
+            AP.TracerYellow, AP.NeonCyan, 2.3f, Vector4.zero, additive: true, fresnelPow: 2f, fresnelInt: 0f);
 
-        // ---------------- Fenwalker (6 skills + CleaveCone90) ----------------
+        // ---------------- Fenwalker: hydraulics, coolant, hardlight (6 skills + CleaveCone90) ----------------
         BuildMeshBurst("FenCleave360", "VfxSlashArc360",
             MeshMat("Mat_Fen_Cleave360", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.FenSteel, DiabloPalette.TrimGold, 2.1f, new Vector4(1.4f, 0.2f, -0.6f, 0.4f), additive: true),
-            matSteelSparks, DiabloPalette.FenSteel, 24, 3.6f, 0.14f, 5f, 3.5f);
+                AP.Gunmetal, AP.HazardAmber, 2.1f, new Vector4(1.4f, 0.2f, -0.6f, 0.4f), additive: true),
+            matHazardSparks, AP.HazardAmber, 24, 3.6f, 0.14f, 5f, 3.5f);
 
         BuildMeshBurst("FenCleaveCone90", "VfxSlashCone90",
             MeshMat("Mat_Fen_CleaveCone90", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.TrimGold, DiabloPalette.FenSteel, 2.4f, new Vector4(1.8f, 0.1f, -0.8f, 0.3f), additive: true),
-            matSteelSparks, DiabloPalette.TrimGold, 24, 4.0f, 0.14f, 5.5f, 3.8f);
+                AP.HazardAmber, AP.Gunmetal, 2.4f, new Vector4(1.8f, 0.1f, -0.8f, 0.3f), additive: true),
+            matHazardSparks, AP.HazardAmber, 24, 4.0f, 0.14f, 5.5f, 3.8f);
 
         BuildHookChain("FenMireHook",
             MeshMat("Mat_Fen_HookChain", meshShader, noiseStreaks, noiseCracks,
-                DiabloPalette.FenSteel, BogRim, 1.9f, new Vector4(-2.0f, 0f, 0.5f, 0f), additive: false),
-            matMireFb);
+                AP.Gunmetal, AP.HazardAmber, 1.9f, new Vector4(-2.0f, 0f, 0.5f, 0f), additive: false),
+            matCoolantFb, AP.HazardAmber);
 
         BuildSlam("FenSeismicSlam",
             MeshMat("Mat_Fen_SlamWave", meshShader, noiseCracks, noisePerlin,
-                BogRim, DiabloPalette.TrimGold, 2.1f, new Vector4(0.3f, 0.4f, -0.5f, 0.3f), additive: true),
+                AP.HazardAmber, AP.HardlightWhite, 2.1f, new Vector4(0.3f, 0.4f, -0.5f, 0.3f), additive: true),
             ZoneMat("Mat_Fen_SlamGround", zoneShader, maskRing, noiseCracks,
-                BogOchre, DiabloPalette.TrimGold, 1.7f, 0.12f, 0.5f, additive: false),
-            matMireFb);
+                AP.Gunmetal, AP.HazardAmber, 1.7f, 0.12f, 0.5f, additive: false),
+            matHazardSparks, AP.HazardAmber);
 
         BuildMeshBurst("FenBogCharge", "VfxChargeChevron",
-            MeshMat("Mat_Fen_BogCharge", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.FenSteel, BogRim, 2.0f, new Vector4(0f, -1.8f, 0.2f, -0.8f), additive: true),
-            matMireFb, BogRim, 22, 3.2f, 0.28f, 4.5f, 3.0f);
+            MeshMat("Mat_Fen_RamCharge", meshShader, noiseStreaks, noisePerlin,
+                AP.Gunmetal, AP.CoolantGreen, 2.0f, new Vector4(0f, -1.8f, 0.2f, -0.8f), additive: true),
+            matCoolantFb, AP.CoolantGreen, 22, 3.2f, 0.28f, 4.5f, 3.0f);
 
         BuildGroundZone("FenMireGround",
-            ZoneMat("Mat_Fen_MireGround", zoneShader, noisePerlin, noiseCracks,
-                new Color(0.65f, 0.56f, 0.18f, 1f), DiabloPalette.TrimGold, 2.1f, 0.12f, 0.92f, additive: false),
-            matMireFb, BogRim, 22, 2.8f);
+            ZoneMat("Mat_Fen_CoolantPool", zoneShader, noisePerlin, noiseCracks,
+                AP.CoolantDeep, AP.CoolantGreen, 2.1f, 0.12f, 0.92f, additive: false),
+            matCoolantFb, AP.CoolantGreen, 22, 2.8f);
 
         BuildIronVow("FenIronVow",
             MeshMat("Mat_Fen_IronVowDome", meshShader, noiseCracks, noisePerlin,
-                DiabloPalette.FenSteel, DiabloPalette.TrimGold, 1.8f, new Vector4(0.25f, 0.45f, -0.2f, 0.3f), additive: true, fresnelPow: 1.8f, fresnelInt: 1.8f),
+                AP.HardlightWhite, AP.HazardAmber, 1.8f, new Vector4(0.25f, 0.45f, -0.2f, 0.3f), additive: true, fresnelPow: 1.8f, fresnelInt: 1.8f),
             ZoneMat("Mat_Fen_IronVowRing", zoneShader, maskRing, noiseStreaks,
-                DiabloPalette.FenSteel, DiabloPalette.TrimGold, 1.6f, 0.08f, 0.35f, additive: true),
-            matSteelSparks);
+                AP.HardlightWhite, AP.HazardAmber, 1.6f, 0.08f, 0.35f, additive: true),
+            matHazardSparks);
 
-        // ---------------- Lanternbearer (6 skills + WispStrike + HaloWard) ----------------
+        // ---------------- Lanternbearer: drones, plasma, nanites (6 skills + WispStrike + HaloWard) ----------------
         BuildLanternBolt("LanternBoltVfx",
             MeshMat("Mat_Lantern_BoltCore", meshShader, maskGlow, noisePerlin,
-                DiabloPalette.GoldBright, DiabloPalette.LanternEmber, 2.8f, new Vector4(0.5f, 1.2f, -0.4f, 0.6f), additive: true, fresnelPow: 1.4f, fresnelInt: 1.5f),
+                AP.HardlightWhite, AP.NeonCyan, 2.8f, new Vector4(0.5f, 1.2f, -0.4f, 0.6f), additive: true, fresnelPow: 1.4f, fresnelInt: 1.5f),
             MeshMat("Mat_Lantern_BoltTail", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.LanternEmber, DiabloPalette.Parchment, 2.3f, new Vector4(-2.2f, 0f, -0.6f, 0f), additive: true),
-            matEmberSparks);
+                AP.NeonCyan, AP.PlasmaMagenta, 2.3f, new Vector4(-2.2f, 0f, -0.6f, 0f), additive: true),
+            matPlasmaSparks);
 
         BuildLanternWisp("LanternWispVfx",
             MeshMat("Mat_Lantern_WispOrb", meshShader, maskGlow, noisePerlin,
-                DiabloPalette.GoldBright, DiabloPalette.Parchment, 2.6f, new Vector4(0.3f, 0.9f, -0.3f, 0.5f), additive: true),
+                AP.NeonCyan, AP.HardlightWhite, 2.6f, new Vector4(0.3f, 0.9f, -0.3f, 0.5f), additive: true),
             MeshMat("Mat_Lantern_WispHalo", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.LanternEmber, DiabloPalette.GoldBright, 2.0f, new Vector4(1.5f, 0f, -0.5f, 0f), additive: true),
-            matEmberSparks);
+                AP.NeonCyan, AP.PlasmaMagenta, 2.0f, new Vector4(1.5f, 0f, -0.5f, 0f), additive: true),
+            matPlasmaSparks);
 
         BuildHookChain("LanternWispStrike",
             MeshMat("Mat_Lantern_WispStrike", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.GoldBright, DiabloPalette.Parchment, 2.8f, new Vector4(3.0f, 0f, -1.0f, 0f), additive: true),
-            matGoldFb);
+                AP.NeonCyan, AP.HardlightWhite, 2.8f, new Vector4(3.0f, 0f, -1.0f, 0f), additive: true),
+            matArcFb, AP.NeonCyan);
 
         BuildSlam("LanternSearingHalo",
             MeshMat("Mat_Lantern_HaloWave", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.LanternEmber, DiabloPalette.GoldBright, 2.3f, new Vector4(1.2f, 0.2f, -0.8f, 0.3f), additive: true),
+                AP.PlasmaMagenta, AP.NeonCyan, 2.3f, new Vector4(1.2f, 0.2f, -0.8f, 0.3f), additive: true),
             ZoneMat("Mat_Lantern_HaloZone", zoneShader, maskRing, noisePerlin,
-                DiabloPalette.LanternEmber, DiabloPalette.GoldBright, 1.9f, 0.1f, 0.45f, additive: true),
-            matFireFb);
+                AP.PlasmaMagenta, AP.NeonCyan, 1.9f, 0.1f, 0.45f, additive: true),
+            matPlasmaFb, AP.PlasmaMagenta);
 
         BuildGroundZone("LanternHaloWard",
             ZoneMat("Mat_Lantern_HaloWard", zoneShader, maskRing, noisePerlin,
-                DiabloPalette.LanternEmber, DiabloPalette.GoldBright, 1.85f, 0.08f, 0.42f, additive: true),
-            matGoldFb, DiabloPalette.LanternEmber, 18, 2.8f);
+                AP.PlasmaMagenta, AP.NeonCyan, 1.85f, 0.08f, 0.42f, additive: true),
+            matArcFb, AP.PlasmaMagenta, 18, 2.8f);
 
         BuildPillarBurst("LanternVeilStep", "VfxHealPillar",
-            MeshMat("Mat_Lantern_VeilRift", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.Parchment, DiabloPalette.FenSteel, 2.1f, new Vector4(0.8f, 1.6f, -0.4f, 0.8f), additive: true),
-            matSmokeFb, DiabloPalette.Parchment, new Vector3(0.55f, 0.65f, 0.55f), 20, 0.45f);
+            MeshMat("Mat_Lantern_VeilRift", meshShader, noiseStreaks, noiseCracks,
+                AP.PlasmaMagenta, AP.NeonCyan, 2.1f, new Vector4(0.8f, 1.6f, -0.4f, 0.8f), additive: true),
+            matCloakFb, AP.PlasmaMagenta, new Vector3(0.55f, 0.65f, 0.55f), 20, 0.45f);
 
         BuildPillarBurst("LanternMendingLight", "VfxHealPillar",
             MeshMat("Mat_Lantern_MendPillar", meshShader, noiseStreaks, noisePerlin,
-                HealEmerald, HealGold, 2.2f, new Vector4(0.4f, 1.2f, -0.3f, 0.5f), additive: true),
-            matHealSparks, HealEmerald, new Vector3(0.85f, 1.0f, 0.85f), 26, 0.2f);
+                AP.RepairMint, AP.HardlightWhite, 2.2f, new Vector4(0.4f, 1.2f, -0.3f, 0.5f), additive: true),
+            matRepairSparks, AP.RepairMint, new Vector3(0.85f, 1.0f, 0.85f), 26, 0.2f);
 
         BuildGroundZone("LanternRenewingCircle",
-            ZoneMat("Mat_Lantern_RenewCircle", zoneShader, maskRing, noisePerlin,
-                HealEmerald, HealGold, 1.9f, 0.09f, 0.52f, additive: true),
-            matHealSparks, HealEmerald, 28, 3.2f);
+            ZoneMat("Mat_Lantern_RenewCircle", zoneShader, maskRing, noiseCracks,
+                AP.RepairMint, AP.HardlightWhite, 1.9f, 0.09f, 0.52f, additive: true),
+            matRepairSparks, AP.RepairMint, 28, 3.2f);
 
-        // ---------------- Rogue (6 skills + PowderKegBlast) ----------------
+        // ---------------- Rogue: smartgun, monofilament, jammer, nanotoxin, cell charge (6 skills + blast) ----------------
         BuildStreak("RogueQuickShotTrail",
             MeshMat("Mat_Rogue_QuickShot", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.FenSteel, DiabloPalette.Parchment, 2.3f, new Vector4(-2.6f, 0f, -0.8f, 0f), additive: true),
-            matSteelSparks);
+                AP.TracerYellow, AP.NeonCyan, 2.3f, new Vector4(-2.6f, 0f, -0.8f, 0f), additive: true),
+            matTracerSparks);
 
         BuildFlurry("RogueBladeFlurry",
             MeshMat("Mat_Rogue_BladeFlurry", meshShader, noiseStreaks, noisePerlin,
-                DiabloPalette.FenSteel, DiabloPalette.Blood, 2.5f, new Vector4(2.4f, 0.2f, -1.0f, 0.4f), additive: true),
-            matSteelSparks);
+                AP.PlasmaMagenta, AP.HardlightWhite, 2.5f, new Vector4(2.4f, 0.2f, -1.0f, 0.4f), additive: true),
+            matPlasmaSparks);
 
         BuildGroundZone("RogueSmokePot",
-            ZoneMat("Mat_Rogue_SmokeZone", zoneShader, noisePerlin, noiseCracks,
-                new Color(0.32f, 0.34f, 0.42f, 1f), AshSmoke, 1.5f, 0.09f, 0.65f, additive: false),
-            matSmokeFb, AshSmoke, 30, 2.8f, particleSize: 1.05f);
+            ZoneMat("Mat_Rogue_JammerZone", zoneShader, noisePerlin, noiseCracks,
+                AP.JammerDark, AP.NeonCyan, 1.5f, 0.06f, 0.65f, additive: false),
+            matJammerFb, AP.JammerGrey, 30, 2.8f, particleSize: 1.05f);
 
         BuildMeshBurst("RogueShadowRoll", "VfxChargeChevron",
             MeshMat("Mat_Rogue_ShadowRoll", meshShader, noiseStreaks, noisePerlin,
-                ShadowIndigo, DiabloPalette.Parchment, 2.1f, new Vector4(0f, -2.0f, 0.3f, -1.0f), additive: true),
-            matShadowFb, ShadowIndigo, 20, 2.8f, 0.38f, 4.0f, 2.6f);
+                AP.CloakViolet, AP.NeonCyan, 2.1f, new Vector4(0f, -2.0f, 0.3f, -1.0f), additive: true),
+            matCloakFb, AP.CloakViolet, 20, 2.8f, 0.38f, 4.0f, 2.6f);
 
         BuildGroundZone("RogueVenomVial",
             ZoneMat("Mat_Rogue_VenomZone", zoneShader, maskRing, noiseCracks,
-                new Color(0.18f, 0.55f, 0.16f, 1f), DiabloPalette.RogueVerdant, 1.95f, 0.1f, 0.72f, additive: false),
-            matVenomFb, DiabloPalette.RogueVerdant, 24, 3.0f);
+                new Color(0.22f, 0.45f, 0.05f, 1f), AP.AcidGreen, 1.95f, 0.1f, 0.72f, additive: false),
+            matToxinFb, AP.AcidGreen, 24, 3.0f);
 
-        BuildPowderKegBody("RoguePowderKegBody", meshShader, noisePerlin, matEmberSparks);
+        BuildCellChargeBody("RoguePowderKegBody", meshShader, noisePerlin, matPlasmaSparks);
 
-        BuildPowderKegBlast("RoguePowderKegBlast",
-            MeshMat("Mat_Rogue_KegWave", meshShader, noiseCracks, noisePerlin,
-                EmberOrange, DiabloPalette.GoldBright, 2.5f, new Vector4(0.6f, 0.5f, -0.8f, 0.4f), additive: true),
-            matFireFb, matSmokeFb);
+        BuildCellChargeBlast("RoguePowderKegBlast",
+            MeshMat("Mat_Rogue_CellWave", meshShader, noiseCracks, noisePerlin,
+                AP.NeonCyan, AP.HardlightWhite, 2.5f, new Vector4(0.6f, 0.5f, -0.8f, 0.4f), additive: true),
+            matPlasmaFb, matToxinFb);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
@@ -206,25 +201,25 @@ public static class ClassAbilityVfxBuilder
         SavePrefab(root, name);
     }
 
-    static void BuildHookChain(string name, Material chainMat, Material tipParticleMat)
+    static void BuildHookChain(string name, Material chainMat, Material tipParticleMat, Color tint)
     {
         var root = new GameObject(name);
         AddMeshChild(root.transform, "VfxHookChain", chainMat);
-        var ps = AddParticles(root.transform, "ImpactSplash", tipParticleMat, 32, false, 0.35f, 2.4f, 0.32f, Color.white, BogRim);
+        var ps = AddParticles(root.transform, "ImpactSplash", tipParticleMat, 32, false, 0.35f, 2.4f, 0.32f, Color.white, tint);
         ps.transform.localPosition = new Vector3(0f, 0f, 1.0f);
         SetBurst(ps, 14, 0.15f);
-        AddPointLight(root, BogRim, 4f, 2.8f, new Vector3(0f, 0.2f, 0.8f));
+        AddPointLight(root, tint, 4f, 2.8f, new Vector3(0f, 0.2f, 0.8f));
         SavePrefab(root, name);
     }
 
-    static void BuildSlam(string name, Material waveMat, Material groundMat, Material particleMat)
+    static void BuildSlam(string name, Material waveMat, Material groundMat, Material particleMat, Color tint)
     {
         var root = new GameObject(name);
         AddMeshChild(root.transform, "VfxShockwaveRing", waveMat);
         AddMeshChild(root.transform, "VfxGroundDisc", groundMat);
-        var ps = AddParticles(root.transform, "Burst", particleMat, 48, false, 0.55f, 3.6f, 0.55f, Color.white, DiabloPalette.TrimGold);
+        var ps = AddParticles(root.transform, "Burst", particleMat, 48, false, 0.55f, 3.6f, 0.55f, Color.white, tint);
         SetBurst(ps, 24, 0.4f);
-        AddPointLight(root, DiabloPalette.TrimGold, 6f, 3.8f, Vector3.up * 0.4f);
+        AddPointLight(root, tint, 6f, 3.8f, Vector3.up * 0.4f);
         SavePrefab(root, name);
     }
 
@@ -250,39 +245,39 @@ public static class ClassAbilityVfxBuilder
         dome.transform.localScale = new Vector3(0.9f, 1.1f, 0.9f);
         var ring = AddMeshChild(root.transform, "VfxGroundDisc", ringMat);
         ring.transform.localScale = Vector3.one * 1.45f;
-        var ps = AddParticles(root.transform, "VowSparks", particleMat, 36, true, 0.7f, 1.8f, 0.16f, DiabloPalette.FenSteel, DiabloPalette.TrimGold);
+        var ps = AddParticles(root.transform, "VowSparks", particleMat, 36, true, 0.7f, 1.8f, 0.16f, AP.HardlightWhite, AP.HazardAmber);
         var em = ps.emission;
         em.rateOverTime = 24f;
-        AddPointLight(root, DiabloPalette.FenSteel, 6f, 3.2f, Vector3.up * 0.9f);
+        AddPointLight(root, AP.HazardAmber, 6f, 3.2f, Vector3.up * 0.9f);
         SavePrefab(root, name);
     }
 
     static void BuildLanternBolt(string name, Material coreMat, Material tailMat, Material particleMat)
     {
         var root = new GameObject(name);
-        var orb = AddMeshChild(root.transform, "VfxLanternOrb", coreMat);
+        var orb = AddMeshChild(root.transform, "VfxDroneCore", coreMat);
         orb.transform.localScale = Vector3.one * 0.75f;
         var streak = AddMeshChild(root.transform, "VfxBoltStreak", tailMat);
         streak.transform.localPosition = new Vector3(0f, 0f, -0.2f);
         streak.transform.localScale = new Vector3(0.9f, 0.9f, 1.2f);
-        var ps = AddParticles(root.transform, "Embers", particleMat, 32, true, 0.35f, 0.6f, 0.14f, DiabloPalette.GoldBright, DiabloPalette.LanternEmber);
+        var ps = AddParticles(root.transform, "Ions", particleMat, 32, true, 0.35f, 0.6f, 0.14f, AP.HardlightWhite, AP.NeonCyan);
         var em = ps.emission;
         em.rateOverTime = 28f;
-        AddPointLight(root, DiabloPalette.LanternEmber, 5f, 2.8f, Vector3.zero);
+        AddPointLight(root, AP.NeonCyan, 5f, 2.8f, Vector3.zero);
         SavePrefab(root, name);
     }
 
     static void BuildLanternWisp(string name, Material orbMat, Material haloMat, Material particleMat)
     {
         var root = new GameObject(name);
-        var orb = AddMeshChild(root.transform, "VfxLanternOrb", orbMat);
+        var orb = AddMeshChild(root.transform, "VfxDroneCore", orbMat);
         orb.transform.localScale = Vector3.one * 0.5f;
         var ring = AddMeshChild(root.transform, "VfxSlashArc360", haloMat);
         ring.transform.localScale = Vector3.one * 0.32f;
-        var ps = AddParticles(root.transform, "WispSparks", particleMat, 20, true, 0.4f, 0.45f, 0.1f, DiabloPalette.GoldBright, DiabloPalette.Parchment);
+        var ps = AddParticles(root.transform, "DroneSparks", particleMat, 20, true, 0.4f, 0.45f, 0.1f, AP.NeonCyan, AP.HardlightWhite);
         var em = ps.emission;
         em.rateOverTime = 16f;
-        AddPointLight(root, DiabloPalette.LanternEmber, 3.5f, 1.6f, Vector3.zero);
+        AddPointLight(root, AP.NeonCyan, 3.5f, 1.6f, Vector3.zero);
         SavePrefab(root, name);
     }
 
@@ -303,7 +298,7 @@ public static class ClassAbilityVfxBuilder
         var root = new GameObject(name);
         var streak = AddMeshChild(root.transform, "VfxBoltStreak", mat);
         streak.transform.localScale = new Vector3(0.65f, 0.65f, 1.15f);
-        var ps = AddParticles(root.transform, "Trail", particleMat, 24, true, 0.25f, 0.5f, 0.1f, DiabloPalette.FenSteel, DiabloPalette.Parchment);
+        var ps = AddParticles(root.transform, "Trail", particleMat, 24, true, 0.25f, 0.5f, 0.1f, AP.TracerYellow, AP.NeonCyan);
         var em = ps.emission;
         em.rateOverTime = 24f;
         SavePrefab(root, name);
@@ -317,46 +312,46 @@ public static class ClassAbilityVfxBuilder
         var slashB = AddMeshChild(root.transform, "VfxSlashCone90", mat);
         slashB.transform.localRotation *= Quaternion.Euler(0f, 0f, -18f);
         slashB.transform.localScale = new Vector3(-0.92f, 0.92f, 0.95f);
-        var ps = AddParticles(root.transform, "SlashSparks", particleMat, 36, false, 0.32f, 4.2f, 0.13f, DiabloPalette.FenSteel, DiabloPalette.Blood);
+        var ps = AddParticles(root.transform, "SlashSparks", particleMat, 36, false, 0.32f, 4.2f, 0.13f, AP.PlasmaMagenta, AP.HardlightWhite);
         SetBurst(ps, 24, 0.35f);
-        AddPointLight(root, DiabloPalette.FenSteel, 4.5f, 2.8f, Vector3.up * 0.2f);
+        AddPointLight(root, AP.PlasmaMagenta, 4.5f, 2.8f, Vector3.up * 0.2f);
         SavePrefab(root, name);
     }
 
-    static void BuildPowderKegBody(string name, Shader meshShader, Texture2D noisePerlin, Material sparkMat)
+    static void BuildCellChargeBody(string name, Shader meshShader, Texture2D noisePerlin, Material sparkMat)
     {
         var root = new GameObject(name);
-        var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{MeshDir}/VfxPowderKeg.fbx");
+        var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{MeshDir}/VfxCellCharge.fbx");
         var inst = (GameObject)Object.Instantiate(model, root.transform);
-        inst.name = "PowderKegMesh";
+        inst.name = "CellChargeMesh";
         foreach (var col in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(col);
 
         var urpLit = Shader.Find("Universal Render Pipeline/Lit") ?? meshShader;
-        var woodMat = LitMat("Mat_Rogue_KegWood", urpLit, new Color(0.14f, 0.26f, 0.30f, 1f), Color.black);
-        var ironMat = LitMat("Mat_Rogue_KegIron", urpLit, new Color(0.24f, 0.25f, 0.28f, 1f), Color.black);
-        var fuseMat = MeshMat("Mat_Rogue_KegFuse", meshShader, Tex("VfxMask_SoftGlow.png"), noisePerlin,
-            EmberOrange, DiabloPalette.GoldBright, 2.6f, new Vector4(0f, 1.5f, 0f, 0f), additive: true);
+        var casingMat = LitMat("Mat_Rogue_CellCasing", urpLit, AP.CellCasing, Color.black);
+        var frameMat = LitMat("Mat_Rogue_CellFrame", urpLit, AP.Gunmetal * 0.6f, Color.black);
+        var statusMat = MeshMat("Mat_Rogue_CellStatus", meshShader, Tex("VfxMask_SoftGlow.png"), noisePerlin,
+            AP.NeonCyan, AP.HardlightWhite, 2.6f, new Vector4(0f, 1.5f, 0f, 0f), additive: true);
 
         var mr = inst.GetComponentInChildren<MeshRenderer>();
-        if (mr != null) mr.sharedMaterials = new[] { woodMat, ironMat, fuseMat };
+        if (mr != null) mr.sharedMaterials = new[] { casingMat, frameMat, statusMat };
 
-        var ps = AddParticles(root.transform, "FuseSparks", sparkMat, 24, true, 0.35f, 1.2f, 0.12f, DiabloPalette.GoldBright, EmberOrange);
+        var ps = AddParticles(root.transform, "ArcSparks", sparkMat, 24, true, 0.35f, 1.2f, 0.12f, AP.HardlightWhite, AP.NeonCyan);
         ps.transform.localPosition = new Vector3(0.05f, 0.88f, 0f);
         var em = ps.emission;
         em.rateOverTime = 24f;
-        AddPointLight(root, EmberOrange, 3.2f, 2.4f, new Vector3(0.05f, 0.9f, 0f));
+        AddPointLight(root, AP.NeonCyan, 3.2f, 2.4f, new Vector3(0.05f, 0.9f, 0f));
         SavePrefab(root, name);
     }
 
-    static void BuildPowderKegBlast(string name, Material waveMat, Material fireFb, Material smokeFb)
+    static void BuildCellChargeBlast(string name, Material waveMat, Material plasmaFb, Material toxinFb)
     {
         var root = new GameObject(name);
         AddMeshChild(root.transform, "VfxShockwaveRing", waveMat);
-        var fire = AddParticles(root.transform, "FireBurst", fireFb, 36, false, 0.62f, 3.5f, 0.95f, Color.white, EmberOrange);
-        SetBurst(fire, 20, 0.35f);
-        var smoke = AddParticles(root.transform, "SmokePlume", smokeFb, 24, false, 0.95f, 1.8f, 1.05f, AshSmoke, Color.white);
-        SetBurst(smoke, 14, 0.45f);
-        AddPointLight(root, EmberOrange, 7f, 5.5f, Vector3.up * 0.5f);
+        var arc = AddParticles(root.transform, "ArcBurst", plasmaFb, 36, false, 0.62f, 3.5f, 0.95f, Color.white, AP.NeonCyan);
+        SetBurst(arc, 20, 0.35f);
+        var fumes = AddParticles(root.transform, "ElectrolyteFumes", toxinFb, 24, false, 0.95f, 1.8f, 1.05f, AP.AcidGreen, Color.white);
+        SetBurst(fumes, 14, 0.45f);
+        AddPointLight(root, AP.NeonCyan, 7f, 5.5f, Vector3.up * 0.5f);
         SavePrefab(root, name);
     }
 

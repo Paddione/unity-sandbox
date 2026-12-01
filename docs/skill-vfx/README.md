@@ -1,11 +1,43 @@
 # Sloplike Skill VFX Pipeline (O1 + Flipbooks)
 
-Reproducible industrial science-fiction ability VFX toolchain for `unity-sandbox` (URP 17.0.4, Unity 6000.0.85f2, Linux-`llvmpipe` portable).
+Reproducible Konzern-Cyberpunk ability VFX toolchain for `unity-sandbox` (URP 17.0.4, Unity 6000.0.85f2, Linux-`llvmpipe` portable).
+
+## Motivkatalog
+
+Jede Fähigkeit trägt ein eigenes Tech-Motiv (Goal `sloplike-cyberpunk-abilities`). Prefab-Adressen, `DiabloSkills.Skill`, Audio-Keys und Kampfwerte bleiben unverändert. Farben stammen aus `sandbox/Assets/Scripts/Vfx/AbilityPalette.cs`, Builder sind `ClassAbilityVfxBuilder` und `SkillArtBuilder`, Sounds `docs/audio/manifest.json` + `scripts/audio/render_sfx.py`.
+
+| Fähigkeit | Prefab | Motiv | Palette | Quellen | Sound-Key |
+|---|---|---|---|---|---|
+| Feuerkugel | `SkillArt/FireballProjectile`, `FireballBlast` | Plasmagranate | Cyan-Kern, Magenta-Rand | `GlowAdditive`, `HazeAlpha` | `Whoosh`, `Blast` |
+| Pfeil | `SkillArt/ArrowProjectile` | Railbolzen mit Ionenspur | Weiß-Cyan | KayKit `arrow_bow`, `GlowAdditive`-Trail | `Twang` |
+| Spalten | `SkillArt/CleaveArc` | Vibroklinge, Hardlight-Ring | Cyan | `GlowAdditive` | `Whoosh` |
+| Spalten (Moorgänger) | `FenCleave360`, `FenCleaveCone90` | Hydraulikschwung | Warnamber, Stahl | `VfxSlashArc360`, `VfxSlashCone90` | `Whoosh` |
+| Kettenhaken | `FenMireHook` | Magnetgreifer am Kabel | Amber, Glykolgrün | `VfxHookChain`, `CoolantSplash` | `MireHook` |
+| Erdstoß | `FenSeismicSlam` | Hydraulikstampfer mit Rissgitter | Amber | `VfxShockwaveRing`, `VfxGroundDisc` | `Whoosh` |
+| Moorsturm | `FenBogCharge` | Rammsporn mit Kühlmittelspur | Glykolgrün | `VfxChargeChevron`, `CoolantSplash` | `BogCharge` |
+| Sumpfgrund | `FenMireGround` | Kühlmittel-Lache mit Dampf | Glykolgrün, Petrol | `VfxGroundDisc`, `CoolantSplash` | `MireGround` |
+| Eisenschwur | `FenIronVow` | Hardlight-Schildkuppel | Weiß, Amber | `VfxShieldDome` | `IronVow` |
+| Lichtblitz | `LanternBoltVfx` | Laserimpuls aus dem Drohnenemitter | Weiß-Cyan | `VfxDroneCore`, `VfxBoltStreak` | `Lantern` |
+| Irrlichter | `LanternWispVfx`, `LanternWispStrike` | Begleitdrohne mit Rotorring | Cyan | `VfxDroneCore`, `PlasmaBurst` | `Lantern` |
+| Brennender Kranz | `LanternSearingHalo`, `LanternHaloWard` | Plasmaring | Magenta, Cyan | `VfxShockwaveRing`, `PlasmaBurst` | `Halo` |
+| Schleiersprung | `LanternVeilStep` | Glitch-Teleport | Magenta | `VfxHealPillar`, `JammerStatic` | `Veil` |
+| Heilendes Licht | `LanternMendingLight` | Nanobot-Reparaturstrahl | Mint | `VfxHealPillar` | `Heal` |
+| Erneuernder Kreis | `LanternRenewingCircle` | Reparaturfeld | Mint | `VfxGroundDisc` | `Heal` |
+| Schnellschuss | `RogueQuickShotTrail` | Smartgun-Tracer | Gelb, Cyan | `VfxBoltStreak` | `Twang` |
+| Klingenwirbel | `RogueBladeFlurry` | Monofaser-Klingen | Magenta | `VfxSlashCone90` | `Whoosh` |
+| Rauchtopf | `RogueSmokePot` | Störsender-Nebel | Grau mit Signalrauschen | `VfxGroundDisc`, `JammerStatic` | `SmokePot` |
+| Schattenrolle | `RogueShadowRoll` | Tarnfeld-Flimmern | Violett | `VfxChargeChevron`, `JammerStatic` | `ShadowRoll` |
+| Giftphiole | `RogueVenomVial` | Nanotoxin-Kartusche | Säuregrün | `VfxGroundDisc`, `CoolantSplash` | `VenomVial` |
+| Pulverfass | `RoguePowderKegBody`, `RoguePowderKegBlast` | Akku-Sprengsatz mit Lichtbogenentladung | Weiß-Cyan, Säuregrün | `VfxCellCharge`, `PlasmaBurst` | `PowderKeg` |
+
+Die Cue-Keys `Fireball`, `Arrow` und `Cleave` (`DiabloAudio.PlayCue`) sind im selben Stil neu gerendert.
+
+Flipbooks: `VfxFlipbook_PlasmaBurst_4x4` (Plasma, Lichtbogen), `VfxFlipbook_JammerStatic_4x4` (Störnebel, Tarnfeld), `VfxFlipbook_CoolantSplash_4x4` (Kühlmittel, Nanotoxin). Die Aufnahmen aller Fähigkeiten aus dem Windows-Player liegen unter [shots](shots).
 
 ## Tool Stack
 
 1. **Blender 4.2.9 LTS (`~/.local/blender/current/blender` / MCP `localhost:9876`)**
-   - Generates 12 UV0- and vertex-color-authored low-poly (`<= 1500` verts) VFX meshes in `sandbox/Assets/Art/SkillVfx/Meshes/`:
+   - Generates 11 UV0- and vertex-color-authored low-poly (`<= 1500` verts) VFX meshes in `sandbox/Assets/Art/SkillVfx/Meshes/`:
      ```bash
      ~/.local/blender/current/blender -b --factory-startup -P docs/skill-vfx/build_vfx_meshes.py -- --out sandbox/Assets/Art/SkillVfx/Meshes
      ```

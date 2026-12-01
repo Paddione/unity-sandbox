@@ -1,5 +1,7 @@
 """Smoke tests for the Sloplike O1 VFX tooling scripts and documentation."""
 import ast
+import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -33,3 +35,42 @@ def test_skill_vfx_readme_anchors():
         "EmberGen",
     ):
         assert anchor in readme, f"missing anchor {anchor} in docs/skill-vfx/README.md"
+
+
+FANTASY_ASSET_WORDS = re.compile(r"Keg|Wood|Fire|Mire|Smoke|Flask|Ember|Bog|LanternOrb")
+SKILL_SFX_CUES = (
+    "Lantern", "Halo", "Veil", "MireHook", "BogCharge", "MireGround", "IronVow",
+    "SmokePot", "ShadowRoll", "VenomVial", "PowderKeg", "Fireball", "Arrow",
+    "Cleave", "Whoosh", "Twang", "Blast", "Heal",
+)
+FANTASY_SFX_WORDS = re.compile(
+    r"\b(bronze|lantern|wooden|clay|mud|bog|harp|oath|powder|ember|cloth|fletched|bell|iron chain)\b",
+    re.IGNORECASE,
+)
+
+
+def test_skill_vfx_assets_have_no_fantasy_motifs():
+    art = ROOT / "sandbox" / "Assets" / "Art" / "SkillVfx"
+    skill_art = ROOT / "sandbox" / "Assets" / "AddressableAssets" / "SkillArt"
+    files = [p for d in ("Meshes", "Textures", "Materials") for p in (art / d).iterdir()]
+    files += [p for p in skill_art.iterdir() if p.suffix in (".mat", ".png")]
+    offenders = sorted(p.name for p in files if FANTASY_ASSET_WORDS.search(p.name))
+    assert not offenders, f"fantasy-named ability assets remain: {offenders}"
+
+
+def test_skill_vfx_readme_lists_all_motifs():
+    readme = (ROOT / "docs" / "skill-vfx" / "README.md").read_text(encoding="utf-8")
+    section = readme.split("## Motivkatalog", 1)
+    assert len(section) == 2, "README lacks '## Motivkatalog'"
+    rows = [ln for ln in section[1].split("\n## ", 1)[0].splitlines()
+            if ln.startswith("| ") and not ln.startswith("| Fähigkeit") and not ln.startswith("|---")]
+    assert len(rows) == 21, f"expected 21 ability motifs, found {len(rows)}"
+
+
+def test_skill_sfx_prompts_are_cyberpunk():
+    manifest = json.loads((ROOT / "docs" / "audio" / "manifest.json").read_text(encoding="utf-8"))
+    prompts = {e["cue"]: e["prompt"] for e in manifest["sfx"]}
+    missing = [c for c in SKILL_SFX_CUES if c not in prompts]
+    assert not missing, f"skill cues missing from manifest: {missing}"
+    fantasy = {c: prompts[c] for c in SKILL_SFX_CUES if FANTASY_SFX_WORDS.search(prompts[c])}
+    assert not fantasy, f"skill SFX prompts still fantasy: {fantasy}"

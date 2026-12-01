@@ -27,11 +27,9 @@ if ONLY is None and "--only" in sys.argv:
 
 MAT_COLORS = {
     "VfxMat": (1.0, 1.0, 1.0),
-    "Wood": (0.36, 0.21, 0.11),
-    "Iron": (0.24, 0.25, 0.29),
-    "Fuse": (0.95, 0.55, 0.15),
-    "Glass": (0.55, 0.85, 0.65),
-    "Liquid": (0.35, 0.92, 0.25),
+    "Casing": (0.10, 0.12, 0.15),
+    "Frame": (0.30, 0.32, 0.36),
+    "Status": (0.20, 0.95, 0.90),
 }
 
 
@@ -302,20 +300,48 @@ def build_shield_dome():
     return make_bmesh_object("VfxShieldDome", bm, smooth=False)
 
 
-def build_lantern_orb():
+def build_drone_core():
     bm = bmesh.new()
     uv_layer, col_layer = ensure_uv_and_vc(bm)
-    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.35)
-    # Flatten the poles into the facets of a hovering emitter.
-    for vertex in bm.verts:
-        vertex.co.z = max(-0.25, min(0.25, vertex.co.z))
+    # Hovering companion drone: hexagonal sensor core, four strut arms and a
+    # rotor ring. Vertex alpha marks the lens (1.0) against the shell (0.55).
+    ret = bmesh.ops.create_cone(
+        bm, cap_ends=True, cap_tris=False, segments=6,
+        radius1=0.2, radius2=0.2, depth=0.18, matrix=Matrix.Identity(4)
+    )
+    core = set(ret["verts"])
+    lens = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.1,
+                                      matrix=Matrix.Translation((0.0, 0.0, -0.1)))
+    lens_verts = set(lens["verts"])
+    for k in range(4):
+        ang = k * math.tau / 4 + math.tau / 8
+        c, s_ = math.cos(ang), math.sin(ang)
+        bmesh.ops.create_cube(bm, size=1.0, matrix=(
+            Matrix.Translation((c * 0.3, s_ * 0.3, 0.0))
+            @ Matrix.Rotation(ang, 4, "Z")
+            @ Matrix.Diagonal((0.24, 0.04, 0.035, 1.0))))
+    segs = 24
+    ring = []
+    for i in range(segs + 1):
+        a = i / segs * math.tau
+        for r in (0.36, 0.43):
+            for z in (-0.015, 0.015):
+                ring.append(bm.verts.new((math.cos(a) * r, math.sin(a) * r, z)))
+    for i in range(segs):
+        b0, b1 = i * 4, (i + 1) * 4
+        bm.faces.new((ring[b0], ring[b1], ring[b1 + 2], ring[b0 + 2]))
+        bm.faces.new((ring[b0 + 1], ring[b0 + 3], ring[b1 + 3], ring[b1 + 1]))
+        bm.faces.new((ring[b0], ring[b0 + 1], ring[b1 + 1], ring[b1]))
+        bm.faces.new((ring[b0 + 2], ring[b1 + 2], ring[b1 + 3], ring[b0 + 3]))
     for f in bm.faces:
+        glow = all(v in lens_verts for v in f.verts)
         for loop in f.loops:
             p = loop.vert.co
             u = (math.atan2(p.y, p.x) / math.tau) + 0.5
-            v_coord = max(0.0, min(1.0, (p.z + 0.35) / 0.82))
-            set_loop(loop, uv_layer, col_layer, u, v_coord, 1.0)
-    return make_bmesh_object("VfxLanternOrb", bm, smooth=True)
+            v_coord = max(0.0, min(1.0, (p.z + 0.25) / 0.5))
+            set_loop(loop, uv_layer, col_layer, u, v_coord, 1.0 if glow else 0.55)
+    bmesh.ops.remove_doubles(bm, verts=list(core), dist=0.0001)
+    return make_bmesh_object("VfxDroneCore", bm, smooth=False)
 
 
 def build_bolt_streak():
@@ -340,104 +366,38 @@ def build_bolt_streak():
     return make_bmesh_object("VfxBoltStreak", bm, smooth=True)
 
 
-def build_powder_keg():
+def build_cell_charge():
     bm = bmesh.new()
     uv_layer, col_layer = ensure_uv_and_vc(bm)
-    # Octagonal pulse cell with recessed body, clamps and a luminous status cap.
-    segs = 8
-    profile = [
-        (0.27, 0.00, 1),
-        (0.31, 0.06, 1),
-        (0.31, 0.13, 1),
-        (0.25, 0.14, 0),
-        (0.25, 0.53, 0),
-        (0.31, 0.54, 1),
-        (0.31, 0.64, 1),
-        (0.24, 0.72, 0),
-    ]
-    rings = []
-    for j, (r, z, mat_idx) in enumerate(profile):
-        ring = []
-        v = j / (len(profile) - 1)
-        for i in range(segs + 1):
-            u = i / segs
-            ang = u * math.tau
-            vert = bm.verts.new((math.cos(ang) * r, math.sin(ang) * r, z))
-            ring.append((vert, u, v, mat_idx))
-        rings.append(ring)
-
-    for j in range(len(profile) - 1):
-        mat_idx = profile[j][2] if profile[j][2] == profile[j + 1][2] else 0
-        for i in range(segs):
-            v00, u0, v0, _ = rings[j][i]
-            v10, u1, _, _ = rings[j][i + 1]
-            v11, _, v1, _ = rings[j + 1][i + 1]
-            v01, _, _, _ = rings[j + 1][i]
-            f = bm.faces.new((v00, v10, v11, v01))
-            f.material_index = mat_idx
-            for loop, (u, v) in zip(f.loops, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]):
-                set_loop(loop, uv_layer, col_layer, u, v, 1.0)
-
-    # Top and bottom caps
-    for ring_idx, z, flip, m_idx in ((0, 0.0, True, 0), (-1, 0.72, False, 0)):
-        c = bm.verts.new((0.0, 0.0, z))
-        ring = rings[ring_idx]
-        for i in range(segs):
-            va = ring[i][0]
-            vb = ring[i + 1][0]
-            f = bm.faces.new((c, vb, va) if flip else (c, va, vb))
-            f.material_index = m_idx
-            for idx, loop in enumerate(f.loops):
-                set_loop(loop, uv_layer, col_layer, 0.5, 0.5, 1.0)
-
-    # Status lens at the prefab’s spark anchor
+    # Overloaded battery pack: three hex cells in a strapped frame plus a
+    # status emitter at the prefab's spark anchor (z ~= 0.8).
+    def tag(verts, mat_idx):
+        for v in verts:
+            for f in v.link_faces:
+                f.material_index = mat_idx
+    for k, x in enumerate((-0.17, 0.0, 0.17)):
+        ret = bmesh.ops.create_cone(
+            bm, cap_ends=True, cap_tris=False, segments=6,
+            radius1=0.085, radius2=0.085, depth=0.6,
+            matrix=Matrix.Translation((x, 0.0, 0.34)))
+        tag(ret["verts"], 0)
+    for z in (0.1, 0.58):
+        ret = bmesh.ops.create_cube(bm, size=1.0, matrix=(
+            Matrix.Translation((0.0, 0.0, z)) @ Matrix.Diagonal((0.56, 0.2, 0.06, 1.0))))
+        tag(ret["verts"], 1)
+    ret = bmesh.ops.create_cube(bm, size=1.0, matrix=(
+        Matrix.Translation((0.0, 0.0, 0.68)) @ Matrix.Diagonal((0.36, 0.16, 0.1, 1.0))))
+    tag(ret["verts"], 1)
     ret = bmesh.ops.create_cone(
         bm, cap_ends=True, cap_tris=False, segments=6,
-        radius1=0.092, radius2=0.073, depth=0.18,
-        matrix=Matrix.Translation((0.04, 0.0, 0.80))
-    )
-    for vert in ret["verts"]:
-        for f in vert.link_faces:
-            f.material_index = 2
-            for loop in f.loops:
-                set_loop(loop, uv_layer, col_layer, 0.5, 0.5, 1.0)
-
-    return make_bmesh_object("VfxPowderKeg", bm, material_names=("Wood", "Iron", "Fuse"), smooth=False)
-
-
-def build_flask_projectile():
-    bm = bmesh.new()
-    uv_layer, col_layer = ensure_uv_and_vc(bm)
-    # Sealed chemical cartridge with two protective end caps.
-    segs = 8
-    profile = [
-        (0.12, 0.00, 0), (0.14, 0.025, 0), (0.14, 0.055, 0),
-        (0.105, 0.060, 1), (0.105, 0.265, 1),
-        (0.14, 0.270, 0), (0.14, 0.315, 0), (0.09, 0.350, 0),
-    ]
-    rings = []
-    for j, (r, z, m_idx) in enumerate(profile):
-        ring = []
-        v = j / (len(profile) - 1)
-        for i in range(segs + 1):
-            u = i / segs
-            ang = u * math.tau
-            ring.append((bm.verts.new((math.cos(ang) * r, math.sin(ang) * r, z)), u, v))
-        rings.append((ring, m_idx))
-
-    for j in range(len(rings) - 1):
-        r0, m0 = rings[j]
-        r1, _ = rings[j + 1]
-        for i in range(segs):
-            v00, u0, v0 = r0[i]
-            v10, u1, _ = r0[i + 1]
-            v11, _, v1 = r1[i + 1]
-            v01, _, _ = r1[i]
-            f = bm.faces.new((v00, v10, v11, v01))
-            f.material_index = m0
-            for loop, (u, v) in zip(f.loops, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]):
-                set_loop(loop, uv_layer, col_layer, u, v, 1.0)
-    return make_bmesh_object("VfxFlaskProjectile", bm, material_names=("Glass", "Liquid"), smooth=False)
+        radius1=0.07, radius2=0.05, depth=0.14,
+        matrix=Matrix.Translation((0.04, 0.0, 0.8)))
+    tag(ret["verts"], 2)
+    for f in bm.faces:
+        for loop in f.loops:
+            p = loop.vert.co
+            set_loop(loop, uv_layer, col_layer, 0.5 + p.x, p.z / 0.9, 1.0)
+    return make_bmesh_object("VfxCellCharge", bm, material_names=("Casing", "Frame", "Status"), smooth=False)
 
 
 def build_heal_pillar():
@@ -475,10 +435,9 @@ BUILDERS = {
     "VfxHookChain": build_hook_chain,
     "VfxChargeChevron": build_charge_chevron,
     "VfxShieldDome": build_shield_dome,
-    "VfxLanternOrb": build_lantern_orb,
+    "VfxDroneCore": build_drone_core,
     "VfxBoltStreak": build_bolt_streak,
-    "VfxPowderKeg": build_powder_keg,
-    "VfxFlaskProjectile": build_flask_projectile,
+    "VfxCellCharge": build_cell_charge,
     "VfxHealPillar": build_heal_pillar,
 }
 

@@ -166,17 +166,17 @@ public static class DiabloJuice
 
     static readonly Look BloodSpray = new Look
     {
-        material = "SkillArt/FireSmoke", a = DiabloPalette.Blood,
+        material = "SkillArt/HazeAlpha", a = DiabloPalette.Blood,
         b = new Color(0.45f, 0.02f, 0.04f, 1f), size = 0.32f, gravity = 1.4f
     };
     static readonly Look CritSparks = new Look
     {
-        material = "SkillArt/FireAdditive", a = DiabloPalette.TrimGold,
+        material = "SkillArt/GlowAdditive", a = DiabloPalette.TrimGold,
         b = new Color(1f, 0.95f, 0.7f, 1f), size = 0.18f, gravity = 0.6f
     };
     static readonly Look BoneDust = new Look
     {
-        material = "SkillArt/FireSmoke", a = DiabloPalette.ParchmentDim,
+        material = "SkillArt/HazeAlpha", a = DiabloPalette.ParchmentDim,
         b = new Color(0.32f, 0.29f, 0.26f, 1f), size = 0.5f, gravity = -0.15f
     };
 

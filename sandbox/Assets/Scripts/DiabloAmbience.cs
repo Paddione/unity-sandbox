@@ -56,7 +56,7 @@ public sealed class DiabloAmbience : MonoBehaviour
         bed.spatialBlend = 0f;
         if (!AmbienceMuted) bed.Play();
 
-        motes = NewSystem("Embers", "SkillArt/FireAdditive", 80);
+        motes = NewSystem("Embers", "SkillArt/GlowAdditive", 80);
         var main = motes.main;
         main.loop = true;
         main.startLifetime = new ParticleSystem.MinMaxCurve(4f, 7f);
@@ -85,7 +85,7 @@ public sealed class DiabloAmbience : MonoBehaviour
         FadeInOut(motes);
         motes.Play();
 
-        pillar = NewSystem("LevelPillar", "SkillArt/FireAdditive", 200);
+        pillar = NewSystem("LevelPillar", "SkillArt/GlowAdditive", 200);
         var pm = pillar.main;
         pm.gravityModifier = -0.4f;
         var pe = pillar.emission;

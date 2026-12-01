@@ -42,8 +42,8 @@ Material:
     - _SrcBlend: 5
     - _UsePolar: 0
     m_Colors:
-    - _Color: {r: 0.46, g: 0.32, b: 0.85, a: 1}
-    - _EdgeColor: {r: 0.91, g: 0.85, b: 0.75, a: 1}
+    - _Color: {r: 0.55, g: 0.3, b: 1, a: 1}
+    - _EdgeColor: {r: 0.15, g: 0.9, b: 1, a: 1}
     - _ScrollSpeed: {r: 0, g: -2, b: 0.3, a: -1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

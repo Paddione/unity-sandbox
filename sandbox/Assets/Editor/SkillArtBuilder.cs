@@ -2,13 +2,15 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using AP = AbilityPalette;
 
 /// <summary>
 /// Builds the skill art into Resources/SkillArt (runtime loads it via
 /// Resources.Load, so materials and shaders ship with every build):
-/// ArrowProjectile (KayKit arrow_bow mesh, tip on +Z), FireballProjectile
-/// (particle core, flame trail, embers, light), FireballBlast (burst) and
-/// CleaveArc (S4 360° sweep ring, scaled to the ranked radius at spawn).
+/// ArrowProjectile (rail dart: KayKit arrow_bow mesh, tip on +Z, ion trail),
+/// FireballProjectile (plasma grenade: core, plasma trail, ions, light),
+/// FireballBlast (plasma burst) and CleaveArc (S4 360° hardlight vibroblade
+/// ring, scaled to the ranked radius at spawn). Prefab names stay stable.
 /// Batchmode: -executeMethod SkillArtBuilder.Build
 /// </summary>
 public static class SkillArtBuilder
@@ -21,12 +23,12 @@ public static class SkillArtBuilder
     {
         Directory.CreateDirectory(Dir);
         var soft = SoftTexture();
-        var additive = ParticleMaterial("FireAdditive", soft, additive: true);
-        var smoke = ParticleMaterial("FireSmoke", soft, additive: false);
+        var additive = ParticleMaterial("GlowAdditive", soft, additive: true);
+        var haze = ParticleMaterial("HazeAlpha", soft, additive: false);
 
         BuildArrow();
-        BuildFireball(additive, smoke);
-        BuildBlast(additive, smoke);
+        BuildFireball(additive, haze);
+        BuildBlast(additive, haze);
         BuildCleaveArc(additive);
         BuildHeroBow();
         UpgradeHeroController();
@@ -264,22 +266,22 @@ public static class SkillArtBuilder
         inst.transform.position -= rb.center;
         Debug.Log($"[SkillArt] arrow axis={axis} tipPositive={tipPositive} wMin={wMin:0.###} wMax={wMax:0.###} scale={s:0.###}");
 
-        // Faint motion streak behind the arrow.
+        // Ion streak behind the rail dart.
         var trail = root.AddComponent<TrailRenderer>();
-        trail.time = 0.12f;
-        trail.startWidth = 0.05f;
+        trail.time = 0.16f;
+        trail.startWidth = 0.06f;
         trail.endWidth = 0f;
-        trail.material = AssetDatabase.LoadAssetAtPath<Material>($"{Dir}/FireSmoke.mat");
-        trail.startColor = new Color(1f, 0.95f, 0.85f, 0.5f);
-        trail.endColor = new Color(1f, 1f, 1f, 0f);
+        trail.material = AssetDatabase.LoadAssetAtPath<Material>($"{Dir}/GlowAdditive.mat");
+        trail.startColor = new Color(AP.NeonCyan.r, AP.NeonCyan.g, AP.NeonCyan.b, 0.8f);
+        trail.endColor = new Color(AP.HardlightWhite.r, AP.HardlightWhite.g, AP.HardlightWhite.b, 0f);
         trail.shadowCastingMode = ShadowCastingMode.Off;
 
         Save(root, "ArrowProjectile");
     }
 
-    // ---------- fireball ----------
+    // ---------- fireball (plasma grenade) ----------
 
-    static void BuildFireball(Material additive, Material smoke)
+    static void BuildFireball(Material additive, Material haze)
     {
         var root = new GameObject("FireballProjectile");
 
@@ -288,54 +290,54 @@ public static class SkillArtBuilder
         m.startLifetime = 0.18f;
         m.startSpeed = 0f;
         m.startSize = new ParticleSystem.MinMaxCurve(0.55f, 0.8f);
-        m.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.4f), new Color(1f, 0.55f, 0.1f));
+        m.startColor = new ParticleSystem.MinMaxGradient(AP.HardlightWhite, AP.NeonCyan);
         m.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         m.simulationSpace = ParticleSystemSimulationSpace.Local;
         var e = core.emission; e.rateOverTime = 60f;
         var sh = core.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.05f;
         SizeFade(core, 1f, 0.5f);
-        ColorFade(core, new Color(1f, 0.9f, 0.6f), new Color(1f, 0.3f, 0.05f));
+        ColorFade(core, AP.HardlightWhite, AP.PlasmaMagenta);
 
-        var flame = Particles(root.transform, "FlameTrail", additive);
+        var flame = Particles(root.transform, "PlasmaTrail", additive);
         m = flame.main;
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.4f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, 0.6f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.35f, 0.55f);
-        m.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.6f, 0.15f), new Color(1f, 0.35f, 0.05f));
+        m.startColor = new ParticleSystem.MinMaxGradient(AP.NeonCyan, AP.PlasmaMagenta);
         m.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         m.simulationSpace = ParticleSystemSimulationSpace.World;
         e = flame.emission; e.rateOverTime = 0f; e.rateOverDistance = 14f;
         sh = flame.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.12f;
         SizeFade(flame, 1f, 0.1f);
-        ColorFade(flame, new Color(1f, 0.7f, 0.25f), new Color(0.6f, 0.08f, 0.02f));
+        ColorFade(flame, AP.NeonCyan, AP.PlasmaMagenta * 0.6f);
 
-        var embers = Particles(root.transform, "Embers", additive);
+        var embers = Particles(root.transform, "Ions", additive);
         m = embers.main;
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.4f, 0.8f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1.4f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.09f);
-        m.startColor = new Color(1f, 0.75f, 0.3f);
+        m.startColor = AP.HardlightWhite;
         m.gravityModifier = -0.15f;
         m.simulationSpace = ParticleSystemSimulationSpace.World;
         e = embers.emission; e.rateOverTime = 0f; e.rateOverDistance = 8f;
         sh = embers.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.15f;
         SizeFade(embers, 1f, 0f);
 
-        var smokeTrail = Particles(root.transform, "Smoke", smoke);
+        var smokeTrail = Particles(root.transform, "IonHaze", haze);
         m = smokeTrail.main;
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 0.8f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(0.1f, 0.3f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.3f, 0.5f);
-        m.startColor = new Color(0.15f, 0.12f, 0.1f, 0.35f);
+        m.startColor = new Color(0.12f, 0.16f, 0.24f, 0.35f);
         m.simulationSpace = ParticleSystemSimulationSpace.World;
         e = smokeTrail.emission; e.rateOverTime = 0f; e.rateOverDistance = 5f;
         sh = smokeTrail.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.1f;
         SizeFade(smokeTrail, 0.6f, 1.4f);
-        AlphaFade(smokeTrail, new Color(0.2f, 0.16f, 0.12f), 0.35f);
+        AlphaFade(smokeTrail, new Color(0.14f, 0.2f, 0.3f), 0.35f);
 
         var light = root.AddComponent<Light>();
         light.type = LightType.Point;
-        light.color = new Color(1f, 0.55f, 0.15f);
+        light.color = AP.NeonCyan;
         light.range = 5f;
         light.intensity = 3f;
         light.shadows = LightShadows.None;
@@ -343,7 +345,7 @@ public static class SkillArtBuilder
         Save(root, "FireballProjectile");
     }
 
-    static void BuildBlast(Material additive, Material smoke)
+    static void BuildBlast(Material additive, Material haze)
     {
         var root = new GameObject("FireballBlast");
 
@@ -354,14 +356,14 @@ public static class SkillArtBuilder
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.3f, 0.55f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(3f, 6f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.6f, 1.2f);
-        m.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.8f, 0.35f), new Color(1f, 0.4f, 0.05f));
+        m.startColor = new ParticleSystem.MinMaxGradient(AP.HardlightWhite, AP.NeonCyan);
         m.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         var e = burst.emission; e.rateOverTime = 0f;
         e.SetBursts(new[] { new ParticleSystem.Burst(0f, 40) });
         var sh = burst.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.3f;
         var lim = burst.limitVelocityOverLifetime; lim.enabled = true; lim.limit = 0.5f; lim.dampen = 0.25f;
         SizeFade(burst, 1f, 0.3f);
-        ColorFade(burst, new Color(1f, 0.85f, 0.5f), new Color(0.5f, 0.06f, 0.02f));
+        ColorFade(burst, AP.NeonCyan, AP.PlasmaMagenta * 0.5f);
 
         var sparks = Particles(root.transform, "Sparks", additive);
         m = sparks.main;
@@ -370,7 +372,7 @@ public static class SkillArtBuilder
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.4f, 0.9f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(4f, 9f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.1f);
-        m.startColor = new Color(1f, 0.8f, 0.4f);
+        m.startColor = AP.PlasmaMagenta;
         m.gravityModifier = 1f;
         e = sparks.emission; e.rateOverTime = 0f;
         e.SetBursts(new[] { new ParticleSystem.Burst(0f, 30) });
@@ -378,7 +380,7 @@ public static class SkillArtBuilder
         sh.rotation = new Vector3(-90f, 0f, 0f);
         SizeFade(sparks, 1f, 0f);
 
-        var puff = Particles(root.transform, "Smoke", smoke);
+        var puff = Particles(root.transform, "IonHaze", haze);
         m = puff.main;
         m.loop = false;
         m.duration = 0.3f;
@@ -386,17 +388,17 @@ public static class SkillArtBuilder
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.3f);
         m.startSpeed = new ParticleSystem.MinMaxCurve(0.5f, 1.5f);
         m.startSize = new ParticleSystem.MinMaxCurve(0.8f, 1.4f);
-        m.startColor = new Color(0.15f, 0.12f, 0.1f, 0.45f);
+        m.startColor = new Color(0.12f, 0.16f, 0.24f, 0.45f);
         m.gravityModifier = -0.1f;
         e = puff.emission; e.rateOverTime = 0f;
         e.SetBursts(new[] { new ParticleSystem.Burst(0f, 14) });
         sh = puff.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.5f;
         SizeFade(puff, 0.6f, 1.6f);
-        AlphaFade(puff, new Color(0.18f, 0.14f, 0.11f), 0.45f);
+        AlphaFade(puff, new Color(0.14f, 0.2f, 0.3f), 0.45f);
 
         var light = root.AddComponent<Light>();
         light.type = LightType.Point;
-        light.color = new Color(1f, 0.5f, 0.15f);
+        light.color = AP.NeonCyan;
         light.range = 8f;
         light.intensity = 6f;
         light.shadows = LightShadows.None;
@@ -422,8 +424,7 @@ public static class SkillArtBuilder
         m.startLifetime = 0.45f;
         m.startSpeed = 6f;
         m.startSize = new ParticleSystem.MinMaxCurve(0.35f, 0.6f);
-        m.startColor = new ParticleSystem.MinMaxGradient(
-            new Color(1f, 0.85f, 0.45f), new Color(1f, 0.45f, 0.1f));
+        m.startColor = new ParticleSystem.MinMaxGradient(AP.HardlightWhite, AP.NeonCyan);
         m.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         var e = ring.emission; e.rateOverTime = 0f;
         e.SetBursts(new[] { new ParticleSystem.Burst(0f, 60) });
@@ -431,11 +432,11 @@ public static class SkillArtBuilder
         var vel = ring.velocityOverLifetime; vel.enabled = true;
         vel.radial = new ParticleSystem.MinMaxCurve(3f);
         SizeFade(ring, 1f, 0.2f);
-        ColorFade(ring, new Color(1f, 0.8f, 0.4f), new Color(0.6f, 0.1f, 0.02f));
+        ColorFade(ring, AP.NeonCyan, AP.PlasmaMagenta * 0.6f);
 
         var light = root.AddComponent<Light>();
         light.type = LightType.Point;
-        light.color = new Color(1f, 0.6f, 0.2f);
+        light.color = AP.NeonCyan;
         light.range = 6f;
         light.intensity = 4f;
         light.shadows = LightShadows.None;

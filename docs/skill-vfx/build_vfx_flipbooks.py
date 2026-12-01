@@ -220,42 +220,45 @@ def write_zero_motion():
 
 
 FLIPBOOKS = {
-    "VfxFlipbook_FireBlast_4x4": {
-        "core": (1.0, 0.96, 0.78),
-        "mid": (1.0, 0.56, 0.14),
-        "rim": (0.72, 0.12, 0.06),
-        "noise_scale": 3.4,
-        "distortion": 1.1,
+    # Plasma grenade / arc discharge: white-cyan core, magenta rim, fast swirl.
+    "VfxFlipbook_PlasmaBurst_4x4": {
+        "core": (0.92, 1.0, 1.0),
+        "mid": (0.20, 0.90, 1.0),
+        "rim": (0.85, 0.12, 0.78),
+        "noise_scale": 5.2,
+        "distortion": 1.6,
         "soft_edge": False,
-        "lobes": 7,
+        "lobes": 9,
         "seed": 0.4,
-        "start_scale": 0.42,
-        "end_scale": 1.05,
-        "spread": 1.35,
-        "swirl": 0.8,
-        "rise": 0.15,
-        "drift": 0.9,
+        "start_scale": 0.36,
+        "end_scale": 1.1,
+        "spread": 1.5,
+        "swirl": 1.6,
+        "rise": 0.05,
+        "drift": 1.3,
     },
-    "VfxFlipbook_SmokePuff_4x4": {
-        "core": (0.85, 0.86, 0.90),
-        "mid": (0.52, 0.54, 0.60),
-        "rim": (0.24, 0.25, 0.30),
-        "noise_scale": 2.6,
-        "distortion": 0.7,
-        "soft_edge": True,
+    # Signal-jammer fog: grey body with hard, noisy (static) edges.
+    "VfxFlipbook_JammerStatic_4x4": {
+        "core": (0.82, 0.86, 0.92),
+        "mid": (0.42, 0.46, 0.54),
+        "rim": (0.16, 0.20, 0.28),
+        "noise_scale": 9.0,
+        "distortion": 0.3,
+        "soft_edge": False,
         "lobes": 8,
         "seed": 1.2,
         "start_scale": 0.48,
         "end_scale": 1.12,
         "spread": 1.15,
-        "swirl": 0.55,
-        "rise": 0.28,
-        "drift": 0.65,
+        "swirl": 0.25,
+        "rise": 0.12,
+        "drift": 0.4,
     },
-    "VfxFlipbook_MireSplash_4x4": {
-        "core": (0.95, 1.0, 0.90),
-        "mid": (0.68, 0.88, 0.56),
-        "rim": (0.36, 0.52, 0.28),
+    # Glycol coolant spray: bright green-cyan droplets, wide scatter.
+    "VfxFlipbook_CoolantSplash_4x4": {
+        "core": (0.88, 1.0, 0.96),
+        "mid": (0.30, 0.95, 0.70),
+        "rim": (0.08, 0.55, 0.50),
         "noise_scale": 4.2,
         "distortion": 1.4,
         "soft_edge": False,
@@ -269,7 +272,6 @@ FLIPBOOKS = {
         "drift": 1.2,
     },
 }
-
 
 def main():
     with tempfile.TemporaryDirectory(prefix="vfx-flipbook-") as tmp_dir:

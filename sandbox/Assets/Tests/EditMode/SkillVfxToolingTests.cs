@@ -21,10 +21,9 @@ public class SkillVfxToolingTests
         "VfxHookChain.fbx",
         "VfxChargeChevron.fbx",
         "VfxShieldDome.fbx",
-        "VfxLanternOrb.fbx",
+        "VfxDroneCore.fbx",
         "VfxBoltStreak.fbx",
-        "VfxPowderKeg.fbx",
-        "VfxFlaskProjectile.fbx",
+        "VfxCellCharge.fbx",
         "VfxHealPillar.fbx",
     };
 
@@ -35,9 +34,9 @@ public class SkillVfxToolingTests
         "VfxNoise_EnergyStreaks.png",
         "VfxMask_RadialRing.png",
         "VfxMask_SoftGlow.png",
-        "VfxFlipbook_FireBlast_4x4.png",
-        "VfxFlipbook_SmokePuff_4x4.png",
-        "VfxFlipbook_MireSplash_4x4.png",
+        "VfxFlipbook_PlasmaBurst_4x4.png",
+        "VfxFlipbook_JammerStatic_4x4.png",
+        "VfxFlipbook_CoolantSplash_4x4.png",
         "VfxFlipbook_ZeroMotion.png",
     };
 

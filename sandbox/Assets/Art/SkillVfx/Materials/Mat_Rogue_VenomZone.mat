@@ -41,8 +41,8 @@ Material:
     - _RimWidth: 0.1
     - _SrcBlend: 5
     m_Colors:
-    - _Color: {r: 0.18, g: 0.55, b: 0.16, a: 1}
-    - _RimColor: {r: 0.56, g: 0.8, b: 0.46, a: 1}
+    - _Color: {r: 0.22, g: 0.45, b: 0.05, a: 1}
+    - _RimColor: {r: 0.6, g: 1, b: 0.15, a: 1}
     - _ScrollSpeed: {r: 0.16, g: -0.14, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

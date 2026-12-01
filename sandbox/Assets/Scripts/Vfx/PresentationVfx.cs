@@ -7,7 +7,7 @@ using UnityEngine;
 /// follows <see cref="DiabloJuice"/> (one ParticleSystem per look, fed by
 /// <c>Emit</c> - no Instantiate/Destroy per event) and the ember pillar in
 /// <see cref="DiabloAmbience"/>. URP particle materials only
-/// (SkillArt/FireAdditive + FireSmoke), no VFX Graph, so Linux-llvmpipe
+/// (SkillArt/GlowAdditive + HazeAlpha), no VFX Graph, so Linux-llvmpipe
 /// stays portable. All colors come from <see cref="DiabloPalette"/>.
 /// Event bursts live 0.3-0.8 s, milestones (pillar/beam) 1.2 s. Every
 /// velocityOverLifetime uses the same curve mode on all three axes (mixed
@@ -31,35 +31,35 @@ public static class PresentationVfx
 
     static readonly Dictionary<string, ParticleSystem> systems = new Dictionary<string, ParticleSystem>();
 
-    /// <summary>Fireball / Lantern Bolt launch: ember flick at the muzzle.</summary>
+    /// <summary>Plasma grenade / laser pulse launch: ion flick at the muzzle.</summary>
     public static void FireballTrail(Vector3 at)
     {
         FireballTrails++;
-        var ps = SystemFor("FireTrail", "SkillArt/FireAdditive", 300, -0.2f);
+        var ps = SystemFor("PlasmaTrail", "SkillArt/GlowAdditive", 300, -0.2f);
         if (ps == null) return;
         for (int i = 0; i < 10; i++)
             Emit(ps, at + Random.onUnitSphere * 0.15f, Random.onUnitSphere * 1.2f,
                 Random.Range(0.3f, 0.5f), Random.Range(0.1f, 0.22f),
-                Color.Lerp(DiabloPalette.TrimGold, new Color(1f, 0.42f, 0.12f, 1f), Random.value));
+                Color.Lerp(AbilityPalette.NeonCyan, AbilityPalette.PlasmaMagenta, Random.value));
     }
 
-    /// <summary>Arrow launch: pale streak at the bow.</summary>
+    /// <summary>Rail dart launch: cyan ion streak at the launcher.</summary>
     public static void ArrowTrail(Vector3 at)
     {
         ArrowTrails++;
-        var ps = SystemFor("ArrowTrail", "SkillArt/FireSmoke", 200, 0f);
+        var ps = SystemFor("ArrowTrail", "SkillArt/HazeAlpha", 200, 0f);
         if (ps == null) return;
         for (int i = 0; i < 6; i++)
             Emit(ps, at + Random.onUnitSphere * 0.1f, Random.onUnitSphere * 0.8f,
                 Random.Range(0.3f, 0.5f), Random.Range(0.06f, 0.12f),
-                Color.Lerp(DiabloPalette.Parchment, DiabloPalette.ParchmentDim, Random.value));
+                Color.Lerp(AbilityPalette.NeonCyan, AbilityPalette.HardlightWhite, Random.value));
     }
 
-    /// <summary>Cleave / Searing Halo: expanding gold ring at the hero's feet.</summary>
+    /// <summary>Cleave / Searing Halo: expanding hardlight ring at the hero's feet.</summary>
     public static void CleaveArc(Vector3 at, float radius)
     {
         CleaveArcs++;
-        var ps = SystemFor("CleaveArc", "SkillArt/FireAdditive", 300, 0f);
+        var ps = SystemFor("CleaveArc", "SkillArt/GlowAdditive", 300, 0f);
         if (ps == null) return;
         for (int i = 0; i < 24; i++)
         {
@@ -67,7 +67,7 @@ public static class PresentationVfx
             var rim = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
             Emit(ps, at + Vector3.up * 0.2f + rim * radius * 0.4f, rim * radius * 2.2f + Vector3.up * 0.4f,
                 Random.Range(0.4f, 0.6f), Random.Range(0.2f, 0.35f),
-                Color.Lerp(DiabloPalette.TrimGold, new Color(1f, 0.95f, 0.75f, 1f), Random.value));
+                Color.Lerp(AbilityPalette.NeonCyan, AbilityPalette.HardlightWhite, Random.value));
         }
     }
 
@@ -75,7 +75,7 @@ public static class PresentationVfx
     public static void BossTelegraph(Vector3 at, float radius)
     {
         BossTelegraphs++;
-        var ps = SystemFor("BossTelegraph", "SkillArt/FireAdditive", 200, 0f);
+        var ps = SystemFor("BossTelegraph", "SkillArt/GlowAdditive", 200, 0f);
         if (ps == null) return;
         for (int i = 0; i < 30; i++)
         {
@@ -91,7 +91,7 @@ public static class PresentationVfx
     public static void PhaseTwoBurst(Vector3 at)
     {
         PhaseTwoBursts++;
-        var ps = SystemFor("PhaseBurst", "SkillArt/FireAdditive", 300, -0.3f);
+        var ps = SystemFor("PhaseBurst", "SkillArt/GlowAdditive", 300, -0.3f);
         if (ps == null) return;
         for (int i = 0; i < 60; i++)
         {
@@ -108,7 +108,7 @@ public static class PresentationVfx
     {
         LevelUpPillars++;
         DiabloAmbience.LevelPillar(at);
-        var ps = SystemFor("LevelPillar", "SkillArt/FireAdditive", 200, -0.4f);
+        var ps = SystemFor("LevelPillar", "SkillArt/GlowAdditive", 200, -0.4f);
         if (ps == null) return;
         for (int i = 0; i < 40; i++)
         {
@@ -124,7 +124,7 @@ public static class PresentationVfx
     public static void RareBeam(Vector3 at, ItemRarity rarity)
     {
         RareBeams++;
-        var ps = SystemFor("RareBeam", "SkillArt/FireAdditive", 300, -0.5f);
+        var ps = SystemFor("RareBeam", "SkillArt/GlowAdditive", 300, -0.5f);
         if (ps == null) return;
         Color tint = DiabloPalette.Rarity(rarity);
         for (int i = 0; i < 40; i++)
@@ -137,27 +137,27 @@ public static class PresentationVfx
         }
     }
 
-    /// <summary>Veil Step: ash-pale puff at each end of the blink.</summary>
+    /// <summary>Veil Step: magenta glitch burst at each end of the teleport.</summary>
     public static void VeilPuff(Vector3 at)
     {
         VeilPuffs++;
-        var ps = SystemFor("VeilPuff", "SkillArt/FireSmoke", 200, -0.1f);
+        var ps = SystemFor("VeilPuff", "SkillArt/HazeAlpha", 200, -0.1f);
         if (ps == null) return;
         for (int i = 0; i < 16; i++)
             Emit(ps, at + Random.onUnitSphere * 0.3f, Random.onUnitSphere * 1.5f + Vector3.up * 0.8f,
                 Random.Range(0.3f, 0.5f), Random.Range(0.15f, 0.3f),
-                Color.Lerp(DiabloPalette.ParchmentDim, DiabloPalette.Parchment, Random.value));
+                Color.Lerp(AbilityPalette.PlasmaMagenta, AbilityPalette.NeonCyan, Random.value));
     }
 
     /// <summary>
     /// Empowered cast (sloplike-levelup-empower D5): bigger, brighter
-    /// white-gold shock ring with an upward spark shower — one generic layer
+    /// white-cyan hardlight shock ring with an upward ion shower — one generic layer
     /// shared by every rank-5 skill, fired by <see cref="DiabloSkills"/>.
     /// </summary>
     public static void EmpowerBurst(Vector3 at)
     {
         EmpowerBursts++;
-        var ps = SystemFor("EmpowerBurst", "SkillArt/FireAdditive", 400, 0.1f);
+        var ps = SystemFor("EmpowerBurst", "SkillArt/GlowAdditive", 400, 0.1f);
         if (ps == null) return;
         for (int i = 0; i < 36; i++)
         {
@@ -165,7 +165,7 @@ public static class PresentationVfx
             var rim = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
             Emit(ps, at + Vector3.up * 0.25f + rim * 0.8f, rim * 4.2f + Vector3.up * 0.5f,
                 Random.Range(0.5f, 0.7f), Random.Range(0.28f, 0.42f),
-                Color.Lerp(new Color(1f, 0.98f, 0.85f, 1f), DiabloPalette.TrimGold, Random.value * 0.45f));
+                Color.Lerp(AbilityPalette.HardlightWhite, AbilityPalette.NeonCyan, Random.value * 0.45f));
         }
         for (int i = 0; i < 26; i++)
         {
@@ -173,7 +173,7 @@ public static class PresentationVfx
             Emit(ps, at + new Vector3(ring.x, Random.Range(0.1f, 0.5f), ring.y),
                 new Vector3(ring.x * 0.5f, Random.Range(2.5f, 5.5f), ring.y * 0.5f),
                 Random.Range(0.6f, 0.9f), Random.Range(0.18f, 0.34f),
-                Color.Lerp(DiabloPalette.TrimGold, new Color(1f, 0.98f, 0.85f, 1f), Random.value * 0.7f));
+                Color.Lerp(AbilityPalette.NeonCyan, AbilityPalette.HardlightWhite, Random.value * 0.7f));
         }
     }
 
