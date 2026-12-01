@@ -137,6 +137,8 @@ public sealed class StoryDirector : MonoBehaviour
         // sloplike-act-boss-gating: act bosses appear once their act's
         // other quests are done (replaces the H11 Thewes entrance of S3c).
         ActBossGate.Tick(Time.unscaledTime);
+        // H13: the closing choice once the homecoming talk is done (opens Act IV).
+        if (Diablo.IsLocalAuthority() && !CutsceneDirector.Active && !StoryDialogUI.AnyOpen) H13ChoiceUI.TryOpen();
         var zone = WorldBounds.ZoneAt(transform.position).name;
         if (lastZone != null && zone != lastZone)
         {

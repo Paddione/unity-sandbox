@@ -398,3 +398,4 @@ DiabloShotCheck.Sloplike.cs	sloplike menu: product={Application.productName} sav
 DiabloShotCheck.Sloplike.cs	sloplike new campaign: class={RunProfile.ClassId} gender={RunProfile.Hero.gender} mesh={(look != null ? look.sharedMesh?.name : 
 DiabloShotCheck.Sloplike.cs	sloplike tweet: FAIL Musk missing
 DiabloShotCheck.cs	DONE {index} sloplike shots
+SessionAutoplay.cs	phase h13: decided={H13ChoiceUI.Choose(true)} open={H13ChoiceUI.AnyOpen}

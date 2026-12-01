@@ -246,6 +246,9 @@ public sealed class SessionAutoplay : MonoBehaviour
         // Co-op lead: the kill RPC outruns the server's story broadcast; H13 needs H12 Done here.
         if (coopLead) yield return WaitFor(() => RunProfile.Story.Status("h12") == StoryStatus.Done, 15f);
         yield return QuestRound(hero, deadline); // H13 homecoming after the final boss
+        // H13 choice (like a player clicking "shatter"); opens Jensen's Crucible.
+        yield return WaitFor(() => H13ChoiceUI.AnyOpen || !H13ChoiceUI.Due(), 5f);
+        if (H13ChoiceUI.Due()) Log($"phase h13: decided={H13ChoiceUI.Choose(true)} open={H13ChoiceUI.AnyOpen}");
         yield return PhaseJensen(hero, deadline); // sloplike-act-four: h20 + h21
         ReportQuests();
         result.actBossKills = new List<string>(ActBossGate.KillLog);

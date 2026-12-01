@@ -169,6 +169,8 @@ public static partial class LocCatalog
         E("quest.h12.summary", "Maude steht am Moortor und bittet alle, langsamer zu machen. Ihr Warnschild muss fallen.", "Maude stands at the Fen Gate, asking everyone to slow down. Her warning sign must fall."),
         E("quest.h12.obj.thewes", "Maude am Moortor bezwingen", "Defeat Maude at the Fen Gate"),
         E("quest.h13.title", "Zerschlagen oder halten", "Shatter or keep"),
+        E("h13.choice.shatter", "Zerschlagen", "Shatter"),
+        E("h13.choice.hold", "Halten", "Keep"),
         E("quest.h13.summary", "In die Wacht zurückkehren. Entscheiden: die Brainrot-Laternen zerschlagen oder halten — und ob die Welt je SI statt AI hätte jagen sollen.", "Return to the Hold. Decide: shatter the Brainrot lanterns or keep them — and whether the world should ever have chased SI instead of AI."),
         E("quest.h13.obj.heimkehr", "In die Wacht zurückkehren und entscheiden", "Return to the Hold and decide"),
 

@@ -65,6 +65,33 @@ public class ActFourIntegrationTests
     }
 
     [Test]
+    public void H13Choice_DueAfterHomecoming_BookingOpensTheCrucible()
+    {
+        RunProfile.Reset();
+        try
+        {
+            RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
+            Assert.IsFalse(H13ChoiceUI.Due(), "not before Thewes");
+            Assert.IsTrue(RunProfile.Finale.OpenMoortor(RunProfile.Act));
+            Assert.IsTrue(RunProfile.Finale.DefeatFinalBoss());
+            Assert.IsFalse(H13ChoiceUI.Due(), "not before the homecoming talk");
+            RunProfile.Story.Merge("h13:" + StoryStatus.Done + ":");
+            Assert.IsTrue(H13ChoiceUI.Due());
+            Assert.IsTrue(H13ChoiceUI.Choose(true));
+            Assert.AreEqual(ActProgressAkt3.Shatter, RunProfile.Finale.Decision);
+            Assert.IsTrue(RunProfile.Story.Flags.Contains("h13.shatter"), "outcome rides the story flags (save)");
+            Assert.IsFalse(H13ChoiceUI.Due(), "once");
+            Assert.IsFalse(H13ChoiceUI.Choose(false));
+            ActBossGate.Tick(0f);
+            Assert.IsTrue(RunProfile.Act.IsUnlocked(ActProgress.Crucible), "the decision opens Act IV");
+        }
+        finally
+        {
+            RunProfile.Reset();
+        }
+    }
+
+    [Test]
     public void AltmanVisits_FireInOrder()
     {
         var flags = new HashSet<string>();

@@ -78,6 +78,7 @@ public static class DiabloUIFactory
         if (ClassSelectUI.AnyOpen) return true;
         if (PauseMenuUI.AnyOpen) return true;
         if (StoryDialogUI.AnyOpen) return true;
+        if (H13ChoiceUI.AnyOpen) return true;
         if (hero == null) hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
         if (hero != null)
         {
