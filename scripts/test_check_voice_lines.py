@@ -43,7 +43,7 @@ def test_catalog_texts_decode_unicode_escapes():
     for key, entry in entries.items():
         assert "\\u" not in entry["text"], f"undecoded \\u escape in {key}: {entry['text']}"
     assert "ö" in entries["dlg.h5.done.6"]["text"] and "ä" in entries["dlg.h5.done.6"]["text"]
-    assert "ä" in entries["dlg.n10.offer.2"]["text"] or "ö" in entries["dlg.n10.offer.2"]["text"] or "ü" in entries["dlg.n10.offer.2"]["text"] or "ß" in entries["dlg.n10.offer.2"]["text"]
+    assert "ä" in entries["dlg.n10.offer.1"]["text"] or "ö" in entries["dlg.n10.offer.1"]["text"] or "ü" in entries["dlg.n10.offer.1"]["text"] or "ß" in entries["dlg.n10.offer.1"]["text"]
 
 
 def test_repository_clips_are_complete():

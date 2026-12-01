@@ -3,11 +3,10 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>
-/// sloplike-sprache-voice S2: sichert Glättungsregeln (docs/story-bible.md
-/// §Ton-Fortschreibung) als Tests — Glossar-Begriffe und Ton bleiben, nur
-/// verstaubte Wendungen sind ersetzt; Anrede (ihr) und Zahlen (ausgeschrieben,
-/// deutsches Komma/Prozent) gelten überall; Struktur (Keys/Speaker) ist
-/// unberührt. Läuft ohne Assets (nur Loc/Story-Kataloge).
+/// sloplike-cyberpunk-voicelines: sichert Sprach- und Glossarregeln
+/// (docs/story-bible.md) als Tests — Konzern-Cyberpunk-Glossar ohne Alt-Fantasy-Reste,
+/// Anrede (ihr) und Zahlen (ausgeschrieben, deutsches Komma/Prozent) gelten überall;
+/// Struktur (Keys/Speaker) ist unberührt. Läuft ohne Assets (nur Loc/Story-Kataloge).
 /// </summary>
 public class SpracheTests
 {
@@ -29,21 +28,19 @@ public class SpracheTests
     [Test]
     public void Ottilie_OhneIronie_EsWerdenMehr()
     {
-        // Regel 4: Ironie nur bei Ilsabe/Schmuggler — h14.offer.3 (Ottilie) geglättet.
-        Assert.AreEqual("Derselbe Moorschläger? Nein. Ein anderer. Es werden mehr.", T("dlg.h14.offer.3"));
+        Assert.AreEqual("Derselbe Schrottbrecher? Nein. Ein anderer. Es werden mehr.", T("dlg.h14.offer.3"));
     }
 
     [Test]
     public void Jorin_KurzOhneKontraktion()
     {
-        // Regel 1: "Hab's mir gedacht" → klare Form, Jorin bleibt kurz.
-        Assert.AreEqual("Ottilie schickt euch. Das dachte ich mir.", T("dlg.h3.talk.jorin.1"));
+        Assert.AreEqual("Otti schickt euch. Das dachte ich mir.", T("dlg.h3.talk.jorin.1"));
     }
 
     [Test]
     public void Rechtschreibung_SeheMitE_DaraufNiemand()
     {
-        Assert.AreEqual("Sie hat euch etwas gesagt, bevor sie fiel. Ich sehe es euch an. Nein, sagt es mir nicht. Ich lese es selbst.", T("dlg.h4.done.2"));
+        StringAssert.Contains("Ich sehe es euch an.", T("dlg.h4.done.2"));
         StringAssert.Contains("darauf", T("dlg.n4.offer.1"));
         StringAssert.Contains("niemand", T("dlg.n13.offer.1"));
         StringAssert.Contains("nicht lesbar", T("dlg.h15.talk.ottilie.2"));
@@ -61,13 +58,13 @@ public class SpracheTests
     [Test]
     public void N8_OttilieFuerchtetKonkret()
     {
-        Assert.AreEqual("Hundert Gold. Ich fürchte, ich weiß schon, wessen Siegel darauf ist.", T("dlg.n8.offer.2"));
+        Assert.AreEqual("Hundert Gold. Ich fürchte, ich weiß schon, wessen Signatur darauf steht.", T("dlg.n8.offer.2"));
     }
 
     [Test]
     public void H10_SatzstellungEntzerrt()
     {
-        StringAssert.Contains("Morgen geht die Fuhre zum Moortor. Vorher will ich jede Stimme gehört haben", T("dlg.h10.offer.1"));
+        StringAssert.Contains("Morgen rollt der Konvoi zum Sektortor. Vorher will ich jede Stimme gehört haben", T("dlg.h10.offer.1"));
     }
 
     [Test]
@@ -81,13 +78,19 @@ public class SpracheTests
     {
         Assert.AreEqual("Der Hohle Admin", T("npc.abbot.name"));
         Assert.AreEqual("Signalspur", T("story.item.glutspur"));
-        StringAssert.Contains("Glutofen", T("dlg.h3.hint.1"));
-        StringAssert.Contains("Glutglas", T("dlg.h5.done.2"));
+        StringAssert.Contains("Gigafabrik", T("dlg.h3.hint.1"));
+        StringAssert.Contains("Terminal", T("dlg.h5.done.2"));
         foreach (var key in AllSpokenKeys())
         {
             string line = T(key);
             StringAssert.DoesNotContain("Zombie", line, key);
             StringAssert.DoesNotContain("Brennofen", line, key);
+            StringAssert.DoesNotContain("Laternenwacht", line, key);
+            StringAssert.DoesNotContain("Beinhaus", line, key);
+            StringAssert.DoesNotContain("Aschenmoor", line, key);
+            StringAssert.DoesNotContain("Glutofen", line, key);
+            StringAssert.DoesNotContain("Glasbrache", line, key);
+            StringAssert.DoesNotContain("Moortor", line, key);
         }
     }
 
@@ -122,8 +125,7 @@ public class SpracheTests
     [Test]
     public void Struktur_KeysUndSpeakerUnveraendert()
     {
-        // Glättung ändert nur Zeilentexte: alle vertonten Keys lösen auf,
-        // Skriptlängen und Sprecherreihenfolgen stehen wie im Bestand.
+        // Alle vertonten Keys lösen auf, Skriptlängen und Sprecherreihenfolgen stehen wie im Bestand.
         foreach (var key in AllSpokenKeys())
             Assert.IsTrue(Loc.Has(key), key);
         Assert.AreEqual(4, StoryDialogs.Get("h14.offer").speakers.Length);

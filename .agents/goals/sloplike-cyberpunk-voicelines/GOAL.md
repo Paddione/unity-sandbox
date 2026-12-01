@@ -1,6 +1,7 @@
 # Goal: sloplike-cyberpunk-voicelines
 
 health_goals: [G-UNITYASSETS01]
+plan_refs: [.agents/plans/sloplike-cyberpunk-voicelines/tasks.md]
 
 ## Objective
 Alle ~260 Story-Dialoge, Barks, Intro-, Musk- und Akt-IV-Zeilen in Sloplike sind in Deutsch und Englisch konsistent zum neuen industriellen Konzern-Cyberpunk- und Meme-Satire-Setting umgeschrieben und vollständig lokal neu vertont. Gesprochenes Audio und angezeigter Text stimmen in allen vier Akten überein.

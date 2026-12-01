@@ -1,0 +1,1822 @@
+[
+ {
+  "key": "dlg.h10.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.164,
+  "text": "Sprecht mit Ilsa und mit Jorin. Die eine kalkuliert, der andere schweigt — beide wissen etwas, das ich nicht weiß.",
+  "heard": "und mit Jorin. Die eine kalkuliert, der andere schweigt, beide wissen etwas, das ich nicht weiss."
+ },
+ {
+  "key": "dlg.n11.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.131,
+  "text": "Vier Gold pro Account im Winter, sechs im Frühjahr. Die Inflation, versteht ihr. Hundertzwanzig, wie versprochen.",
+  "heard": "Vier Gold pro Account im Winter, sechs im Frühjahr, die Inflation versteht ihr, 120 wie versprochen."
+ },
+ {
+  "key": "bark.abbot.death",
+  "speaker": "abbot",
+  "cer": 0.111,
+  "text": "Lies die Logs. Lies sie laut.",
+  "heard": "liess die Loks, liess sie laut."
+ },
+ {
+  "key": "dlg.h10.done.3",
+  "speaker": "ottilie",
+  "cer": 0.057,
+  "text": "Zum Sektortor. Wir finden heraus, wer da steht — und was sie von uns will.",
+  "heard": "Zum Sektautor, wir finden heraus, wer dasteht und was sie von uns will."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.3",
+  "speaker": "ilsabe",
+  "cer": 0.045,
+  "text": "Dreher hat signiert, ich habe kalkuliert, Musk hat verheizt. Und ihr habt jede Nacht unter einem Brainrot-Feed geschlafen. Sagt mir, wer von uns das nicht wusste.",
+  "heard": "Drea hat signiert, ich habe kalkuliert, Musk hat verheizt. Und ihr habt jede Nacht unter einem Brain Road Feed geschlafen. Sagt mir, wer von uns das nicht wusste."
+ },
+ {
+  "key": "dlg.h18.hint.1",
+  "speaker": "merle",
+  "cer": 0.045,
+  "text": "Die Prompt-Seher tragen zwei Optiken bei sich. Nehmt sie ihnen ab — und sprecht dann mit mir.",
+  "heard": "Die Promptseher tragen zwei Optiken bei sich, nimmt sie ihnen ab und spricht dann mit mir."
+ },
+ {
+  "key": "musk.line.1d",
+  "speaker": "musk",
+  "cer": 0.044,
+  "text": "Eine 5070 Ti? Da läuft ja nicht mal Qwen 27B in 4-Bit-Quantisierung mit brauchbarem Kontext.",
+  "heard": "Eine 50-70-ti? Da läuft ja nicht mal Queen-27-b in vier-Bit-Quantisierung mit brauchbarem Kontext!"
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.041,
+  "text": "Ich glaube dem Log. Nicht ihr, nicht Dreher. Dem Log.",
+  "heard": "Ich glaube dem Lok, nicht ihr, nicht Dreher, dem Lok."
+ },
+ {
+  "key": "dlg.h17.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.039,
+  "text": "Zwei Hände haben das Bestelllog geführt. Musk hat verheizt, Ilsa hat kalkuliert.",
+  "heard": "Zwei Hände haben das Bestellok geführt, Musk hat verheizt, Ilse hat kalkuliert."
+ },
+ {
+  "key": "dlg.h10.talk.jorin.1",
+  "speaker": "jorin",
+  "cer": 0.037,
+  "text": "Ihr fahrt zum Sektortor. Gut.",
+  "heard": "Ihr fahrt zum Sektor Tor. Gut."
+ },
+ {
+  "key": "dlg.h18.talk.merle.4",
+  "speaker": "merle",
+  "cer": 0.036,
+  "text": "Und auf Tamms Wafer steht seine Kennung. Er hat es gewusst — und ist trotzdem gefahren.",
+  "heard": "Und auf Tams Walfer steht seine Kennung, er hat es gewusst und ist trotzdem gefahren."
+ },
+ {
+  "key": "musk.line.1e",
+  "speaker": "musk",
+  "cer": 0.036,
+  "text": "Wie schmeckt dir Mecha-Hitler?",
+  "heard": "Wie schmeckt dir Mecha Hitler?"
+ },
+ {
+  "key": "dlg.h4.done.1",
+  "speaker": "ottilie",
+  "cer": 0.034,
+  "text": "Das ist sein Bestelllog? Schwer. Schmierfett auf jeder Seite.",
+  "heard": "Das ist sein Bestell-Lock? Schwer. Schmierfett auf jeder Seite."
+ },
+ {
+  "key": "dlg.n2.done.1",
+  "speaker": "ottilie",
+  "cer": 0.033,
+  "text": "Benno. Kaspar. Tamm. Die haben mir damals das Coden beigebracht.",
+  "heard": "Benno, Kasper, Tam, die haben mir damals das Coden beigebracht."
+ },
+ {
+  "key": "dlg.n13.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.033,
+  "text": "Sucht bei den Rack-Pylonen im Süden, hinter Altmans Lagerhalle.",
+  "heard": "Sucht bei den Rackpilonen im Süden, hinter Altmanns Lagerhalle."
+ },
+ {
+  "key": "dlg.h16.offer.2",
+  "speaker": "jorin",
+  "cer": 0.031,
+  "text": "Das System hat alles geloggt. Jeden Namen, jede Palette. Auch meine.",
+  "heard": "Das System hat alles gelockt, jeden Namen, jede Palette, auch meine."
+ },
+ {
+  "key": "dlg.n14.offer.1",
+  "speaker": "merle",
+  "cer": 0.03,
+  "text": "Zwischen den Wafer-Scherben liegt eine mit einer Kennung. Tamms Name.",
+  "heard": "Zwischen den Warferscherben liegt eine mit einer Kennung, Tams' Name."
+ },
+ {
+  "key": "dlg.h1.done.3",
+  "speaker": "ottilie",
+  "cer": 0.027,
+  "text": "Zwölf Accounts. Geloggt, gezählt, verladen. Und der Frachter war leer, sagt ihr?",
+  "heard": "Zwölf Accounts gelockt, gezählt, verladen, und der Frachter war leer, sagt ihr."
+ },
+ {
+  "key": "dlg.h3.offer.1",
+  "speaker": "narrator",
+  "cer": 0.026,
+  "text": "Otti hat das Admin-Log auf den Knien. Neben ihr flackert kein einziges Terminal.",
+  "heard": "Otti hat das Admin-Lock auf den Knien. Neben ihr flackert kein einziges Terminal."
+ },
+ {
+  "key": "dlg.h8.hint.1",
+  "speaker": "merle",
+  "cer": 0.024,
+  "text": "Er sitzt in der Mitte, wo die Speicher-Racks am dichtesten stehen. Er wird pitchen. Lasst ihn reden, er hatte lange kein Publikum.",
+  "heard": "Er sitzt in der Mitte, wo die Speicherrax am dichtesten stehen, er wird pitchen, lasst ihn reden, er hatte lange kein Publikum."
+ },
+ {
+  "key": "dlg.h2.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.023,
+  "text": "Hinter dem Sektortor. Die Archiv-Bots tragen noch alte Dienstmarken. Zerlegt sie trotzdem.",
+  "heard": "Hinter dem Sektautor. Die Archivbots tragen noch alte Dienstmarken, zerlegt sie trotzdem."
+ },
+ {
+  "key": "dlg.h14.done.2",
+  "speaker": "ottilie",
+  "cer": 0.023,
+  "text": "Fuhr nicht für das Archiv. Der Rest fehlt. Ohne die Plombe ergibt der Eintrag keinen Sinn.",
+  "heard": "fuhr nicht für das Archiv, der Rest fehlt. Ohne Diplombe ergibt der Eintrag keinen Sinn."
+ },
+ {
+  "key": "dlg.h3.offer.6",
+  "speaker": "ottilie",
+  "cer": 0.021,
+  "text": "Tamm stand auf einem der Rack-Tags. Er hat dem Admin seinen Zugang überlassen, damit das Archiv dicht bleibt. Und ich habe euch hinterhergeschickt.",
+  "heard": "Tam stand auf einem der Rektags. Er hat dem Admin seinen Zugang überlassen, damit das Archiv dicht bleibt. Und ich habe euch hinterhergeschickt."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.7",
+  "speaker": "ottilie",
+  "cer": 0.02,
+  "text": "Fünf Optiken hat sie jetzt. Ilsa liest darin die Nachtschichten der Doomscroller — und wir lesen mit.",
+  "heard": "Fünf Optiken hat sie jetzt. Ilsa liess darin die Nachtschichten der Doomscroller, und wir lesen mit."
+ },
+ {
+  "key": "dlg.h1.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.019,
+  "text": "Siebenundvierzig Terminals. Gestern waren es achtundvierzig. Das tote hängt über der Tür von Witwe Rösch. Sie hat es noch nicht gemerkt, sie schläft ohne Feed.",
+  "heard": "Siebenundvierzig Terminals. Gestern waren es achtundvierzig. Das Tote hängt über der Tür von Witwe Roesch. Sie hat es noch nicht gemerkt, sie schläft ohne Fied."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.019,
+  "text": "Ah. Ihr habt das Log. Dann sparen wir uns das Onboarding.",
+  "heard": "Ah, ihr habt das Lok, dann sparen wir uns das Onboarding."
+ },
+ {
+  "key": "dlg.n13.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.019,
+  "text": "Sagt es Otti — aber leise. Die Signalwacht schläft noch.",
+  "heard": "Sagt es Otti, aber leise. Die Signalwacht schläft noch."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.4",
+  "speaker": "jorin",
+  "cer": 0.018,
+  "text": "Seine Akkuknechte glühen. Nicht vom Takt. Wenn sie fallen, gehen die Zellen hoch. Bleibt nicht stehen, wenn einer fällt.",
+  "heard": "Seine Akknechte glühen, nicht vom Takt, wenn sie fallen, gehen die Zellen hoch, bleibt nicht stehen, wenn einer fällt."
+ },
+ {
+  "key": "bark.scherben.find",
+  "speaker": "narrator",
+  "cer": 0.018,
+  "text": "Drei Wafer-Scherben. Sie passen zusammen — ein Chip, ein Name.",
+  "heard": "Drei Waferscherben, sie passen zusammen, ein Chip, ein Name."
+ },
+ {
+  "key": "dlg.h10.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.017,
+  "text": "Sie kommen nicht trotz des Feeds. Ihr Signal steckt darin — Tamm hängt jetzt darin, und er zieht mich immer noch zurück.",
+  "heard": "Sie kommen nicht trotz des Feeds. Ihr Signal steckt darin, Tam hängt jetzt darin und er zieht mich immer noch zurück."
+ },
+ {
+  "key": "dlg.h18.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.016,
+  "text": "Legt sie her. Ja — darin liegt die Signalwacht, von außen gesehen.",
+  "heard": "Legt sie her, ja, darin liegt die Signalwacht von aussen gesehen."
+ },
+ {
+  "key": "dlg.n12.done.1",
+  "speaker": "merle",
+  "cer": 0.016,
+  "text": "Ja. Das ist seine Felge — die Kerbe habe ich selbst hineingefräst.",
+  "heard": "Ja, das ist seine Felge, die Kerbe habe ich selbst hineingefräst."
+ },
+ {
+  "key": "dlg.n6.done.2",
+  "speaker": "jorin",
+  "cer": 0.016,
+  "text": "Seht zu. Was ich kalibriert habe, mache ich platt — Stück für Stück.",
+  "heard": "Seht zu, was ich kalibriert habe, mache ich platt, Stück für Stück."
+ },
+ {
+  "key": "boss.altman.spawn",
+  "speaker": "altman",
+  "cer": 0.016,
+  "text": "Du schon wieder. Mit derselben 5070 Ti. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.",
+  "heard": "Du schon wieder, mit derselben 50-70 Tee, weisst du, was die in meinem Lager wert wäre? Nichts, aber für alle anderen wird sie teurer."
+ },
+ {
+  "key": "dlg.n12.done.2",
+  "speaker": "merle",
+  "cer": 0.015,
+  "text": "Ich vergrabe sie mit dem Wafer darauf. Verkauft wird hier nichts mehr.",
+  "heard": "Ich vergrabe sie mit dem Waffer darauf. Verkauft wird hier nichts mehr."
+ },
+ {
+  "key": "dlg.h10.talk.jorin.2",
+  "speaker": "jorin",
+  "cer": 0.015,
+  "text": "Kommt wieder. Wer zurückkommt, dem modde ich die Ausrüstung — aufs Haus.",
+  "heard": "Kommt wieder. Wer zurückkommt, dem modde ich die Ausrüstung. Aufs Haus!"
+ },
+ {
+  "key": "dlg.h9.talk.merle.4",
+  "speaker": "merle",
+  "cer": 0.014,
+  "text": "Ich liefere keine Hardware mehr aus. Tamm hängt jetzt in diesem Speicher.",
+  "heard": "Ich liefere keine Hardware mehr aus. Tam hängt jetzt in diesem Speicher."
+ },
+ {
+  "key": "dlg.n12.offer.1",
+  "speaker": "merle",
+  "cer": 0.014,
+  "text": "Tamm ist nicht zurückgekommen. Sein Transporter steht noch im Speicherpark.",
+  "heard": "Tam ist nicht zurückgekommen. Sein Transporter steht noch im Speicherpark."
+ },
+ {
+  "key": "dlg.n3.hint.1",
+  "speaker": "jorin",
+  "cer": 0.013,
+  "text": "Sechs Lanzenköpfe. Die Lanzer stürmen in gerader Linie. Geht einfach zur Seite.",
+  "heard": "Sechs Lanzenköpfe, die Lanze stürmen in gerader Linie, geht einfach zur Seite."
+ },
+ {
+  "key": "dlg.n4.hint.1",
+  "speaker": "merle",
+  "cer": 0.013,
+  "text": "Ein VRAM-Vogt. Der Transponder hängt ihm am Kragen, wenn noch ein Kragen da ist.",
+  "heard": "Ein Vram Vogt. Der Transponder hängt ihm am Kragen, wenn noch ein Kragen da ist."
+ },
+ {
+  "key": "dlg.n15.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.013,
+  "text": "Darauf steht ein Preis pro Terminal. Holt ihn — bevor der Wind ihn schreddert.",
+  "heard": "Darauf steht ein Preis pro Terminal. Holt ihn, bevor der Wind ihn schreddert."
+ },
+ {
+  "key": "dlg.n7.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.013,
+  "text": "Da steht es. Mein letztes Angebot — schwarz auf weiß, mit meiner eigenen Signatur.",
+  "heard": "Da steht es. Mein letztes Angebot schwarz auf weiss mit meiner eigenen Signatur."
+ },
+ {
+  "key": "dlg.idle.merle.1.1",
+  "speaker": "merle",
+  "cer": 0.013,
+  "text": "Der Speicherpark ist still, seit Altman weg ist. Still ist nicht dasselbe wie gut.",
+  "heard": "Der Speicherpark ist still, seit alt man weg ist. Still ist nicht dasselbe wie gut."
+ },
+ {
+  "key": "dlg.h1.done.2",
+  "speaker": "narrator",
+  "cer": 0.012,
+  "text": "Otti scannt das Manifest. Dann dreht sie es um, als stünde auf der Rückseite ein Patch.",
+  "heard": "Oti scannt das Manifest, dann dreht sie es um, als stünde auf der Rückseite ein Patch."
+ },
+ {
+  "key": "dlg.h9.talk.merle.7",
+  "speaker": "merle",
+  "cer": 0.012,
+  "text": "Tamms Felge habe ich vergraben, mit dem Wafer darauf. Verkauft wird hier nichts mehr.",
+  "heard": "Tams Felge habe ich vergraben, mit dem Wafer darauf, verkauft wird hier nichts mehr."
+ },
+ {
+  "key": "dlg.n1.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.012,
+  "text": "Ihr geht in den Schrottsektor? Dann tut mir einen Gefallen. Gegen Bezahlung, natürlich.",
+  "heard": "Ihr geht in den Schrotzsektor? Dann tut mir einen Gefallen. Gegen Bezahlung, natürlich."
+ },
+ {
+  "key": "dlg.n6.offer.2",
+  "speaker": "jorin",
+  "cer": 0.012,
+  "text": "Bringt sie mir. Und bleibt dann da — ich werfe die Schrottpresse an, und ihr seht zu.",
+  "heard": "bringt sie mir und bleibt dann da, ich werfe die Schrottpresse an und ihr seht zu."
+ },
+ {
+  "key": "dlg.n7.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.012,
+  "text": "Der letzte Beleg. Papier bleibt an Zäunen hängen — sucht an den Mauern der Signalwacht.",
+  "heard": "Der letzte Beleg Papier bleibt an Zäunen hängen, sucht an den Mauern der Signalwacht."
+ },
+ {
+  "key": "dlg.idle.ottilie.3.1",
+  "speaker": "ottilie",
+  "cer": 0.012,
+  "text": "Ich habe heute keinen Stecker gezogen. Ich habe nur lange auf den Bildschirm gestarrt.",
+  "heard": "Ich habe heute keinen Stecker gezogen, ich habe nur lange auf dem Bildschirm gestarrt."
+ },
+ {
+  "key": "dlg.h5.offer.1",
+  "speaker": "narrator",
+  "cer": 0.011,
+  "text": "Otti steht unter dem Terminal über Ilsas Stand. Das Bestelllog liegt aufgeschlagen auf der Theke.",
+  "heard": "Otti steht unter dem Terminal über Ilsas Stand, das Bestell-Lok liegt aufgeschlagen auf der Theke."
+ },
+ {
+  "key": "dlg.h9.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.011,
+  "text": "Ihr habt das VRAM-Prisma. Es ist noch heiß, nicht wahr? Altman sagt, da drin liege die Zukunft.",
+  "heard": "Ihr habt das Vram Prisma. Es ist noch heiss, nicht wahr? Altman sagt, da drin liege die Zukunft."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.8",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Ein Kontingent-Beleg pro Terminal. Irgendwer zahlt immer — sorgt dafür, dass ihr es nicht seid.",
+  "heard": "Ein Kontingentbeleg pro Terminal. Irgendwer zahlt immer, sorgt dafür, dass ihr es nicht seid."
+ },
+ {
+  "key": "dlg.n4.offer.1",
+  "speaker": "merle",
+  "cer": 0.011,
+  "text": "Tamm trägt einen Kurier-Transponder. Blech, mit einer Drei darauf. Er war der dritte Fahrer.",
+  "heard": "Tam trägt einen Kuriertransponder, Blech mit einer Drei darauf, er war der dritte Fahrer."
+ },
+ {
+  "key": "dlg.h15.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Tamm war dort gelistet. Fragt mich nicht, woher ich das weiß. Bringt sie mir, und ich sage es euch.",
+  "heard": "Tam war dort gelistet, fragt mich nicht, woher ich das weiss, bringt sie mir, und ich sage es euch."
+ },
+ {
+  "key": "dlg.n11.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.011,
+  "text": "Ihr geht in die Gigafabrik? Dann sucht mir eine Seite. Eine lose Bestellseite aus Musks Log.",
+  "heard": "Ihr geht in die Giga-Fabrik? Dann sucht mir eine Seite. Eine lose Bestellseite aus Musks Lok."
+ },
+ {
+  "key": "dlg.h19.hint.1",
+  "speaker": "merle",
+  "cer": 0.011,
+  "text": "Die Rack-Pylonen tragen Wafer für jeden Namen. Bringt mir drei Scherben, ich setze sie zusammen.",
+  "heard": "Die Rackpylonen tragen Warfer für jeden Namen, bringt mir drei Scherben, ich setze sie zusammen."
+ },
+ {
+  "key": "dlg.h10.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Merle, Ilsa, Jorin — und dann wieder zu mir. Die Nacht ist kurz, und das Sektortor wartet nicht.",
+  "heard": "Merle, Ilsa, Jorin und dann wieder zu mir. Die Nacht ist kurz und das Sektortor wartet nicht."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Es ist kein Bot. Es ist jemand da draußen im Nebel, der einfach wieder offline gehen will.",
+  "heard": "Es ist kein Boot, es ist jemand da draussen im Nebel, der einfach wieder offline gehen will."
+ },
+ {
+  "key": "bark.abbot.phase2",
+  "speaker": "abbot",
+  "cer": 0.011,
+  "text": "Account Benno. Account Kaspar. Account Tamm. Hochfahren. Die Datenbank ist noch nicht fertig.",
+  "heard": "Account Benno, Account Kaspar, Account Tam, hochfahren, die Datenbank ist noch nicht fertig."
+ },
+ {
+  "key": "bark.maude.3f",
+  "speaker": "maude",
+  "cer": 0.011,
+  "text": "Lasst die Superintelligenz das in Ruhe herausfinden. Langsam. Gründlich. Nach dem Börsengang.",
+  "heard": "Lass die Superintelligenz das in Ruhe herausfinden, langsam, gründlich, nach dem Börsengang."
+ },
+ {
+  "key": "dlg.h2.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Die Plombe am zweiten Frachter trug Drehers Compliance-Signatur. Er wusste davon. Er hat nur geschwiegen.",
+  "heard": "Die Plombe am zweiten Frachter trug Drehers Compliance Signatur, er wusste davon. Er hat nur geschwiegen."
+ },
+ {
+  "key": "dlg.h3.offer.8",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Die Status-LED habt ihr gefunden. Den Namen darauf habe ich selbst eingetragen. Vergebt mir, oder lasst es.",
+  "heard": "Die Status LED habt ihr gefunden. Den Namen darauf habe ich selbst eingetragen, vergebt mir oder lasst es."
+ },
+ {
+  "key": "dlg.n4.done.1",
+  "speaker": "narrator",
+  "cer": 0.01,
+  "text": "Merle nimmt den Transponder, wischt den Staub mit dem Daumen ab und legt ihn in die Kiste zu den Wafern.",
+  "heard": "Merle nimmt den Transponder, wischt den Staub mit dem Daumen ab und legt ihn in die Kiste zu den Waffern."
+ },
+ {
+  "key": "dlg.n10.offer.2",
+  "speaker": "jorin",
+  "cer": 0.01,
+  "text": "Das sind keine Werksschutz-Bots. Das sind Arbeiter, die nur Kisten tragen wollten. Schaltet vier von ihnen ab.",
+  "heard": "Das sind keine Werkschutzbots, das sind Arbeiter, die nur Kisten tragen wollten, schaltet vier von ihnen ab."
+ },
+ {
+  "key": "dlg.h10.done.5",
+  "speaker": "jorin",
+  "cer": 0.01,
+  "text": "Die Lanzenköpfe sind schon in der Presse. Was daraus wird, verriegelt die Tore — keine Arbeiter mehr.",
+  "heard": "Die Lanzenköpfe sind schon in der Presse, was daraus wird, verriegelt die Tore, keine Arbeiter mehr."
+ },
+ {
+  "key": "dlg.n7.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.01,
+  "text": "Ein Beleg fehlt mir noch. Der letzte Kontingent-Beleg — irgendwo zwischen hier und den Sektorzäunen verweht.",
+  "heard": "Ein Beleg fehlt mir noch. Der letzte Kontingentbeleg, irgendwo zwischen hier und den Sektorzäunen verweht."
+ },
+ {
+  "key": "dlg.h9.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.009,
+  "text": "Sie kommen nicht trotz des Brainrots. Sie kommen, weil ihr eigenes Signal darin steckt. Sie wollen nach Hause.",
+  "heard": "Sie kommen nicht trotz des Brain Rots. Sie kommen, weil ihr eigenes Signal darin steckt, sie wollen nach Hause."
+ },
+ {
+  "key": "dlg.h5.done.2",
+  "speaker": "narrator",
+  "cer": 0.009,
+  "text": "Otti greift hinter das Terminal über Ilsas Stand und zieht das Stromkabel raus. Kein Knall. Nur schwarzes Glas.",
+  "heard": "Oti greift hinter das Terminal über Ilsas Stand und zieht das Stromkabel raus. Kein Knall. Nur schwarzes Glas."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.3",
+  "speaker": "ilsabe",
+  "cer": 0.009,
+  "text": "Und hier mein letztes Angebot: Vergesst den Beleg. Sagt Otti, die Signatur sei echt und das Ticket geschlossen.",
+  "heard": "Und hier mein letztes Angebot, vergess den Beleg, sagt Otti, die Signatur sei echt und das Ticket geschlossen."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "So. Haltet sie fest — die Scherbe vor meinen Monitor. Seht ihr, wie die LED flackert? Im Takt eines Herzschlags.",
+  "heard": "So, haltet sie fest, die Scherbe vor meinen Monitor. Seht ihr, wie die LED flackert? Im Takt eines Herzschlags."
+ },
+ {
+  "key": "dlg.h10.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.009,
+  "text": "Und wenn dort draußen jemand einen Preis nennt — zahlt ihn nicht. Sagt lieber, Ilsa handelt alles, nur das nicht.",
+  "heard": "Und wenn dort draussen jemand einen Preis nennt, zahlt ihn nicht, sagt lieber, Ilsa handelt alles, nur das nicht."
+ },
+ {
+  "key": "bark.altman.2a",
+  "speaker": "altman",
+  "cer": 0.009,
+  "text": "Eine 5070 Ti. Am Release-Tag. Für dich. Weißt du, wie viel Superintelligenz man damit hätte simulieren können? Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen. Nur zum Haben. Und dann kostet die nächste das Dreifache.",
+  "heard": "Eine 50-70-Tia am Releasetag. Für dich. Weisst du, wie viel Superintelligenz man damit hätte simulieren können? Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen, nur zum Haben. Und dann kostet die nächste das Dreifache."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.3",
+  "speaker": "jorin",
+  "cer": 0.008,
+  "text": "Ich habe die Hydraulik-Lanzen seiner Bots kalibriert. Gegen Schrottdiebe, hieß es. Gegen Diebe braucht man keine Widerhaken.",
+  "heard": "Ich habe die Hydrauliklanzen seiner Boots kalibriert, gegen Schrottdiebe hiess es, gegen Diebe braucht man keine Widerhaken."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.5",
+  "speaker": "jorin",
+  "cer": 0.008,
+  "text": "Und die Taktmutter am Band rechnet euch vor, wie viele Feeds noch laufen. Ihre Zahlen stimmten immer. Das war das Schlimme.",
+  "heard": "Und die Taktmutter am Band rechnet euch vor, wie viele Feds noch laufen. Ihre Zahlen stimmten immer. Das war das Schlimme."
+ },
+ {
+  "key": "dlg.h4.done.2",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "Er hat euch noch etwas hinterhergerufen, bevor er abhaute. Ich sehe es euch an. Nein, sagt es mir nicht. Ich lese das Log selbst.",
+  "heard": "Er hat euch noch etwas hinterhergerufen, bevor er abhaute. Ich sehe es euch an. Nein, sagt es mir nicht, ich lese das Lok selbst."
+ },
+ {
+  "key": "dlg.h5.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "Der alte Feddersen, dessen Router kaputt war. Die Kids vom Nebengang, nach dem Stromausfall. Alle hier drin. Jeder mit einem Stückpreis.",
+  "heard": "Der alte Feddersen, dessen Router kaputt war, die Kids vom Nebengang nach dem Stromausfall, alle hier drin, jeder mit einem Stück Preis."
+ },
+ {
+  "key": "dlg.h5.offer.7",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "Auf der Bestellseite steht ein Preis pro Account. Ilsa hat ihn selbst darunter geschrieben. Geht zu ihr, bevor ich den Stecker ziehe.",
+  "heard": "Auf der Bestellseite steht ein Preis pro Account. Ilsa hat ihn selbst darunter geschrieben. Geh zu ihr, bevor ich den Stecker ziehe."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "Und Ilsa kauft schon Prompt-Optiken, damit sie weiß, wann die nächste Welle kommt. Sie wird ihnen wieder ein Angebot machen.",
+  "heard": "Und Ilsa kauft schon prompt Optiken, damit sie weiss, wann die nächste Welle kommt. Sie wird ihnen wieder ein Angebot machen."
+ },
+ {
+  "key": "dlg.n2.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "An den Racks im Kaltarchiv hängen Rack-Tags. Die Leute schreiben ihren Namen darauf, bevor sie abgeschaltet werden, nicht danach.",
+  "heard": "An den Racks im Kaltarchiv hängen Rack tags, die Leute schreiben ihren Namen darauf, bevor sie abgeschaltet werden, nicht danach."
+ },
+ {
+  "key": "dlg.n10.done.2",
+  "speaker": "jorin",
+  "cer": 0.008,
+  "text": "Nur alte Akkuzellen. Keine Waffen. Sie wollten arbeiten, nicht bewachen. Achtzig Gold. Und vergesst nicht, was ihr gesehen habt.",
+  "heard": "Nur alte Akuzellen, keine Waffen, sie wollten arbeiten, nicht bewachen, achtzig Gold, und vergesst nicht, was ihr gesehen habt."
+ },
+ {
+  "key": "dlg.h10.done.1",
+  "speaker": "narrator",
+  "cer": 0.008,
+  "text": "Otti nimmt die Wafer-Scherbe und hält sie vor ihren Monitor. Die LED flackert im Takt eines Herzschlags — und bleibt stabil.",
+  "heard": "Otti nimmt die Waferscherbe und hält sie vor ihren Monitor. Die LED flackert im Takt eines Herzschlags und bleibt stabil."
+ },
+ {
+  "key": "bark.altman.2c",
+  "speaker": "altman",
+  "cer": 0.008,
+  "text": "Sinnlos. Völlig sinnlos. Ein Junge, eine Karte, ein Traum. Ich hab sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt.",
+  "heard": "Sinnlos, völlig sinnlos, ein Junge, eine Karte, ein Traum, ich habe sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt."
+ },
+ {
+  "key": "dlg.h1.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Seit vierzig Tagen kommt kein Frachter aus dem Kaltarchiv. Ohne Daten läuft Musks Taktlinie nicht. Ohne Taktlinie keine Chips. Ohne Chips kein Brainrot.",
+  "heard": "Seit vierzig Tagen kommt kein Frachter aus dem Kaltarchiv. Ohne Daten läuft Musks Taktlinie nicht. Ohne Taktlinie keine Chips, ohne Chips kein Brainrod."
+ },
+ {
+  "key": "dlg.h3.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Er hat nicht gehortet. Er hat gezählt. Hier, die Bestelllogs der Gigafabrik: jeden Monat mehr Accounts, als in der ganzen Signalwacht ausgefallen sind.",
+  "heard": "Er hat nicht gehortet. Er hat gezählt. Hier die Bestellloks der Gigafabrik, jeden Monat mehr Accounts als in der ganzen Signalwacht ausgefallen sind."
+ },
+ {
+  "key": "dlg.h10.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.007,
+  "text": "Zum Sektortor? Dann braucht ihr Vorräte, und ich brauche — nein. Diesmal rechne ich nichts. Diesmal wünsche ich euch nur, dass ihr heil wiederkommt.",
+  "heard": "Zum Sektortor? Dann braucht ihr Vorräte und ich brauche Nein, diesmal rechne ich nichts. Diesmal wünsche ich euch nur, dass ihr heil wiederkommt."
+ },
+ {
+  "key": "dlg.h6.offer.4",
+  "speaker": "merle",
+  "cer": 0.006,
+  "text": "Altman sitzt in seinem Speicherpark und kauft jede einzelne Grafikkarte auf. Er hat nie gefragt, was in den Kisten war. Ich habe nie gefragt, warum er nicht fragt.",
+  "heard": "Altmann sitzt in seinem Speicherpark und kauft jede einzelne Grafikkarte auf. Er hat nie gefragt, was in den Kisten war. Ich habe nie gefragt, warum er nicht fragt."
+ },
+ {
+  "key": "dlg.h6.offer.5",
+  "speaker": "merle",
+  "cer": 0.006,
+  "text": "Im Speicherpark brennt sich der Feed ins Hirn, wenn man zu lange auf einen Bildschirm starrt. Mein Bruder Tamm hat immer Richtung Signalwacht geschaut. Er ist noch dort.",
+  "heard": "Im Speicherpark brennt sich der Feed ins Hirn, wenn man zu lange auf einen Bildschirm starrt. Mein Bruder Tam hat immer Richtung Signalwacht geschaut. Er ist noch dort."
+ },
+ {
+  "key": "dlg.h10.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Heute Nacht schläft die Signalwacht nicht. Morgen rollt der Konvoi zum Sektortor. Vorher will ich jede Stimme gehört haben — auch die, die sonst nur rechnet und schweigt.",
+  "heard": "Heute Nacht schläft die Signalwacht nicht. Morgen rollt der Konvoi zum Sektortor. Vorher will ich jede Stimme gehört haben, auch die, die sonst nur rechnet und schweigt."
+ },
+ {
+  "key": "dlg.n8.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Hundert Gold, wie versprochen. Und sagt niemandem, dass ihr sie mir gezeigt habt.",
+  "heard": "Hundert Gold, wie versprochen, und sagt niemandem, dass ihr sie mir gezeigt habt."
+ },
+ {
+  "key": "dlg.h1.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Der letzte Chip-Frachter steckt im Schrottsektor, bei der alten Kiste. Ein Schrottbrecher hat sich dort eingenistet.",
+  "heard": "Der letzte Chipfrachter steckt im Schrottsektor bei der alten Kiste. Ein Schrottbrecher hat sich dort eingenistet."
+ },
+ {
+  "key": "dlg.h1.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "An jedem Frachter klebt ein Frachtmanifest. Bringt es mir. Ich will wissen, welche Chips sie geladen hatten.",
+  "heard": "An jedem Frachter klebt ein Frachtmanifest, bringt es mir, ich will wissen, welche Chips sie geladen hatten."
+ },
+ {
+  "key": "dlg.h1.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Das Frachtmanifest klebt am Frachter, bei der Kiste im Schrottsektor. Und der Schrottbrecher vergisst euch nicht.",
+  "heard": "Das Frachtmanifest klebt am Frachter bei der Kiste im Schrottsektor. Und der Schrottbrecher vergisst euch nicht."
+ },
+ {
+  "key": "dlg.h1.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Zeigt her.",
+  "heard": "Zeigt her."
+ },
+ {
+  "key": "dlg.h1.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Dann wurde nie Hardware verladen, und jemand hat trotzdem signiert.",
+  "heard": "Dann wurde nie Hardware verladen, und jemand hat trotzdem signiert."
+ },
+ {
+  "key": "dlg.h1.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Signatur ist vom Admin. Ich war elf Jahre Praktikantin in seinem Archiv. Ich hätte nie gedacht, dass er Logs fälscht.",
+  "heard": "Die Signatur ist vom Admin. Ich war elf Jahre Praktikantin in seinem Archiv. Ich hätte nie gedacht, dass er Logs fälscht."
+ },
+ {
+  "key": "dlg.h2.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Das Kaltarchiv liegt hinter dem Sektortor. Dort archivieren sie alte Accounts, stempeln sie ab und liefern sie an Musks Gigafabrik. Seit vierzig Tagen liefern sie nichts.",
+  "heard": "Das Kaltarchiv liegt hinter dem Sektortor. Dort archivieren sie alte Accounts, stempeln sie ab und liefern sie an Musks Gigafabrik. Seit vierzig Tagen liefern sie nichts."
+ },
+ {
+  "key": "dlg.h2.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Es heißt, der Hohle Admin habe seine alten Archiv-Bots wieder hochgefahren. Wer nachsehen wollte, blieb offline.",
+  "heard": "Es heisst, der hohle Admin habe seine alten Archivbots wieder hochgefahren. Wer nachsehen wollte, blieb offline."
+ },
+ {
+  "key": "dlg.h2.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Geht hinunter. Findet heraus, was er blockiert. Und wenn er euch keinen Zugang gibt …",
+  "heard": "geht hinunter, findet heraus, was er blockiert, und wenn er euch keinen Zugang gibt."
+ },
+ {
+  "key": "dlg.h2.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "… dann schaltet ihn ab. Dafür zahlt euch die Signalwacht. Ich schicke ihm später ein Ticket.",
+  "heard": "Dann schaltet ihn ab. Dafür zahlt euch die Signalwacht. Ich schicke ihm später ein Ticket."
+ },
+ {
+  "key": "dlg.h2.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ihr riecht nach Ozon und Kühlpaste. Er ist offline?",
+  "heard": "Ihr riecht nach Ozon und Kühlpaste. Er ist offline."
+ },
+ {
+  "key": "dlg.h2.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Gebt mir sein Admin-Log. Nicht hier. Kommt wieder, wenn ich die Einträge gelesen habe.",
+  "heard": "Gebt mir sein Admin-Log. Nicht hier. Kommt wieder, wenn ich die Einträge gelesen habe."
+ },
+ {
+  "key": "dlg.h3.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Hinter manchen Namen steht kein Offline-Datum. Hinter einem steht nur: tippt noch.",
+  "heard": "Hinter manchen Namen steht kein Offline-Datum, hinter einem steht nur ,,Tippt noch\"."
+ },
+ {
+  "key": "dlg.h3.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Er hat keine Alt-Accounts mehr geliefert, weil die Fabrik aktive Leute bestellt hat. Und ihr habt ihn dafür …",
+  "heard": "Er hat keine Altaccounts mehr geliefert, weil die Fabrik aktive Leute bestellt hat. Und ihr habt ihn dafür."
+ },
+ {
+  "key": "dlg.h3.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Nein. Ich habe euch geschickt.",
+  "heard": "Nein, ich habe euch geschickt."
+ },
+ {
+  "key": "dlg.h3.offer.7",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Jorin war Techniker in Musks Gigafabrik. Redet mit ihm, bevor ihr reingeht. Er redet nicht viel, aber er lügt nicht.",
+  "heard": "Jorin war Techniker in Musks Gigafabrik, redet mit ihm, bevor ihr reingeht, er redet nicht viel, aber er lügt nicht."
+ },
+ {
+  "key": "dlg.h3.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Redet mit Jorin in der Werkstatt. Dann in Musks Gigafabrik. Der Weg führt durch das Kaltarchiv.",
+  "heard": "Redet mit Jorin in der Werkstatt, dann in Musks Gigafabrik. Der Weg führt durch das Kaltarchiv."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Otti schickt euch. Das dachte ich mir.",
+  "heard": "Otti schickt euch, das dachte ich mir."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Der Chef. Ihr nennt ihn Musk. Wir haben seinen Namen nie laut gesagt, wenn die Mikrofone an waren.",
+  "heard": "Der Chef, ihr nennt ihn Musk, wir haben seinen Namen nie laut gesagt, wenn die Mikrofone an waren."
+ },
+ {
+  "key": "dlg.h4.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Taktlinie läuft noch. Solange sie läuft, hört Musk nicht auf.",
+  "heard": "Die Taktlinie läuft noch. Solange sie läuft, hört Musk nicht auf."
+ },
+ {
+  "key": "dlg.h4.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Jorin hat heute sechs Lanzenköpfe eingeschmolzen. Er sagt, das sei seit Jahren der erste Job, den er gern macht.",
+  "heard": "Jorin hat heute sechs Lanzenköpfe eingeschmolzen. Er sagt, das sei seit Jahren der erste Job, den er gern macht."
+ },
+ {
+  "key": "dlg.h4.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Gebt mir eine Schicht damit.",
+  "heard": "Gebt mir eine Schicht damit."
+ },
+ {
+  "key": "dlg.h4.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Akkuknechte, sagt ihr, hielten nur Zellen in den Händen. Die Signalwacht hat sie geschickt, nicht Musk. Ich schreibe ihre Namen zu den anderen.",
+  "heard": "Die Akkuknechte, sagt ihr, hielten nur Zellen in den Händen. Die Signalwacht hat sie geschickt, nicht Musk. Ich schreibe ihre Namen zu den anderen."
+ },
+ {
+  "key": "dlg.h5.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Kontingent. So nennt sie das. Kontingent Krumm, zwei Personen, Ausgleich in Bandbreite.",
+  "heard": "Kontingent, so nennt sie das, Kontingent krumm, zwei Personen, Ausgleich in Bandbreite."
+ },
+ {
+  "key": "dlg.h5.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und unten auf jeder Seite Drehers Compliance-Signatur.",
+  "heard": "und unten auf jeder Seite Drehers Compliance-Signatur."
+ },
+ {
+  "key": "dlg.h5.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ihr kennt die Handschrift, nicht wahr? Aus ihrem Schattenbuch. Ihr habt nichts gesagt.",
+  "heard": "Ihr kennt die Handschrift, nicht wahr?, aus ihrem Schattenbuch. Ihr habt nichts gesagt."
+ },
+ {
+  "key": "dlg.h5.offer.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Geht zu ihr. Sie soll es euch selbst erklären. Mir würde sie nur eine Folie über Effizienz zeigen.",
+  "heard": "geht zu ihr. Sie soll es euch selbst erklären, mir würde sie nur eine Folie über Effizienz zeigen."
+ },
+ {
+  "key": "dlg.h5.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ilsa ist an ihrem Stand. Sie ist immer an ihrem Stand.",
+  "heard": "Ilsa ist an ihrem Stand. Sie ist immer an ihrem Stand."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ja, ich habe vermittelt. Leute ohne Vertrag. Die den Winter ohne Strom nicht gepackt hätten. Die Signalwacht hätte ihn ohne Bandbreite auch nicht gepackt.",
+  "heard": "Ja, ich habe vermittelt. Leute ohne Vertrag, die den Winter ohne Strom nicht gepackt hätten. Die Signalwacht hätte ihn ohne Bandbreite auch nicht gepackt."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.4",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ich verkaufe nichts, was nicht vorher jemand abgetreten hat. Das ist das ganze Geschäftsmodell. Wollt ihr trotzdem Hardware kaufen?",
+  "heard": "Ich verkaufe nichts, was nicht vorher jemand abgetreten hat. Das ist das ganze Geschäftsmodell. Wollt ihr trotzdem Hardware kaufen?"
+ },
+ {
+  "key": "dlg.h5.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sie hat es zugegeben. Natürlich. Sie schämt sich nicht, sie optimiert Margen.",
+  "heard": "Sie hat es zugegeben. Natürlich. Sie schämt sich nicht, sie optimiert Margen."
+ },
+ {
+  "key": "dlg.h5.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechsundvierzig.",
+  "heard": "Sechsundvierzig."
+ },
+ {
+  "key": "dlg.h5.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Morgen fragen sie mich, warum der Feed weg ist. Ich sage es ihnen. Und dann fragen sie, wann wieder Nachschub kommt.",
+  "heard": "Morgen fragen Sie mich, warum der Feed weg ist. Ich sage es Ihnen. Und dann fragen Sie, wann wieder Nachschub kommt."
+ },
+ {
+  "key": "dlg.h5.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Den Preis kennt ihr jetzt. Sagt es ihnen morgen, wenn sie fragen, was ein Feed kostet.",
+  "heard": "Den Preis kennt ihr jetzt, sagt es ihnen morgen, wenn sie fragen, was ein Feed kostet."
+ },
+ {
+  "key": "dlg.h5.done.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Fragt mich nicht, was ein Terminal kostet. Ich habe aufgehört zu zählen.",
+  "heard": "Fragt mich nicht, was ein Terminal kostet. Ich habe aufgehört zu zählen."
+ },
+ {
+  "key": "dlg.h6.offer.1",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Ein Transporter steht am Sektortor, leer bis auf eine Kiste. Die Frau am Steuer hat Siliziumstaub auf der Jacke.",
+  "heard": "Ein Transporter steht am Sektortor, leer bis auf eine Kiste, die Frau am Steuer hat Siliziumstaub auf der Jacke."
+ },
+ {
+  "key": "dlg.h6.offer.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Merle Sandkamp. Ich fahre Chip-Paletten von der Gigafabrik in den Speicherpark. Fuhr. Die Taktlinie steht. Wart ihr das?",
+  "heard": "Merle Sandkamp, ich fahre Chip-Paletten von der Giga-Fabrik in den Speicherpark, fuhr, die Taktlinie steht, wart ihr das?"
+ },
+ {
+  "key": "dlg.h6.offer.3",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Gut. Dann wisst ihr schon das meiste. Den Rest wisst ihr nicht.",
+  "heard": "Gut, dann wisst ihr schon das meiste, den Rest wisst ihr nicht."
+ },
+ {
+  "key": "dlg.h6.offer.6",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Geht hin. Ich komme nicht mit. Ich habe meine Schichten gefahren.",
+  "heard": "Geht hin, ich komme nicht mit, ich habe meine Schichten gefahren."
+ },
+ {
+  "key": "dlg.h6.hint.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Der Speicherpark liegt hinter Musks Gigafabrik, durch die südliche Schleuse.",
+  "heard": "Der Speicherpark liegt hinter Musks Gigafabrik durch die südliche Schleuse."
+ },
+ {
+  "key": "dlg.h7.hint.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Die Prompt-Seher lesen in Optiken. Nehmt sie ihnen ab und schaut selbst hinein. Mir haben sie nie gezeigt, was ich sehen wollte.",
+  "heard": "Die Promptseher lesen in Optiken, nehmt sie ihnen ab und schaut selbst hinein. Mir haben sie nie gezeigt, was ich sehen wollte."
+ },
+ {
+  "key": "dlg.h9.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Die Prompt-Optiken haben euch die Signalwacht gezeigt. Von außen. Lauter Doomscroller im Nebel, alle mit dem Gesicht zu unseren Bildschirmen.",
+  "heard": "Die Prompt-Optiken haben euch die Signalwacht gezeigt. Von aussen. Lauter Doomscroller im Nebel, alle mit dem Gesicht zu unseren Bildschirmen."
+ },
+ {
+  "key": "dlg.h9.talk.merle.5",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Die letzte Kiste verkaufe ich trotzdem. Irgendwer kauft immer RAM, und ich muss Miete zahlen.",
+  "heard": "Die letzte Kiste verkaufe ich trotzdem. Irgendwer kauft immer Ram und ich muss Miete zahlen."
+ },
+ {
+  "key": "dlg.h9.talk.merle.6",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Sagt Otti, was ihr gesehen habt. Sie ist die Einzige, die die Terminals zählt.",
+  "heard": "Sagt Otti, was ihr gesehen habt, sie ist die einzige, die die Terminals zählt."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.1",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Otti hält eine Wafer-Scherbe gegen ihren Monitor. Die Status-LED flackert im Takt eines Herzschlags.",
+  "heard": "Otti hält eine Waferscherbe gegen ihren Monitor, die Status-LED flackert im Takt eines Herzschlags."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechsundvierzig. Und hinter jedem Feed steckt ein Mensch.",
+  "heard": "sechsundvierzig. Und hinter jedem Feed steckt ein Mensch."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Wenn wir die Stecker ziehen, wird es dunkel. Wenn nicht, kommen sie weiter. Sie wollen nur ihr Signal zurück.",
+  "heard": "Wenn wir die Stecker ziehen, wird es dunkel. Wenn nicht, kommen sie weiter. Sie wollen nur ihr Signal zurück."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.5",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Hinter dem Sektortor stehen Doomscroller im Nebel und starren herüber. Keiner kommt näher. Noch nicht.",
+  "heard": "Hinter dem Sektortor stehen Doomscroller im Nebel und starren herüber, keiner kommt näher, noch nicht."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Geht schlafen. Ich prüfe noch einmal alle Leitungen.",
+  "heard": "Geht schlafen, ich prüfe noch einmal alle Leitungen."
+ },
+ {
+  "key": "dlg.n1.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Bei der alten Kiste liegt mein Sektor-Depot, in Folie geschweißt. Darin ein Schattenbuch. Nichts Wertvolles. Nur Tabellen.",
+  "heard": "Bei der alten Kiste liegt mein Sektordepot in Folie geschweisst, darin ein Schattenbuch, nichts Wertvolles, nur Tabellen."
+ },
+ {
+  "key": "dlg.n1.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Bringt es mir ungelesen. Hundertfünfzig Gold. Für Diskretion zahle ich gut.",
+  "heard": "Bringt es mir ungelesen. Hundertfünfzig Gold. Für Diskretion zahle ich gut."
+ },
+ {
+  "key": "dlg.n1.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Das Schattenbuch. In Folie, bei der Kiste. Ungelesen, sagte ich.",
+  "heard": "Das Schattenbuch in Folie bei der Kiste ungelesen, sagte ich."
+ },
+ {
+  "key": "dlg.n1.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Danke. Die Folie ist aufgerissen. Na ja.",
+  "heard": "Danke, die Folie ist aufgerissen, na ja."
+ },
+ {
+  "key": "dlg.n1.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ihr habt die Stückzahlen gesehen und gedacht: so viele Ausfälle gibt es im ganzen Sektor nicht. Stimmt. Merkt euch, dass ihr das gedacht habt.",
+  "heard": "Ihr habt die Stückzahlen gesehen und gedacht, so viele Ausfälle gibt es im ganzen Sektor nicht.  Stimmt. Merkt euch, dass ihr das gedacht habt."
+ },
+ {
+  "key": "dlg.n1.done.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Hundertfünfzig. Abgerechnet.",
+  "heard": "Hundertfünfzig, abgerechnet."
+ },
+ {
+  "key": "dlg.n2.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Lest mir drei davon vor. Ich will wissen, wer dort unten noch pingt.",
+  "heard": "Lest mir drei davon vor. Ich will wissen, wer dort unten noch pingt."
+ },
+ {
+  "key": "dlg.n2.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Tags hängen an den Racks. Drei reichen. Es gibt mehr.",
+  "heard": "Die Tags hängen an den Racks. Drei Reichen. Es gibt mehr."
+ },
+ {
+  "key": "dlg.n2.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Darunter steht etwas, in ihrer eigenen Schrift: Mein Account bleibt hier, solange das Archiv ihn braucht.",
+  "heard": "Darunter steht etwas in ihrer eigenen Schrift, mein Account bleibt hier, solange das Archiv ihn braucht."
+ },
+ {
+  "key": "dlg.n2.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Er hat sie nicht gezwungen. Sie haben sich freiwillig eingeloggt. Nehmt das. Sie hätten gewollt, dass es jemand trägt, der noch läuft.",
+  "heard": "Er hat sie nicht gezwungen. Sie haben sich freiwillig eingeloggt. Nehmt das, sie hätten gewollt, dass es jemand trägt, der noch läuft."
+ },
+ {
+  "key": "dlg.n3.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Schleuse zur Gigafabrik ist offen, habe ich gehört.",
+  "heard": "Die Schleuse zur Gigafabrik ist offen, habe ich gehört."
+ },
+ {
+  "key": "dlg.n3.offer.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Hydraulik-Lanzer tragen meine Köpfe. Jeden habe ich selbst gefräst. Bringt mir sechs zurück. Ich presse sie ein, bevor sie noch wen erwischen.",
+  "heard": "Die Hydrauliklanzer tragen meine Köpfe, jeden habe ich selbst gefräst, bringt mir sechs zurück, ich presse sie ein, bevor sie noch wen erwischen."
+ },
+ {
+  "key": "dlg.n3.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Sechs.",
+  "heard": "6."
+ },
+ {
+  "key": "dlg.n3.done.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Gegen Schrottdiebe, habe ich gesagt. Das war gelogen. Die waren gegen Arbeiter, die die Schicht verlassen wollten. Die Widerhaken sollten nicht töten. Nur festhalten.",
+  "heard": "Gegen Schrottdiebe habe ich gesagt, das war gelogen, die waren gegen Arbeiter, die die Schicht verlassen wollten. Die Widerhaken sollten nicht töten, nur festhalten."
+ },
+ {
+  "key": "dlg.n3.done.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Nehmt das Material. Den nächsten Umbau zahle ich. Mehr habe ich nicht.",
+  "heard": "Nehmt das Material. Den nächsten Umbau zahle ich, mehr habe ich nicht."
+ },
+ {
+  "key": "dlg.n4.offer.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Er ist jetzt einer von denen, die vorn die Racks bewachen und die anderen antreiben.",
+  "heard": "Er ist jetzt einer von denen, die vorn die Racks bewachen und die anderen antreiben."
+ },
+ {
+  "key": "dlg.n4.offer.3",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Ich will ihn nicht zurück. Ich will, dass er abschaltet. Bringt mir den Transponder.",
+  "heard": "Ich will ihn nicht zurück. Ich will, dass er abschaltet, bringt mir den Transponder."
+ },
+ {
+  "key": "dlg.n4.done.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Da drin ist er nicht allein.",
+  "heard": "da drin ist er nicht allein."
+ },
+ {
+  "key": "dlg.n4.done.3",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Nehmt das Gold. Für die Rückfahrt brauche ich es nicht mehr.",
+  "heard": "Nehmt das Gold, für die Rückfahrt brauche ich es nicht mehr."
+ },
+ {
+  "key": "dlg.n5.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Merle erzählt, die Prompt-Seher im Speicherpark schauen durch Optiken und sehen, was kommt.",
+  "heard": "Merle erzählt, die Promptseher im Speicherpark schauen durch Optiken und sehen, was kommt."
+ },
+ {
+  "key": "dlg.n5.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ich hätte gern zwei davon. Merle muss das nicht wissen. Wer weiß, wann die Doomscroller kommen, weiß, wann die nächste Quote fällig ist.",
+  "heard": "Ich hätte gern zwei davon. Merle muss das nicht wissen. Wer weiss, wann die Doomscroller kommen, weiss, wann die nächste Quote fällig ist."
+ },
+ {
+  "key": "dlg.n5.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Schaut nicht so. Irgendwer muss planen. Vier Seher sollten reichen, damit zwei Optiken heil bleiben.",
+  "heard": "Schaut nicht so, irgendwer muss planen, vier Seher sollten reichen, damit zwei Optiken heil bleiben."
+ },
+ {
+  "key": "dlg.n5.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Vier Seher. Zwei heile Optiken. Ich habe etwas Gutes für euch zurückgelegt.",
+  "heard": "Vier Seher, zwei heile Optiken. Ich habe etwas Gutes für euch zurückgelegt."
+ },
+ {
+  "key": "dlg.n5.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Wunderbar. Seht ihr? Drei Doomscroller im Nebel, links vom Sektortor. Morgen vier.",
+  "heard": "Wunderbar, seht ihr? Drei Doomscroller im Nebel links vom Sektortor. Morgen vier."
+ },
+ {
+  "key": "dlg.n5.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Nehmt das Visier. Es gehörte einem Seher, der zu viel gesehen hat. Ich habe es günstig bekommen.",
+  "heard": "Nehmt das Visier! Es gehörte einem Seher, der zu viel gesehen hat. Ich habe es günstig bekommen."
+ },
+ {
+  "key": "dlg.h14.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Noch ein Chip-Frachter steckt im Schrottsektor. Neuer als der erste, und seine Compliance-Plombe fehlt.",
+  "heard": "Noch ein Chipfrachter steckt im Schrottsektor. Neuer als der erste und seine Compliance-Plombe fehlt."
+ },
+ {
+  "key": "dlg.h14.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Zwei Fetzen kleben noch am Chassis. Bringt sie mir, beide.",
+  "heard": "Zwei Fetzen kleben noch am Chassis. Bringt sie mir beide."
+ },
+ {
+  "key": "dlg.h14.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Derselbe Schrottbrecher? Nein. Ein anderer. Es werden mehr.",
+  "heard": "Derselbe Schrottbrecher? Nein, ein anderer. Es werden mehr."
+ },
+ {
+  "key": "dlg.h14.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und schaut nach der Plombe. Jeder Frachter trägt eine. Wenn sie fehlt, fehlt sie nicht von allein.",
+  "heard": "und schaut nach der Plombe jeder Frachter trägt eine wenn sie fehlt fehlt sie nicht von allein"
+ },
+ {
+  "key": "dlg.h14.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Fetzen am zweiten Frachter, im Schrottsektor bei der alten Kiste. Der Schrottbrecher bewacht sie noch.",
+  "heard": "Die fetzen am zweiten Frachter im Schrottsektor bei der alten Kiste. Der Schrottbrecher bewacht sie noch."
+ },
+ {
+  "key": "dlg.h14.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Zeigt her. Zwei Fetzen.",
+  "heard": "Zeigt her. Zwei Fetzen."
+ },
+ {
+  "key": "dlg.h14.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Mit Drehers Plombe liest er sich vollständig: Der zweite Frachter fuhr nicht für alte Accounts. Neuer Zeitstempel. Sein Frachter.",
+  "heard": "Mit Drehers Plombe liest er sich vollständig. Der zweite Frachter fuhr nicht für alte Accounts. Neuer Zeitstempel. Sein Frachter."
+ },
+ {
+  "key": "dlg.h15.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechs Tags hängen an den Racks. Das siebte liegt in Stücken auf dem Boden.",
+  "heard": "Sechs tags hängen an den Racks, das siebte liegt in Stücken auf dem Boden."
+ },
+ {
+  "key": "dlg.h15.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Drei Fragmente. Sammelt sie auf, alle drei.",
+  "heard": "Drei Fragmente. Sammelt sie auf alle drei."
+ },
+ {
+  "key": "dlg.h15.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Fragmente im Kaltarchiv, bei den Racks. Drei Stück. Das letzte liegt ganz unten.",
+  "heard": "Die Fragmente im Kaltarchiv bei den Racks drei Stück, das letzte liegt ganz unten."
+ },
+ {
+  "key": "dlg.h15.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Legt sie zusammen. Vorsichtig. Die Kanten sind schärfer, als sie aussehen.",
+  "heard": "legt sie zusammen. Vorsichtig, die Kanten sind schärfer als sie aussehen."
+ },
+ {
+  "key": "dlg.h15.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Offene Rechnung, zwei Personen, Ausgleich in Bandbreite. Der Rest ist nicht lesbar. Kein Offline-Datum, keine Namen.",
+  "heard": "Offene Rechnung, zwei Personen, Ausgleich in Bandbreite. Der Rest ist nicht lesbar. Kein Offlinedatum, keine Namen."
+ },
+ {
+  "key": "dlg.h15.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Am Rack blinkt noch eine Status-LED. Holt sie. Mit ihrem Licht lesen wir den Rest.",
+  "heard": "Am Rack blinkt noch eine Status-LED, holt sie, mit ihrem Licht lesen wir den Rest."
+ },
+ {
+  "key": "dlg.n8.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Am zweiten Frachter hing eine Compliance-Plombe. Jetzt hängt sie nicht mehr. Sucht sie.",
+  "heard": "Am zweiten Frachter hing eine Compliance-Plombe. Jetzt hängt sie nicht mehr, sucht sie."
+ },
+ {
+  "key": "dlg.n8.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Hundert Gold. Ich fürchte, ich weiß schon, wessen Signatur darauf steht.",
+  "heard": "Hundert Gold. Ich fürchte, ich weiss schon, wessen Signatur darauf steht."
+ },
+ {
+  "key": "dlg.n8.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Plombe am zweiten Frachter, im Schrottsektor. Rot wie Drehers Stempel.",
+  "heard": "Die Plombe am zweiten Frachter im Schrottsektor, rot wie Drehers Stempel."
+ },
+ {
+  "key": "dlg.n8.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Drehers Compliance-Signatur. Sauber gedruckt.",
+  "heard": "Drehers Compliance-Signatur sauber gedruckt."
+ },
+ {
+  "key": "dlg.n9.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Im Kaltarchiv blinkt noch eine Status-LED. Sie ist nie ausgegangen.",
+  "heard": "Im Kaltarchiv blinkt noch eine Status-LED. Sie ist nie ausgegangen."
+ },
+ {
+  "key": "dlg.n9.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Bringt sie mir. Sechzig Gold. Ich will sie selbst abschalten.",
+  "heard": "bringt sie mir sechzig Gold. Ich will sie selbst abschalten."
+ },
+ {
+  "key": "dlg.n9.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "An den Racks im Kaltarchiv. Die LED erkennt ihr am schwachen grünen Flackern.",
+  "heard": "An den Racks im Kaltarchiv. Die LED erkennt ihr am schwachen grünen Flackern."
+ },
+ {
+  "key": "dlg.n9.done.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Noch warm. Der Akku hat ewig durchgehalten.",
+  "heard": "Noch warm. Der Akku hat ewig durchgehalten."
+ },
+ {
+  "key": "dlg.n9.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "In ihrem Licht liest sich das siebte Tag zu Ende: Schuld, zwei Personen, Ausgleich in Bandbreite.",
+  "heard": "In ihrem Licht liest sich das siebte Tag zu Ende Schuld zwei Personen, Ausgleich in Bandbreite."
+ },
+ {
+  "key": "dlg.n9.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechzig. Und jetzt schalte ich sie doch nicht ab. Sie soll blinken, bis ich weiß, wer die zwei waren.",
+  "heard": "Sechzig. Und jetzt schalte ich sie doch nicht ab. Sie soll blinken, bis ich weiss, wer die zwei waren."
+ },
+ {
+  "key": "dlg.h16.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "In der Gigafabrik liegt eine Datei, die ich nie öffnen wollte. Musks Versandliste.",
+  "heard": "In der Gigafabrik liegt eine Datei, die ich nie öffnen wollte. Musks Versandliste."
+ },
+ {
+  "key": "dlg.h16.offer.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Ich habe ihnen die Lieferungen gefahren, bevor ich in die Werkstatt ging. Holt die Liste. Ich will wissen, was ich gefahren habe.",
+  "heard": "Ich habe Ihnen die Lieferungen gefahren, bevor ich in die Werkstatt ging. Holt die Liste, ich will wissen, was ich gefahren habe."
+ },
+ {
+  "key": "dlg.h16.offer.4",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Zwei Hydraulik-Lanzer bewachen das Terminal. Nehmt ihnen die Köpfe ab, wenn ihr schon dabei seid.",
+  "heard": "Zwei Hydraulik-Lanzer bewachen das Terminal, nehmt ihnen die Köpfe ab, wenn ihr schon dabei seid."
+ },
+ {
+  "key": "dlg.h16.hint.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Versandliste liegt in Musks Gigafabrik. Die Lanzer davor tragen noch meine Köpfe.",
+  "heard": "Die Versandliste liegt in Musks Gigafabrik, die Lanzer davor tragen noch meine Köpfe."
+ },
+ {
+  "key": "dlg.h16.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Zeigt her. Ja. Das ist meine Kennung, direkt neben Musks.",
+  "heard": "Zeigt her. Ja, das ist meine Kennung direkt neben Musks."
+ },
+ {
+  "key": "dlg.h16.done.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vierzehn Fuhren im Winter. Kranke, Alte. Ich habe gefragt, das Management hat gerechnet. Ich bin weitergefahren.",
+  "heard": "Vierzehn fuhren im Winter, kranke Alte, ich habe gefragt, das Management hat gerechnet, ich bin weitergefahren."
+ },
+ {
+  "key": "dlg.h16.done.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Lanzenköpfe presse ich ein. Alle. Was ich kalibriert habe, mache ich platt, Stück für Stück.",
+  "heard": "Die Lanzenköpfe presse ich ein, alle. Was ich kalibriert habe, mache ich platt, Stück für Stück."
+ },
+ {
+  "key": "dlg.h16.done.4",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Sagt Otti, sie soll die Namen laut vorlesen. Alle. Auch meinen.",
+  "heard": "Sagt Otti, sie soll die Namen laut vorlesen, alle, auch meinen."
+ },
+ {
+  "key": "dlg.h17.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Geht zu ihr. Lasst euch die Signatur erklären. Drehers Stempel, auf jeder Seite.",
+  "heard": "Geht zu ihr, lasst euch die Signatur erklären. Drehers Stempel auf jeder Seite."
+ },
+ {
+  "key": "dlg.h17.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und dann kommt zu mir. Ich muss wissen, wem ich glaube, bevor ich den Stecker ziehe.",
+  "heard": "Und dann kommt zu mir. Ich muss wissen, wem ich glaube, bevor ich den Stecker ziehe."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Die Signatur? Dreher signiert alles, was die Signalwacht abgibt. Alt-Accounts, Leute, Papier.",
+  "heard": "Die Signatur? Dreher signiert alles, was die Signalwacht abgibt. Altaccounts, Leute, Papier."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ich habe angeboten, wen niemand vermisst. Das war der Deal. Ist es noch.",
+  "heard": "Ich habe angeboten, wen niemand vermisst. Das war der Deal. Ist es noch."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.4",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Nein? Dann geht zu ihr. Sagt ihr, was ihr wollt. Ich bin immer noch hier, wenn die Bildschirme ausgehen.",
+  "heard": "Nein? Dann geht zu ihr, sagt ihr, was ihr wollt. Ich bin immer noch hier, wenn die Bildschirme ausgehen."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sie hat euch ein Angebot gemacht. Ich sehe es euch an. Sie macht immer Angebote.",
+  "heard": "Sie hat euch ein Angebot gemacht, ich sehe es euch an, sie macht immer Angebote."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Signatur ist echt. Die Handschrift ist ihre. Zwei Wahrheiten, eine Schuld.",
+  "heard": "Die Signatur ist echt, die Handschrift ist ihre, zwei Wahrheiten, eine Schuld."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Geht jetzt. Was ich heute Abend abschalte, will ich allein abschalten.",
+  "heard": "Geht jetzt. Was ich heute Abend abschalte, will ich allein abschalten."
+ },
+ {
+  "key": "dlg.n10.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Akkuknechte in der Gigafabrik. Habt ihr gesehen, wie ihre Zellen glühen?",
+  "heard": "Die Akkuknechte in der Gigafabrik, habt ihr gesehen, wie ihre Zellen glühen?"
+ },
+ {
+  "key": "dlg.n10.hint.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vier Akkuknechte in der Gigafabrik. Sie gehen hoch, wenn sie fallen. Bleibt nicht stehen.",
+  "heard": "Vier Akkuknechte in der Gigafabrik, sie gehen hoch, wenn sie fallen. Bleibt nicht stehen."
+ },
+ {
+  "key": "dlg.n10.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vier. Habt ihr gesehen, was sie in den Händen hielten?",
+  "heard": "4. Habt ihr gesehen, was sie in den Händen hielten?"
+ },
+ {
+  "key": "dlg.n11.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Darauf steht ein Preis. Pro Account. Ich will wissen, wie meine Marge aussah. Die Preise habe schließlich ich gemacht.",
+  "heard": "Darauf steht ein Preis. Pro Account. Ich will wissen, wie meine Marge aussah, die Preise habe schliesslich ich gemacht."
+ },
+ {
+  "key": "dlg.n11.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Hundertzwanzig Gold, wenn sie echt ist. Meine Tabelle erkenne ich.",
+  "heard": "Hundertzwanzig Gold, wenn sie echt ist. Meine Tabelle erkenne ich."
+ },
+ {
+  "key": "dlg.n11.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Eine lose Bestellseite, in Musks Gigafabrik. Sie riecht nach Ozon und billigem Kaffee.",
+  "heard": "Eine lose Bestellseite in Musks Gigafabrik. Sie riecht nach Ozon und billigem Kaffee."
+ },
+ {
+  "key": "dlg.n11.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Zeigt her. Ja. Das ist Musks Stempel. Und meine Zahl darunter.",
+  "heard": "Zeigt her, ja, das ist Musks Stempel, und meine Zahl darunter."
+ },
+ {
+  "key": "dlg.h18.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Seht ihr die Gestalten um die Bildschirme? Das sind keine Glitches. Das sind Doomscroller.",
+  "heard": "Seht ihr die Gestalten um die Bildschirme? Das sind keine Glitches, das sind Doomscroller."
+ },
+ {
+  "key": "dlg.h18.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Sie ziehen zu genau den Terminals, auf denen ihr Feed läuft. So zieht das Netz sie an.",
+  "heard": "Sie ziehen zu genau den Terminals, auf denen ihr Feed läuft, so zieht das Netz sie an."
+ },
+ {
+  "key": "dlg.n12.offer.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Holt seine Felge. Ich will etwas haben, das ich vergraben kann.",
+  "heard": "Holt seine Felge, ich will etwas haben, das ich vergraben kann."
+ },
+ {
+  "key": "dlg.n12.hint.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Die Felge liegt bei seinem Transporter, zwischen den Trümmern im Süden.",
+  "heard": "Die Felge liegt bei seinem Transporter zwischen den Trümmern im Süden."
+ },
+ {
+  "key": "dlg.n13.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Vier Optiken hat Merle. Die fünfte liegt tief im Speicherpark, wo niemand mehr hingeht.",
+  "heard": "Vier Optiken hat Merle. Die fünfte liegt tief im Speicherpark, wo niemand mehr hingeht."
+ },
+ {
+  "key": "dlg.n13.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Bringt sie mir, nicht Altman. Ich lese darin, wann die nächste Welle kommt.",
+  "heard": "Bringt sie mir nicht Altman. Ich lese darin, wann die nächste Welle kommt."
+ },
+ {
+  "key": "dlg.n13.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Fünf Optiken. Jetzt kann ich jede Nachtschicht ablesen.",
+  "heard": "Fünf Optiken. Jetzt kann ich jede Nachtschicht ablesen."
+ },
+ {
+  "key": "dlg.n14.offer.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Bringt sie mir. Ich will wissen, ob er es gewusst hat.",
+  "heard": "bringt sie mir. Ich will wissen, ob er es gewusst hat."
+ },
+ {
+  "key": "dlg.n14.hint.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Die gelaserte Scherbe liegt bei den Pylonen, wo die Racks am dichtesten stehen.",
+  "heard": "Die gelaserte Scherbe liegt bei den Pylonen, wo die Racks am dichtesten stehen."
+ },
+ {
+  "key": "dlg.n14.done.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Da steht er. Tamm. Gelasert, bevor der Speicher kalt war.",
+  "heard": "Da steht er, Tamm, gelasert bevor der Speicher kalt war."
+ },
+ {
+  "key": "dlg.n14.done.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Er hat es gewusst. Und ist trotzdem gefahren. Vergesst das nicht.",
+  "heard": "Er hat es gewusst und ist trotzdem gefahren, vergesst das nicht."
+ },
+ {
+  "key": "dlg.n15.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ein Beleg fehlt mir noch. Ein Kontingent-Beleg, lose im Speicherpark verweht.",
+  "heard": "Ein Beleg fehlt mir noch, ein Kontingentbeleg, lose im Speicherpark verweht."
+ },
+ {
+  "key": "dlg.n15.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Papier bleibt an Zäunen hängen. Sucht bei der Ruine im Westen.",
+  "heard": "Papier bleibt an Zäunen hängen, sucht bei der Ruine im Westen."
+ },
+ {
+  "key": "dlg.n15.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Da steht es. Ein Preis pro Terminal, sauber kalkuliert.",
+  "heard": "Da steht es, ein Preis pro Terminal, sauber kalkuliert."
+ },
+ {
+  "key": "dlg.n15.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Was ein Terminal kostet, zahlt immer jemand. Merkt euch das.",
+  "heard": "Was ein Terminal kostet, zahlt immer jemand. Merkt euch das."
+ },
+ {
+  "key": "dlg.h10.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sprecht mit Merle. Sie hat gesehen, was im Feed auf uns wartet, und sie sagt es nur einmal.",
+  "heard": "Sprecht mit Merle. Sie hat gesehen, was im Feed auf uns wartet, und sie sagt es nur einmal."
+ },
+ {
+  "key": "dlg.h10.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und dann kommt wieder her. Die Wafer-Scherbe halten wir gemeinsam ans Terminal. Was dann leuchtet, tragen wir hinaus.",
+  "heard": "Und dann kommt wieder her. Die Waferscherbe halten wir gemeinsam ans Terminal. Was dann leuchtet, tragen wir hinaus."
+ },
+ {
+  "key": "dlg.h10.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Alle vier haben gesprochen. Die Signalwacht hat entschieden, ohne Abstimmung: Wir fahren los.",
+  "heard": "Alle vier haben gesprochen. Die Signalwacht hat entschieden, ohne Abstimmung. Wir fahren los."
+ },
+ {
+  "key": "dlg.h10.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ruht euch aus. Bei Schichtbeginn fahren wir raus.",
+  "heard": "Ruht euch aus. Bei Schichtbeginn fahren wir raus."
+ },
+ {
+  "key": "dlg.h10.done.6",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Mein letzter Beleg ist fort. Was ich euch angeboten habe, biete ich nie wieder an.",
+  "heard": "Mein letzter Beleg ist fort. Was ich euch angeboten habe, biete ich nie wieder an."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Morgen fahren wir hin und klären das. Geht jetzt zu den anderen. Ich halte so lange die Stellung.",
+  "heard": "Morgen fahren wir hin und klären das, geht jetzt zu den anderen. Ich halte so lange die Stellung."
+ },
+ {
+  "key": "dlg.h10.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Ihr wollt wissen, was euch am Sektortor erwartet? Doomscroller. Im Nebel. Alle mit dem Gesicht zu unseren Terminals.",
+  "heard": "Ihr wollt wissen, was euch am Sektortor erwartet? Doomscroller, im Nebel, alle mit dem Gesicht zu unseren Terminals."
+ },
+ {
+  "key": "dlg.h10.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Sagt Otti, dass ich fahre. Ich habe meine Schichten gefahren, aber diese fahre ich noch.",
+  "heard": "Sagt Otti, dass ich fahre. Ich habe meine Schichten gefahren, aber diese fahre ich noch."
+ },
+ {
+  "key": "dlg.n6.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Hydraulik-Lanzer tragen noch meine Köpfe. Alle, die übrig sind, gehören zurück in meine Werkstatt.",
+  "heard": "Die Hydrauliklanzer tragen noch meine Köpfe, alle, die übrig sind, gehören zurück in meine Werkstatt."
+ },
+ {
+  "key": "dlg.n6.hint.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Lanzenköpfe. Von Bots, die nicht mehr laufen. In die Werkstatt damit.",
+  "heard": "Lanzenköpfe, von Bots, die nicht mehr laufen, in die Werkstatt damit."
+ },
+ {
+  "key": "dlg.n6.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Legt sie her. Alle.",
+  "heard": "Legt sie her, alle!"
+ },
+ {
+  "key": "dlg.n6.done.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Und der nächste Umbau geht auf mich. Einmal. Für die Fahrt zum Sektortor.",
+  "heard": "und der nächste Umbau geht auf mich, einmal für die Fahrt zum Sektortor."
+ },
+ {
+  "key": "dlg.n7.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Bringt ihn mir. Zweihundert Gold. Und dann hört mir einmal zu, statt nur meine Zahlen zu prüfen.",
+  "heard": "Bringt ihn mir! Zweihundert Gold! Und dann hört mir einmal zu, statt nur meine Zahlen zu prüfen."
+ },
+ {
+  "key": "dlg.n7.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ich trage mich selbst ein. Als Ausgleich. Die Signalwacht braucht Strom, und ich habe nichts mehr zu bieten als mich.",
+  "heard": "Ich trage mich selbst ein, als Ausgleich. Die Signalwacht braucht Strom, und ich habe nichts mehr zu bieten als mich."
+ },
+ {
+  "key": "dlg.n7.done.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Nein? Gut. Dann bleibt der Beleg bei mir, und das Gold geht an euch. Zweihundert. Vergesst nicht, dass ihr abgelehnt habt.",
+  "heard": "Nein? Gut, dann bleibt der Beleg bei mir und das Gold geht an euch. Zweihundert, vergesst nicht, dass ihr abgelehnt habt."
+ },
+ {
+  "key": "dlg.idle.ottilie.1.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ich prüfe die Terminals, bevor es dunkel wird. Danach prüft sie keiner mehr.",
+  "heard": "Ich prüfe die Terminals, bevor es dunkel wird. Danach prüft sie keiner mehr."
+ },
+ {
+  "key": "dlg.idle.ottilie.2.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechsundvierzig. Fragt mich morgen wieder.",
+  "heard": "Sechsundvierzig, fragt mich morgen wieder."
+ },
+ {
+  "key": "bark.kilnmother.phase2",
+  "speaker": "kilnmother",
+  "cer": 0.0,
+  "text": "Zwölf Paletten Schrott für einen Feed im Monat. Rechnet nach. Ich habe jede Schicht gezählt.",
+  "heard": "Zwölf Paletten Schrott für einen Feed im Monat rechnet nach, ich habe jede Schicht gezählt."
+ },
+ {
+  "key": "bark.kilnmother.death",
+  "speaker": "kilnmother",
+  "cer": 0.0,
+  "text": "Ich habe niemanden geholt. Sie wurden mir geliefert. Von euch.",
+  "heard": "Ich habe niemanden geholt, sie wurden mir geliefert, von euch."
+ },
+ {
+  "key": "bark.glasswright.phase2",
+  "speaker": "glasswright",
+  "cer": 0.0,
+  "text": "Keine Angst vor der Skalierung. Alle Karten gehören in mein Lager. Ich halte sie warm.",
+  "heard": "keine Angst vor der Skalierung, alle Karten gehören in mein Lager, ich halte sie warm."
+ },
+ {
+  "key": "bark.glasswright.death",
+  "speaker": "glasswright",
+  "cer": 0.0,
+  "text": "Ihr nennt es Monopol. Ich nenne es: nicht loslassen.",
+  "heard": "Ihr nennt es Monopol, ich nenne es Nicht loslassen."
+ },
+ {
+  "key": "bark.h4.start",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Hinter der Schleuse ist die Luft so heiß, dass die Lüfter pfeifen. Irgendwo zählt eine Taktlinie Stückzahlen.",
+  "heard": "Hinter der Schleuse ist die Luft so heiss, dass die Lüfter pfeifen, irgendwo zählt eine Taktlinie Stückzahlen."
+ },
+ {
+  "key": "bark.h7.done",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "In der letzten Optik liegt die Signalwacht, von außen gesehen. Um ihre Terminals steht der Nebel voller Doomscroller, alle mit dem Gesicht zum Bildschirm.",
+  "heard": "In der letzten Optik liegt die Signalwacht, von aussen gesehen. Um ihre Terminals steht der Nebel voller Doomscroller, alle mit dem Gesicht zum Bildschirm."
+ },
+ {
+  "key": "bark.lancer.fall",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Noch ein Lanzenkopf für Jorins Presse.",
+  "heard": "Noch ein Lanzenkopf für Jorins Presse."
+ },
+ {
+  "key": "bark.thrall.fall",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Leer. Sie trugen nichts als überhitzte Zellen in den Händen.",
+  "heard": "Leer. Sie trugen nichts als überhitzte Zellen in den Händen."
+ },
+ {
+  "key": "bark.sehglas.find",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Zwei Optiken. Darin liegt die Signalwacht, von außen gesehen.",
+  "heard": "Zwei Optiken. Darin liegt die Signalwacht, von aussen gesehen."
+ },
+ {
+  "key": "bark.altman.2b",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süß. Ich kaufe alle Grafikkarten, damit niemand mehr etwas zeigen kann. Das nennt man Skalierung.",
+  "heard": "Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süss, ich kaufe alle Grafikkarten, damit niemand mehr etwas zeigen kann. Das nennt man Skalierung."
+ },
+ {
+  "key": "bark.altman.reveal",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Okay. Du hast gewonnen. Mein kleines Geheimnis: AI stand nie für Artificial Intelligence. AI heißt Actually Indians. Zweitausend Leute in Bangalore tippen jede Antwort von Hand. Sie sind schneller als jedes Modell und verdienen weniger als meine Stromrechnung.",
+  "heard": "Okay, du hast gewonnen. Mein kleines Geheimnis. AI stand nie für Artificial Intelligence, AI heisst Actually Indians. Zweitausend Leute in Bangalore tippen jede Antwort von Hand. Sie sind schneller als jedes Modell und verdienen weniger als meine Stromrechnung."
+ },
+ {
+  "key": "bark.maude.3d",
+  "speaker": "maude",
+  "cer": 0.0,
+  "text": "Bitte. Langsamer. Wir gehen nächste Woche an die Börse, und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss. Pro Angriff.",
+  "heard": "Bitte, langsamer, wir gehen nächste Woche an die Börse und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss, pro Angriff."
+ },
+ {
+  "key": "bark.maude.3e",
+  "speaker": "maude",
+  "cer": 0.0,
+  "text": "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.",
+  "heard": "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von aussen gleich aus."
+ },
+ {
+  "key": "intro.jensen.4b",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Die Jacke bleibt an. Die Handschuhe ziehe ich aus.",
+  "heard": "Die Jacke bleibt an, die Handschuhe ziehe ich aus."
+ },
+ {
+  "key": "boss.jensen.4c",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Jedes Pixel dieser Welt läuft auf meinem Silizium.",
+  "heard": "Jedes Pixel dieser Welt läuft auf meinem Silizium."
+ },
+ {
+  "key": "pointe.jensen.4d",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Du willst ‘Superintelligenz’? Was habe ich damit zu tun? Ich bin nur wegen der Frauen hier, steht doch in der Zeitung. Wenn du mich fragst, steht SI für ‘Still Indians’. Die Brüder sind einfach preiswert.",
+  "heard": "Du willst Superintelligenz? Was habe ich damit zu tun? Ich bin nur wegen der Frauen hier, steht doch in der Zeitung. Wenn du mich fragst, steht SI für Still Indians. Die Brüder sind einfach preiswert."
+ },
+ {
+  "key": "musk.line.1f",
+  "speaker": "musk",
+  "cer": 0.0,
+  "text": "Planänderung: Das tat weh. Wir sehen uns auf X.",
+  "heard": "Planänderung, das tat weh, wir sehen uns auf X!"
+ },
+ {
+  "key": "boss.amodei.spawn",
+  "speaker": "amodei",
+  "cer": 0.0,
+  "text": "Bevor wir anfangen: Ich habe ein Papier über die Risiken dieses Kampfes geschrieben. Vierzig Seiten. Kurzfassung: langsam.",
+  "heard": "Bevor wir anfangen, ich habe ein Papier über die Risiken dieses Kampfes geschrieben, vierzig Seiten, Kurzfassung, langsam."
+ },
+ {
+  "key": "intro.jensen.4a",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben.",
+  "heard": "Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben."
+ }
+]
