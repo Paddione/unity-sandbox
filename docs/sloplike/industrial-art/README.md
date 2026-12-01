@@ -18,3 +18,17 @@ Die [Assetliste](../../sloplike-asset-inventory.tsv) ordnet Dateien den aktivier
 Die [Werkhalle](../../../art-src/industrial-zones/werkhalle.blend) enthält die 24 Weltrequisiten als einzeln auswählbare Objekte. Farbtexturen sind gepackt. Die Exportquellen für Unity liegen unter [industrial-zones](../../../art-src/industrial-zones) und [industrial-gear](../../../art-src/industrial-gear). Die stabilen Modellnamen verbinden die neuen Meshes mit den bestehenden Szeneninstanzen.
 
 Beim Vergleich mit dem Stand vor der Migration wurden die 51 geänderten BloodMoor-, Moorbrut- und KayKit-FBX-Dateien erneut in Blender importiert. Objektnamen, Mesh-Namen, Materialreihenfolge und Skeletthierarchien stimmten für alle 51 Dateien überein. Die neu gewichteten Meshes besaßen pro Vertex normierte Knochengewichte.
+
+## Spielnachweise (finaler Linux-Player)
+
+Der finale Build (`SandboxBuilder.BuildDiabloZoneBuild`, Succeeded, 182 MB) lief zwei Shotcheck-Durchgänge ohne FAIL: 16 Sloplike-Aufnahmen und 11 Bossform-Aufnahmen. Die Auswahl unter [shots](shots) zeigt alle vier Akte im Konzern-Cyberpunk.
+
+| Akt | Aufnahme |
+| --- | --- |
+| Titel und Kampagnenstart | [Titelmenü mit Serverhalle](shots/01_sloplike_title_menu.png), [Normalo zum Kampagnenstart](shots/03_new_campaign_normalo.png) |
+| Akt I · Musk | [Frachtflug mit Roboterträgern](shots/07_a1_musk_tweet_flight.png) |
+| Akt II · Altman | [Quotengreifer-Maschinenform](shots/07_a2_altman_monster.png) |
+| Akt III · Amodei | [Prüfläufer-Maschinenform auf Paneeldeck](shots/11_a3_amodei_monster.png) |
+| Akt IV · Jensen | [Racksetzer-Halle mit Leviathan-Mech](shots/16_a4_jensen_monster.png) |
+
+Verifikation auf Commit `d177021`: `agent-workspace check` still, `pytest scripts` 79 bestanden, `check-meta` OK, KayKit-Verifikation (ForestNature 105, Dungeon 211, Adventurers 6, Skeletons 4, CharacterAnimations 8 Modelle, URP Lit + Atlas), EditMode 844/844 und PlayMode 503/503 (`docs/test-runs.jsonl`). Der BloodMoor-Neuexport nutzt die Original-FBX-Einstellungen (Units, Achsen, eingebackene Transforms); die Alcove-Brazier-Kollider sind wieder 0,7 × 1,3 m statt 70 × 130 m.
