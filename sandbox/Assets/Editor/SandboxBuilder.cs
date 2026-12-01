@@ -837,6 +837,10 @@ public static class SandboxBuilder
         };
         EditorSceneManager.SaveScene(scene, DiabloZoneScenePath);
         Debug.Log($"[SandboxBuilder] Saved {DiabloZoneScenePath}");
+        // The build deletes and recreates the generated animator controllers under
+        // Assets/AddressableAssets (HuskLocomotion, DiabloLocomotion, VendorIdle);
+        // the deletion drops their Addressables entries. Re-register them (R7: only Ensure).
+        AddressablesSetup.Ensure();
     }
 
     static void BuildZoneHall()

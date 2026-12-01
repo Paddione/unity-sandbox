@@ -92,6 +92,34 @@ public class ActFourIntegrationTests
     }
 
     [Test]
+    public void H13Choice_ForwardedFromAClient_BooksOnTheServer()
+    {
+        RunProfile.Reset();
+        try
+        {
+            RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
+            RunProfile.Finale.OpenMoortor(RunProfile.Act);
+            RunProfile.Finale.DefeatFinalBoss();
+            RunProfile.Story.Merge("h13:" + StoryStatus.Done + ":");
+            Assert.IsFalse(StoryDirector.BookForwarded(StoryDirector.StoryEventDecide, "maybe"), "only shatter/hold");
+            Assert.AreEqual(ActProgressAkt3.NoDecision, RunProfile.Finale.Decision);
+            Assert.IsTrue(StoryDirector.BookForwarded(StoryDirector.StoryEventDecide, StoryDirector.DecideHold));
+            Assert.AreEqual(ActProgressAkt3.Hold, RunProfile.Finale.Decision);
+            Assert.IsTrue(RunProfile.Story.Flags.Contains("h13.hold"));
+            Assert.IsFalse(StoryDirector.BookForwarded(StoryDirector.StoryEventDecide, StoryDirector.DecideShatter), "once");
+            StoryDirector.ServerTick(0f);
+            ActBossGate.Tick(0f);
+            Assert.IsTrue(RunProfile.Act.IsUnlocked(ActProgress.Crucible), "the server opens Act IV");
+            H13ChoiceUI.CloseIfStale();
+            Assert.IsFalse(H13ChoiceUI.AnyOpen);
+        }
+        finally
+        {
+            RunProfile.Reset();
+        }
+    }
+
+    [Test]
     public void AltmanVisits_FireInOrder()
     {
         var flags = new HashSet<string>();

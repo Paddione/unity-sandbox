@@ -8,6 +8,9 @@ using UnityEngine.UI;
 /// <see cref="StoryDirector.BookDecision"/> (outcome flag on the story,
 /// no new save field) and so opens Jensen's Crucible (Act IV). Before this
 /// overlay nothing in the game called BookDecision, so Act IV stayed shut.
+/// Co-op: every player sees it; a client's pick travels to the host or
+/// dedicated server (<see cref="StoryDirector.StoryEventDecide"/>), which
+/// books it and relays the outcome to all clients.
 /// </summary>
 public sealed class H13ChoiceUI : MonoBehaviour
 {
@@ -43,9 +46,44 @@ public sealed class H13ChoiceUI : MonoBehaviour
     {
         bool booked = StoryDirector.BookDecision(shatter);
         if (booked) Debug.Log($"[Finale] H13 decided: {(shatter ? "shatter" : "hold")}.");
-        if (open != null) Destroy(open.gameObject);
-        open = null;
+        Relay(shatter, booked);
+        Close();
         return booked;
+    }
+
+    /// <summary>
+    /// Co-op: a client forwards its pick to the host/server (a dedicated server
+    /// has no hero to ask); a host relays its own pick to the clients.
+    /// </summary>
+    static void Relay(bool shatter, bool booked)
+    {
+        var nm = Unity.Netcode.NetworkManager.Singleton;
+        if (nm == null || !nm.IsListening) return;
+        if (nm.IsServer)
+        {
+            if (booked) DiabloNetworkPlayer.HostRelay()?.BroadcastDecision(shatter);
+            return;
+        }
+        var local = nm.SpawnManager != null ? nm.SpawnManager.GetLocalPlayerObject() : null;
+        if (local != null)
+            StoryDirector.ForwardToHost(StoryDirector.StoryEventDecide,
+                shatter ? StoryDirector.DecideShatter : StoryDirector.DecideHold, local.gameObject);
+    }
+
+    /// <summary>Closes an overlay whose choice someone else already made.</summary>
+    public static void CloseIfStale()
+    {
+        if (open != null && !Due()) Close();
+    }
+
+    static void Close()
+    {
+        if (open != null)
+        {
+            if (Application.isPlaying) Destroy(open.gameObject);
+            else DestroyImmediate(open.gameObject);
+        }
+        open = null;
     }
 
     void Awake()

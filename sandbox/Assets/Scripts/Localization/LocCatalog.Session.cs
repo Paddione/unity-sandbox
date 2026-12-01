@@ -9,7 +9,7 @@ public static partial class LocCatalog
         E("session.actone.title", "AKT I ABGESCHLOSSEN", "ACT I COMPLETE"),
         E("session.actone.sub", "Zum ersten Mal seit drei Generationen kühlt der Ofen aus. Hinter ihm liegt die Glasbrache offen.", "The ash settles over Sloplike. The Glass Barrens lie open beyond the Kiln."),
         E("session.barrens.title", "DIE GLASBRACHE IST STILL", "GLASS BARRENS CLEARED"),
-        E("session.barrens.sub", "Das Prisma ist warm. Es wird nicht kälter.", "The Glasswright shatters. Act II goes on beyond the glass."),
+        E("session.barrens.sub", "Das Prisma ist warm. Es wird nicht kälter.", "The prism is warm. It won't get any colder."),
         E("session.none", "keiner", "None"),
         E("session.summary", "Zeit {0:0} s  •  Erschlagen {1}  •  Gold {2}  •  Bester Fund: {3}", "Time {0:0}s  •  Kills {1}  •  Gold {2}  •  Best Drop: {3}"),
         E("session.secs", "{0:0} s", "{0:0}s"),

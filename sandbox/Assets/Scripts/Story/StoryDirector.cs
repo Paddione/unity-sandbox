@@ -138,7 +138,9 @@ public sealed class StoryDirector : MonoBehaviour
         // other quests are done (replaces the H11 Thewes entrance of S3c).
         ActBossGate.Tick(Time.unscaledTime);
         // H13: the closing choice once the homecoming talk is done (opens Act IV).
-        if (Diablo.IsLocalAuthority() && !CutsceneDirector.Active && !StoryDialogUI.AnyOpen) H13ChoiceUI.TryOpen();
+        // Every player sees it (a dedicated server has no hero); the first pick books on the host/server.
+        H13ChoiceUI.CloseIfStale();
+        if (!CutsceneDirector.Active && !StoryDialogUI.AnyOpen) H13ChoiceUI.TryOpen();
         var zone = WorldBounds.ZoneAt(transform.position).name;
         if (lastZone != null && zone != lastZone)
         {
@@ -350,6 +352,10 @@ public sealed class StoryDirector : MonoBehaviour
 
     public const int StoryEventCollect = 0;
     public const int StoryEventEnter = 1;
+    /// <summary>H13 pick from a co-op client (id "shatter" or "hold"); the host/server books and relays it.</summary>
+    public const int StoryEventDecide = 2;
+    public const string DecideShatter = "shatter";
+    public const string DecideHold = "hold";
     static int serverRevision = -1;
     static float serverPoll;
 
@@ -414,6 +420,14 @@ public sealed class StoryDirector : MonoBehaviour
     public static bool BookForwarded(int kind, string id)
     {
         if (kind == StoryEventCollect) return BookCollect(id);
+        if (kind == StoryEventDecide)
+        {
+            if (id != DecideShatter && id != DecideHold) return false;
+            bool shatter = id == DecideShatter;
+            bool booked = BookDecision(shatter);
+            if (booked) DiabloNetworkPlayer.HostRelay()?.BroadcastDecision(shatter);
+            return booked;
+        }
         if (kind == StoryEventEnter)
         {
             int before = State.Revision;

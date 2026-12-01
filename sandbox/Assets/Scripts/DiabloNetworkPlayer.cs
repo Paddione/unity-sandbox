@@ -510,6 +510,27 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         SaveLocalHero();
     }
 
+    /// <summary>
+    /// Akt III H13: the host/server booked the closing choice (its own or a
+    /// client's pick); every client books the same outcome (flag + Finale), which
+    /// opens Jensen's Crucible on each side. Story snapshots carry no flags.
+    /// </summary>
+    public void BroadcastDecision(bool shatter)
+    {
+        if (!IsServer || !IsSpawned) return;
+        NotifyDecisionClientRpc(shatter);
+    }
+
+    [ClientRpc]
+    void NotifyDecisionClientRpc(bool shatter)
+    {
+        if (IsServer) return; // booked in StoryDirector.BookDecision
+        bool booked = StoryDirector.BookDecision(shatter);
+        H13ChoiceUI.CloseIfStale();
+        Debug.Log($"[Net] H13 decision from host: {(shatter ? "shatter" : "hold")} booked={booked}.");
+        if (booked) SaveLocalHero();
+    }
+
     /// <summary>sloplike-deutsch-story S4: host broadcasts its story snapshot; clients max-merge it into their own save.</summary>
     public void BroadcastStory(string snapshot)
     {
