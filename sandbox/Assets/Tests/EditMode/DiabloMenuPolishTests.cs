@@ -240,7 +240,7 @@ public class DiabloMenuPolishTests
             StringAssert.Contains("STUFE 7", label);
             StringAssert.Contains("321 GOLD", label);
             Assert.AreEqual(before, System.IO.File.ReadAllText(path), "peek must not rewrite the save");
-            Assert.AreEqual("GESPEICHERTE FUHRE FORTSETZEN", ClassSelectUI.ContinueLabel(path + ".missing"));
+            Assert.AreEqual("GESPEICHERTEN LAUF FORTSETZEN", ClassSelectUI.ContinueLabel(path + ".missing"));
         }
         finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
     }
