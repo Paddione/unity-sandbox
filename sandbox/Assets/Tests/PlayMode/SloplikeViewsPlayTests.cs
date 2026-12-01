@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -21,8 +22,8 @@ public class SloplikeViewsPlayTests
     public void TearDown()
     {
         IntroCutscene.Skip();
-        foreach (var v in Object.FindObjectsByType<IntroCutsceneView>(FindObjectsSortMode.None)) Object.Destroy(v.gameObject);
-        foreach (var v in Object.FindObjectsByType<MuskTweetCardView>(FindObjectsSortMode.None)) Object.Destroy(v.gameObject);
+        foreach (var v in Object.FindObjectsByType<IntroCutsceneView>(FindObjectsSortMode.None)) Object.DestroyImmediate(v.gameObject);
+        foreach (var v in Object.FindObjectsByType<MuskTweetCardView>(FindObjectsSortMode.None)) Object.DestroyImmediate(v.gameObject);
         IntroCutscene.ResetRun();
         MuskTweetCard.ResetRun();
         RunProfile.Reset();
@@ -38,6 +39,7 @@ public class SloplikeViewsPlayTests
             yield return null;
             var view = Object.FindFirstObjectByType<IntroCutsceneView>();
             Assert.IsNotNull(view);
+            yield return null;
             Assert.IsTrue(view.GetComponentInChildren<Canvas>().enabled, "overlay up");
             Assert.AreEqual(0, view.CreatureCount);
             yield return new WaitForSecondsRealtime(IntroCutscene.BeatSeconds + 0.3f);
@@ -45,8 +47,10 @@ public class SloplikeViewsPlayTests
             Assert.AreEqual(BrainrotCreatures.All.Length, view.CreatureCount, "three creatures on the screens beat");
             Assert.IsTrue(IntroCutscene.Skip());
             yield return null;
-            Assert.IsFalse(view.GetComponentInChildren<Canvas>().enabled, "overlay down after skip");
-            Assert.AreEqual(0, view.CreatureCount);
+            yield return null;
+            Assert.IsTrue(view == null, "overlay and creatures gone after skip");
+            Assert.AreEqual(0, Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Count(t => t.name.StartsWith("Brainrot_")));
             Assert.IsFalse(IntroCutsceneView.Begin(resumedFromSave: false), "seen flag: once per campaign");
         }
         finally

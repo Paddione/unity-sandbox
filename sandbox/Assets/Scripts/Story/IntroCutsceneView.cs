@@ -23,6 +23,8 @@ public sealed class IntroCutsceneView : MonoBehaviour
     Text line;
     Text hint;
     readonly List<GameObject> creatures = new List<GameObject>();
+    /// <summary>The intro run this view drives (<see cref="IntroCutscene.Starts"/> at Begin).</summary>
+    int ownStart = -1;
 
     /// <summary>Creatures standing right now (test/shot seam).</summary>
     public int CreatureCount => creatures.Count;
@@ -31,7 +33,7 @@ public sealed class IntroCutsceneView : MonoBehaviour
     public static bool Begin(bool resumedFromSave)
     {
         if (!IntroCutscene.TryStartNewCampaign(Time.unscaledTime, resumedFromSave)) return false;
-        Ensure();
+        Ensure().ownStart = IntroCutscene.Starts;
         Debug.Log("[Intro] new campaign intro started.");
         return true;
     }
@@ -85,14 +87,20 @@ public sealed class IntroCutsceneView : MonoBehaviour
 
     void Update()
     {
-        IntroCutscene.Tick(Time.unscaledTime);
-        bool on = IntroCutscene.Active;
-        if (canvas.enabled != on) canvas.enabled = on;
-        if (!on)
+        // Only the run this view started: once it ends (or someone else started
+        // one, e.g. a headless caller with its own clock) the overlay goes away.
+        if (!IntroCutscene.Active || IntroCutscene.Starts != ownStart)
         {
-            ClearCreatures();
+            Destroy(gameObject);
             return;
         }
+        IntroCutscene.Tick(Time.unscaledTime);
+        if (!IntroCutscene.Active)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        if (!canvas.enabled) canvas.enabled = true;
         banner.text = IntroCutscene.BannerText;
         line.text = IntroCutscene.CurrentLine;
         hint.text = IntroText.Get("intro.skip");
