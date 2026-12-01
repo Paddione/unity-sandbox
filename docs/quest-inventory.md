@@ -6,202 +6,202 @@ Bei den Aktbossen kommt die Freigabe durch `ActBossGate.RequiredQuests` hinzu. D
 
 ## Akt 1
 
-### H1 · Der letzte Frachtkarren
+### H1 · Der letzte Chip-Frachter
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: keine
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Den Frachtbrief am Chip-Karren im Aschenmoor finden
-  - Den Moorschläger am Karren erschlagen
+  - Das Frachtmanifest am Chip-Frachter im Schrottsektor sichern
+  - Den Schrottbrecher am Frachter ausschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H2 · Das stille Archiv
+### H2 · Das Kaltarchiv
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H1 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Das Versunkene Beinhaus betreten
-  - Knochenwächter zerschlagen (×4)
-  - Den Hohlen Abt bezwingen
+  - Das Kaltarchiv betreten
+  - Archiv-Bots zerlegen (×4)
+  - Den Hohlen Admin abschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H3 · Lest die Namen
+### H3 · Lies die Logs
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Jorin Hagedorn an der Schmiede sprechen
-  - Musks Fabrik betreten
+  - Mit Jorin \
+  - Musks Gigafabrik betreten
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ActOneComplete
 
-### H4 · Der Mann im Ofen
+### H4 · Der Mann am Band
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H3 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Musk in seinem Ofen bezwingen
+  - Musk in seiner Gigafabrik bezwingen
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über ActOneComplete
 
-### H5 · Siebenundvierzig
+### H5 · Siebenundvierzig Feeds
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H4 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Ilsabe Krumm an ihrem Stand sprechen
+  - Mit Ilsa \
 - Abschluss: Abgabe bei Ottilie
 
-### N1 · Ilsabes Lieferbuch
+### N1 · Ilsas Schattenbuch
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Ilsabes Lieferbuch bei der Kiste im Aschenmoor bergen
+  - Ilsas Schattenbuch im Schrottsektor bergen
 - Abschluss: Abgabe bei Ilsabe
 
-### N2 · Die stillen Brüder
+### N2 · Die stillen Accounts
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: RareHelm
 - Ziele und Schauplätze:
-  - Grabtafeln im Beinhaus lesen (×3)
+  - Rack-Tags im Kaltarchiv auslesen (×3)
 - Abschluss: Abgabe bei Ottilie
 
-### N3 · Hagedorns Spitzen
+### N3 · Jorins Lanzenköpfe
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: KilnOpen
 - Questbelohnung: SmithKit, 50 Gold
 - Ziele und Schauplätze:
-  - Aschenlanzer in Musks Fabrik erschlagen (×6)
+  - Hydraulik-Lanzer in Musks Gigafabrik ausschalten (×6)
 - Abschluss: Abgabe bei Jorin
 
-### H14 · Der zweite Karren
+### H14 · Der zweite Frachter
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Fuhrfetzen am zweiten Chip-Karren im Aschenmoor finden (×2)
-  - Den Moorschläger am zweiten Karren erschlagen
+  - Manifest-Fetzen am zweiten Frachter im Schrottsektor sichern (×2)
+  - Den Schrottbrecher am zweiten Frachter ausschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H15 · Die siebte Tafel
+### H15 · Das siebte Rack-Tag
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Tafelbruchstücke im Beinhaus bergen (×3)
-  - Mit Ottilie Wachs sprechen
+  - Tag-Fragmente im Kaltarchiv bergen (×3)
+  - Mit Otti \
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über KilnOpen
 
-### H16 · Jorins Liste
+### H16 · Jorins Stückliste
 
 Hauptquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Die Fuhrliste in Musks Fabrik finden
-  - Aschenlanzer in Musks Fabrik erschlagen (×2)
+  - Die Versandliste in Musks Gigafabrik sichern
+  - Hydraulik-Lanzer in Musks Gigafabrik ausschalten (×2)
 - Abschluss: Abgabe bei Jorin
 - Nachträglicher Abschluss über ActOneComplete
 
-### H17 · Das zweite Siegel
+### H17 · Die zweite Signatur
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H4 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Ilsabe Krumm sprechen
-  - Mit Ottilie Wachs sprechen
+  - Mit Ilsa \
+  - Mit Otti \
 - Abschluss: automatisch nach den Zielen
 
-### N8 · Vogts Bote
+### N8 · Drehers Plombe
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: 100 Gold
 - Ziele und Schauplätze:
-  - Das Siegelband am zweiten Karren bergen
+  - Die Compliance-Plombe am zweiten Frachter bergen
 - Abschluss: Abgabe bei Ottilie
 
-### N9 · Das wache Licht
+### N9 · Die Status-LED
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: 60 Gold
 - Ziele und Schauplätze:
-  - Das Grablicht am Sarkophag im Beinhaus bergen
+  - Die Status-LED im Kaltarchiv bergen
 - Abschluss: Abgabe bei Ottilie
 
-### N10 · Schlackeglut
+### N10 · Überhitzte Knechte
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: KilnOpen
 - Questbelohnung: 80 Gold
 - Ziele und Schauplätze:
-  - Schlackenknechte in Musks Fabrik erschlagen (×4)
+  - Akkuknechte in Musks Gigafabrik ausschalten (×4)
 - Abschluss: Abgabe bei Jorin
 
-### N11 · Ilsabes Preis
+### N11 · Ilsas Preisliste
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: 120 Gold
 - Ziele und Schauplätze:
-  - Die lose Bestellseite in Musks Fabrik bergen
+  - Die lose Bestellseite in Musks Gigafabrik bergen
 - Abschluss: Abgabe bei Ilsabe
 
 ## Akt 2
 
-### H6 · Die letzte Fuhre
+### H6 · Leerer Transporter
 
 Hauptquest · Questgeber Merle · Annahme bei Merle
 
 - Voraussetzungen: ActOneComplete
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Die Glasbrache betreten
+  - Altmans Speicherpark betreten
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H7 · Scherben lesen
+### H7 · Prompt-Scherben
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H6 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Dünenseher erschlagen (×3)
+  - Prompt-Seher ausschalten (×3)
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
@@ -212,19 +212,19 @@ Hauptquest · Questgeber Merle · Annahme automatisch
 - Voraussetzungen: H7 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Altman, den Widder aus Speicherriegeln, bezwingen
+  - RAM Altman bezwingen
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H9 · Wessen Licht
+### H9 · Wessen Signal
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H8 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Merle Sandkamp sprechen
-  - Mit Ottilie Wachs sprechen
+  - Mit Merle \
+  - Mit Otti \
 - Abschluss: automatisch nach den Zielen
 
 ### N4 · Tamm
@@ -234,7 +234,7 @@ Nebenquest · Questgeber Merle · Annahme bei Merle
 - Voraussetzungen: H6 mindestens Active
 - Questbelohnung: 250 Gold
 - Ziele und Schauplätze:
-  - Einen Glasvogt in der Glasbrache bezwingen
+  - Einen VRAM-Vogt in Altmans Speicherpark bezwingen
 - Abschluss: Abgabe bei Merle
 
 ### N5 · Was die Seher sahen
@@ -244,148 +244,148 @@ Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 - Voraussetzungen: H5 mindestens Done, ActOneComplete
 - Questbelohnung: SeerCirclet
 - Ziele und Schauplätze:
-  - Dünenseher in der Glasbrache erschlagen (×4)
+  - Prompt-Seher in Altmans Speicherpark ausschalten (×4)
 - Abschluss: Abgabe bei Ilsabe
 
-### H18 · Was im Glas liegt
+### H18 · Was im Feed steckt
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H7 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Sehgläser der Dünenseher bergen (×2)
+  - Prompt-Optiken der Prompt-Seher bergen (×2)
   - Mit Merle sprechen
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H19 · Die Ordnung der Scherben
+### H19 · Wafer-Ordnung
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H8 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Glasscherben an den Glassäulen bergen (×3)
+  - Wafer-Scherben an den Rack-Pylonen bergen (×3)
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### N12 · Tamms Rad
+### N12 · Tamms Felge
 
 Nebenquest · Questgeber Merle · Annahme bei Merle
 
 - Voraussetzungen: N4 mindestens Done
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Das Speichenrad in der Glasbrache bergen
+  - Die Transporter-Felge in Altmans Speicherpark bergen
   - Zu Merle bringen
 - Abschluss: Abgabe bei Merle
 
-### N13 · Das fünfte Glas
+### N13 · Die fünfte Optik
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: N5 mindestens Done
 - Questbelohnung: 200 Gold
 - Ziele und Schauplätze:
-  - Das fünfte Sehglas bergen
+  - Die fünfte Prompt-Optik bergen
 - Abschluss: Abgabe bei Ilsabe
 
-### N14 · Tamms Scherbe
+### N14 · Tamms Wafer
 
 Nebenquest · Questgeber Merle · Annahme bei Merle
 
 - Voraussetzungen: H18 mindestens Active
 - Questbelohnung: 100 Gold
 - Ziele und Schauplätze:
-  - Tamms Scherbe an den Glassäulen bergen
+  - Tamms Wafer-Scherbe an den Rack-Pylonen bergen
 - Abschluss: Abgabe bei Merle
 
-### N15 · Die nächste Spende
+### N15 · Das nächste Kontingent
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: N5 mindestens Done
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Die Spendenseite in der Glasbrache bergen
+  - Den Kontingent-Beleg in Altmans Speicherpark bergen
 - Abschluss: Abgabe bei Ilsabe
 
 ## Akt 3
 
-### H10 · Die letzte Nacht in der Wacht
+### H10 · Letzte Schicht in der Signalwacht
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H9 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Ottilie sprechen
+  - Mit Otti sprechen
   - Mit Merle sprechen
-  - Mit Ilsabe sprechen
+  - Mit Ilsa sprechen
   - Mit Jorin sprechen
 - Abschluss: Abgabe bei Ottilie
 
-### N6 · Jorins Einschmelzen
+### N6 · Jorins Schrottpresse
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: H10 mindestens Active
 - Questbelohnung: SmithKit
 - Ziele und Schauplätze:
-  - Lanzenspitzen an der Schmiede abgeben (×4)
+  - Lanzenköpfe in der Werkstatt abgeben (×4)
 - Abschluss: Abgabe bei Jorin
 
-### N7 · Ilsabes letztes Angebot
+### N7 · Ilsas letztes Angebot
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H10 mindestens Active
 - Questbelohnung: 200 Gold
 - Ziele und Schauplätze:
-  - Die letzte Spendenseite zu Ilsabe bringen
+  - Den letzten Kontingent-Beleg zu Ilsa bringen
 - Abschluss: Abgabe bei Ilsabe
 
-### H11 · Glut am Moortor
+### H11 · Signalspuren am Sektortor
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H10 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Drei Glutspuren am Moortor deuten (×3)
+  - Drei Signalspuren am Sektortor auslesen (×3)
 - Abschluss: automatisch nach den Zielen
 
-### H12 · Die Warnerin
+### H12 · Die Safety-Warnerin
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H11 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Maude am Moortor bezwingen
+  - Maude am Sektortor bezwingen
 - Abschluss: automatisch nach den Zielen
 
-### H13 · Zerschlagen oder halten
+### H13 · Stecker ziehen oder laufen lassen
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H12 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - In die Wacht zurückkehren und entscheiden
+  - In die Signalwacht zurückkehren und entscheiden
 - Abschluss: automatisch nach den Zielen
 
 ## Akt 4
 
-### H20 · Die Schmelze
+### H20 · Die Siliziumschmelze
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H13 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Jensens Schmelze betreten
+  - Jensens Siliziumschmelze betreten
 - Abschluss: automatisch nach den Zielen
 
 ### H21 · Die Lederjacke

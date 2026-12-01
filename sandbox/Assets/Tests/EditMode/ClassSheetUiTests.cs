@@ -114,7 +114,7 @@ public class ClassSheetUiTests
         Assert.AreEqual(new Vector2(1920f, 1080f), scaler.referenceResolution);
         var texts = hero.GetComponentsInChildren<Text>();
         bool sawWisps = false;
-        foreach (var t in texts) if (t.text.StartsWith("Irrlichter")) sawWisps = true;
+        foreach (var t in texts) if (t.text.StartsWith("Micro-Drohnen")) sawWisps = true;
         Assert.IsTrue(sawWisps, "Wisps row rendered");
     }
 
@@ -161,13 +161,13 @@ public class ClassSheetUiTests
         ui.Refresh();
         bool sawEmpowered = false;
         foreach (var t in hero.GetComponentsInChildren<Text>())
-            if (t.text.Contains("Spalten") && t.text.Contains("Empowert"))
+            if (t.text.Contains("Kabel-Schnitt") && t.text.Contains("Empowert"))
                 sawEmpowered = true;
         Assert.IsTrue(sawEmpowered, "rank-5 row shows the empowered marker");
         prog.Sheet.cleaveRank = 4;
         ui.Refresh();
         foreach (var t in hero.GetComponentsInChildren<Text>())
-            Assert.IsFalse(t.text.Contains("Spalten") && t.text.Contains("Empowert"),
+            Assert.IsFalse(t.text.Contains("Kabel-Schnitt") && t.text.Contains("Empowert"),
                 "rank 4 must not show the empowered marker");
     }
 }

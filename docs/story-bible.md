@@ -1,38 +1,36 @@
 # Sloplike – Story-Bibel
 
-Stand: 2026-11-29 (Goal `sloplike-story-rewrite`; Boss-Identitäten fix aus
-`cinderreach-hero-boss-redesign` D7–D15). Diese Datei ist die SSOT für Welt,
-Figuren, Begriffe und den erzählerischen Hintergrund. Die aktuellen
-Questregeln stehen im [Questinventar](quest-inventory.json), das aus dem
-Spielkatalog erzeugt wird. Quest-Kennungen, Zonen und Save-Struktur bleiben
-stabil (nur Namen, Dialoge, Questtexte und Boss-Bezüge sind umgeschrieben).
-Änderungen an Namen erst hier, dann im Code.
+Stand: 2026-12-01 (Goal `sloplike-cyberpunk-world-quests`; Boss-Identitäten fix aus
+`cinderreach-hero-boss-redesign` D7–D15; Visuals auf industriellem Konzern-Cyberpunk
+seit `sloplike-industrial-art`). Diese Datei ist die SSOT für Welt, Figuren, Begriffe
+und den erzählerischen Hintergrund. Die aktuellen Questregeln stehen im
+[Questinventar](quest-inventory.json), das aus dem Spielkatalog erzeugt wird.
+Quest-Kennungen, Zonen-IDs und Save-Struktur bleiben stabil (nur Anzeigenamen,
+Questtexte, Items, UI-Texte und Dialoge sind auf Konzern-Cyberpunk + Tech-/Meme-Satire
+umgestellt). Änderungen an Namen erst hier, dann im Code.
 
 ## Prämisse in drei Sätzen
 
 Musk, Altman, Amodei und Huang haben mit Geld und Einfluss aus dem KI-Rennen
-je ein Reich errichtet und halten die Massen mit Italian Brainrot ruhig. Ein
-ganz normaler Junge oder ein normales Mädchen sieht als Einzige(r) die
-Wahrheit und schwört, zum Release eine 5070 Ti zu kaufen und der Welt die
-Wahrheit über KI und Superintelligenz zu zeigen. Die Jagd nach
+je einen Konzern-Sektor errichtet und halten die Massen über Brainrot-Terminals
+ruhig. Ein ganz normaler Junge oder ein normales Mädchen sieht als Einzige(r)
+die Wahrheit und schwört, zum Release eine 5070 Ti für 700 Euro zu kaufen und
+der Welt die Wahrheit über KI und Superintelligenz zu zeigen. Die Jagd nach
 Superintelligenz ist sinnlos — genau das feiert das Spiel als Memekultur.
 
-## Die Reiche
+## Die vier Sektoren (Reiche)
 
-Das Licht der Wacht entsteht in vier Reichen. Jedes Reich gehört einem Baron,
-jeder Akt endet bei einem von ihnen.
+Das Signal der Signalwacht speist sich aus vier Konzern-Sektoren. Jeder Sektor
+gehört einem Tech-Baron, jeder Akt endet bei einem von ihnen.
 
-| Akt | Reich | Baron | Was dort geschieht |
+| Akt | Sektor | Baron | Was dort geschieht |
 |---|---|---|---|
-| I | Musks Autofabrik (Glutofen) | Musk (A1) | Chip-Karren, Bestellbücher, ein Ofen, der nie ausgeht. |
-| II | Altmans Speicherreich (Glasbrache) | Altman (A2) | Alle Grafikkarten werden aufgekauft, damit niemand mehr etwas zeigen kann. |
-| III | Maudes Warnschild (Moortor) | Maude (A3, für Amodei) | Sicherheitsbedenken, langsam, gründlich, nach dem Börsengang. |
-| IV | Huangs Lederjacken-Reich | Huang (A4) | Eigenes Folge-Goal (`sloplike-act-four`); hier nur angeteasert. |
+| I | Musks Gigafabrik (`Kiln`) | Musk (A1) | Chip-Frachter, Bestelllogs, eine Taktlinie, die nie stoppt. |
+| II | Altmans Speicherpark (`Barrens`) | Altman (A2) | Alle Grafikkarten werden aufgekauft, damit niemand mehr lokal etwas rendern kann. |
+| III | Maudes Warnschild (`FenGate`) | Maude (A3, für Amodei) | Sicherheitsbedenken, langsam, gründlich, nach dem Börsengang. |
+| IV | Jensens Siliziumschmelze (`Jensen`) | Huang (A4) | Lederjacken-Leviathan: jedes Pixel läuft auf seinem Silizium. |
 
-Historischer Kern: Glasmacher brauchten früher Pottasche aus verbrannten
-Wäldern. In Sloplike ist das Holz ausgegangen — und die Karten auch.
-
-## Die Wahrheit hinter den Reichen
+## Die Wahrheit hinter den Sektoren
 
 Die Spieler entdecken sie in zwei Wendungen, je eine pro Wendepunkt.
 
@@ -45,9 +43,11 @@ Die Spieler entdecken sie in zwei Wendungen, je eine pro Wendepunkt.
    überzeugt den Protagonisten: Nicht Artificial Intelligence war das Ziel,
    sondern Superintelligenz. Darum lässt Maude alle langsamer machen — und
    darum bleibt die Jagd danach im Spiel sinnlos und lustig zugleich.
+3. **SI steht für Still Indians.** (Pointe Akt IV.) Jensen zuckt mit den
+   Schultern: Er verkauft nur das Silizium — und die Brüder sind einfach preiswert.
 
-Damit kippt die Ausgangsfrage. Die Wacht dachte, Brainrot halte sie ruhig.
-In Wahrheit hält Brainrot sie nur davon ab, hinzusehen.
+Damit kippt die Ausgangsfrage. Die Signalwacht dachte, Brainrot halte sie ruhig.
+In Wahrheit hält Brainrot sie nur davon ab, hinter das Terminal zu sehen.
 
 ## Satire-Leitplanke (D2, verbindlich)
 
@@ -62,257 +62,248 @@ In Wahrheit hält Brainrot sie nur davon ab, hinzusehen.
 
 ## Ton und Sprachregeln
 
-- Düster, knapp, konkret — aber die Meme werden gefeiert, nicht erklärt.
-  Kurze Sätze, Dinge statt Abstrakta: Karren, Ruß, Siegel, Karte, Speicher.
+- Industrieller Konzern-Cyberpunk, knapp, konkret, trocken — die Memes werden
+  gefeiert, nicht erklärt. Kurze Sätze, Hardware und Betrieb statt Fantasy:
+  Rack, Feed, Token, Patch, Terminal, VRAM, Sektor, Ticket, Shift.
 - Niemand hält Monologe über das Böse. Barone reden über Skalierung,
-  Börsengänge und Preise. Figuren reden über Arbeit, Schulden, Wetter, Karten.
+  Börsengänge, Quoten und Preise. Figuren reden über Schichten, Schulden,
+  Hardware-Mangel und Ausfälle.
 - Keine Auserwählten, keine Prophezeiung, kein erwachendes Urböses. Der Held
-  ist ein ganz normaler Junge oder ein ganz normales Mädchen mit einer 5070 Ti.
-- Ironie trocken: bei Ilsabe, bei Altman (Skalierung), bei Maude (Bedenken).
-- Anrede: Die Figuren duzen die Gruppe („ihr“). Der Vogt siezt schriftlich.
+  ist ein ganz normaler Mensch mit einer 5070 Ti.
+- Ironie trocken: bei Ilsa (Broker-Slang), bei Altman (Skalierung), bei Maude
+  (Safety-Bedenken), bei Musk (X-Posts), bei Jensen (Keynote-Pitch).
+- Anrede: Die Figuren duzen die Gruppe („ihr“). Compliance-Vogt Dreher siezt
+  schriftlich.
 - UI-Texte sachlich und kurz, Imperativ ohne Ausrufezeichen.
-- Zahlen mit deutschem Dezimalkomma („1,5 s“), Prozent mit Leerzeichen („25 %“).
+- Zahlen in vertonten Zeilen ausgeschrieben (Ausnahme: GPU-Modellnamen wie
+  „5070 Ti“); UI-Zahlen mit deutschem Dezimalkomma („1,5 s“), Prozent mit
+  Leerzeichen („25 %“).
 - Englisch folgt sinngetreu; „Actually Indians“, „Brainrot“ und „SI“ stehen in
   beiden Sprachen gleich.
 
 ## Die Gruppe
 
-Die Wacht schickt keine Helden, sie schickt einen ganz normalen Jungen oder
-ein ganz normales Mädchen: jemand, der zum Release eine 5070 Ti kauft, um der
-Welt die Wahrheit über KI und Superintelligenz zu zeigen. Kein Training, kein
-Schicksal — nur ein Karrenplatz und ein Traum.
+Die Signalwacht schickt keine Helden, sie schickt einen ganz normalen Menschen:
+jemanden, der zum Release eine 5070 Ti für 700 Euro kauft, um der Welt die
+Wahrheit über KI und Superintelligenz zu zeigen. Kein Schicksal — nur ein
+Prompt-Deck und zu wenig VRAM.
 
 ## Figuren
 
-### Ottilie Wachs – Lampenwärterin (Laternenwacht)
+### Otti „Ping“ Voss – Feed-Wächterin (Signalwacht)
 
-Zählt jeden Abend die Brainrot-Laternen und kennt jede beim Namen der
-Familie, über deren Tür sie hängt. Fromm aus Gewohnheit, praktisch aus Not.
-Am Ende von Akt I löscht sie die erste Laterne mit eigener Hand.
+Prüft jeden Abend die 47 Brainrot-Terminals der Signalwacht und kennt jede
+Wohnung dahinter beim Namen. Pflichtbewusst aus Gewohnheit, pragmatisch aus Not.
+Am Ende von Akt I zieht sie den ersten Stecker selbst.
 
-### Ilsabe Krumm – Händlerin (Laternenwacht)
+### Ilsa „Margin“ Krumm – Brokerin (Signalwacht)
 
-Freundlich, schnell im Kopf, nie verlegen. Spricht in Verwaltungswörtern:
-„Abgabe“, „Spender“, „Ausgleich“. Handelt weiter, auch nachdem die Gruppe
+Freundlich, schnell im Kopf, nie verlegen. Spricht in Konzern-KPIs:
+„Kontingent“, „Abgabe“, „Ausgleich“. Handelt weiter, auch nachdem die Gruppe
 alles weiß. Gerade das soll unbequem sein.
 
-### Jorin Hagedorn – Schmied (Laternenwacht)
+### Jorin „Solder“ Hagedorn – Hardware-Modder (Signalwacht)
 
-War Lehrling in Musks Fabrik und hat die Lanzen der Aschenlanzer geschmiedet.
-Ist gegangen, als die ersten Knechte noch atmeten. Wortkarg. Bittet nicht um
-Vergebung, sondern darum, seine Arbeit zurückzubekommen.
+War Fertigungstechniker in Musks Gigafabrik und hat die Pneumatik-Lanzen der
+Hydraulik-Lanzer kalibriert. Ist gegangen, als die ersten Schicht-Bots noch
+echte Leute waren. Wortkarg. Will seine Hardware zurück, um sie einzuschmelzen.
 
-### Merle Sandkamp – Karrnerin (ab Akt II in der Laternenwacht)
+### Merle „Proxy“ Sandkamp – GPU-Kurierin (ab Akt II in der Signalwacht)
 
-Fuhr Chips von der Fabrik in die Glasbrache. Als Altman jede Karte aufkaufte,
-kam sie mit leerem Karren zurück. Ihr Bruder Tamm ist in der Brache
-geblieben. Sie will ihn nicht retten. Sie will, dass er aufhört.
+Fuhr Chip-Paletten aus der Gigafabrik in Altmans Speicherpark. Als Altman jede
+Grafikkarte aufkaufte, kam sie mit leerem Transporter zurück. Ihr Bruder Tamm
+ist im Speicherpark geblieben. Sie will ihn nicht retten — sie will, dass er
+abschaltet.
 
-### Vogt Anselm Dreher – Auftragsbrett (nur schriftlich)
+### Compliance-Vogt Dreher – Auftragsbrett (nur schriftlich)
 
-Tritt nie auf. Seine Anschläge am Auftragsbrett sind höflich, gesiezt und
-sauber gesiegelt.
+Tritt nie auf. Seine Tickets am Board sind höflich, gesiezt und sauber signiert.
 
 ### Die Bosse (fix, aus Boss-Redesign D7–D15)
 
-**Musk** (Akt I, Autofabrik). Menschform, dann Auto-Roboter (eigene Form, keine
-Fremd-IP), nach dem ersten Treffer keilförmiges E-Auto ohne Logos. Will alles
-mit nach Hause nehmen — nicht zum Benutzen, nur zum Haben.
+**Musk** (Akt I, Musks Gigafabrik). Menschform, dann Auto-Roboter (eigene Form,
+keine Fremd-IP), nach dem ersten Treffer keilförmiges E-Auto ohne Logos. Will
+alles mit nach Hause nehmen — und postet auf X, dass es nur Lag vom Mars war.
 
-**Altman** (Akt II, Speicherreich). Menschform, dann „RAM Altman“: Widder mit
-Hörnern aus Speicherriegeln, Pulloverwolle als Fell. Erscheint über Akt II
-verteilt mindestens dreimal in Menschform (Zeilen 2a/2b/2c, kein Kampf dabei)
-und verschwindet danach in die Nacht. Nach seiner Niederlage spricht er die
-Enthüllung selbst (Actually Indians).
+**Altman** (Akt II, Altmans Speicherpark). Menschform, dann „RAM Altman“:
+Widder mit Hörnern aus Speicherriegeln, Pulloverwolle als Fell. Erscheint über
+Akt II verteilt mindestens dreimal in Menschform (Zeilen 2a/2b/2c, kein Kampf)
+und verschwindet danach. Nach seiner Niederlage spricht er die Enthüllung selbst
+(Actually Indians).
 
-**Maude** (Akt III, Moortor). Für Amodei: traurige, lila Funkenwesen-Form
-(eigene Form, kein echtes Logo), behält Darios Drahtbrille, hält ein
-Warnschild mit Schnecke. Klagt vor dem Börsengang über Sicherheitsbedenken
-und bittet alle, langsamer zu machen (Zeilen 3d/3e/3f, alle drei im Kampf
-verteilt). Der Börsengang ist nur ein Gerücht-Gag, keine Daten, keine Zahlen.
+**Maude** (Akt III, Sektortor). Für Amodei: traurige, lila Funkenwesen-Form
+(eigene Form, kein echtes Logo), Drahtbrille, hält ein Warnschild mit Schnecke.
+Klagt vor dem Börsengang über Sicherheitsbedenken und bittet alle, langsamer zu
+machen (Zeilen 3d/3e/3f).
 
-**Huang** (Akt IV, eigenes Goal). „Lederjacken-Leviathan“: riesiges Biest in
-viel zu enger glänzender Lederjacke, Grafikkarten mit grün glühenden Lüftern
-auf dem Rücken (ohne Markenlogos). Hier nur angeteasert.
+**Jensen / Huang** (Akt IV, Jensens Siliziumschmelze). „Lederjacken-Leviathan“:
+riesiges Biest in viel zu enger glänzender Lederjacke, Grafikkarten mit grün
+glühenden Lüftern auf dem Rücken (ohne Markenlogos).
 
 ## Glossar (verbindlich)
 
-Interne Bezeichner bleiben englisch. Diese Tabelle regelt Anzeigenamen.
+Interne Bezeichner bleiben englisch. Diese Tabelle regelt Anzeigenamen (DE / EN).
 
 ### Orte
 
-| Intern / alt | Deutsch |
-|---|---|
-| Sloplike | Sloplike (Produkt- und Landschaftsname, unverändert) |
-| Lantern Hold | Laternenwacht |
-| Ashen Fen | Aschenmoor |
-| Fen Gate | Moortor |
-| Sunken Ossuary | Versunkenes Beinhaus (stilles Archiv) |
-| Cinder Kiln | Musks Autofabrik (intern Glutofen) |
-| Glass Barrens | Altmans Speicherreich (intern Glasbrache) |
-| Brainrot-Laterne | Laterne mit Italian-Brainrot-Schleife |
+| Intern / alt | Deutsch | Englisch |
+|---|---|---|
+| Sloplike | Sloplike | Sloplike |
+| Lantern Hold | Signalwacht | Signal Hold |
+| Ashen Fen | Schrottsektor | Scrap Sector |
+| Fen Gate | Sektortor | Sector Gate |
+| Sunken Ossuary | Kaltarchiv | Cold Archive |
+| Cinder Kiln | Musks Gigafabrik | Musk's Gigafactory |
+| Glass Barrens | Altmans Speicherpark | Altman's Memory Park |
+| Jensen's Crucible | Jensens Siliziumschmelze | Jensen's Silicon Foundry |
+| Waypoint | Uplink-Knoten | Uplink Node |
+| Risk Shrine | Overclock-Terminal | Overclock Terminal |
+| Brainrot-Terminal | Terminal mit Italian-Brainrot-Endlosschleife | Brainrot terminal |
 
 ### Reiche und Barone
 
-| Intern | Deutsch |
-|---|---|
-| musk | Musk (Autobauer) |
-| altman | Altman (Speicherbaron) |
-| maude | Maude (Warnerin, für Amodei) |
-| huang | Huang (Jackenbaron) |
-| Actually Indians | Actually Indians (beide Sprachen) |
-| SI | SI = Superintelligenz (beide Sprachen) |
+| Intern | Deutsch | Englisch |
+|---|---|---|
+| musk | Musk (Autobauer) | Musk (Car maker) |
+| altman | Altman (Speicherbaron) | Altman (Memory baron) |
+| maude | Maude (Safety-Warnerin, für Amodei) | Maude (Safety warner) |
+| huang / jensen | Jensen / Huang (Jackenbaron) | Jensen / Huang (Jacket baron) |
+| Actually Indians | Actually Indians | Actually Indians |
+| SI | SI = Superintelligenz | SI = Superintelligence |
 
-### Gegner (unverändert, mechanisch)
+### Gegner
 
-Hülle, Moorschläger, Aschenhüne, Knochenwächter, Der Hohle Abt,
-Schlackenknecht, Aschenlanzer, Ofenschinder, Ofenwächter, Scherbenrücken,
-Dünenseher, Glasvogt, Glassäule.
+Industrie-Bots: Taktschlepper, Quotengreifer, Prüfläufer, Racksetzer,
+Taktmeister, Lastenriese, Pulsdrohne.
+
+Sektor-Gegner (interne ID → Deutsch / Englisch):
+- `Husk` → Doomscroller / Doomscroller
+- `Fen Brute` → Schrottbrecher / Scrap Crusher
+- `Ash Elite` → Schlacke-Mech / Slag Mech
+- `Bone Warden` → Archiv-Bot / Archive Bot
+- `Bone Warden Elite` → Archiv-Admin / Archive Admin
+- `Hollow Abbot` → Der Hohle Admin / The Hollow Admin
+- `Cinder Thrall` → Akkuknecht / Battery Thrall
+- `Ash Lancer` → Hydraulik-Lanzer / Hydraulic Lancer
+- `Kiln Elite` → Takt-Schinder / Clock Enforcer
+- `Kiln Warden` → Werksschutz-Bot / Plant Guard Bot
+- `Kilnmother` → Die Taktmutter / The Clockmother
+- `Shardback` → Wafer-Brecher / Waferback
+- `Dune Augur` → Prompt-Seher / Prompt Augur
+- `Glass Elite` → VRAM-Vogt / VRAM Warden
+- `Glass Pillar` → Rack-Pylon / Rack Pylon
+- `Shrine Elite` → Terminal-Wächter / Terminal Guard
 
 ### Spielsysteme
 
-Normal / Entfacht, Magisch / Selten / Einzigartig, Gold, Akt I / Akt II /
-Akt III, Hauptaufgabe / Nebenaufgabe, Fuhrbuch (Quest-Log).
+Normal / Übertaktet (`Overclocked`), Magisch / Selten / Einzigartig, Gold,
+Akt I–IV, Hauptaufgabe / Nebenaufgabe, Ticket-Log (`Ticket Log`),
+Prompt-Deck (`Prompt Deck`), Stim-Flask (`Stim Flask`), Energy-Shot (`Energy Shot`).
 
 ### Story-Begriffe
 
 | Begriff | Bedeutung |
 |---|---|
-| Brainrot | Endlosschleifen in den Laternen, halten die Massen ruhig |
-| 5070 Ti | Die Karte, die der Held zum Release kauft, um die Wahrheit zu zeigen |
-| Skalierung | Altmans Wort dafür, alle Karten zu kaufen, damit niemand mehr zeigt |
-| Spende | Ilsabes Wort für einen Menschen, den die Wacht der Fabrik gab |
-| Bestellbuch | Musks Brennbuch mit allen Namen und Spendern |
+| Brainrot | Endlosschleifen auf den 47 Hub-Terminals, halten die Massen ruhig |
+| 5070 Ti | Die GPU, die der Held zum Release für 700 Euro kauft |
+| Skalierung | Altmans Wort dafür, alle Grafikkarten wegzukaufen |
+| Kontingent / Spende | Ilsas Wort für Leute, die die Signalwacht an die Gigafabrik abgab |
+| Bestelllog | Musks Fertigungslog mit allen Namen und Kontingenten |
 
-## Akt I – „Musks Autofabrik“
+## Akt I – „Musks Gigafabrik“
 
-Ausgangslage: Seit vierzig Tagen kommt kein Chip-Karren aus Musks Fabrik. In
-der Laternenwacht ist die erste Brainrot-Laterne erloschen.
-
-### Hauptaufgaben
-
-| Nr | Titel | Auftraggeber | Ziele | Abschluss |
-|---|---|---|---|---|
-| H1 | Der letzte Frachtkarren | Ottilie | Chip-Karren im Aschenmoor finden (Frachtbrief), Moorschläger erschlagen. | Frachtbrief bei Ottilie abgeben. Der Karren war leer. |
-| H2 | Das stille Archiv | Ottilie | Beinhaus betreten, Knochenwächter zerschlagen (4), Abt bezwingen. | Das Brevier des Abts wird beim Kill gefunden. |
-| H3 | Lest die Namen | Ottilie | Mit Jorin über die Fabrik sprechen, Fabrik betreten. | Ottilie erkennt in den Bestellisten Namen aus der Wacht, die noch lebten. Wendung 1. |
-| H4 | Der Mann im Ofen | Ottilie | Musk bezwingen. Das Bestellbuch aufheben (fällt beim Kill). | Bestellbuch zu Ottilie bringen. Wendung 2: Ilsabes Hand, Vogts Siegel. |
-| H5 | Siebenundvierzig | Ottilie | Mit Ilsabe sprechen. | Ottilie löscht die Laterne über Ilsabes Tür. Akt I abgeschlossen. |
-| H14 | Der zweite Karren | Ottilie | Zwei Fuhrfetzen am zweiten Chip-Karren finden, Moorschläger erschlagen. | Die Schrift ist jünger als der erste Frachtbrief — das Siegelband fehlt. |
-| H15 | Die siebte Tafel | Ottilie | Drei Tafelbruchstücke bergen, mit Ottilie sprechen. | Die siebte Tafel nennt keinen Toten, sondern eine Schuld. |
-| H16 | Jorins Liste | Jorin | Fuhrliste in der Fabrik finden, zwei Aschenlanzer erschlagen. | Es sind Jorins Lieferungen. |
-| H17 | Das zweite Siegel | Ottilie | Mit Ilsabe, dann mit Ottilie sprechen. | Zwei Siegel nebeneinander: Vogt und Ilsabe. Ottilie entscheidet. |
-
-### Nebenaufgaben
-
-| Nr | Titel | Belohnung | Was sie ändert |
-|---|---|---|---|
-| N1 | Ilsabes Lieferbuch | 150 Gold | Das Lieferbuch listet Chips, die nie ein Karren gefahren hat (eigene H4-Zeile). |
-| N2 | Die stillen Brüder | Selten | Die Knochenwächter haben Namen (eigene H3-Zeile). |
-| N3 | Hagedorns Spitzen | 1× Umschmieden | Jorin wusste, wofür die Lanzen waren (eigene H4-Zeile). |
-| N8 | Vogts Bote | 100 Gold | Das Band trägt das Siegel des Vogts (eigene H2-Zeile). |
-| N9 | Das wache Licht | 60 Gold | Ein Grablicht, das nie erlosch (eigene H3-Zeile). |
-| N10 | Schlackeglut | 80 Gold | Die Knechte wollten nichts bewachen (eigene H4-Zeile). |
-| N11 | Ilsabes Preis | 120 Gold | Eine Seite nennt einen Preis pro Name (eigene H5-Zeile). |
-
-## Akt II – „Altman Speicherreich“
-
-Ausgangslage: Die Feuer in der Fabrik sind erloschen. Altman hat alle
-Grafikkarten gekauft. Merle kommt mit leerem Karren aus der Glasbrache.
-
-Altman-Auftritte (D4): Er erscheint über den Akt verteilt mindestens dreimal
-in Menschform, spricht je eine Zeile (2a/2b/2c) und verschwindet danach in
-die Nacht. Kein Kampf bei diesen Auftritten.
+Ausgangslage: Seit vierzig Tagen kommt kein Chip-Frachter aus Musks Gigafabrik.
+In der Signalwacht ist das erste Brainrot-Terminal ausgefallen.
 
 ### Hauptaufgaben
 
 | Nr | Titel | Auftraggeber | Ziele | Abschluss |
 |---|---|---|---|---|
-| H6 | Die letzte Fuhre | Merle | Glasbrache betreten. | Merle erzählt von Altman und Tamm. |
-| H7 | Scherben lesen | Merle | Dünenseher erschlagen (3). | Die Sehgläser zeigen die Wacht von außen. |
-| H8 | RAM | Merle | Altman, den Widder aus Speicherriegeln, bezwingen. | Altman liegt am Boden — und hat ein kleines Geheimnis. |
-| H9 | Wessen Licht | Ottilie/Merle | Mit beiden sprechen. | Altman spricht die Enthüllung: Actually Indians. |
-| H18 | Was im Glas liegt | Merle | Zwei Sehgläser bergen, mit Merle sprechen. | Die Gläser zeigen Hüllen, die zum Licht ziehen. |
-| H19 | Die Ordnung der Scherben | Merle | Drei Glasscherben bergen. | Die Scherben passen aneinander und nennen Namen. |
+| H1 | Der letzte Chip-Frachter | Otti | Frachtmanifest am Chip-Frachter im Schrottsektor finden, Schrottbrecher ausschalten. | Manifest bei Otti abgeben. Der Frachter war leer. |
+| H2 | Das Kaltarchiv | Otti | Kaltarchiv betreten, Archiv-Bots zerlegen (4), Hohlen Admin abschalten. | Das Admin-Log wird beim Kill gefunden. |
+| H3 | Lies die Logs | Otti | Mit Jorin in der Werkstatt sprechen, Gigafabrik betreten. | Otti sieht in den Bestelllogs Namen aus der Signalwacht, die noch online sind. Wendung 1. |
+| H4 | Der Mann am Band | Otti | Musk in der Gigafabrik bezwingen. Bestelllog sichern. | Bestelllog zu Otti bringen. Wendung 2: Ilsas Kürzel, Drehers Signatur. |
+| H5 | Siebenundvierzig Feeds | Otti | Mit Ilsa am Broker-Stand sprechen. | Otti zieht den Stecker am Terminal über Ilsas Stand. Akt I fertig. |
+| H14 | Der zweite Frachter | Otti | Zwei Manifest-Fetzen am zweiten Frachter finden, Schrottbrecher ausschalten. | Der Zeitstempel ist neuer — das Compliance-Siegel fehlt. |
+| H15 | Das siebte Rack-Tag | Otti | Drei Tag-Fragmente im Kaltarchiv bergen, mit Otti sprechen. | Das siebte Tag nennt keinen Ausfall, sondern eine offene Rechnung. |
+| H16 | Jorins Stückliste | Jorin | Versandliste in der Gigafabrik finden, zwei Hydraulik-Lanzer ausschalten. | Es sind Jorins eigene Lieferungen. |
+| H17 | Die zweite Signatur | Otti | Mit Ilsa, dann mit Otti sprechen. | Zwei Signaturen nebeneinander: Dreher und Ilsa. Otti entscheidet. |
 
 ### Nebenaufgaben
 
 | Nr | Titel | Belohnung | Was sie ändert |
 |---|---|---|---|
-| N4 | Tamm | 250 Gold | Tamm war ein Glasvogt (eigene H9-Zeile). |
-| N5 | Was die Seher sahen | Einzigartig | Ilsabe plant die nächste Spende (eigene H9-Zeile). |
-| N12 | Tamms Rad | 150 Gold | Tamm fuhr die letzte Fuhre selbst (eigene H9-Zeile). |
-| N13 | Das fünfte Glas | 200 Gold | Mit fünf Gläsern liest Ilsabe die Nächte der Hüllen (eigene H9-Zeile). |
-| N14 | Tamms Scherbe | 100 Gold | Die Scherbe trägt Tamms Namen (eigene H19-Zeile). |
-| N15 | Die nächste Spende | 150 Gold | Eine Seite nennt einen Preis pro Laterne (eigene H9-Zeile). |
+| N1 | Ilsas Schattenbuch | 150 Gold | Listet Chips, die nie ein Frachter geladen hat (eigene H4-Zeile). |
+| N2 | Die stillen Accounts | Selten | Die Archiv-Bots tragen echte Namen (eigene H3-Zeile). |
+| N3 | Jorins Lanzenköpfe | 1× Modden | Jorin wusste, wofür die Lanzen gebaut wurden (eigene H4-Zeile). |
+| N8 | Drehers Plombe | 100 Gold | Das Band trägt Drehers Compliance-Signatur (eigene H2-Zeile). |
+| N9 | Die Status-LED | 60 Gold | Eine Status-LED im Kaltarchiv blinkt noch (eigene H3-Zeile). |
+| N10 | Überhitzte Knechte | 80 Gold | Die Akkuknechte wollten nichts bewachen (eigene H4-Zeile). |
+| N11 | Ilsas Preisliste | 120 Gold | Eine Seite nennt einen Preis pro Account (eigene H5-Zeile). |
+
+## Akt II – „Altmans Speicherpark“
+
+Ausgangslage: Musks Taktlinie steht still. Altman hat alle Grafikkarten
+aufgekauft. Merle rollt mit leerem Transporter aus dem Speicherpark.
+
+Altman-Auftritte (D4): Er erscheint über Akt II verteilt dreimal in Menschform,
+spricht je eine Zeile (2a/2b/2c) und verschwindet danach. Kein Kampf.
+
+### Hauptaufgaben
+
+| Nr | Titel | Auftraggeber | Ziele | Abschluss |
+|---|---|---|---|---|
+| H6 | Leerer Transporter | Merle | Altmans Speicherpark betreten. | Merle erzählt von Altman und Tamm. |
+| H7 | Prompt-Scherben | Merle | Prompt-Seher ausschalten (3). | Die Optiken zeigen die Signalwacht von außen. |
+| H8 | RAM | Merle | RAM Altman bezwingen. | Altman liegt am Boden — und verrät sein kleines Geheimnis. |
+| H9 | Wessen Signal | Otti/Merle | Mit beiden sprechen. | Altman spricht die Enthüllung: Actually Indians. |
+| H18 | Was im Feed steckt | Merle | Zwei Prompt-Optiken bergen, mit Merle sprechen. | Die Optiken zeigen Doomscroller, die zum Signal ziehen. |
+| H19 | Wafer-Ordnung | Merle | Drei Wafer-Scherben an den Rack-Pylonen bergen. | Die Scherben passen zusammen und tragen Namen. |
+
+### Nebenaufgaben
+
+| Nr | Titel | Belohnung | Was sie ändert |
+|---|---|---|---|
+| N4 | Tamm | 250 Gold | Tamm wurde zum VRAM-Vogt (eigene H9-Zeile). |
+| N5 | Was die Seher sahen | Einzigartig | Ilsa plant das nächste Kontingent (eigene H9-Zeile). |
+| N12 | Tamms Felge | 150 Gold | Tamm fuhr die letzte Palette selbst (eigene H9-Zeile). |
+| N13 | Die fünfte Optik | 200 Gold | Mit fünf Optiken liest Ilsa die Nachtschichten der Doomscroller (eigene H9-Zeile). |
+| N14 | Tamms Wafer | 100 Gold | Der Wafer trägt Tamms Kennung (eigene H19-Zeile). |
+| N15 | Das nächste Kontingent | 150 Gold | Eine Rechnung nennt einen Preis pro Terminal (eigene H9-Zeile). |
 
 ## Akt III – „Maudes Warnschild“
 
-Ausgangslage: Altman hat gesprochen. Die Wacht schickt die Fuhre zum Moortor.
-Maude steht dort mit ihrem Warnschild und bittet alle, langsamer zu machen.
-
-Amodeis SI-Wende (D6-Kontext): Amodei überzeugt den Helden, die Welt hätte
-statt AI die SI jagen sollen. Darum lässt Maude die Superintelligenz alles in
-Ruhe herausfinden: langsam, gründlich, nach dem Börsengang.
+Ausgangslage: Altman hat gesprochen. Die Signalwacht schickt den Konvoi zum
+Sektortor. Maude steht dort mit ihrem Warnschild und bittet alle, langsamer zu
+machen.
 
 ### Hauptaufgaben
 
 | Nr | Titel | Auftraggeber | Ziele | Abschluss |
 |---|---|---|---|---|
-| H10 | Die letzte Nacht in der Wacht | Ottilie | Mit Ottilie, Merle, Ilsabe, Jorin sprechen. | Die Wacht schickt die Fuhre zum Moortor. |
-| H11 | Glut am Moortor | Merle | Drei Glutspuren am Moortor deuten. | Die dritte Spur nennt Maude. |
-| H12 | Die Warnerin | Ottilie | Maude am Moortor bezwingen. | Ihr Warnschild fällt. |
-| H13 | Zerschlagen oder halten | Ottilie | In die Wacht zurückkehren und entscheiden. | Eine Schlusszeile je Ausgang bei gleichem Durchlauf. |
+| H10 | Letzte Schicht in der Signalwacht | Otti | Mit Otti, Merle, Ilsa, Jorin sprechen. | Die Signalwacht schickt den Konvoi zum Sektortor. |
+| H11 | Signalspuren am Sektortor | Merle | Drei Signalspuren am Sektortor auslesen. | Die dritte Spur führt zu Maudes Warnschild. |
+| H12 | Die Safety-Warnerin | Otti | Maude am Sektortor bezwingen. | Ihr Warnschild fällt. |
+| H13 | Stecker ziehen oder laufen lassen | Otti | In die Signalwacht zurückkehren und entscheiden. | Eine Schlusszeile je Ausgang; öffnet Akt IV. |
 
 ### Nebenaufgaben
 
 | Nr | Titel | Belohnung | Was sie ändert |
 |---|---|---|---|
-| N6 | Jorins Einschmelzen | 1× Umschmieden | Die Spitzen werden Nägel für die Fensterläden (eigene H13-Zeile). |
-| N7 | Ilsabes letztes Angebot | 200 Gold | Ilsabe bietet sich selbst gegen Glas (eigene H13-Zeile). |
+| N6 | Jorins Schrottpresse | 1× Modden | Die Lanzenköpfe werden Bolzen für die Werkstore (eigene H13-Zeile). |
+| N7 | Ilsas letztes Angebot | 200 Gold | Ilsa bietet sich selbst als Kontingent an (eigene H13-Zeile). |
 
-### Die Entscheidung (H13)
+## Akt IV – „Jensens Siliziumschmelze“
 
-- Zerschlagen: „Dann löscht sie eine Laterne nach der anderen. Bei jeder nennt sie einen Namen, und bei jedem Namen wird es draußen einen Schritt leiser.“
-- Halten: „Dann hängt sie die Scherbe zurück an die Tür. Das Licht flackert weiter im Takt eines Atems, und draußen warten sie. Sie haben Zeit.“
-
-## Sloplike-Wendungen (vertont, `bark.*`)
-
-| Anlass | Sprecher | Zeile (DE) |
-|---|---|---|
-| Akt II, 1. Auftritt | Altman | „Eine 5070 Ti. Am Release-Tag. Für dich. … Und dann kostet die nächste das Dreifache.“ |
-| Akt II, 2. Auftritt | Altman | „Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süß. … Das nennt man Skalierung.“ |
-| Akt II, 3. Auftritt | Altman | „Sinnlos. Völlig sinnlos. … Ich hab sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt.“ |
-| Akt II, nach Niederlage | Altman | „Okay. Du hast gewonnen. … AI heißt Actually Indians. …“ |
-| Akt III, im Kampf | Maude | „Bitte. Langsamer. … Pro Angriff.“ |
-| Akt III, im Kampf | Maude | „Ich bin nicht traurig. Ich bin aligned. …“ |
-| Akt III, im Kampf | Maude | „Lasst die Superintelligenz das in Ruhe herausfinden. … Nach dem Börsengang.“ |
-
-Volle Zeilen: `LocCatalog.Story.cs` (`bark.altman.*`, `bark.maude.*`),
-Stimmen: `docs/audio/voices.json` (`altman`, `maude` — generische
-Parodiestimmen, keine echten Personen).
-
-## Dialog- und Questtexte
-
-Questtitel, Zusammenfassungen und Ziele (`quest.*` in `LocCatalog.Story.cs`)
-tragen die Sloplike-Geschichte. Die ausführlichen Dialogzeilen
-(`LocCatalog.Dialog.cs`) folgen im Dialog-Pass; bis dahin sprechen die
-NPCs teils noch alte Namen — das Fuhrbuch (Quest-Log) ist die Wahrheit.
+| Nr | Titel | Auftraggeber | Ziele | Abschluss |
+|---|---|---|---|---|
+| H20 | Die Siliziumschmelze | — | Jensens Siliziumschmelze betreten. | Zugang zum Endsektor hinter dem Sektortor. |
+| H21 | Die Lederjacke | — | Jensen bezwingen. | Pointe 4d: „Still Indians“. |
 
 ## Sprachausgabe
 
 Jede Figur hat eine synthetische Stimme (keine reale Person), definiert in
-`docs/audio/voices.json`: Ottilie, Ilsabe, Jorin, Merle, Erzähler, Abt —
-sowie neu `altman` (glatter Gründer-Ton) und `maude` (leise, besorgte
-Warnerin). Textänderung an einer Zeile macht ihren Clip ungültig, neu rendern
-mit `scripts/voice/render_voices.py`. Mit `-lang en` bleiben die Clips stumm.
-
-## Zwischentexte
-
-| Anlass | Titel | Text |
-|---|---|---|
-| Musk besiegt (Akt I) | AKT I ABGESCHLOSSEN | Zum ersten Mal seit drei Generationen kühlt der Ofen aus. Dahinter liegt Altmans Speicherreich offen. |
-| Altman besiegt (Akt II) | DIE ENTHÜLLUNG | Altman liegt am Boden und lächelt. „Okay. Du hast gewonnen. Mein kleines Geheimnis …“ |
-| Maude besiegt (Akt III) | DIE WARNUNG IST STILL | Das Warnschild liegt im Staub. Zum ersten Mal seit vierzig Tagen ist es am Moortor leise. |
-| H13 entschieden | AKT III ABGESCHLOSSEN | Die Wacht hat entschieden: zerschlagen oder halten. Der Durchlauf bleibt gleich, nur die letzte Zeile nicht. |
-| Akt II beginnt | AKT II – ALTMANS SPEICHERREICH | Ein leerer Karren rollt durch das Moortor. Alle Karten sind weg. Die Frau darauf hat seit Tagen niemanden gesehen, der noch zeigt. |
+`docs/audio/voices.json`. Textänderungen an vertonten Zeilen werden über
+`scripts/voice/render_voices.py` neu gerendert und per
+`scripts/voice/qa_transcribe.py` geprüft (Goal `sloplike-cyberpunk-voicelines`).
+Mit `-lang en` bleiben die Clips stumm.

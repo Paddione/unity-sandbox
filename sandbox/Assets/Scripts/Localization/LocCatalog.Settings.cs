@@ -44,7 +44,7 @@ public static partial class LocCatalog
         E("settings.off", "AUS", "OFF"),
         E("settings.done", "Fertig", "Done"),
         E("settings.newrun.normal", "Neuer Lauf (Normal)", "New run (Normal)"),
-        E("settings.newrun.kindled", "Neuer Lauf (Entfacht)", "New run (Kindled)"),
+        E("settings.newrun.kindled", "Neuer Lauf (Übertaktet)", "New run (Overclocked)"),
         E("settings.reset", "Standardwerte", "Reset Defaults"),
     };
 }

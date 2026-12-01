@@ -145,7 +145,7 @@ public class DiabloMenuPolishTests
         Assert.IsNotNull(canvas);
         Assert.IsNotNull(canvas.GetComponent<GraphicRaycaster>(), "SessionCanvas must have GraphicRaycaster so buttons are clickable.");
         StringAssert.DoesNotContain("Beute", SessionComplete.LastSummary);
-        StringAssert.Contains("Erschlagen", SessionComplete.LastSummary);
+        StringAssert.Contains("Ausgeschaltet", SessionComplete.LastSummary);
         StringAssert.Contains("Gold", SessionComplete.LastSummary);
         SessionComplete.ResetRun();
         Object.DestroyImmediate(go);
@@ -206,7 +206,7 @@ public class DiabloMenuPolishTests
     {
         foreach (var cls in ClassCatalog.All)
         {
-            StringAssert.Contains($"{cls.skills.Length} Fertigkeiten", ClassSelectUI.CardStatTag(cls));
+            StringAssert.Contains($"{cls.skills.Length} Skills", ClassSelectUI.CardStatTag(cls));
             Assert.IsNotNull(DiabloMenuArt.ClassPortrait(cls.id), $"portrait for {cls.id}");
         }
         Assert.AreNotEqual(ClassSelectUI.CardSubtitle(ClassCatalog.Rogue), ClassSelectUI.CardSubtitle(ClassCatalog.Fenwalker));
@@ -236,7 +236,7 @@ public class DiabloMenuPolishTests
             SaveService.WriteSave(save, path);
             var before = System.IO.File.ReadAllText(path);
             string label = ClassSelectUI.ContinueLabel(path);
-            StringAssert.Contains("HELD", label); // single-hero: every save is the hero
+            StringAssert.Contains("NORMALO", label); // single-hero: every save is the hero
             StringAssert.Contains("STUFE 7", label);
             StringAssert.Contains("321 GOLD", label);
             Assert.AreEqual(before, System.IO.File.ReadAllText(path), "peek must not rewrite the save");
@@ -248,12 +248,12 @@ public class DiabloMenuPolishTests
     [Test]
     public void ItemLabels_ArePlayerReadable()
     {
-        Assert.AreEqual("Karrenbollwerk", LootDrop.PrettyName(ItemDatabase.BulwarkCarrierId));
-        Assert.AreEqual("Docht des Kranzes", LootDrop.PrettyName(ItemDatabase.WickOfHaloId));
-        Assert.AreEqual("Leinenkittel", LootDrop.PrettyName("ClothTunic"));
-        Assert.AreEqual("Abgewetztes Kurzschwert", LootDrop.PrettyName("Worn Short Sword"));
-        Assert.AreEqual("Andenken des Schmugglers", LootDrop.PrettyName(ItemDatabase.RogueKeepsakeId));
-        Assert.AreEqual("Karrenbollwerk", LootDrop.ItemLabel(ItemDatabase.CreateUnique(ItemDatabase.BulwarkCarrierId)));
+        Assert.AreEqual("Rack-Bollwerk", LootDrop.PrettyName(ItemDatabase.BulwarkCarrierId));
+        Assert.AreEqual("Spule des Overheat-Rings", LootDrop.PrettyName(ItemDatabase.WickOfHaloId));
+        Assert.AreEqual("Tech-Hoodie", LootDrop.PrettyName("ClothTunic"));
+        Assert.AreEqual("Refurbished Vibro-Klinge", LootDrop.PrettyName("Worn Short Sword"));
+        Assert.AreEqual("Leaker-Dongle", LootDrop.PrettyName(ItemDatabase.RogueKeepsakeId));
+        Assert.AreEqual("Rack-Bollwerk", LootDrop.ItemLabel(ItemDatabase.CreateUnique(ItemDatabase.BulwarkCarrierId)));
     }
 
     [Test]
@@ -294,12 +294,12 @@ public class DiabloMenuPolishTests
     [Test]
     public void TargetBar_ShowsEnemyNamesNotObjectNames()
     {
-        Assert.AreEqual("Aschenlanzer", DiabloTargetBar.DisplayName("Ash Lancer_0"));
-        Assert.AreEqual("Schlackenknecht", DiabloTargetBar.DisplayName("Kiln Summon_1_2"));
-        Assert.AreEqual("Schlackenknecht", DiabloTargetBar.DisplayName("Cinder Thrall_12"));
-        Assert.AreEqual("Hülle", DiabloTargetBar.DisplayName("Husk_3"));
-        Assert.AreEqual("Der Hohle Abt", DiabloTargetBar.DisplayName("Hollow Abbot"));
-        Assert.AreEqual("Ältester vom Stillen Grund", DiabloTargetBar.DisplayName("Bone Warden Elite"));
+        Assert.AreEqual("Hydraulik-Lanzer", DiabloTargetBar.DisplayName("Ash Lancer_0"));
+        Assert.AreEqual("Akkuknecht", DiabloTargetBar.DisplayName("Kiln Summon_1_2"));
+        Assert.AreEqual("Akkuknecht", DiabloTargetBar.DisplayName("Cinder Thrall_12"));
+        Assert.AreEqual("Doomscroller", DiabloTargetBar.DisplayName("Husk_3"));
+        Assert.AreEqual("Der Hohle Admin", DiabloTargetBar.DisplayName("Hollow Abbot"));
+        Assert.AreEqual("Archiv-Admin", DiabloTargetBar.DisplayName("Bone Warden Elite"));
         Assert.AreEqual(DiabloPalette.GoldBright, DiabloTargetBar.TierColor(LootTier.ActBoss));
     }
 

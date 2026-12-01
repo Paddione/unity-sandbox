@@ -166,6 +166,6 @@ public class GlasswrightTests
         arrival.y = 0f;
         Assert.Greater(arrival.magnitude, AltmanBossController.AggroRange + 10f, "no boss pull from the arrival");
         Assert.AreEqual("RAM Altman", DiabloTargetBar.DisplayName(go.name));
-        Assert.AreEqual("Glassäule", DiabloTargetBar.DisplayName("Glass Pillar_2_1"));
+        Assert.AreEqual("Rack-Pylon", DiabloTargetBar.DisplayName("Glass Pillar_2_1"));
     }
 }

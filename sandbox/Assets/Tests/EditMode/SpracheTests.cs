@@ -73,14 +73,14 @@ public class SpracheTests
     [Test]
     public void H11_ZusammenfassungGlatt()
     {
-        Assert.AreEqual("Drei Glutspuren am Moortor. Mit Ilsabes letzter Spendenseite gelesen führen sie zu Maudes Warnschild.", T("quest.h11.summary"));
+        Assert.AreEqual("Drei Signalspuren am Sektortor. Mit Ilsas letztem Kontingent-Beleg ausgelesen führen sie zu Maudes Warnschild.", T("quest.h11.summary"));
     }
 
     [Test]
     public void Glossar_BegriffeBleiben()
     {
-        Assert.AreEqual("Der Hohle Abt", T("npc.abbot.name"));
-        Assert.AreEqual("Glutspur", T("story.item.glutspur"));
+        Assert.AreEqual("Der Hohle Admin", T("npc.abbot.name"));
+        Assert.AreEqual("Signalspur", T("story.item.glutspur"));
         StringAssert.Contains("Glutofen", T("dlg.h3.hint.1"));
         StringAssert.Contains("Glutglas", T("dlg.h5.done.2"));
         foreach (var key in AllSpokenKeys())

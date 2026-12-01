@@ -7,7 +7,7 @@ Alle ~260 Story-Dialoge, Barks, Intro-, Musk- und Akt-IV-Zeilen in Sloplike sind
 
 ## Ist-Befunde
 - B1 `sandbox/Assets/Scripts/Localization/LocCatalog.Dialog.cs` (290 Zeilen), `LocCatalog.Intro.cs`, `LocCatalog.Musk.cs`, `LocCatalog.ActFour.cs` sowie `StoryBarks.cs` enthalten ~260 vertonte Zeilen (`python3 scripts/check-voice-lines.py`: `voice lines: 260, problems: 0`, 268 `.ogg`-Clips unter `sandbox/Assets`).
-- B2 Fast alle Dialoge (H1–H19, N1–N15) stammen inhaltlich noch aus dem mittelalterlichen Cinderreach-Setting (Laternen, Beinhaus, Witwe Rösch, Ofenmutter, Glasmacher); nur sechs Zeilen wurden am 2026-12-01 punktuell auf Musk/Altman gepatcht.
+- B2 Fast alle Dialoge (H1–H19, N1–N15) stammen inhaltlich noch aus dem mittelalterlichen Alt-Fantasy-Setting (Laternen, Beinhaus, Witwe Rösch, Ofenmutter, Glasmacher); nur sechs Zeilen wurden am 2026-12-01 punktuell auf Musk/Altman gepatcht.
 - B3 Lokale Voice-Pipeline steht in `scripts/voice/render_voices.py` (`~/unsloth-boxes/voice-tts/.venv/bin/python`, `qwen_tts`, `docs/audio/voices.json`, `docs/audio/voice-lines.lock.json`) und `scripts/voice/qa_transcribe.py` (CER-Prüfung).
 
 ## Entscheidungen

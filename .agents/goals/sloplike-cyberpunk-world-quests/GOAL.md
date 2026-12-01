@@ -1,9 +1,10 @@
 # Goal: sloplike-cyberpunk-world-quests
 
 health_goals: [G-QUESTCOVER01]
+plan_refs: [.agents/plans/sloplike-cyberpunk-world-quests/tasks.md]
 
 ## Objective
-Die gesamte Welt-Textschicht von Sloplike — Story-Bibel, alle 36 Quests, NPCs, Zonen, Gegner, Items, Skills, Affixe und UI-Texte — spricht konsistent den neuen industriellen Konzern-Cyberpunk mit trockener Tech-/Meme-Satire in Deutsch und Englisch. Alle verbleibenden mittelalterlichen Cinderreach-Begriffe sind ersetzt, während Quest-IDs, Spielregeln und Spielstände unverändert kompatibel bleiben.
+Die gesamte Welt-Textschicht von Sloplike — Story-Bibel, alle 36 Quests, NPCs, Zonen, Gegner, Items, Skills, Affixe und UI-Texte — spricht konsistent den neuen industriellen Konzern-Cyberpunk mit trockener Tech-/Meme-Satire in Deutsch und Englisch. Alle verbleibenden mittelalterlichen Alt-Fantasy-Begriffe sind ersetzt, während Quest-IDs, Spielregeln und Spielstände unverändert kompatibel bleiben.
 
 ## Ist-Befunde
 - B1 `sloplike-industrial-art` (100 %, 2026-12-01) hat die sichtbaren 3D-Assets auf industriellen Konzern-Cyberpunk umgestellt; `docs/story-bible.md` trägt bereits die AI-Satire-Prämisse (Musk, Altman, Maude, Huang, 5070 Ti, Brainrot, „Actually Indians“, SI), enthält aber noch altdeutsche Figuren-/Zonen- und Weltnamen (Laternenwacht, Aschenmoor, Beinhaus, Glutofen, Glasbrache, Ottilie/Ilsabe/Jorin/Merle).
@@ -17,7 +18,7 @@ Die gesamte Welt-Textschicht von Sloplike — Story-Bibel, alle 36 Quests, NPCs,
 - D4 Health-Kopplung über bestehendes `G-QUESTCOVER01` (`scripts/check-quest-coverage.py`).
 
 ## Erfolgskriterien
-1. `docs/story-bible.md` definiert das vollständige Konzern-Cyberpunk-Glossar (Figuren, Zonen, Gegner, Fraktionen, Items, Tonregeln) ohne mittelalterliche Dorf-/Cinderreach-Reste — Nachweis: Diff und Prüfung von `docs/story-bible.md`.
+1. `docs/story-bible.md` definiert das vollständige Konzern-Cyberpunk-Glossar (Figuren, Zonen, Gegner, Fraktionen, Items, Tonregeln) ohne mittelalterliche Dorf-/Alt-Fantasy-Reste — Nachweis: Diff und Prüfung von `docs/story-bible.md`.
 2. Alle 36 Quests (`LocCatalog.Story.cs`) sowie Zonen, NPCs, Gegner, Klassen, Skills, Items, Affixe, Schreine, Schmied und UI-Texte (`LocCatalog.*.cs`, außer Dialog-/Voice-Dateien in `sloplike-cyberpunk-voicelines`) sind in DE und EN konsistent auf das Memey-Cyberpunk-Theme umgeschrieben — Nachweis: `python3 scripts/loc_lint.py`, `python3 scripts/quest_inventory.py --check`, `python3 scripts/check-quest-coverage.py`, `python3 scripts/check_no_cinderreach.py`.
 3. `docs/quest-inventory.json` ist gegen den aktualisierten Katalog regeneriert und konsistent — Nachweis: `python3 scripts/quest_inventory.py --check` Exit 0.
 4. Alle Repo- und Unity-Prüfungen sind nach der Umstellung grün (inkl. R4-Beleg in `docs/test-runs.jsonl`) — Nachweis: `python3 -m pytest scripts -q`, `python3 scripts/check-meta.py`, `bash scripts/run-unity-tests.sh` (EditMode + PlayMode `failed == 0`).

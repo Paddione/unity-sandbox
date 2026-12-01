@@ -189,8 +189,8 @@ public class BarrensEnemyTests
         Assert.AreEqual(BarrensLayout.ShardbackCount + 18, shardbacks, "Nine pairs guard the empty Barrens pockets.");
         Assert.AreEqual(BarrensLayout.AugurCount, augurs);
         Assert.AreEqual(BarrensLayout.EliteCount, elites);
-        Assert.AreEqual("Dünenseher", DiabloTargetBar.DisplayName("Dune Augur_3"));
-        Assert.AreEqual("Glasvogt", DiabloTargetBar.DisplayName("Glass Elite_1"));
+        Assert.AreEqual("Prompt-Seher", DiabloTargetBar.DisplayName("Dune Augur_3"));
+        Assert.AreEqual("VRAM-Vogt", DiabloTargetBar.DisplayName("Glass Elite_1"));
     }
 
     static float Flat(Vector3 v)

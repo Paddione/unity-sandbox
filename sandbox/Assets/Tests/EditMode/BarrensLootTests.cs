@@ -49,8 +49,8 @@ public class BarrensLootTests
         }
         Assert.AreEqual(ItemSlot.Armor, ItemDatabase.CreateUnique(ItemDatabase.ShardbackAegisId).slot);
         Assert.AreEqual(ItemSlot.Helmet, ItemDatabase.CreateUnique(ItemDatabase.GlasswrightPrismId).slot);
-        Assert.AreEqual("Scherbenpanzer", LootDrop.PrettyName(ItemDatabase.ShardbackAegisId));
-        Assert.AreEqual("Prisma des Glasmachers", LootDrop.PrettyName(ItemDatabase.GlasswrightPrismId));
+        Assert.AreEqual("Wafer-Aegis", LootDrop.PrettyName(ItemDatabase.ShardbackAegisId));
+        Assert.AreEqual("Altmans VRAM-Prisma", LootDrop.PrettyName(ItemDatabase.GlasswrightPrismId));
     }
 
     [Test]

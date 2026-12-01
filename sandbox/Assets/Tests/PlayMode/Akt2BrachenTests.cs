@@ -465,7 +465,7 @@ public class Akt2BrachenTests
         Assert.IsTrue(marks.Exists(m => m.questId == "h18"), "h18 marks the map");
         string text = StoryDirector.TrackerText(S(), world, marks, heroPos);
         StringAssert.Contains(Loc.T("quest.h18.title"), text);
-        StringAssert.Contains("Sehgläser", text);
+        StringAssert.Contains("Prompt-Optiken", text);
         // Alle neuen S2-Zeilen haben deutschen Text (Clips rendert dieser Commit mit).
         var keys = new List<string>();
         foreach (var d in StoryDialogs.All)

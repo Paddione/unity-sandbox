@@ -349,7 +349,7 @@ public class Akt1OfenTests
         Assert.IsTrue(marks.Exists(m => m.questId == "n10"), "n10 marks the map");
         string text = StoryDirector.TrackerText(S(), world, marks, heroPos);
         StringAssert.Contains(Loc.T("quest.n10.title"), text);
-        StringAssert.Contains("Schlackenknechte", text);
+        StringAssert.Contains("Akkuknechte", text);
         // Alle neuen S3-Zeilen haben deutschen Text (Clips rendert S4).
         var keys = new List<string>();
         foreach (var d in StoryDialogs.All)

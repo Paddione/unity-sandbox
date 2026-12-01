@@ -23,7 +23,7 @@ public static partial class LocCatalog
         E("statbd.name.armor", "Rüstung", "Armor"),
         E("statbd.name.thorns", "Dornen", "Thorns"),
         E("statbd.name.life_steal", "Lebensraub", "Life Steal"),
-        E("statbd.name.flask_heal", "Heilflasche", "Healing Flask"),
+        E("statbd.name.flask_heal", "Stim-Flask", "Stim Flask"),
         E("statbd.name.cooldown_reduction", "Abklingzeit-Reduktion", "Cooldown Reduction"),
         E("statbd.name.move_speed", "Lauftempo", "Move Speed"),
         E("statbd.name.area_bonus", "Wirkfläche", "Area Bonus"),

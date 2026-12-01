@@ -85,12 +85,12 @@ public class LanternSkillFormulaTests
     {
         // single-hero: the line follows the action bars, not a class.
         RunProfile.Loadout = HeroLoadout.Default();
-        StringAssert.Contains("[Q] Spalten", skills.HudLine());
+        StringAssert.Contains("[Q] Kabel-Schnitt", skills.HudLine());
         RunProfile.Loadout.Set(1, DiabloSkills.Skill.Wisps);
         RunProfile.Loadout.Set(7, DiabloSkills.Skill.SearingHalo);
         var line = skills.HudLine();
-        StringAssert.Contains("[E] Irrlichter", line);
-        StringAssert.Contains("[2] Sengender Kranz", line);
+        StringAssert.Contains("[E] Micro-Drohnen", line);
+        StringAssert.Contains("[2] Overheat-Ring", line);
         RunProfile.Loadout = HeroLoadout.Default();
     }
 

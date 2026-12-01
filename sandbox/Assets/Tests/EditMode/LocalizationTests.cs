@@ -60,9 +60,9 @@ public class LocalizationTests
         Assert.AreEqual(Loc.English, Loc.FromArgs(new[] { "game", "-lang", "en" }));
         Assert.AreEqual(Loc.German, Loc.FromArgs(new[] { "game", "-lang", "fr" }));
         Loc.Language = Loc.German;
-        Assert.AreEqual("Laternenwacht", Loc.T("name.zone.town"));
+        Assert.AreEqual("Signalwacht", Loc.T("name.zone.town"));
         Loc.Language = Loc.English;
-        Assert.AreEqual("Lantern Hold", Loc.T("name.zone.town"));
+        Assert.AreEqual("Signal Hold", Loc.T("name.zone.town"));
         UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
         Assert.AreEqual("no.such.key", Loc.T("no.such.key"));
         UnityEngine.TestTools.LogAssert.ignoreFailingMessages = false;
@@ -110,17 +110,17 @@ public class LocalizationTests
     public void Display_MapsSceneNamesToGerman()
     {
         Loc.Language = Loc.German;
-        Assert.AreEqual("Aschenhüne", Loc.Display("Ash Elite"));
-        Assert.AreEqual("Glassäule", Loc.Display("Glass Pillar_2"));
-        Assert.AreEqual("Der Hohle Abt", Loc.Display("Hollow Abbot"));
-        Assert.AreEqual("Laternenwacht", Loc.Display("Lantern Hold"));
+        Assert.AreEqual("Schlacke-Mech", Loc.Display("Ash Elite"));
+        Assert.AreEqual("Rack-Pylon", Loc.Display("Glass Pillar_2"));
+        Assert.AreEqual("Der Hohle Admin", Loc.Display("Hollow Abbot"));
+        Assert.AreEqual("Signalwacht", Loc.Display("Lantern Hold"));
         // sloplike-boss-fixes F5: renamed story bosses keep their internal scene names.
         Assert.AreEqual("RAM Altman", Loc.Display("The Glasswright"));
         Assert.AreEqual("Maude", Loc.Display(StoryIds.Thewes));
-        Assert.AreEqual("Entfacht", Loc.Display(RunProfile.Kindled));
-        Assert.AreEqual("Laterne der Wacht", LootDrop.PrettyName("Lantern of the Hold"));
-        Assert.AreEqual("Kurzschwert", LootDrop.PrettyName("ShortSword"));
-        Assert.AreEqual("Gnadentuch", LootDrop.PrettyName(ItemDatabase.MercyShroudId));
+        Assert.AreEqual("Übertaktet", Loc.Display(RunProfile.Kindled));
+        Assert.AreEqual("Signal-Kern der Wacht", LootDrop.PrettyName("Lantern of the Hold"));
+        Assert.AreEqual("Vibro-Klinge", LootDrop.PrettyName("ShortSword"));
+        Assert.AreEqual("Hotfix-Umhang", LootDrop.PrettyName(ItemDatabase.MercyShroudId));
     }
 
     [Test]

@@ -6,7 +6,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der letzte Frachtkarren",
+      "title": "Der letzte Chip-Frachter",
       "prereq": null,
       "prereqStatus": null,
       "gate": "None",
@@ -20,13 +20,13 @@
           "type": "Collect",
           "target": "Fuhrbrief",
           "count": 1,
-          "label": "Den Frachtbrief am Chip-Karren im Aschenmoor finden"
+          "label": "Das Frachtmanifest am Chip-Frachter im Schrottsektor sichern"
         },
         {
           "type": "Kill",
           "target": "FenBrute",
           "count": 1,
-          "label": "Den Moorschläger am Karren erschlagen"
+          "label": "Den Schrottbrecher am Frachter ausschalten"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Das stille Archiv",
+      "title": "Das Kaltarchiv",
       "prereq": "H1",
       "prereqStatus": "Done",
       "gate": "None",
@@ -49,19 +49,19 @@
           "type": "Enter",
           "target": "ZoneOssuary",
           "count": 1,
-          "label": "Das Versunkene Beinhaus betreten"
+          "label": "Das Kaltarchiv betreten"
         },
         {
           "type": "Kill",
           "target": "BoneWarden",
           "count": 4,
-          "label": "Knochenwächter zerschlagen"
+          "label": "Archiv-Bots zerlegen"
         },
         {
           "type": "Kill",
           "target": "Abbot",
           "count": 1,
-          "label": "Den Hohlen Abt bezwingen"
+          "label": "Den Hohlen Admin abschalten"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Lest die Namen",
+      "title": "Lies die Logs",
       "prereq": "H2",
       "prereqStatus": "Done",
       "gate": "None",
@@ -84,13 +84,13 @@
           "type": "Talk",
           "target": "Jorin",
           "count": 1,
-          "label": "Mit Jorin Hagedorn an der Schmiede sprechen"
+          "label": "Mit Jorin \\"
         },
         {
           "type": "Enter",
           "target": "ZoneKiln",
           "count": 1,
-          "label": "Musks Fabrik betreten"
+          "label": "Musks Gigafabrik betreten"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der Mann im Ofen",
+      "title": "Der Mann am Band",
       "prereq": "H3",
       "prereqStatus": "Done",
       "gate": "None",
@@ -113,7 +113,7 @@
           "type": "Kill",
           "target": "Kilnmother",
           "count": 1,
-          "label": "Musk in seinem Ofen bezwingen"
+          "label": "Musk in seiner Gigafabrik bezwingen"
         }
       ]
     },
@@ -122,7 +122,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Siebenundvierzig",
+      "title": "Siebenundvierzig Feeds",
       "prereq": "H4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -136,7 +136,7 @@
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsabe Krumm an ihrem Stand sprechen"
+          "label": "Mit Ilsa \\"
         }
       ]
     },
@@ -145,7 +145,7 @@
       "act": 1,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsabes Lieferbuch",
+      "title": "Ilsas Schattenbuch",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -159,7 +159,7 @@
           "type": "Collect",
           "target": "Lieferbuch",
           "count": 1,
-          "label": "Ilsabes Lieferbuch bei der Kiste im Aschenmoor bergen"
+          "label": "Ilsas Schattenbuch im Schrottsektor bergen"
         }
       ]
     },
@@ -168,7 +168,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Die stillen Brüder",
+      "title": "Die stillen Accounts",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -182,7 +182,7 @@
           "type": "Collect",
           "target": "Grabtafel",
           "count": 3,
-          "label": "Grabtafeln im Beinhaus lesen"
+          "label": "Rack-Tags im Kaltarchiv auslesen"
         }
       ]
     },
@@ -191,7 +191,7 @@
       "act": 1,
       "main": false,
       "giver": "Jorin",
-      "title": "Hagedorns Spitzen",
+      "title": "Jorins Lanzenköpfe",
       "prereq": null,
       "prereqStatus": null,
       "gate": "KilnOpen",
@@ -205,7 +205,7 @@
           "type": "Kill",
           "target": "AshLancer",
           "count": 6,
-          "label": "Aschenlanzer in Musks Fabrik erschlagen"
+          "label": "Hydraulik-Lanzer in Musks Gigafabrik ausschalten"
         }
       ]
     },
@@ -214,7 +214,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Die letzte Fuhre",
+      "title": "Leerer Transporter",
       "prereq": null,
       "prereqStatus": null,
       "gate": "ActOneComplete",
@@ -228,7 +228,7 @@
           "type": "Enter",
           "target": "ZoneBarrens",
           "count": 1,
-          "label": "Die Glasbrache betreten"
+          "label": "Altmans Speicherpark betreten"
         }
       ]
     },
@@ -237,7 +237,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Scherben lesen",
+      "title": "Prompt-Scherben",
       "prereq": "H6",
       "prereqStatus": "Done",
       "gate": "None",
@@ -251,7 +251,7 @@
           "type": "Kill",
           "target": "DuneAugur",
           "count": 3,
-          "label": "Dünenseher erschlagen"
+          "label": "Prompt-Seher ausschalten"
         }
       ]
     },
@@ -274,7 +274,7 @@
           "type": "Kill",
           "target": "Glasswright",
           "count": 1,
-          "label": "Altman, den Widder aus Speicherriegeln, bezwingen"
+          "label": "RAM Altman bezwingen"
         }
       ]
     },
@@ -283,7 +283,7 @@
       "act": 2,
       "main": true,
       "giver": "Ottilie",
-      "title": "Wessen Licht",
+      "title": "Wessen Signal",
       "prereq": "H8",
       "prereqStatus": "Done",
       "gate": "None",
@@ -297,13 +297,13 @@
           "type": "Talk",
           "target": "Merle",
           "count": 1,
-          "label": "Mit Merle Sandkamp sprechen"
+          "label": "Mit Merle \\"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Ottilie Wachs sprechen"
+          "label": "Mit Otti \\"
         }
       ]
     },
@@ -326,7 +326,7 @@
           "type": "Kill",
           "target": "GlassElite",
           "count": 1,
-          "label": "Einen Glasvogt in der Glasbrache bezwingen"
+          "label": "Einen VRAM-Vogt in Altmans Speicherpark bezwingen"
         }
       ]
     },
@@ -349,7 +349,7 @@
           "type": "Kill",
           "target": "DuneAugur",
           "count": 4,
-          "label": "Dünenseher in der Glasbrache erschlagen"
+          "label": "Prompt-Seher in Altmans Speicherpark ausschalten"
         }
       ]
     },
@@ -358,7 +358,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der zweite Karren",
+      "title": "Der zweite Frachter",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -372,13 +372,13 @@
           "type": "Collect",
           "target": "Fuhrfetzen",
           "count": 2,
-          "label": "Fuhrfetzen am zweiten Chip-Karren im Aschenmoor finden"
+          "label": "Manifest-Fetzen am zweiten Frachter im Schrottsektor sichern"
         },
         {
           "type": "Kill",
           "target": "FenBrute",
           "count": 1,
-          "label": "Den Moorschläger am zweiten Karren erschlagen"
+          "label": "Den Schrottbrecher am zweiten Frachter ausschalten"
         }
       ]
     },
@@ -387,7 +387,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die siebte Tafel",
+      "title": "Das siebte Rack-Tag",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -401,13 +401,13 @@
           "type": "Collect",
           "target": "Tafelbruch",
           "count": 3,
-          "label": "Tafelbruchstücke im Beinhaus bergen"
+          "label": "Tag-Fragmente im Kaltarchiv bergen"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Ottilie Wachs sprechen"
+          "label": "Mit Otti \\"
         }
       ]
     },
@@ -416,7 +416,7 @@
       "act": 1,
       "main": true,
       "giver": "Jorin",
-      "title": "Jorins Liste",
+      "title": "Jorins Stückliste",
       "prereq": "H3",
       "prereqStatus": "Active",
       "gate": "KilnOpen",
@@ -430,13 +430,13 @@
           "type": "Collect",
           "target": "Fuhrliste",
           "count": 1,
-          "label": "Die Fuhrliste in Musks Fabrik finden"
+          "label": "Die Versandliste in Musks Gigafabrik sichern"
         },
         {
           "type": "Kill",
           "target": "AshLancer",
           "count": 2,
-          "label": "Aschenlanzer in Musks Fabrik erschlagen"
+          "label": "Hydraulik-Lanzer in Musks Gigafabrik ausschalten"
         }
       ]
     },
@@ -445,7 +445,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Das zweite Siegel",
+      "title": "Die zweite Signatur",
       "prereq": "H4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -459,13 +459,13 @@
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsabe Krumm sprechen"
+          "label": "Mit Ilsa \\"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Ottilie Wachs sprechen"
+          "label": "Mit Otti \\"
         }
       ]
     },
@@ -474,7 +474,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Vogts Bote",
+      "title": "Drehers Plombe",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -488,7 +488,7 @@
           "type": "Collect",
           "target": "Siegelband",
           "count": 1,
-          "label": "Das Siegelband am zweiten Karren bergen"
+          "label": "Die Compliance-Plombe am zweiten Frachter bergen"
         }
       ]
     },
@@ -497,7 +497,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Das wache Licht",
+      "title": "Die Status-LED",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -511,7 +511,7 @@
           "type": "Collect",
           "target": "Grablicht",
           "count": 1,
-          "label": "Das Grablicht am Sarkophag im Beinhaus bergen"
+          "label": "Die Status-LED im Kaltarchiv bergen"
         }
       ]
     },
@@ -520,7 +520,7 @@
       "act": 1,
       "main": false,
       "giver": "Jorin",
-      "title": "Schlackeglut",
+      "title": "Überhitzte Knechte",
       "prereq": null,
       "prereqStatus": null,
       "gate": "KilnOpen",
@@ -534,7 +534,7 @@
           "type": "Kill",
           "target": "CinderThrall",
           "count": 4,
-          "label": "Schlackenknechte in Musks Fabrik erschlagen"
+          "label": "Akkuknechte in Musks Gigafabrik ausschalten"
         }
       ]
     },
@@ -543,7 +543,7 @@
       "act": 1,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsabes Preis",
+      "title": "Ilsas Preisliste",
       "prereq": "H3",
       "prereqStatus": "Active",
       "gate": "KilnOpen",
@@ -557,7 +557,7 @@
           "type": "Collect",
           "target": "Russseite",
           "count": 1,
-          "label": "Die lose Bestellseite in Musks Fabrik bergen"
+          "label": "Die lose Bestellseite in Musks Gigafabrik bergen"
         }
       ]
     },
@@ -566,7 +566,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Was im Glas liegt",
+      "title": "Was im Feed steckt",
       "prereq": "H7",
       "prereqStatus": "Active",
       "gate": "None",
@@ -580,7 +580,7 @@
           "type": "Collect",
           "target": "Sehglas",
           "count": 2,
-          "label": "Sehgläser der Dünenseher bergen"
+          "label": "Prompt-Optiken der Prompt-Seher bergen"
         },
         {
           "type": "Talk",
@@ -595,7 +595,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Die Ordnung der Scherben",
+      "title": "Wafer-Ordnung",
       "prereq": "H8",
       "prereqStatus": "Done",
       "gate": "None",
@@ -609,7 +609,7 @@
           "type": "Collect",
           "target": "Glasscherbe",
           "count": 3,
-          "label": "Glasscherben an den Glassäulen bergen"
+          "label": "Wafer-Scherben an den Rack-Pylonen bergen"
         }
       ]
     },
@@ -618,7 +618,7 @@
       "act": 2,
       "main": false,
       "giver": "Merle",
-      "title": "Tamms Rad",
+      "title": "Tamms Felge",
       "prereq": "N4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -632,7 +632,7 @@
           "type": "Collect",
           "target": "Speichenrad",
           "count": 1,
-          "label": "Das Speichenrad in der Glasbrache bergen"
+          "label": "Die Transporter-Felge in Altmans Speicherpark bergen"
         },
         {
           "type": "Talk",
@@ -647,7 +647,7 @@
       "act": 2,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Das fünfte Glas",
+      "title": "Die fünfte Optik",
       "prereq": "N5",
       "prereqStatus": "Done",
       "gate": "None",
@@ -661,7 +661,7 @@
           "type": "Collect",
           "target": "Sehglas",
           "count": 1,
-          "label": "Das fünfte Sehglas bergen"
+          "label": "Die fünfte Prompt-Optik bergen"
         }
       ]
     },
@@ -670,7 +670,7 @@
       "act": 2,
       "main": false,
       "giver": "Merle",
-      "title": "Tamms Scherbe",
+      "title": "Tamms Wafer",
       "prereq": "H18",
       "prereqStatus": "Active",
       "gate": "None",
@@ -684,7 +684,7 @@
           "type": "Collect",
           "target": "Glasscherbe",
           "count": 1,
-          "label": "Tamms Scherbe an den Glassäulen bergen"
+          "label": "Tamms Wafer-Scherbe an den Rack-Pylonen bergen"
         }
       ]
     },
@@ -693,7 +693,7 @@
       "act": 2,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Die nächste Spende",
+      "title": "Das nächste Kontingent",
       "prereq": "N5",
       "prereqStatus": "Done",
       "gate": "None",
@@ -707,7 +707,7 @@
           "type": "Collect",
           "target": "Spendenseite",
           "count": 1,
-          "label": "Die Spendenseite in der Glasbrache bergen"
+          "label": "Den Kontingent-Beleg in Altmans Speicherpark bergen"
         }
       ]
     },
@@ -716,7 +716,7 @@
       "act": 3,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die letzte Nacht in der Wacht",
+      "title": "Letzte Schicht in der Signalwacht",
       "prereq": "H9",
       "prereqStatus": "Done",
       "gate": "None",
@@ -730,7 +730,7 @@
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Ottilie sprechen"
+          "label": "Mit Otti sprechen"
         },
         {
           "type": "Talk",
@@ -742,7 +742,7 @@
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsabe sprechen"
+          "label": "Mit Ilsa sprechen"
         },
         {
           "type": "Talk",
@@ -757,7 +757,7 @@
       "act": 3,
       "main": false,
       "giver": "Jorin",
-      "title": "Jorins Einschmelzen",
+      "title": "Jorins Schrottpresse",
       "prereq": "H10",
       "prereqStatus": "Active",
       "gate": "None",
@@ -771,7 +771,7 @@
           "type": "Collect",
           "target": "Lanzenspitze",
           "count": 4,
-          "label": "Lanzenspitzen an der Schmiede abgeben"
+          "label": "Lanzenköpfe in der Werkstatt abgeben"
         }
       ]
     },
@@ -780,7 +780,7 @@
       "act": 3,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsabes letztes Angebot",
+      "title": "Ilsas letztes Angebot",
       "prereq": "H10",
       "prereqStatus": "Active",
       "gate": "None",
@@ -794,7 +794,7 @@
           "type": "Collect",
           "target": "Spendenseite",
           "count": 1,
-          "label": "Die letzte Spendenseite zu Ilsabe bringen"
+          "label": "Den letzten Kontingent-Beleg zu Ilsa bringen"
         }
       ]
     },
@@ -803,7 +803,7 @@
       "act": 3,
       "main": true,
       "giver": "Merle",
-      "title": "Glut am Moortor",
+      "title": "Signalspuren am Sektortor",
       "prereq": "H10",
       "prereqStatus": "Done",
       "gate": "None",
@@ -817,7 +817,7 @@
           "type": "Collect",
           "target": "Glutspur",
           "count": 3,
-          "label": "Drei Glutspuren am Moortor deuten"
+          "label": "Drei Signalspuren am Sektortor auslesen"
         }
       ]
     },
@@ -826,7 +826,7 @@
       "act": 3,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die Warnerin",
+      "title": "Die Safety-Warnerin",
       "prereq": "H11",
       "prereqStatus": "Done",
       "gate": "None",
@@ -840,7 +840,7 @@
           "type": "Kill",
           "target": "Thewes",
           "count": 1,
-          "label": "Maude am Moortor bezwingen"
+          "label": "Maude am Sektortor bezwingen"
         }
       ]
     },
@@ -849,7 +849,7 @@
       "act": 3,
       "main": true,
       "giver": "Ottilie",
-      "title": "Zerschlagen oder halten",
+      "title": "Stecker ziehen oder laufen lassen",
       "prereq": "H12",
       "prereqStatus": "Done",
       "gate": "None",
@@ -863,7 +863,7 @@
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "In die Wacht zurückkehren und entscheiden"
+          "label": "In die Signalwacht zurückkehren und entscheiden"
         }
       ]
     },
@@ -872,7 +872,7 @@
       "act": 4,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die Schmelze",
+      "title": "Die Siliziumschmelze",
       "prereq": "H13",
       "prereqStatus": "Done",
       "gate": "None",
@@ -886,7 +886,7 @@
           "type": "Enter",
           "target": "ZoneCrucible",
           "count": 1,
-          "label": "Jensens Schmelze betreten"
+          "label": "Jensens Siliziumschmelze betreten"
         }
       ]
     },

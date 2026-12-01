@@ -111,17 +111,17 @@ public class ItemPresentationTests
             affixes = new System.Collections.Generic.List<Affix> { new Affix(AffixLibrary.Damage, 2f) },
         };
         string card = ItemDetailsView.Render(item, equipped);
-        StringAssert.Contains("Kurzschwert", card);
+        StringAssert.Contains("Vibro-Klinge", card);
         StringAssert.Contains("Selten", card);
         StringAssert.Contains("Waffe", card);
-        StringAssert.Contains("Gegenstandsstufe: 5", card);
+        StringAssert.Contains("Item-Level: 5", card);
         StringAssert.Contains("+4 Schaden", card);
         StringAssert.Contains("+2 Schaden", card); // delta line carries a + prefix
         StringAssert.Contains("+6 Krit", card);
         var unique = ItemDatabase.CreateUnique(ItemDatabase.BulwarkCarrierId);
         unique.itemLevel = 6;
         string ucard = ItemDetailsView.Render(unique, null);
-        StringAssert.Contains("Karrenbollwerk", ucard);
+        StringAssert.Contains("Rack-Bollwerk", ucard);
         StringAssert.Contains("Einzigartig", ucard);
         StringAssert.Contains("bedrohung", ucard.ToLowerInvariant());
     }
@@ -138,7 +138,7 @@ public class ItemPresentationTests
             affixes = new System.Collections.Generic.List<Affix> { new Affix(AffixLibrary.Damage, 2f) },
         };
         StringAssert.Contains("Altbestand", ItemDetailsView.Render(legacy, null));
-        StringAssert.Contains("Leerer Platz", ItemDetailsView.Render(null, null));
+        StringAssert.Contains("Leerer Slot", ItemDetailsView.Render(null, null));
     }
 
     [UnityTest]

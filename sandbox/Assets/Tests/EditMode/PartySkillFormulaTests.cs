@@ -58,9 +58,9 @@ public class PartySkillFormulaTests
         RunProfile.Loadout.Set(3, DiabloSkills.Skill.ShadowRoll);
         RunProfile.Loadout.Set(11, DiabloSkills.Skill.RenewingCircle);
         var line = skills.HudLine();
-        StringAssert.Contains("[Q] Schnellschuss", line);
-        StringAssert.Contains("[Leertaste] Schattenrolle", line);
-        StringAssert.Contains("[6] Erneuernder Kreis", line);
+        StringAssert.Contains("[Q] Burst-Schuss", line);
+        StringAssert.Contains("[Leertaste] Ghost-Roll", line);
+        StringAssert.Contains("[6] Patch-Feld", line);
         RunProfile.Loadout = HeroLoadout.Default();
     }
 }

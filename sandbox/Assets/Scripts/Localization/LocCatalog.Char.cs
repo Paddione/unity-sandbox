@@ -3,7 +3,7 @@ public static partial class LocCatalog
 {
     static readonly Entry[] Char =
     {
-        E("char.variant.locked", "Varianten lassen sich nur allein in der Laternenwacht wechseln.", "Variants change only solo in Lantern Hold."),
+        E("char.variant.locked", "Varianten lassen sich nur allein in der Signalwacht wechseln.", "Variants change only solo in Signal Hold."),
         E("char.variant.cone", "{0:0}°-Kegel", "{0:0}° cone"),
         E("char.variant.stays", "bleibt {0:0} s", "stays {0:0} s"),
         E("char.variant.moves", "wandert mit", "moves with you"),

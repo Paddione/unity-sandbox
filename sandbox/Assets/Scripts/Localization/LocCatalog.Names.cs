@@ -2,31 +2,71 @@
 public static partial class LocCatalog
 {
     /// <summary>
-    /// Internal scene names whose display name no longer matches their English
-    /// text (sloplike-boss-fixes F5: the Glasswright and Thewes bodies show the
-    /// story bosses RAM Altman and Maude; ids, kill targets and saves keep the
-    /// old names). <see cref="Loc.Display"/> checks these before the English texts.
+    /// Internal scene/legacy names whose display name no longer matches their English
+    /// text (ids, kill targets and saves keep the old names). <see cref="Loc.Display"/>
+    /// checks these before the English texts.
     /// </summary>
     public static readonly System.Collections.Generic.Dictionary<string, string> NameAliases =
         new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
         {
+            // Boss aliases (sloplike-boss-fixes F5)
             { "The Glasswright", "name.enemy.glasswright" },
             { "Glasswright", "name.enemy.glasswright" },
             { "Thewes", "name.enemy.thewes" },
+            // Legacy zone/shrine scene names (sloplike-cyberpunk-world-quests)
+            { "Lantern Hold", "name.zone.town" },
+            { "Ashen Fen", "name.zone.fen" },
+            { "Fen Gate", "name.zone.fengate" },
+            { "Sunken Ossuary", "name.zone.ossuary" },
+            { "Cinder Kiln", "name.zone.kiln" },
+            { "Glass Barrens", "name.zone.barrens" },
+            { "Jensen's Crucible", "name.zone.jensen" },
+            { "Waypoint", "name.shrine.waypoint" },
+            { "Risk Shrine", "name.shrine.risk" },
+            // Legacy enemy scene names
+            { "Husk", "name.enemy.husk" },
+            { "Fen Brute", "name.enemy.fenbrute" },
+            { "Ash Elite", "name.enemy.ashelite" },
+            { "Bone Warden", "name.enemy.bonewarden" },
+            { "Bone Warden Elite", "name.enemy.bonewardenelite" },
+            { "Hollow Abbot", "name.enemy.abbot" },
+            { "The Hollow Abbot", "name.enemy.abbot" },
+            { "Cinder Thrall", "name.enemy.thrall" },
+            { "Ash Lancer", "name.enemy.lancer" },
+            { "Kiln Elite", "name.enemy.kilnelite" },
+            { "Kiln Warden", "name.enemy.kilnwarden" },
+            { "Kilnmother", "name.enemy.kilnmother" },
+            { "The Kilnmother", "name.enemy.kilnmother" },
+            { "Shardback", "name.enemy.shardback" },
+            { "Dune Augur", "name.enemy.augur" },
+            { "Glass Elite", "name.enemy.glasselite" },
+            { "Glass Pillar", "name.enemy.glasspillar" },
+            { "Shrine Elite", "name.enemy.shrineelite" },
+            // Legacy relic scene names
+            { "Fen Cache", "name.relic.fencache" },
+            { "Crypt Relic", "name.relic.crypt" },
+            { "Sunken Relic", "name.relic.sunken" },
+            { "Kiln Relic", "name.relic.kiln" },
+            // Legacy class / difficulty names
+            { "Hero", "name.class.hero" },
+            { "Fenwalker", "name.class.fenwalker" },
+            { "Lanternbearer", "name.class.lanternbearer" },
+            { "Rogue", "name.class.rogue" },
+            { "Kindled", "name.difficulty.kindled" },
         };
 
     static readonly Entry[] Names =
     {
         // Places
         E("name.region", "Sloplike", "Sloplike"),
-        E("name.zone.town", "Laternenwacht", "Lantern Hold"),
-        E("name.zone.fen", "Aschenmoor", "Ashen Fen"),
-        E("name.zone.fengate", "Moortor", "Fen Gate"),
-        E("name.zone.ossuary", "Versunkenes Beinhaus", "Sunken Ossuary"),
-        E("name.zone.kiln", "Glutofen", "Cinder Kiln"),
-        E("name.zone.barrens", "Glasbrache", "Glass Barrens"),
-        E("name.shrine.waypoint", "Wegschrein", "Waypoint"),
-        E("name.shrine.risk", "Wagnisschrein", "Risk Shrine"),
+        E("name.zone.town", "Signalwacht", "Signal Hold"),
+        E("name.zone.fen", "Schrottsektor", "Scrap Sector"),
+        E("name.zone.fengate", "Sektortor", "Sector Gate"),
+        E("name.zone.ossuary", "Kaltarchiv", "Cold Archive"),
+        E("name.zone.kiln", "Musks Gigafabrik", "Musk's Gigafactory"),
+        E("name.zone.barrens", "Altmans Speicherpark", "Altman's Memory Park"),
+        E("name.shrine.waypoint", "Uplink-Knoten", "Uplink Node"),
+        E("name.shrine.risk", "Overclock-Terminal", "Overclock Terminal"),
 
         // Foes
         E("name.enemy.hauler", "Taktschlepper", "Shift Hauler"),
@@ -36,53 +76,53 @@ public static partial class LocCatalog
         E("name.enemy.boxer", "Taktmeister", "Shift Boxer"),
         E("name.enemy.hound", "Lastenriese", "Load Hound"),
         E("name.enemy.drone", "Pulsdrohne", "Pulse Drone"),
-        E("name.enemy.husk", "Hülle", "Husk"),
-        E("name.enemy.fenbrute", "Moorschläger", "Fen Brute"),
-        E("name.enemy.ashelite", "Aschenhüne", "Ash Elite"),
-        E("name.enemy.bonewarden", "Knochenwächter", "Bone Warden"),
-        E("name.enemy.abbot", "Der Hohle Abt", "The Hollow Abbot"),
-        E("name.enemy.thrall", "Schlackenknecht", "Cinder Thrall"),
-        E("name.enemy.lancer", "Aschenlanzer", "Ash Lancer"),
-        E("name.enemy.kilnelite", "Ofenschinder", "Kiln Elite"),
-        E("name.enemy.kilnwarden", "Ofenwächter", "Kiln Warden"),
-        E("name.enemy.kilnmother", "Die Ofenmutter", "The Kilnmother"),
-        E("name.enemy.shardback", "Scherbenrücken", "Shardback"),
-        E("name.enemy.augur", "Dünenseher", "Dune Augur"),
-        E("name.enemy.glasselite", "Glasvogt", "Glass Elite"),
-        E("name.enemy.glasspillar", "Glassäule", "Glass Pillar"),
+        E("name.enemy.husk", "Doomscroller", "Doomscroller"),
+        E("name.enemy.fenbrute", "Schrottbrecher", "Scrap Crusher"),
+        E("name.enemy.ashelite", "Schlacke-Mech", "Slag Mech"),
+        E("name.enemy.bonewarden", "Archiv-Bot", "Archive Bot"),
+        E("name.enemy.abbot", "Der Hohle Admin", "The Hollow Admin"),
+        E("name.enemy.thrall", "Akkuknecht", "Battery Thrall"),
+        E("name.enemy.lancer", "Hydraulik-Lanzer", "Hydraulic Lancer"),
+        E("name.enemy.kilnelite", "Takt-Schinder", "Clock Enforcer"),
+        E("name.enemy.kilnwarden", "Werksschutz-Bot", "Plant Guard Bot"),
+        E("name.enemy.kilnmother", "Die Taktmutter", "The Clockmother"),
+        E("name.enemy.shardback", "Wafer-Brecher", "Waferback"),
+        E("name.enemy.augur", "Prompt-Seher", "Prompt Augur"),
+        E("name.enemy.glasselite", "VRAM-Vogt", "VRAM Warden"),
+        E("name.enemy.glasspillar", "Rack-Pylon", "Rack Pylon"),
         E("name.enemy.glasswright", "RAM Altman", "RAM Altman"),
         E("name.enemy.thewes", "Maude", "Maude"),
 
         // Classes and roles
-        E("name.class.hero", "Held", "Hero"),
-        E("name.class.fenwalker", "Moorgänger", "Fenwalker"),
-        E("name.class.lanternbearer", "Laternenträgerin", "Lanternbearer"),
-        E("name.class.rogue", "Schmuggler", "Rogue"),
+        E("name.class.hero", "Normalo", "Normie"),
+        E("name.class.fenwalker", "Sektor-Tank", "Sector Tank"),
+        E("name.class.lanternbearer", "Feed-Supporterin", "Feed Supporter"),
+        E("name.class.rogue", "Leaker", "Leaker"),
         E("name.role.tank", "Schild", "Tank"),
         E("name.role.healer", "Heilung", "Healer"),
         E("name.role.dps", "Schaden", "DPS"),
 
         // Skills
-        E("name.skill.fireball", "Feuerball", "Fireball"),
-        E("name.skill.arrow", "Bogen", "Bow"),
-        E("name.skill.cleave", "Spalten", "Cleave"),
-        E("name.skill.seismicslam", "Erdstoß", "Seismic Slam"),
-        E("name.skill.lanternbolt", "Laternenblitz", "Lantern Bolt"),
-        E("name.skill.wisps", "Irrlichter", "Wisps"),
-        E("name.skill.searinghalo", "Sengender Kranz", "Searing Halo"),
-        E("name.skill.veilstep", "Schleierschritt", "Veil Step"),
-        E("name.skill.mendinglight", "Heilendes Licht", "Mending Light"),
-        E("name.skill.renewingcircle", "Erneuernder Kreis", "Renewing Circle"),
-        E("name.skill.quickshot", "Schnellschuss", "Quick Shot"),
-        E("name.skill.bladeflurry", "Klingenwirbel", "Blade Flurry"),
-        E("name.skill.mirehook", "Moorhaken", "Mire Hook"),
-        E("name.skill.bogcharge", "Moorsturm", "Bog Charge"),
-        E("name.skill.mireground", "Sumpfgrund", "Mire Ground"),
-        E("name.skill.ironvow", "Eisenschwur", "Iron Vow"),
-        E("name.skill.smokepot", "Rauchtopf", "Smoke Pot"),
-        E("name.skill.shadowroll", "Schattenrolle", "Shadow Roll"),
-        E("name.skill.venomvial", "Giftphiole", "Venom Vial"),
-        E("name.skill.powderkeg", "Pulverfass", "Powder Keg"),
+        E("name.skill.fireball", "Thermal-Burst", "Thermal Burst"),
+        E("name.skill.arrow", "Rail-Bolzen", "Rail Bolt"),
+        E("name.skill.cleave", "Kabel-Schnitt", "Cable Cleave"),
+        E("name.skill.seismicslam", "Rack-Beben", "Rack Slam"),
+        E("name.skill.lanternbolt", "Signal-Puls", "Signal Bolt"),
+        E("name.skill.wisps", "Micro-Drohnen", "Micro Drones"),
+        E("name.skill.searinghalo", "Overheat-Ring", "Overheat Ring"),
+        E("name.skill.veilstep", "Proxy-Blink", "Proxy Blink"),
+        E("name.skill.mendinglight", "Hotfix-Strahl", "Hotfix Beam"),
+        E("name.skill.renewingcircle", "Patch-Feld", "Patch Field"),
+        E("name.skill.quickshot", "Burst-Schuss", "Burst Shot"),
+        E("name.skill.bladeflurry", "Klingen-Takt", "Blade Clock"),
+        E("name.skill.mirehook", "Schlepphaken", "Tow Hook"),
+        E("name.skill.bogcharge", "Schicht-Ramme", "Shift Ram"),
+        E("name.skill.mireground", "Öl-Lache", "Coolant Spill"),
+        E("name.skill.ironvow", "Firewall-Schild", "Firewall Guard"),
+        E("name.skill.smokepot", "Nebel-Ventil", "Vent Cloud"),
+        E("name.skill.shadowroll", "Ghost-Roll", "Ghost Roll"),
+        E("name.skill.venomvial", "Säure-Ampulle", "Acid Vial"),
+        E("name.skill.powderkeg", "Akku-Bombe", "Battery Bomb"),
         E("name.skill.strike", "Schlag", "Strike"),
         E("name.skill.thrust", "Stoß", "Thrust"),
         E("name.skill.block", "Block", "Block"),
@@ -92,6 +132,6 @@ public static partial class LocCatalog
 
         // Difficulty
         E("name.difficulty.normal", "Normal", "Normal"),
-        E("name.difficulty.kindled", "Entfacht", "Kindled"),
+        E("name.difficulty.kindled", "Übertaktet", "Overclocked"),
     };
 }

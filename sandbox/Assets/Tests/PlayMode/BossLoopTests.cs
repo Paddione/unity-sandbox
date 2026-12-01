@@ -99,7 +99,7 @@ public class BossLoopTests
 
         Assert.AreEqual(1, BossController.BossesKilled);
         Assert.AreEqual(1, SessionComplete.Shown);
-        StringAssert.Contains("Erschlagen", SessionComplete.LastSummary);
+        StringAssert.Contains("Ausgeschaltet", SessionComplete.LastSummary);
         StringAssert.Contains("Gold", SessionComplete.LastSummary);
         // Kill gold lands in the purse directly (loot-click-filter): summary shows the live total.
         int gold = player.GetComponent<Wallet>().Gold;
