@@ -32,7 +32,7 @@ Jede Fähigkeit trägt ein eigenes Tech-Motiv (Goal `sloplike-cyberpunk-abilitie
 
 Die Cue-Keys `Fireball`, `Arrow` und `Cleave` (`DiabloAudio.PlayCue`) sind im selben Stil neu gerendert.
 
-Flipbooks: `VfxFlipbook_PlasmaBurst_4x4` (Plasma, Lichtbogen), `VfxFlipbook_JammerStatic_4x4` (Störnebel, Tarnfeld), `VfxFlipbook_CoolantSplash_4x4` (Kühlmittel, Nanotoxin). Die Aufnahmen aller Fähigkeiten aus dem Windows-Player liegen unter [shots](shots).
+Flipbooks: `VfxFlipbook_PlasmaBurst_4x4` (Plasma, Lichtbogen), `VfxFlipbook_JammerStatic_4x4` (Störnebel, Tarnfeld), `VfxFlipbook_CoolantSplash_4x4` (Kühlmittel, Nanotoxin). Die Aufnahmen aller Fähigkeiten aus dem Windows-Player (`-ability-vfx-shots` und Standard-Shotcheck, 1920×1080) liegen unter [shots](shots), der [Kontaktbogen](shots/abilities_contact.webp) zeigt alle 21 im Überblick.
 
 ## Tool Stack
 

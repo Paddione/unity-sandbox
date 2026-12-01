@@ -46,7 +46,7 @@ public static class ClassAbilityVfxBuilder
         // Shared flipbook particle materials
         var matPlasmaFb = FlipbookMat("Mat_Flipbook_PlasmaBurst", flipShader, fbPlasma, zeroMotion, AP.NeonCyan, 2.3f, 20f, additive: true);
         var matArcFb = FlipbookMat("Mat_Flipbook_ArcSpark", flipShader, fbPlasma, zeroMotion, AP.HardlightWhite, 2.1f, 22f, additive: true);
-        var matJammerFb = FlipbookMat("Mat_Flipbook_JammerStatic", flipShader, fbJammer, zeroMotion, AP.JammerGrey, 1.65f, 16f, additive: false);
+        var matJammerFb = FlipbookMat("Mat_Flipbook_JammerStatic", flipShader, fbJammer, zeroMotion, new Color(0.72f, 0.78f, 0.88f, 1f), 2.0f, 16f, additive: false);
         var matCloakFb = FlipbookMat("Mat_Flipbook_CloakStatic", flipShader, fbJammer, zeroMotion, AP.CloakViolet, 1.7f, 18f, additive: true);
         var matCoolantFb = FlipbookMat("Mat_Flipbook_CoolantSplash", flipShader, fbCoolant, zeroMotion, AP.CoolantGreen, 1.85f, 16f, additive: false);
         var matToxinFb = FlipbookMat("Mat_Flipbook_ToxinSplash", flipShader, fbCoolant, zeroMotion, AP.AcidGreen, 2.1f, 18f, additive: true);
@@ -163,8 +163,8 @@ public static class ClassAbilityVfxBuilder
 
         BuildGroundZone("RogueSmokePot",
             ZoneMat("Mat_Rogue_JammerZone", zoneShader, noisePerlin, noiseCracks,
-                AP.JammerDark, AP.NeonCyan, 1.5f, 0.06f, 0.65f, additive: false),
-            matJammerFb, AP.JammerGrey, 30, 2.8f, particleSize: 1.05f);
+                AP.JammerGrey, AP.NeonCyan, 1.9f, 0.06f, 0.82f, additive: false),
+            matJammerFb, new Color(0.78f, 0.84f, 0.92f, 1f), 38, 2.8f, particleSize: 1.2f);
 
         BuildMeshBurst("RogueShadowRoll", "VfxChargeChevron",
             MeshMat("Mat_Rogue_ShadowRoll", meshShader, noiseStreaks, noisePerlin,
@@ -328,7 +328,7 @@ public static class ClassAbilityVfxBuilder
 
         var urpLit = Shader.Find("Universal Render Pipeline/Lit") ?? meshShader;
         var casingMat = LitMat("Mat_Rogue_CellCasing", urpLit, AP.CellCasing, Color.black);
-        var frameMat = LitMat("Mat_Rogue_CellFrame", urpLit, AP.Gunmetal * 0.6f, Color.black);
+        var frameMat = LitMat("Mat_Rogue_CellFrame", urpLit, new Color(0.27f, 0.30f, 0.35f, 1f), Color.black);
         var statusMat = MeshMat("Mat_Rogue_CellStatus", meshShader, Tex("VfxMask_SoftGlow.png"), noisePerlin,
             AP.NeonCyan, AP.HardlightWhite, 2.6f, new Vector4(0f, 1.5f, 0f, 0f), additive: true);
 

@@ -1,6 +1,7 @@
 # Goal: sloplike-cyberpunk-abilities
 
 health_goals: [G-UNITYASSETS01]
+plan_refs: [.agents/plans/sloplike-cyberpunk-abilities/tasks.md]
 
 ## Objective
 Alle 18 Klassenfähigkeiten und die drei Basisfähigkeiten (Feuerkugel, Pfeil, Spalten) von Sloplike sehen und klingen wie industrieller Konzern-Cyberpunk statt Fantasy. Jede Fähigkeit bekommt ein eigenes Tech-Motiv (z. B. Sumpf → Kühlmittel/Hydraulik, Irrlichter → Drohnen, Lichtkranz → Plasmaring, Rauchtopf → Störsender-Nebel, Pulverfass → Akku-Sprengsatz), während Wirkung, Reichweite und Lesbarkeit im Kampf unverändert bleiben.

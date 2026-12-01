@@ -37,13 +37,13 @@ Material:
     - _DstBlend: 10
     - _FPS: 16
     - _Frame: 0
-    - _Intensity: 1.65
+    - _Intensity: 2
     - _MotionStrength: 0
     - _Rows: 4
     - _Softness: 1
     - _SrcBlend: 5
     - _UseManualFrame: 0
     m_Colors:
-    - _Color: {r: 0.42, g: 0.46, b: 0.54, a: 1}
+    - _Color: {r: 0.72, g: 0.78, b: 0.88, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

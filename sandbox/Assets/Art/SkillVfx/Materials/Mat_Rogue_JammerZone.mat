@@ -34,14 +34,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _DstBlend: 10
-    - _FillAlpha: 0.65
-    - _Intensity: 1.5
+    - _FillAlpha: 0.82
+    - _Intensity: 1.9
     - _Progress: 1
     - _PulseSpeed: 3.5
     - _RimWidth: 0.06
     - _SrcBlend: 5
     m_Colors:
-    - _Color: {r: 0.2, g: 0.23, b: 0.3, a: 1}
+    - _Color: {r: 0.42, g: 0.46, b: 0.54, a: 1}
     - _RimColor: {r: 0.15, g: 0.9, b: 1, a: 1}
     - _ScrollSpeed: {r: 0.16, g: -0.14, b: 0, a: 0}
   m_BuildTextureStacks: []
