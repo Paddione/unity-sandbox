@@ -4,11 +4,11 @@ using UnityEngine;
 // Pickups share one assembled mesh per item ID. Their scene colliders stay on the original objects.
 internal static class StoryFindArt
 {
-    enum Surface { Paper, Ink, Leather, Wax, Stone, Iron, Brass, Glass, Ember, Wood }
+    enum Surface { Display, Phosphor, Polymer, Seal, Ceramic, Iron, Alloy, Glass, Ember, Composite }
     static readonly Color[] Colors = {
-        new(.83f, .72f, .51f), new(.17f, .12f, .09f), new(.32f, .16f, .09f),
-        new(.62f, .13f, .09f), new(.43f, .42f, .39f), new(.45f, .47f, .49f),
-        new(.74f, .54f, .24f), new(.31f, .68f, .66f), new(.98f, .53f, .12f), new(.39f, .24f, .12f)
+        new(.12f, .23f, .27f), new(.39f, .91f, .84f), new(.20f, .25f, .29f),
+        new(.95f, .42f, .18f), new(.59f, .64f, .67f), new(.45f, .47f, .49f),
+        new(.64f, .72f, .75f), new(.31f, .68f, .66f), new(.98f, .53f, .12f), new(.22f, .26f, .30f)
     };
     static readonly Dictionary<Surface, Material> Materials = new();
     static readonly Dictionary<string, Mesh> Meshes = new();
@@ -67,24 +67,26 @@ internal static class StoryFindArt
             {
                 material = new Material(shader) { name = "Story " + surface };
                 material.color = Colors[(int)surface];
-                bool metal = surface == Surface.Iron || surface == Surface.Brass;
+                bool metal = surface == Surface.Iron || surface == Surface.Alloy;
                 material.SetFloat("_Metallic", metal ? .72f : 0f);
                 material.SetFloat("_Smoothness", metal || surface == Surface.Glass ? .68f : .22f);
                 Materials[surface] = material;
             }
         }
-        void Page(Surface stock, float width, float length)
+        void Panel(Surface stock, float width, float length)
         {
+            Part("Cube", Surface.Alloy, new(0, -.06f, 0), new(width * 1.08f, .16f, length * 1.06f));
             Part("Cube", stock, Vector3.zero, new(width, .13f, length));
+            Part("Cube", Surface.Seal, new(width * .32f, .08f, -length * .34f), new(.07f, .025f, .07f));
             for (int i = 0; i < 4; i++)
-                Part("Cube", Surface.Ink, new(-.03f, .075f, .19f - i * .105f), new(width * (i == 3 ? .46f : .68f), .02f, .014f));
+                Part("Cube", Surface.Phosphor, new(-.03f, .075f, .19f - i * .105f), new(width * (i == 3 ? .46f : .68f), .02f, .014f));
         }
         switch (find.itemId)
         {
             case StoryIds.Lieferbuch:
-                Part("Cube", Surface.Leather, new(0, -.27f, 0), new(.89f, .55f, 1.05f));
-                Page(Surface.Paper, .81f, .92f);
-                Part("Cube", Surface.Leather, new(-.4f, .03f, 0), new(.12f, .36f, 1.04f));
+                Part("Cube", Surface.Polymer, new(0, -.27f, 0), new(.89f, .55f, 1.05f));
+                Panel(Surface.Display, .81f, .92f);
+                Part("Cube", Surface.Polymer, new(-.4f, .03f, 0), new(.12f, .36f, 1.04f));
                 break;
             case StoryIds.Fuhrbrief:
             case StoryIds.Fuhrliste:
@@ -92,35 +94,36 @@ internal static class StoryFindArt
             case StoryIds.Spendenseite:
             case StoryIds.Fuhrfetzen:
                 bool scrap = find.itemId == StoryIds.Fuhrfetzen;
-                Page(find.itemId == StoryIds.Russseite ? Surface.Leather : Surface.Paper, scrap ? .48f : .82f, scrap ? .66f : 1f);
+                Panel(find.itemId == StoryIds.Russseite ? Surface.Polymer : Surface.Display, scrap ? .48f : .82f, scrap ? .66f : 1f);
                 if (find.itemId == StoryIds.Fuhrbrief || find.itemId == StoryIds.Spendenseite)
-                    Part("Cylinder", Surface.Wax, new(.21f, .1f, -.32f), new(.16f, .05f, .13f));
+                    Part("Cylinder", Surface.Seal, new(.21f, .1f, -.32f), new(.16f, .05f, .13f));
                 break;
             case StoryIds.Siegelband:
-                Part("Cube", Surface.Wax, Vector3.zero, new(.21f, .10f, 1.05f), -18f);
-                Part("Cylinder", Surface.Brass, new(0, .09f, 0), new(.39f, .09f, .29f));
+                Part("Cube", Surface.Seal, Vector3.zero, new(.21f, .10f, 1.05f), -18f);
+                Part("Cylinder", Surface.Alloy, new(0, .09f, 0), new(.39f, .09f, .29f));
                 break;
             case StoryIds.Grabtafel:
             case StoryIds.Tafelbruch:
-                Page(Surface.Stone, find.itemId == StoryIds.Grabtafel ? .94f : .58f, .85f);
-                Part("Cube", Surface.Stone, new(0, -.22f, 0), new(find.itemId == StoryIds.Grabtafel ? .90f : .53f, .4f, .81f));
+                Panel(Surface.Ceramic, find.itemId == StoryIds.Grabtafel ? .94f : .58f, .85f);
+                Part("Cube", Surface.Ceramic, new(0, -.22f, 0), new(find.itemId == StoryIds.Grabtafel ? .90f : .53f, .4f, .81f));
                 break;
             case StoryIds.Grablicht:
-                Part("Cylinder", Surface.Brass, new(0, -.25f, 0), new(.68f, .14f, .52f));
-                Part("Cylinder", Surface.Paper, Vector3.zero, new(.36f, .34f, .28f));
-                Part("Sphere", Surface.Ember, new(0, .94f, 0), new(.14f, .54f, .10f));
+                Part("Cylinder", Surface.Alloy, new(0, -.25f, 0), new(.68f, .14f, .52f));
+                Part("Cylinder", Surface.Display, Vector3.zero, new(.36f, .34f, .28f));
+                Part("Cube", Surface.Phosphor, new(0, .49f, 0), new(.21f, .48f, .20f));
+                Part("Cube", Surface.Alloy, new(0, .76f, 0), new(.32f, .07f, .30f));
                 break;
             case StoryIds.Sehglas:
-                Part("Cube", Surface.Wood, new(0, 0, -.29f), new(.13f, .22f, .51f));
-                Part("Cylinder", Surface.Brass, new(0, 0, .18f), new(.72f, .14f, .54f));
+                Part("Cube", Surface.Composite, new(0, 0, -.29f), new(.13f, .22f, .51f));
+                Part("Cylinder", Surface.Alloy, new(0, 0, .18f), new(.72f, .14f, .54f));
                 Part("Sphere", Surface.Glass, new(0, .15f, .18f), new(.61f, .22f, .46f));
                 break;
             case StoryIds.Speichenrad:
                 for (int i = 0; i < 10; i++)
                 {
                     float a = i * Mathf.PI / 5;
-                    Part("Cube", Surface.Wood, new(.42f * Mathf.Sin(a), 0, .42f * Mathf.Cos(a)), new(.30f, .28f, .09f), i * 36f);
-                    if (i < 5) Part("Cube", Surface.Wood, Vector3.zero, new(.06f, .18f, .78f), i * 36f);
+                    Part("Cube", Surface.Composite, new(.42f * Mathf.Sin(a), 0, .42f * Mathf.Cos(a)), new(.30f, .28f, .09f), i * 36f);
+                    if (i < 5) Part("Cube", Surface.Composite, Vector3.zero, new(.06f, .18f, .78f), i * 36f);
                 }
                 Part("Cylinder", Surface.Iron, Vector3.zero, new(.18f, .24f, .18f));
                 break;

@@ -4,12 +4,12 @@ using UnityEngine;
 
 public static class HeroGearModels
 {
-    public static readonly Color Brass = new Color32(242, 193, 62, 255);
-    static readonly Color Iron = new Color32(124, 151, 159, 255);
+    public static readonly Color Brass = new Color32(244, 164, 47, 255);
+    static readonly Color Iron = new Color32(106, 145, 159, 255);
     static readonly Color Dark = new Color32(51, 58, 74, 255);
     static readonly Color Ember = new Color32(246, 95, 47, 255);
-    static readonly Color Pearl = new Color32(221, 213, 189, 255);
-    static readonly Color Jade = new Color32(78, 195, 177, 255);
+    static readonly Color Pearl = new Color32(211, 227, 223, 255);
+    static readonly Color Jade = new Color32(29, 222, 194, 255);
     static readonly Color Lilac = new Color32(173, 126, 223, 255);
 
     readonly struct Model
@@ -25,7 +25,7 @@ public static class HeroGearModels
         {
             Grip(root);
             Plate(root, "Flame edge", Ember, .045f, 0,
-                -.10f,.17f, -.04f,.31f, -.09f,.43f, 0,.66f, .09f,.46f, .045f,.31f, .09f,.17f);
+                -.07f,.17f, -.07f,.53f, .045f,.66f, .08f,.66f, .08f,.17f);
         }),
         [ItemDatabase.LancerWardId] = new Model(ItemSlot.Weapon, root =>
         {
@@ -79,8 +79,8 @@ public static class HeroGearModels
         [ItemDatabase.WickOfHaloId] = new Model(ItemSlot.Weapon, root =>
         {
             Beam(root, "Censer handle", Pearl, Vector3.zero, new Vector3(0,-.17f,0), .05f);
-            Crystal(root, "Censer bowl", Brass, new Vector3(0,-.44f,0), new Vector3(.30f,.17f,.30f));
-            Crystal(root, "Censer core", Jade, new Vector3(0,-.33f,0), new Vector3(.17f,.22f,.17f));
+            Box(root, "Battery housing", Iron, new Vector3(0,-.44f,0), new Vector3(.30f,.12f,.25f));
+            Box(root, "Ion cell", Jade, new Vector3(0,-.33f,0), new Vector3(.17f,.22f,.17f));
             for (int i = 0; i < 3; i++)
             {
                 float angle = i * 2f * Mathf.PI / 3f;
@@ -275,8 +275,8 @@ public static class HeroGearModels
     };
 
     // ---- gear-slots S3: worn hands, feet and belt --------------------------------
-    static readonly Color Leather = new Color32(122, 82, 52, 255);
-    static readonly Color Cloth = new Color32(176, 160, 132, 255);
+    static readonly Color Leather = new Color32(54, 72, 83, 255);
+    static readonly Color Cloth = new Color32(114, 139, 149, 255);
 
     /// <summary>Look of one hands/feet/belt piece: base colour, trim colour, build weight 0 light .. 2 heavy.</summary>
     readonly struct LimbLook
@@ -532,7 +532,9 @@ public static class HeroGearModels
     {
         Plate(root, "Yellow chest guard", Brass, .065f, .36f, -.33f,.13f, .33f,.13f, .27f,-.18f, 0,-.28f, -.27f,-.18f);
         var trim = classId == ClassCatalog.RogueId ? Lilac : classId == ClassCatalog.LanternbearerId ? Pearl : Iron;
-        Box(root, "Guard clasp", trim, new Vector3(0,-.06f,.405f), new Vector3(.12f,.09f,.04f));
+        Box(root, "Laminate panel", Dark, new Vector3(0,-.045f,.405f), new Vector3(.48f,.16f,.04f));
+        for (int i = 0; i < 3; i++)
+            Box(root, "Telemetry bar", trim, new Vector3(-.14f+i*.12f,-.04f,.435f), new Vector3(.07f,.05f,.025f));
     }
 
     public static void LanternFrame(Transform root)
@@ -550,7 +552,8 @@ public static class HeroGearModels
     static void Grip(Transform root, float length = .22f)
     {
         Beam(root, "Grip", Dark, new Vector3(0,-.13f,0), new Vector3(0,length,0), .065f);
-        Box(root, "Guard", Brass, new Vector3(0,.13f,0), new Vector3(.27f,.05f,.09f));
+        Box(root, "Insulated coupler", Iron, new Vector3(0,.13f,0), new Vector3(.18f,.10f,.09f));
+        Box(root, "Charge strip", Jade, new Vector3(0,.13f,.051f), new Vector3(.11f,.026f,.02f));
     }
 
     static void Band(Transform root, Color color, float radius, float y, float width)
@@ -581,8 +584,11 @@ public static class HeroGearModels
 
     static void Crystal(Transform root, string name, Color color, Vector3 center, Vector3 size)
     {
-        Plate(root, name, color, size.z, center.z, center.x-size.x/2,center.y, center.x,center.y+size.y/2,
-            center.x+size.x/2,center.y, center.x,center.y-size.y/2);
+        // Chamfered ceramic cartridge with a machined shoulder at each end.
+        float x = center.x, y = center.y, w = size.x * .5f, h = size.y * .5f;
+        Plate(root, name, color, size.z, center.z, x-w,y-h*.65f, x-w*.70f,y-h,
+            x+w*.70f,y-h, x+w,y-h*.65f, x+w,y+h*.65f, x+w*.70f,y+h,
+            x-w*.70f,y+h, x-w,y+h*.65f);
     }
 
     // A faceted outline with solid side walls and no imported mesh dependencies.
@@ -680,7 +686,13 @@ public static class HeroGearModels
                 material = new Material(shader);
                 material.SetColor(ColorProperty, color);
                 bool metal = color == Brass || color == Iron;
-                bool stone = color == Jade || color == Lilac || color == Pearl;
+                bool indicator = color == Jade || color == Lilac || color == Ember;
+                if (indicator)
+                {
+                    material.EnableKeyword("_EMISSION");
+                    material.SetColor("_EmissionColor", color.linear * .65f);
+                }
+                bool stone = indicator || color == Pearl;
                 material.SetFloat("_Metallic", metal ? .72f : 0f);
                 material.SetFloat("_Smoothness", metal ? .55f : stone ? .48f : color == Cloth ? .16f : .27f);
                 Materials[color] = material;
