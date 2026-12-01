@@ -17,14 +17,17 @@ public static class ActFourZone
     /// <summary>Half-extent of the wafer floor (plane scale 8 = 80 m).</summary>
     public const float Extent = 40f;
 
-    /// <summary>Moortor-side gate: the crucible mouth south of the rack rows.</summary>
-    public static readonly Vector3 JensenGatePos = ZoneOffset + new Vector3(-6f, 1f, -13.5f);
+    /// <summary>
+    /// Moortor-side gate: the crucible mouth stands in the Barrens' south lane
+    /// past the Moortor (Thewes' ground), so the hero walks there after H13.
+    /// </summary>
+    public static readonly Vector3 JensenGatePos = new Vector3(608f, 1f, -24f);
     /// <summary>Arrival at the north edge of the crucible.</summary>
     public static readonly Vector3 JensenArrival = ZoneOffset + new Vector3(0f, 1f, 13f);
     /// <summary>Return gate in the north-west corner.</summary>
     public static readonly Vector3 JensenReturnPos = ZoneOffset + new Vector3(-6f, 1f, 17f);
-    /// <summary>Back at the Moortor 5 m clear of the crucible gate (no bounce).</summary>
-    public static readonly Vector3 MoortorReturnArrival = new Vector3(600f, 1f, -13.5f);
+    /// <summary>Back at the Moortor 3.5 m north of the crucible gate (no bounce).</summary>
+    public static readonly Vector3 MoortorReturnArrival = new Vector3(608f, 1f, -20.5f);
     /// <summary>Jensen waits at the south end, behind the fan walls.</summary>
     public static readonly Vector3 JensenPos = ZoneOffset + new Vector3(0f, 0.05f, -14f);
     /// <summary>Waypoint shrine position (north edge, like BarrensLayout).</summary>

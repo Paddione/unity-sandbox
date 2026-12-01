@@ -52,7 +52,10 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook
         var hp = GetComponent<EnemyHealth>();
         if (hp == null) return;
         if (!Transformed && hp.HPFraction() <= PhaseTwoFraction && CheckTransform(hp.HPFraction()))
+        {
             StoryBarks.Say(IntroTransform);
+            CutsceneDirector.TryStartPhaseTwoShowcase("intro.jensen", Time.time);
+        }
         if (Transformed && !combatBarkSaid)
         {
             combatBarkSaid = true;

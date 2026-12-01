@@ -61,6 +61,8 @@ public static class KilnLayout
         ("Kiln", "Cinder Kiln", ActProgress.Kiln, KilnOffset + new Vector3(3.5f, 0f, 9.5f)),
         // act-two-opening S1: appended, so index 3 stays the Kiln shrine.
         ("Barrens", BarrensLayout.DisplayName, ActProgress.Barrens, BarrensLayout.ShrinePos),
+        // sloplike-act-four: appended, so the Barrens shrine keeps index 4.
+        (ActFourZone.ShrineId, ActFourZone.DisplayName, ActProgress.Crucible, ActFourZone.ShrinePos),
     };
 
     // ---- S4 boss ----

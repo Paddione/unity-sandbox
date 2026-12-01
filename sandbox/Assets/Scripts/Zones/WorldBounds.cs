@@ -41,6 +41,8 @@ public static class WorldBounds
         new Zone("Ossuary", KilnLayout.OssuaryOffset, 28f),
         new Zone("Kiln", KilnLayout.KilnOffset, 28f),
         new Zone("Barrens", BarrensLayout.BarrensOffset, 38f),
+        // sloplike-act-four: Jensen's Crucible (zone 5); the name is the h20 Enter target.
+        new Zone(StoryIds.ZoneCrucible, ActFourZone.ZoneOffset, 38f),
     };
 
     /// <summary>Zone whose floor holds <paramref name="p"/>, else the one with the nearest centre.</summary>

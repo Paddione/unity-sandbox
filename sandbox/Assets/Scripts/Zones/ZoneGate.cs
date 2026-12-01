@@ -331,6 +331,7 @@ public sealed class ZoneGate : MonoBehaviour
         ZoneTravel.TeleportHero(hero, dest);
         if (targetZone == ActProgress.Kiln) KilnLayout.ResetPlaza(); // fair-fights: re-arm arrival safety
         if (targetZone == ActProgress.Barrens) BarrensLayout.ResetPlaza();
+        if (targetZone == ActProgress.Crucible) ActFourZone.ResetPlaza();
         Teleports++;
         // S5: solo/host saves like before; a client saves its own hero too.
         var net = hero.GetComponent<DiabloNetworkPlayer>();

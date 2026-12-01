@@ -34,6 +34,7 @@ public static class ZoneMap
             case StoryIds.ZoneOssuary: return ActProgress.Ossuary;
             case StoryIds.ZoneKiln: return ActProgress.Kiln;
             case StoryIds.ZoneBarrens: return ActProgress.Barrens;
+            case StoryIds.ZoneCrucible: return ActProgress.Crucible;
             default: return 0;
         }
     }
@@ -48,7 +49,7 @@ public static class ZoneMap
         return WorldBounds.Zones[0];
     }
 
-    /// <summary>Next zone on the gate chain Town ↔ Ossuary ↔ Kiln ↔ Barrens.</summary>
+    /// <summary>Next zone on the gate chain Town ↔ Ossuary ↔ Kiln ↔ Barrens ↔ Crucible.</summary>
     public static int NextHop(int from, int to)
     {
         if (from == to) return from;

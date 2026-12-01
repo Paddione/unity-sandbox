@@ -93,6 +93,7 @@ public static class BarrensBuilder
         SpawnEnemies(root.transform);
         SpawnGlasswright(root.transform);
         SpawnMoortor(root.transform);
+        SpawnAltmanVisitor(root.transform);
         IndustrialRobotBuilder.PopulateBarrens(root.transform);
 
         var gate = SpawnGate(ZoneGate.BarrensGateName, BarrensLayout.BarrensGatePos, BarrensLayout.BarrensArrival,
@@ -143,6 +144,31 @@ public static class BarrensBuilder
         BossFormsBuilder.Dress(thewes, BossFormAssets.AmodeiHuman, BossFormAssets.Maude, null,
             BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AmodeiSpawnLine, "npc.amodei.name");
         SandboxBuilder.WireHuskAnimator(thewes);
+    }
+
+    /// <summary>
+    /// sloplike-story-rewrite K4: the human Altman for the three no-fight
+    /// visits (2a-2c). No collider, no health, no NetworkObject: a hidden
+    /// prop that <see cref="AltmanVisitor"/> places in front of the hero.
+    /// </summary>
+    static void SpawnAltmanVisitor(Transform parent)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/Skeletons/Characters/Skeleton_Warrior.fbx");
+        if (prefab == null) return;
+        var body = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        body.name = AltmanVisitor.ObjectName;
+        body.transform.SetParent(parent, true);
+        body.transform.position = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, 20f);
+        body.transform.localScale = Vector3.one * 1.15f;
+        foreach (var c in body.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+        BossFormsBuilder.Dress(body, BossFormAssets.AltmanHuman, null, null,
+            BossForms.Form.Human, BossForms.Form.Human, "", "npc.altman.name");
+        // The visitor shows or hides its renderers itself (BossForms.Awake would show them again).
+        Object.DestroyImmediate(body.GetComponent<BossForms>());
+        SandboxBuilder.WireHuskAnimator(body);
+        var husk = body.GetComponent<HuskAnimator>();
+        if (husk != null) Object.DestroyImmediate(husk); // idle only, no enemy brain
+        body.AddComponent<AltmanVisitor>();
     }
 
     static void SpawnEnemies(Transform parent)

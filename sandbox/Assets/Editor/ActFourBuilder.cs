@@ -125,7 +125,9 @@ public static class ActFourBuilder
         // finale pattern like the Moortor); the return gate stays local.
         var gate = SpawnGate(ZoneGate.MoortorGateName + "_Jensen", ActFourZone.JensenGatePos, ActFourZone.JensenArrival,
             ActFourZone.ActFour, withHint: true);
-        gate.transform.SetParent(root.transform, true);
+        // The mouth stands in the Barrens (past the Moortor); it belongs to that zone root.
+        var barrens = GameObject.Find(BarrensLayout.RootName);
+        gate.transform.SetParent(barrens != null ? barrens.transform : root.transform, true);
         var ret = SpawnGate(ZoneGate.MoortorReturnGateName + "_Jensen", ActFourZone.JensenReturnPos, ActFourZone.MoortorReturnArrival,
             ActFourZone.ActFour, withHint: false);
         ret.transform.SetParent(root.transform, true);
@@ -148,21 +150,18 @@ public static class ActFourBuilder
         attack.damage = 3;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         boss.AddComponent<JensenBossController>();
-        // Leather-jacket glow: a dark slab with a green emissive rim (transform beat 4b scales this up).
-        var jacket = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        jacket.name = "LeatherJacket";
-        Object.DestroyImmediate(jacket.GetComponent<Collider>());
-        jacket.transform.SetParent(boss.transform, false);
-        jacket.transform.localPosition = new Vector3(0f, 1.1f, -0.15f);
-        jacket.transform.localScale = new Vector3(0.7f, 0.9f, 0.35f);
-        PaintEmissive(jacket, new Color(0.1f, 0.35f, 0.15f));
+        // sloplike-hero-boss-redesign D8/D18: Huang appears in person, says 4a and becomes
+        // the Leather Leviathan in the spawn intro (same forms as JensenBoss.prefab).
+        BossFormsBuilder.Dress(boss, BossFormAssets.HuangHuman, BossFormAssets.Leviathan, null,
+            BossForms.Form.Monster, BossForms.Form.Monster, JensenBossController.IntroHuman, "npc.huang.name");
         SandboxBuilder.WireHuskAnimator(boss);
     }
 
     static GameObject SpawnBossBody(string model, string fallback, string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(model);
-        if (prefab == null) prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/" + fallback);
+        // Forms are dressed onto the KayKit warrior rig (BossFormsBuilder); the model only matters as fallback art.
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/" + fallback);
+        if (prefab == null) prefab = AssetDatabase.LoadAssetAtPath<GameObject>(model);
         GameObject e = prefab != null ? (GameObject)PrefabUtility.InstantiatePrefab(prefab)
             : GameObject.CreatePrimitive(PrimitiveType.Capsule);
         if (e.GetComponent<Collider>() == null)

@@ -78,6 +78,12 @@
       "instruct": "A man around forty with a calm, earnest, slightly fast academic voice. Careful wording, explains risks like a lecture, polite and a bit anxious underneath. Never shouting.",
       "ref_text": "Bevor wir anfangen: Ich habe ein Papier über die Risiken geschrieben. Vierzig Seiten. Kurzfassung: langsam.",
       "seed": 24
+    },
+    "jensen": {
+      "role": "Jensen, Chipfürst in Lederjacke (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around sixty with a warm, upbeat mid-range voice. Confident keynote-stage showman, cheerful sales pitch energy, short punchy sentences with a pleased little pause before each punchline. Never shouting, never menacing.",
+      "ref_text": "Willkommen auf der Bühne. Heute zeige ich euch etwas, das euch sehr viel Geld sparen wird. Ihr müsst nur mehr kaufen.",
+      "seed": 25
     }
   }
 }

@@ -214,7 +214,7 @@ public class CutsceneDirectorTests
     [Test]
     public void ShowcaseData_EveryBossHasAbilitiesWithoutCaptions()
     {
-        Assert.AreEqual(4, CutsceneDirector.BossIntros.Length);
+        Assert.AreEqual(5, CutsceneDirector.BossIntros.Length);
         foreach (var intro in CutsceneDirector.BossIntros)
         {
             Assert.GreaterOrEqual(intro.duration, 8f, intro.id);

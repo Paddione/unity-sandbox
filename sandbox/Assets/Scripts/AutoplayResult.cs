@@ -27,6 +27,9 @@ public sealed class AutoplayResult
     public const string PhaseComplete = "complete";
     // sloplike-act-boss-gating: Thewes falls last, after every other Act-III quest.
     public const string PhaseFinalBoss = "boss4";
+    /// <summary>sloplike-act-four: Jensen fell in the Crucible (h21). Not a contract phase:
+    /// the quests phase already needs h20/h21 Done.</summary>
+    public const string PhaseJensen = "boss5";
     /// <summary>autoplay-quests: every story quest played to Done (no catch-up). Only required in quest mode.</summary>
     public const string PhaseQuests = "quests";
 

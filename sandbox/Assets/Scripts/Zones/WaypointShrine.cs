@@ -108,6 +108,7 @@ public sealed class WaypointShrine : MonoBehaviour, IUsable
         catch { }
         if (target.zone == ActProgress.Kiln) KilnLayout.ResetPlaza(); // fair-fights: re-arm arrival safety
         if (target.zone == ActProgress.Barrens) BarrensLayout.ResetPlaza();
+        if (target.zone == ActProgress.Crucible) ActFourZone.ResetPlaza();
         Debug.Log($"[Waypoint] Travelled to {target.displayName}.");
         if (Diablo.IsLocalAuthority()) SaveService.SaveNow(hero, zoneReached: target.zone);
         return true;

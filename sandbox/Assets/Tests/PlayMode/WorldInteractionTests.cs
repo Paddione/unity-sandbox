@@ -648,6 +648,54 @@ public class WorldInteractionTests
         yield break;
     }
 
+    [UnityTest]
+    public IEnumerator WaypointShrine_Jensen_OpensWithTheCrucible() // placement:DiabloZone:WaypointShrine_Jensen
+    {
+        var go = MakeShrine(ActFourZone.ShrineId, ActFourZone.DisplayName, ActProgress.Crucible, ActFourZone.ShrinePos);
+        try
+        {
+            DiabloTestFixture.TeleportHero(hero, ActFourZone.ShrinePos);
+            Assert.IsTrue(go.GetComponent<WaypointShrine>().TryDiscover(hero));
+            Assert.IsFalse(WaypointShrine.Destinations().Contains(go.GetComponent<WaypointShrine>()), "locked before H13");
+            RunProfile.Act = ActProgress.FromSave(ActProgress.Barrens, true, true, null);
+            Assert.IsTrue(RunProfile.Finale.OpenMoortor(RunProfile.Act));
+            Assert.IsTrue(RunProfile.Finale.DefeatFinalBoss());
+            Assert.IsTrue(RunProfile.Finale.Decide(true));
+            Assert.IsTrue(RunProfile.Act.TryUnlockCrucible(RunProfile.Finale));
+            Assert.IsTrue(WaypointShrine.Destinations().Contains(go.GetComponent<WaypointShrine>()));
+            Assert.IsTrue(WaypointShrine.Travel(ActFourZone.ShrineId, hero));
+            Assert.AreEqual(go.GetComponent<WaypointShrine>().Arrival, hero.transform.position);
+            Assert.AreEqual(ActProgress.Crucible, ZoneMap.IndexAt(hero.transform.position));
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
+        }
+        yield break;
+    }
+
+    [UnityTest]
+    public IEnumerator AltmanVisitor_HiddenUntilAVisitIsDue() // placement:DiabloZone:AltmanVisitor
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.name = AltmanVisitor.ObjectName;
+        var v = go.AddComponent<AltmanVisitor>();
+        try
+        {
+            Assert.IsFalse(go.GetComponent<Renderer>().enabled, "hidden prop until a visit is due");
+            Assert.IsTrue(v.Appear(0, hero.transform));
+            Assert.IsTrue(go.GetComponent<Renderer>().enabled);
+            Assert.IsTrue(RunProfile.Story.Flags.Contains(StoryFlags.AltmanVisit1));
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
+            AltmanVisitor.ResetRun();
+        }
+        yield break;
+    }
+
     // ---- Zonetore ----
 
     [UnityTest]

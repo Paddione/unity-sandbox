@@ -26,7 +26,7 @@ LOCK_JSON = REPO / "docs" / "audio" / "voice-lines.lock.json"
 
 _CONST = re.compile(r"const string ([^;]+);")
 _DIALOG = re.compile(r'new StoryDialog\("([^"]+)"((?:,\s*[^,)]+)*)\)')
-_BARK = re.compile(r'new StoryBark\("([^"]+)",\s*([^)]+)\)')
+_BARK = re.compile(r'new StoryBark\("([^"]+)",\s*([^,)]+)(?:,\s*"([^"]+)")?\)')
 # Every catalog key: STATIC_LINES may name any domain (musk.*, boss.*, intro.*);
 # a narrower prefix list silently rendered empty text for new domains.
 _ENTRY = re.compile(r'E\("([a-z0-9_]+\.[^"]+)",\s*"((?:[^"\\]|\\.)*)"')
@@ -85,10 +85,13 @@ def lines() -> list[dict[str, str]]:
             out.append({"key": key, "speaker": _speaker(tok, consts), "text": texts.get(key, "")})
     bsrc = BARKS_CS.read_text(encoding="utf-8")
     bconsts = _consts(bsrc)
-    for bid, tok in _BARK.findall(bsrc):
-        key = f"bark.{bid}"
+    for bid, tok, explicit in _BARK.findall(bsrc):
+        key = explicit or f"bark.{bid}"
         out.append({"key": key, "speaker": _speaker(tok, bconsts), "text": texts.get(key, "")})
+    seen = {e["key"] for e in out}
     for key, speaker in STATIC_LINES:
+        if key in seen:
+            continue  # registered as a bark too (StoryBarks.cs); one entry per key
         out.append({"key": key, "speaker": speaker, "text": texts.get(key, "")})
     return out
 
@@ -110,6 +113,11 @@ STATIC_LINES: list[tuple[str, str]] = [
     ("musk.line.1f", "musk"),
     ("boss.altman.spawn", "altman"),
     ("boss.amodei.spawn", "amodei"),
+    # sloplike-act-four D4: Jensen's spawn intro, transform, combat bark and pointe.
+    ("intro.jensen.4a", "jensen"),
+    ("intro.jensen.4b", "jensen"),
+    ("boss.jensen.4c", "jensen"),
+    ("pointe.jensen.4d", "jensen"),
 ]
 
 

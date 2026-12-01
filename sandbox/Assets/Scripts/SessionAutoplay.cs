@@ -246,6 +246,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         // Co-op lead: the kill RPC outruns the server's story broadcast; H13 needs H12 Done here.
         if (coopLead) yield return WaitFor(() => RunProfile.Story.Status("h12") == StoryStatus.Done, 15f);
         yield return QuestRound(hero, deadline); // H13 homecoming after the final boss
+        yield return PhaseJensen(hero, deadline); // sloplike-act-four: h20 + h21
         ReportQuests();
         result.actBossKills = new List<string>(ActBossGate.KillLog);
         Log("phase actbosses: kills=[" + string.Join(" ", result.actBossKills) + "] spawns=" +
@@ -694,6 +695,53 @@ public sealed class SessionAutoplay : MonoBehaviour
         if (down) result.Reach(AutoplayResult.PhaseFinalBoss);
     }
 
+    /// <summary>
+    /// sloplike-act-four: the H13 decision opens Jensen's Crucible. Through the
+    /// mouth past the Moortor (h20 books on entry), then Jensen falls last (h21).
+    /// </summary>
+    IEnumerator PhaseJensen(DiabloClickController hero, float deadline)
+    {
+        Log("phase boss5 start (Jensen)");
+        yield return WaitFor(() => RunProfile.Act.IsUnlocked(ActProgress.Crucible), 5f);
+        if (!RunProfile.Act.IsUnlocked(ActProgress.Crucible))
+        {
+            Log($"phase boss5: FAIL crucible locked (decision={RunProfile.Finale.Decision} moortor={RunProfile.Finale.MoortorOpen})");
+            yield break;
+        }
+        if (ZoneMap.IndexAt(hero.transform.position) != ActProgress.Crucible)
+        {
+            if (ZoneMap.IndexAt(hero.transform.position) != ActProgress.Barrens)
+                yield return TravelToZone(hero, ActProgress.Barrens);
+            yield return PhaseGate(hero, ZoneGate.MoortorGateName + "_Jensen", expectZone: ActProgress.Crucible, deadline);
+        }
+        yield return DiscoverShrine(hero, ActFourZone.ShrineId, deadline);
+        yield return QuestsUntilBoss(hero, 4, deadline);
+        var boss = GameObject.Find(JensenBossController.BossName);
+        if (boss == null)
+        {
+            Log($"phase boss5: FAIL Jensen not found (h20={RunProfile.Story.Status("h20")})");
+            yield break;
+        }
+        if (ZoneMap.IndexAt(hero.transform.position) != ActProgress.Crucible)
+            yield return TravelToZone(hero, ActProgress.Crucible);
+        var skills = hero.GetComponent<DiabloSkills>();
+        float end = Time.realtimeSinceStartup + 300f;
+        mover.Reset();
+        while (boss != null && boss.GetComponent<EnemyHealth>() is EnemyHealth eh && eh.IsAlive
+               && Time.realtimeSinceStartup < end && Time.realtimeSinceStartup < deadline)
+        {
+            TickGod(hero);
+            if (CutsceneDirector.Active) { yield return null; continue; }
+            FightTick(hero, skills, boss, boss: true);
+            yield return null;
+        }
+        if (coopLead) yield return WaitFor(() => RunProfile.Story.Status("h21") == StoryStatus.Done, 15f);
+        bool down = RunProfile.Story.Status("h21") == StoryStatus.Done;
+        Log($"phase boss5: jensen={down} kills={JensenBossController.Kills} h20={RunProfile.Story.Status("h20")} h21={RunProfile.Story.Status("h21")}");
+        phasesDone++;
+        if (down) result.Reach(AutoplayResult.PhaseJensen);
+    }
+
     // ------------------------------------------------------------------ quests
 
     static string ShrineFor(int zone)
@@ -704,6 +752,7 @@ public sealed class SessionAutoplay : MonoBehaviour
             case ActProgress.Ossuary: return StoryIds.ZoneOssuary;
             case ActProgress.Kiln: return StoryIds.ZoneKiln;
             case ActProgress.Barrens: return StoryIds.ZoneBarrens;
+            case ActProgress.Crucible: return ActFourZone.ShrineId;
             default: return "Town";
         }
     }

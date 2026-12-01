@@ -64,6 +64,11 @@ public static class CutsceneDirector
             phaseOneAbilities = new[] { "cutscene.ability.thewes.strike" },
             phaseTwoAbilities = new[] { "cutscene.ability.thewes.surge" },
             phaseTwoId = "phase2.thewes", phaseTwoDuration = 4f },
+        // sloplike-act-four: Jensen in person (4a) becomes the Leather Leviathan; gated until h20.
+        new BossIntro { id = "intro.jensen", anchorName = JensenBossController.BossName, triggerRange = 16f, bannerKey = "name.enemy.jensen", duration = 9f,
+            phaseOneAbilities = new[] { "cutscene.ability.jensen.slam" },
+            phaseTwoAbilities = new[] { "cutscene.ability.jensen.heat" },
+            phaseTwoId = "phase2.jensen", phaseTwoDuration = 4f },
     };
 
     /// <summary>True while a boss intro runs: the three boss brains hold still (no aggro, no attacks).</summary>

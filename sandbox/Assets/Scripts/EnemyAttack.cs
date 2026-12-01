@@ -109,7 +109,7 @@ public sealed class EnemyAttack : MonoBehaviour
             SetMoving(false);
             return;
         }
-        if (KilnLayout.PlazaSafe(hero.position) || BarrensLayout.PlazaSafe(hero.position))
+        if (KilnLayout.PlazaSafe(hero.position) || BarrensLayout.PlazaSafe(hero.position) || ActFourZone.PlazaSafe(hero.position))
         {
             // Fair-fights arrival plaza: hold while the hero orients.
             CancelWindup();

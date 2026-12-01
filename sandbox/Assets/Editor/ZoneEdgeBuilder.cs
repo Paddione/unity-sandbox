@@ -19,6 +19,7 @@ public static class ZoneEdgeBuilder
         ("Ossuary", OssuaryBuilder.RootName),
         ("Kiln", KilnBuilder.RootName),
         ("Barrens", BarrensLayout.RootName),
+        (StoryIds.ZoneCrucible, ActFourZone.RootName), // sloplike-act-four
     };
 
     public static void BuildZoneEdges()

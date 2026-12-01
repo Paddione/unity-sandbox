@@ -106,9 +106,14 @@ public class SpracheTests
     public void Zahlen_AusgeschriebenDeutsch()
     {
         // Regel 6: Zahlen ausgeschrieben, keine Ziffern in Zeilen; deutsches Komma/Prozent via Loc-Culture.
+        // Ausnahme: Grafikkarten-Modellnamen wie „5070 Ti“ (Eigner-Zeilen 2a, Akt II) bleiben Produktnamen.
         var digits = new Regex("[0-9]");
+        var gpuModel = new Regex(@"\b\d{4} Ti\b");
         foreach (var key in AllSpokenKeys())
-            Assert.IsFalse(digits.IsMatch(T(key)), key + " enthält Ziffern: " + T(key));
+        {
+            string line = gpuModel.Replace(T(key), "");
+            Assert.IsFalse(digits.IsMatch(line), key + " enthält Ziffern: " + T(key));
+        }
         Assert.AreEqual("de-DE", Loc.Culture.Name);
         StringAssert.Contains("25 %", (0.25).ToString("0 %", Loc.Culture));
         StringAssert.Contains("1,5", (1.5).ToString("0.0", Loc.Culture));

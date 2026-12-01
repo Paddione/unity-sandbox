@@ -126,6 +126,12 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 7.04
   },
+  "boss.jensen.4c": {
+   "hash": "ae91d8c3cbd1",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 2.63
+  },
   "dlg.h1.done.1": {
    "hash": "295a325f1a9a",
    "speaker": "ottilie",
@@ -1518,6 +1524,18 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 5.02
   },
+  "intro.jensen.4a": {
+   "hash": "840fe744d087",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 4.1
+  },
+  "intro.jensen.4b": {
+   "hash": "52391b012c4f",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 3.0
+  },
   "musk.line.1d": {
    "hash": "9b893549783f",
    "speaker": "musk",
@@ -1535,6 +1553,12 @@
    "speaker": "musk",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 3.96
+  },
+  "pointe.jensen.4d": {
+   "hash": "37ada11bde67",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 11.9
   }
  }
 }

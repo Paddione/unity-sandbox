@@ -384,3 +384,8 @@ DiabloSettings.cs	iris pro
 DiabloSettings.cs	iris xe
 Bosses/BossForms.cs	JensenBoss.prefab
 DiabloShotCheck.cs	DONE {index} boss-form shots
+SessionAutoplay.cs	)} h21={RunProfile.Story.Status(
+SessionAutoplay.cs	phase boss5 start (Jensen)
+SessionAutoplay.cs	phase boss5: FAIL Jensen not found (h20={RunProfile.Story.Status(
+SessionAutoplay.cs	phase boss5: FAIL crucible locked (decision={RunProfile.Finale.Decision} moortor={RunProfile.Finale.MoortorOpen})
+SessionAutoplay.cs	phase boss5: jensen={down} kills={JensenBossController.Kills} h20={RunProfile.Story.Status(

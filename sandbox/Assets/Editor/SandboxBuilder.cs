@@ -642,6 +642,7 @@ public static class SandboxBuilder
         OssuaryBuilder.BuildOssuary(); // S5: Sunken Ossuary annex (+200 m X)
         KilnBuilder.BuildKiln(); // act-one S2: Cinder Kiln (+400 m X)
         BarrensBuilder.BuildBarrens(); // act-two-opening S1: Glass Barrens (+600 m X)
+        ActFourBuilder.BuildActFour(); // sloplike-act-four: Jensen's Crucible (+900 m X)
         KilnBuilder.BuildWaypoints(); // act-one S5: one shrine per zone
         ZoneEdgeBuilder.BuildZoneEdges(); // playtest 2026-11-23: annex zones walled, no falling off
 
@@ -1258,6 +1259,7 @@ public static class SandboxBuilder
         OssuaryBuilder.VerifyOssuary(scene); // S5: annex, gates, casters, boss
         KilnBuilder.VerifyKiln(scene); // act-one S2: zone 3, locked gate
         BarrensBuilder.VerifyBarrens(scene); // act-two-opening S1: zone 4, sealed gate
+        ActFourBuilder.VerifyActFour(scene); // sloplike-act-four: zone 5, sealed gate
         RiskShrineBuilder.VerifyRiskShrine(scene); // risk-shrines S2: solo shrine
         ZoneEdgeBuilder.VerifyZoneEdges(scene); // playtest 2026-11-23: annex edge walls
         bool player = false, clicker = false, melee = false, equip = false;

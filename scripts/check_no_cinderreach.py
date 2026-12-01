@@ -32,6 +32,8 @@ ALLOWLIST = [
     "sandbox/Assets/Tests/EditMode/SloplikeBrandingTests.cs",
     # D4 cleanup: stage-windows.sh must name the legacy Games\cinderreach folder to remove it.
     "scripts/stage-windows.sh",
+    # ... and its test stages a fake legacy folder of that name.
+    "scripts/test_stage_windows.py",
     "scripts/check_no_cinderreach.py",
     "scripts/test_check_no_cinderreach.py",
     ".agents/plans/sloplike-rebrand/*",

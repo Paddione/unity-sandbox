@@ -25,6 +25,8 @@ public static partial class LocCatalog
         E("quest.h21.title", "Die Lederjacke", "The leather jacket"),
         E("quest.h21.summary", "Jensen wartet am Ende der Schmelze. Die Jacke bleibt an.", "Jensen waits at the end of the crucible. The jacket stays on."),
         E("quest.h21.obj.jensen", "Jensen bezwingen", "Defeat Jensen"),
+        // Spawn intro banner (CutsceneDirector "intro.jensen"; showcase abilities carry no captions).
+        E("name.enemy.jensen", "Lederjacken-Leviathan", "Leather Leviathan"),
     };
 
     /// <summary>Test seam: the Act IV lines (Domains() gains them on integration).</summary>

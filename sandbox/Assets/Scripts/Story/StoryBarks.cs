@@ -7,14 +7,17 @@ public sealed class StoryBark
     public readonly string id;
     /// <summary>Speaker id (npc.&lt;id&gt;.name) or "n" for narration.</summary>
     public readonly string speaker;
+    readonly string key;
 
-    public StoryBark(string id, string speaker)
+    /// <param name="key">Catalog/voice key when it is not "bark." + id (boss beats such as intro.jensen.4b).</param>
+    public StoryBark(string id, string speaker, string key = null)
     {
         this.id = id;
         this.speaker = speaker;
+        this.key = key;
     }
 
-    public string Key => "bark." + id;
+    public string Key => key ?? "bark." + id;
 }
 
 /// <summary>
@@ -46,6 +49,18 @@ public static class StoryBarks
         // Akt II Vertiefung S2: Brache — Erzähler bei H18/H19-Aktivierung (R4/R5-Funde).
         new StoryBark("sehglas.find", "n"),
         new StoryBark("scherben.find", "n"),
+        // sloplike-story-rewrite D4/D5/D6 + sloplike-act-four D4: the CEO bosses speak in the fight.
+        // Callers pass the full catalog key; Get matches id or key.
+        new StoryBark("altman.2a", "altman"),
+        new StoryBark("altman.2b", "altman"),
+        new StoryBark("altman.2c", "altman"),
+        new StoryBark("altman.reveal", "altman"),
+        new StoryBark("maude.3d", "maude"),
+        new StoryBark("maude.3e", "maude"),
+        new StoryBark("maude.3f", "maude"),
+        new StoryBark("jensen.4b", "jensen", "intro.jensen.4b"),
+        new StoryBark("jensen.4c", "jensen", "boss.jensen.4c"),
+        new StoryBark("jensen.4d", "jensen", "pointe.jensen.4d"),
     };
 
     static readonly Queue<StoryBark> pending = new Queue<StoryBark>();
@@ -56,7 +71,7 @@ public static class StoryBarks
 
     public static StoryBark Get(string id)
     {
-        foreach (var b in All) if (b.id == id) return b;
+        foreach (var b in All) if (b.id == id || b.Key == id) return b;
         return null;
     }
 
