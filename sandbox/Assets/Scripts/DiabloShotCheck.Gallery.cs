@@ -682,16 +682,19 @@ public sealed partial class DiabloShotCheck
         Log($"RELOAD_CONTINUE {(resumed ? "PASS" : "FAIL")} level {levelBefore}->{levelAfter} gold {goldBefore}->{goldAfter}");
         yield return Shot("after_new_run");
 
-        // Start screen from in-game, pick a different class: confirm, then a fresh world and hero.
+        // Start screen from in-game, new hero: confirm, customize, then a fresh world and hero.
+        // Single hero (sloplike-protagonist-evolution): every id resolves to ClassCatalog.HeroId.
         var csGo = new GameObject("ShotCheckNewHero");
         var cs = csGo.AddComponent<ClassSelectUI>();
         cs.SetOpen(true);
-        string newId = RunProfile.ClassId == ClassCatalog.RogueId ? ClassCatalog.FenwalkerId : ClassCatalog.RogueId;
+        string newId = ClassCatalog.HeroId;
         cs.RequestNew(newId);
         yield return Wait(0.3f);
         yield return Shot("new_hero_confirm");
         bool asked = cs.ConfirmVisible;
         cs.ConfirmNew();
+        yield return Wait(0.3f);
+        if (cs.CustomizeVisible) cs.StartCustomizedHero();
         until = Time.realtimeSinceStartup + 15f;
         while (Time.realtimeSinceStartup < until && SaveService.NewHeroAfterReload != null) yield return null;
         yield return Wait(1.0f);

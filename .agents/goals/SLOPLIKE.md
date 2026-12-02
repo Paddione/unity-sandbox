@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-01 (Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-02 (Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -17,6 +17,23 @@ Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom 
 ```sh
 rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 ```
+
+## Abgeschlossene Ziele vom 28. November bis 2. Dezember (zweite Welle)
+
+Eingearbeitet am 2. Dezember (Branch `chore/sloplike-stale-cleanup`); Goal-Verzeichnisse und Stufenpläne unter `.agents/plans/` entfernt. Letzter ungefilterter Volllauf: EditMode 846/846, PlayMode 506/506 auf `678af6f` (`docs/test-runs.jsonl`).
+
+| Goal | Stand |
+|---|---|
+| `sloplike-cyberpunk-world-quests` | 100 %: Konzern-Cyberpunk-Glossar in `docs/story-bible.md`; alle 36 Quests und 27 `LocCatalog.*`-Dateien in DE + EN umgestellt, `NameAliases` für Szenen-/Save-Kompatibilität (`e6698e4`); `quest_inventory.py --check` Exit 0, `check-quest-coverage` 0 offen |
+| `sloplike-cyberpunk-voicelines` | 100 %: 244 Dialog-, Bark- und Idle-Zeilen umgeschrieben, 230 Clips neu gerendert (`659d6a0`, `449353f`); `check-voice-lines` 260/0, Voice-QA mittlere CER 0,0071, 0 Ausreißer (`docs/sloplike/voice-qa-cyberpunk-2026-12-01.json`) |
+| `sloplike-cyberpunk-abilities` | 100 %: siehe Tabelle vom 1. Dezember; zusätzlich 17 verwaiste Fantasy-Materialien gelöscht, Guards `test_skill_vfx_assets_have_no_fantasy_motifs` und `test_skill_sfx_prompts_are_cyberpunk` |
+| `sloplike-industrial-art` | 100 %: Inventar `docs/sloplike-asset-inventory.tsv` (962 Pfade), Blender-Quellen `art-src/industrial-zones/`, `art-src/industrial-gear/`, 51 FBX mit SIGNATURE_OK reimportiert, Skalen-Fix `d177021`; Übersicht `docs/sloplike/industrial-art/README.md` |
+| `sloplike-robot-art` | 100 %: Pack, Akt-Zuordnung und Konzeptansichten in `docs/sloplike/robot-art/design.md` und `robots.png` |
+| `sloplike-spellbook-hud` | 100 %: `SpellbookUI` (Taste B, 20 Skills), `HeroLoadout` mit 12 Slots (Q/E/R/Space/F/G + 1–6), Drag/Drop, Öffnungsmoment `SpellbookGate.JustOpened`, Spec in `docs/hud-redesign/design-spec.md`, Shots `docs/sloplike/spellbook-hud/` |
+| `sloplike-melee-leap-slam` | 100 %: LMB als Sprung-Slam zum Cursor mit radialem Rückstoß (`f37b194`), Shotcheck-Posen `melee_leap_air`/`melee_slam_land` (`678af6f`); Spielgefühl bleibt Eigner-Abnahme |
+| `sloplike-questkatalog` | 100 %: `docs/quest-inventory.{json,md}` aktuell, Coverage 0 offen (seit World-Quests 36 Einträge) |
+
+Stale-Bereinigung am 2. Dezember: Der Shotcheck-Schritt `NEW_HERO` (`DiabloShotCheck.Gallery.cs`) fordert jetzt `ClassCatalog.HeroId` an und durchläuft den Anpassungsdialog (`StartCustomizedHero`), statt nach `rogue`/`fenwalker` zu fragen.
 
 ## Abgeschlossene Ziele vom 1. Dezember
 
@@ -39,7 +56,6 @@ Folgepunkte, erledigt am 1. Dezember (Branch `feature/sloplike-r1-r3`):
 - Szenen-Rebuild: `SandboxBuilder.BuildDiabloZone` ruft am Ende `AddressablesSetup.Ensure`; nach einem Rebuild blieb `game-content` unverändert (429 Einträge inkl. Husk-/Diablo-/Vendor-Controller).
 
 Weiter offen ohne Goal:
-- Shotcheck-Galerie: `NEW_HERO FAIL asked=True class=hero` (`DiabloShotCheck.Gallery.cs`) erwartet nach der Klassenwahl `rogue`/`fenwalker`, das Spiel startet seit dem Einzelhelden (`56c79e8`) mit `hero`. Gefunden im Windows-Shotcheck vom 1. Dezember (Branch `feature/sloplike-cyberpunk-abilities`), unabhängig von VFX/SFX.
 - Akt I hat zwei Bosse: der Kilnmother-Körper (Gate-Boss für `h4`, Kill-Ziel `Kilnmother`) und Musk daneben (`KilnBuilder.SpawnMusk`, „Fallback, bis die Story landet“). Laut Story-Bibel ist Musk der einzige Akt-I-Boss; das Zusammenlegen ändert Kill-Ziel und Quest-Gate und braucht ein eigenes Goal.
 - Sicherungen der Windows-Spielstände vor dem Migrationslauf: in `LocalLow/Unity Technologies/` je Ordner eine Kopie mit Suffix `-backup-2026-12-01`.
 
