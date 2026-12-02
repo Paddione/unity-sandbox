@@ -267,7 +267,7 @@ public class Akt1OfenTests
         Assert.AreEqual(StoryStatus.Done, S().Status("h17"));
         Assert.IsTrue(LogShowsDone("h17"), string.Join("\n", StoryQuestUI.Lines(S())));
         // Ottilies Entscheidung steht im Buch, nicht bei Ilsabe.
-        Assert.AreEqual("Ich glaube dem Buch. Nicht ihr, nicht ihm. Dem Buch.",
+        Assert.AreEqual("Ich glaube dem Log. Nicht ihr, nicht Dreher. Dem Log.",
             Loc.T("dlg.h17.talk.ottilie.3"));
         // N11-Folge im H5-Angebot: ohne die Seite keine Preiszeile.
         var offer = StoryDialogs.Get("h5.offer");
