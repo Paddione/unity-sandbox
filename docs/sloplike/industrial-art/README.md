@@ -32,3 +32,7 @@ Der finale Build (`SandboxBuilder.BuildDiabloZoneBuild`, Succeeded, 182 MB) lief
 | Akt IV · Jensen | [Racksetzer-Halle mit Leviathan-Mech](shots/16_a4_jensen_monster.png) |
 
 Verifikation auf Commit `d177021`: `agent-workspace check` still, `pytest scripts` 79 bestanden, `check-meta` OK, KayKit-Verifikation (ForestNature 105, Dungeon 211, Adventurers 6, Skeletons 4, CharacterAnimations 8 Modelle, URP Lit + Atlas), EditMode 844/844 und PlayMode 503/503 (`docs/test-runs.jsonl`). Der BloodMoor-Neuexport nutzt die Original-FBX-Einstellungen (Units, Achsen, eingebackene Transforms); die Alcove-Brazier-Kollider sind wieder 0,7 × 1,3 m statt 70 × 130 m.
+
+## Werkhalle im Spiel
+
+Die [Vergleichstafel](werkhalle-vergleich.webp) zeigt drei Ausschnitte aus der Unity-Szene DiabloZone. Oben stehen die bisherigen Modelle, unten die überarbeiteten. Kamera, Instanzpositionen und Materialien sind je Bildpaar gleich. Die Terminals haben geneigte Pulte mit Kantenschutz, die Wärmetauscher gestaffelte Kühlrippen mit seitlichem Rücklauf und die Sperren einen freien Durchblick unter dem Querträger. Beide Varianten jeder Familie sind in der Werkhalle und als Spielmodell enthalten.

@@ -64,25 +64,63 @@ def signal_tower(variant):
 
 
 def terminal(variant):
-    plate(0,0,.07,1,.95,.14)
-    plate(0,.06,.36,.33,.31,.52)
-    plate(0,0,.73,.92,.59,.53)
-    plate(0,-.31,.76,.72,.035,.28,len(slots)-1)
+    # The console face and its controls share a pitched plane.
+    pitch = math.radians(32)
+    def console(x, y, z, width, depth, height, slot=0):
+        plate(x, y*math.cos(pitch)-z*math.sin(pitch),
+              .71+y*math.sin(pitch)+z*math.cos(pitch), width, depth, height, slot)
+        bpy.context.object.rotation_euler.x = pitch
+
+    plate(0,.08,.07,.83,.76,.14)
+    plate(-.14,.14,.36,.33,.32,.56)
+    plate(.18,.14,.34,.09,.19,.50,1)
+    console(0,0,0,1,.88,.15)
+    console(-.10,.10,.08,.62,.34,.035,1)
+    for x in (-.43,.43):
+        console(x,.02,.10,.07,.72,.10)
+    for x in (-.28,-.12,.04,.20):
+        console(x,-.25,.09,.09,.10,.035,1)
+    console(.33,.20,.09,.085,.12,.04,1)
     if variant:
-        round_part(.29,-.32,.81,.095,.07,0,math.pi/2)
-        plate(-.20,0,.99,.31,.43,.09)
-    for x in (-.26,-.12,.02):
-        plate(x,-.33,.55,.09,.04,.045)
+        console(.27,.34,.16,.28,.13,.20)
+    # Rub strips on the exposed leading corners of the painted case.
+    for x in (-.38,.38):
+        console(x,-.43,.05,.16,.04,.06,1)
 
 
 def heat_exchanger():
-    plate(0,0,.12,.91,.92,.24)
-    plate(0,0,.49,.53,.58,.72)
-    for z in (.38,.51,.64,.77):
-        plate(0,0,z,.80,.83,.07)
-    plate(0,0,.94,.64,.67,.12)
-    for x in (-.18,0,.18):
-        plate(x,-.31,.46,.06,.10,.46,len(slots)-1)
+    face = len(slots)-1
+    core = len(slots)-2
+    for x in (-.30,.30):
+        plate(x,0,.07,.26,.89,.14)
+    plate(-.08,0,.49,.43,.48,.76,core)
+    for i, width in enumerate((.66,.84,.93,.87,.72)):
+        plate(-.06,0,.22+i*.145,width,.84,.055)
+    # A return pipe and collars break the fin stack silhouette on one side.
+    round_part(.42,.12,.52,.085,.75)
+    for z in (.22,.64,.85):
+        round_part(.42,.12,z,.11,.07,core)
+    plate(.16,.12,.87,.58,.16,.12)
+    plate(-.07,0,.94,.52,.52,.12)
+    plate(-.09,-.28,.94,.18,.035,.055,face)
+
+
+def barrier(variant):
+    for x in (-.40,.40):
+        plate(x,0,.075,.19,.97,.15)
+        plate(x,0,.48,.14,.50,.84)
+        plate(x,0,.90,.19,.56,.11,1)
+    # Deep cap and end shoes frame clear air beneath the crash beam.
+    plate(0,0,.66,1,.57,.29)
+    plate(0,0,.82,1,.61,.065)
+    for side in (-1,1):
+        for x in (-.43,.43):
+            plate(x,side*.30,.65,.065,.035,.20,1)
+        for x in ((-.18,-.07) if variant else (.07,.18)):
+            plate(x,side*.30,.66,.048,.045,.22,1)
+            bpy.context.object.rotation_euler.y = math.radians(28)
+    if variant:
+        plate(-.40,0,.98,.12,.28,.06,1)
 
 
 def cargo(variant):
@@ -144,10 +182,7 @@ def construct(family, variant):
         for i in range(3):
             plate(0,i/3,(i+1)/6,1,.35,(i+1)/3)
     elif family == "StoneWall":
-        plate(0,0,.43,1,.56,.82)
-        for x in (-.43,-.14,.14,.43):
-            plate(x,0,.5,.09,.9,1,1)
-        plate(0,0,.90,1,.72,.14)
+        barrier(variant)
     else:
         raise ValueError(family)
 
