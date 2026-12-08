@@ -35,9 +35,9 @@ public sealed partial class DiabloShotCheck
         Log($"combat-feel: rings={AttackTelegraph.RingsShown} active={AttackTelegraph.ActiveMarkers}");
         yield return Shot("telegraph_husk");
 
+        var huskPos = husk.transform.position;
         var health = husk.GetComponent<EnemyHealth>();
         health.TakeDamage(1);
-        yield return null;
         Log($"combat-feel: hitReactions={EnemyHealth.HitReactions} paused={health.InHitPause}");
         yield return Shot("hit_reaction");
 
@@ -49,7 +49,7 @@ public sealed partial class DiabloShotCheck
 
         var hp = hero.GetComponent<PlayerHealth>();
         hp.EvadeFor(PlayerHealth.DodgeIFrames);
-        hp.TakeDamage(3f, husk.transform.position);
+        hp.TakeDamage(3f, huskPos);
         yield return new WaitForSecondsRealtime(0.15f);
         Log($"combat-feel: evaded={PlayerHealth.EvadedHits}");
         yield return Shot("dodge_evade");
