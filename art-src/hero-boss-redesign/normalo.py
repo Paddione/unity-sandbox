@@ -9,6 +9,8 @@ import importlib
 import sys
 
 import bpy
+import bmesh
+from math import cos, sin, tau
 from mathutils import Matrix
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
@@ -17,6 +19,23 @@ import hero_kit as K  # noqa: E402
 importlib.reload(K)
 
 TORSO = [(0.60, "hips"), (0.97, "spine"), (9.0, "chest")]
+
+
+def section_mesh(name, material, arm, bones, sections, sides=8, split=None):
+    """Connect elliptical cross sections given as (x, y, z, radius_x, radius_y)."""
+    bm = bmesh.new()
+    rings = []
+    for x, y, z, rx, ry in sections:
+        rings.append([bm.verts.new((x + rx * cos(tau * i / sides),
+                                    y + ry * sin(tau * i / sides), z))
+                      for i in range(sides)])
+    bm.faces.new(tuple(reversed(rings[0])))
+    for lower, upper in zip(rings, rings[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            bm.faces.new((lower[i], lower[j], upper[j], upper[i]))
+    bm.faces.new(rings[-1])
+    return K._finish(name, bm, material, arm, bones, split)
 
 
 def build(arm, P, female=False):
@@ -33,9 +52,15 @@ def build(arm, P, female=False):
     box = K.mat("nm_box" + suf, K.hexrgb("#1a8c3a"), 0.6)
 
     # torso: plain hoodie + front pocket
-    K.box(P + "Hoodie", hoodie, arm, ["hips", "spine", "chest"], (0, 0, 0.86), (0.5, 0.38, 0.74), taper=1.06, split=TORSO, bevel=0.04)
-    K.box(P + "Pocket", sleeve, arm, ["hips"], (0, -0.2, 0.62), (0.3, 0.06, 0.18), bevel=0.02)
-    K.box(P + "Hood", sleeve, arm, ["chest"], (0, 0.18, 1.2), (0.34, 0.14, 0.18), bevel=0.04)
+    shoulder = 0.30 if female else 0.34
+    section_mesh(P + "Hoodie", hoodie, arm, ["hips", "spine", "chest"], [
+        (0, 0, .49, .24, .18), (0, .015, .57, .29, .22),
+        (0, .02, .87, .28, .23), (0, .015, 1.10, shoulder, .22),
+        (0, .01, 1.22, .22, .17)], split=TORSO)
+    K.box(P + "Pocket", sleeve, arm, ["hips"], (0, -.19, .65), (.33, .09, .16), taper=.71, bevel=.025)
+    section_mesh(P + "Hood", sleeve, arm, ["chest"], [
+        (0, .19, .90, .07, .06), (0, .23, 1.06, .23, .14),
+        (0, .14, 1.22, .30, .20), (0, .10, 1.28, .24, .18)])
     for side, s in (("L", 1), ("R", -1)):
         sd = side.lower()
         K.cyl(P + "Sleeve" + side, sleeve, arm, ["upperarm." + sd], (0.34 * s, 0, 1.11), 0.09, 0.26, axis="X")
@@ -56,16 +81,28 @@ def build(arm, P, female=False):
     if female:
         # shoulder-length hair + ponytail out the back
         K.ball(P + "Hair", hair_m, arm, ["head"], (0, 0.04, 1.68), (0.37, 0.36, 0.36), segs=10, rings=6)
-        K.cyl(P + "Tail", hair_m, arm, ["head"], (0, 0.32, 1.5), 0.07, 0.3, verts=6)
+        section_mesh(P + "Tail", hair_m, arm, ["head"], [
+            (.09, .48, 1.23, .035, .04), (.06, .49, 1.38, .11, .13),
+            (.025, .43, 1.56, .13, .12), (0, .34, 1.70, .065, .07)])
         K.ball(P + "Tie", K.mat("nm_tie", K.hexrgb("#d84a6a"), 0.6), arm, ["head"], (0, 0.3, 1.64), (0.08, 0.05, 0.06), segs=6, rings=4)
     else:
         # short tousled boy hair
         K.ball(P + "Hair", hair_m, arm, ["head"], (0, 0.0, 1.7), (0.36, 0.35, 0.3), segs=10, rings=6)
-        K.box(P + "Fringe", hair_m, arm, ["head"], (0, -0.28, 1.72), (0.3, 0.08, 0.12), bevel=0.02)
+        K.box(P + "Fringe", hair_m, arm, ["head"], (-.09, -.275, 1.76), (.41, .15, .16), taper=.78, rot=Matrix.Rotation(-.26, 3, "Y"), bevel=.032)
 
     # shopping bag with 5070 Ti box in the left hand
-    K.box(P + "Bag", bag, arm, ["hand.l"], (0.86, -0.1, 0.95), (0.22, 0.16, 0.3), bevel=0.02)
-    K.box(P + "TiBox", box, arm, ["hand.l"], (0.86, -0.1, 1.12), (0.2, 0.14, 0.12), bevel=0.01)
+    hand = ["hand.l"]
+    K.box(P + "Bag", bag, arm, hand, (.83, -.075, .78), (.33, .22, .36), taper=1.13, bevel=.018)
+    K.box(P + "TiBox", box, arm, hand, (.85, -.065, .92), (.28, .145, .23),
+          rot=Matrix.Rotation(.17, 3, "Y"), bevel=.012)
+    for face, y in (("Front", -.17), ("Back", .025)):
+        for side, sign in (("L", 1), ("R", -1)):
+            K.box(P + face + "Handle" + side, bag, arm, hand,
+                  (.81 + sign * .07, y, 1.005), (.022, .023, .16),
+                  rot=Matrix.Rotation(-sign * .37, 3, "Y"), bevel=.006)
+        K.box(P + face + "Grip", bag, arm, hand, (.81, y, 1.076),
+              (.095, .026, .025), bevel=.006)
+
 
 
 def render_pair(outdir="/tmp"):

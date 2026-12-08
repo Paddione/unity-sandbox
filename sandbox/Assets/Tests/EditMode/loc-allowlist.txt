@@ -253,7 +253,6 @@ Classes/HeroGearModels.cs	Asymmetric leather panels
 Classes/HeroGearModels.cs	Bearded axe head
 Classes/HeroGearModels.cs	Censer handle
 Classes/HeroGearModels.cs	Central prism
-Classes/HeroGearModels.cs	Corner post
 Classes/HeroGearModels.cs	Cryptwarden Plate
 Classes/HeroGearModels.cs	Diagonal clasp
 Classes/HeroGearModels.cs	Emberbrand Blade

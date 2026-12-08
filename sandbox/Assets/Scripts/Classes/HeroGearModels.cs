@@ -25,7 +25,12 @@ public static class HeroGearModels
         {
             Grip(root);
             Plate(root, "Flame edge", Ember, .045f, 0,
-                -.07f,.17f, -.07f,.53f, .045f,.66f, .08f,.66f, .08f,.17f);
+                -.055f,.17f, -.09f,.42f, -.13f,.54f, .02f,.72f,
+                .095f,.58f, .065f,.51f, .10f,.46f, .055f,.17f);
+            Plate(root, "HeatShield", Iron, .065f, 0,
+                -.14f,.12f, -.16f,.21f, -.05f,.19f, .065f,.19f, .14f,.24f, .13f,.14f);
+            Beam(root, "ThermalSpine", Brass, new Vector3(0,.21f,.028f),
+                new Vector3(-.035f,.49f,.028f), .022f);
         }),
         [ItemDatabase.LancerWardId] = new Model(ItemSlot.Weapon, root =>
         {
@@ -68,13 +73,20 @@ public static class HeroGearModels
         }),
         ["Lantern of the Hold"] = new Model(ItemSlot.Weapon, root =>
         {
-            Beam(root, "Handle", Dark, Vector3.zero, new Vector3(0,-.16f,0), .045f);
+            Beam(root, "BailGrip", Dark, new Vector3(-.054f,0,0), new Vector3(.054f,0,0), .030f);
+            for (int side = -1; side <= 1; side += 2)
+                Beam(root, "BailArm", Brass, new Vector3(side*.054f,0,0),
+                    new Vector3(side*.13f,-.15f,0), .021f);
             Box(root, "Square roof", Brass, new Vector3(0,-.15f,0), new Vector3(.28f,.07f,.28f));
             Box(root, "Square foot", Brass, new Vector3(0,-.44f,0), new Vector3(.24f,.055f,.24f));
             Box(root, "Light chamber", Ember, new Vector3(0,-.30f,0), new Vector3(.15f,.20f,.15f));
             foreach (float x in new[] { -.105f, .105f })
                 foreach (float z in new[] { -.105f, .105f })
-                    Box(root, "Corner post", Dark, new Vector3(x,-.30f,z), new Vector3(.029f,.27f,.029f));
+                {
+                    var elbow = new Vector3(x*1.52f,-.32f,z*1.24f);
+                    Beam(root, "UpperCage", Dark, new Vector3(x,-.16f,z), elbow, .028f);
+                    Beam(root, "LowerCage", Dark, elbow, new Vector3(x,-.43f,z), .028f);
+                }
         }),
         [ItemDatabase.WickOfHaloId] = new Model(ItemSlot.Weapon, root =>
         {
