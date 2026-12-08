@@ -24,3 +24,25 @@ path smoke-tested via scripted review where headless input is absent).
 - Observe: do jumps read fair? Is the goal state (red → green) obvious?
 - Record per player: fun (1–5), confusion points, one kill/pivot/continue
   vote for the loop. Results append to `docs/decision-log.md`.
+
+## Sloplike Kampfgefühl (sloplike-combat-feel, Eigner-Abnahme)
+
+Nicht blockierend für das Goal; Ergebnis bitte unter „Verdikt“ eintragen.
+Build: `Games\sloplike` nach `scripts/stage-windows.sh`, Held Stufe 5–8, Normal.
+
+1. Ashen Fen: an einen Husk herantreten, stehen bleiben.
+   - Erwartet: roter Bodenring mit Füllscheibe, die in 0,4 s bis zum Rand wächst; der Schlag trifft, wenn der Ring voll ist.
+2. Einen Husk mehrfach treffen.
+   - Erwartet: Gegner blitzt rot, stockt kurz und pulsiert; Effekt ist im Koop auch beim Mitspieler sichtbar.
+3. Shadow Roll, Bog Charge oder Veil Step in einen laufenden Ring hinein auslösen.
+   - Erwartet: kein Schaden, Schriftzug „Ausgewichen“ über dem Helden.
+4. Akt II/III: Altman bzw. Maude im Rammzustand.
+   - Erwartet: Rammbahn auf dem Boden füllt sich bis zum Ansturm.
+5. LMB-Sprung-Slam (offen aus `sloplike-melee-leap-slam`): Gewicht und Rückstoß bewerten.
+
+### Verdikt (bitte ausfüllen)
+
+- Wind-up rechtzeitig erkennbar (ja/nein)?
+- Trefferreaktion fühlt sich gewichtig an, ohne zu bremsen (ja/nein)?
+- Ausweichen lesbar und fair (ja/nein)?
+- Auffälligkeiten:

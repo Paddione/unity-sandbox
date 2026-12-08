@@ -401,3 +401,8 @@ Classes/HeroGearModels.cs	Insulated coupler
 Classes/HeroGearModels.cs	Ion cell
 Classes/HeroGearModels.cs	Laminate panel
 Classes/HeroGearModels.cs	Telemetry bar
+DiabloShotCheck.CombatFeel.cs	combat-feel: evaded={PlayerHealth.EvadedHits}
+DiabloShotCheck.CombatFeel.cs	combat-feel: FAIL no husk in scene
+DiabloShotCheck.CombatFeel.cs	combat-feel: hitReactions={EnemyHealth.HitReactions} paused={health.InHitPause}
+DiabloShotCheck.CombatFeel.cs	combat-feel: rings={AttackTelegraph.RingsShown} active={AttackTelegraph.ActiveMarkers}
+DiabloShotCheck.cs	DONE {index} combat-feel shots

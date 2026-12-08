@@ -1,0 +1,10 @@
+run-coop-pair: archived stale save to /home/patrick/.config/unity3d/Unity Technologies/Sloplike/coop-host.json.bak-2026-12-08-194055
+run-coop-pair: archived stale save to /home/patrick/.config/unity3d/Unity Technologies/Sloplike/coop-client.json.bak-2026-12-08-194055
+run-coop-pair: host on port 7790 (display wslg, timeout 1200s, clients 1)
+run-coop-pair: client 1 -> -join 127.0.0.1:7790
+run-coop-pair: client exit=0 phases=town,zone1,zone2,boss,zone3,actboss,zone4,boss3 exceptions=0 duration=356s role=client class=hero difficulty=Normal quests=0/0 actBossKills=[] kindled=False/False
+run-coop-pair: host exit=0 phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests exceptions=0 duration=451s role=host class=hero difficulty=Normal quests=36/36 actBossKills=['1:Musk:-', '2:Glasswright:-', '3:Thewes:-', '4:Jensen:-'] kindled=True/False
+run-coop-pair: host 0, clients 1 -> 0 (logs /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/sloplike-combat-feel/artifacts/coop-feel-2/*/player.log)
+[CoopAutoplay] route end: hits=74 roleCasts=619 deaths=0 perZone=[130,185,150,228] kiln=True actOne=True zoneBoss=True connected=True
+[CoopAutoplay] feel: hitReactions=284 telegraphRings=117 evaded=0
+[CoopAutoplay] result written: /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/sloplike-combat-feel/artifacts/coop-feel-2/client/autoplay-result.json exit=0 phases=town,zone1,zone2,boss,zone3,actboss,zone4,boss3 exceptions=0

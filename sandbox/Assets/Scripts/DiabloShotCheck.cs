@@ -134,6 +134,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(CombatFeelFlag))
+        {
+            yield return CombatFeelShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} combat-feel shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(BossFormFlag))
         {
             yield return BossFormShots(hero);
