@@ -1,6 +1,7 @@
 # Goal: sloplike-act-one-single-boss
 
 health_goals: [G-DIABLO03, G-DIABLO06]
+plan_refs: [.agents/plans/sloplike-act-one-single-boss/tasks.md]
 
 ## Objective
 Akt I endet mit genau einem Bosskampf gegen Musk, wie es die Story-Bibel vorsieht. Der Kilnmother-Körper verschwindet aus dem Cinder Kiln; Quest-Gate `h4`, Kill-Ziel und Akt-II-Freischaltung hängen an Musk. Bestehende Spielstände laden ohne Bruch.
