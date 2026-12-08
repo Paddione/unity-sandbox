@@ -20,6 +20,8 @@ public sealed class EnemyAttack : MonoBehaviour
 
     /// <summary>Set by the builder per tier (1 normal, 2 elite/brute).</summary>
     public int damage = 1;
+    /// <summary>Approach speed multiplier (sloplike-enemy-variety: Schnell-Affix).</summary>
+    public float speedScale = 1f;
 
     /// <summary>Facing slerp rate toward the target (act-two-opening S2: Shardbacks turn slowly, see <see cref="ShardGuard"/>).</summary>
     public float turnRate = 10f;
@@ -145,7 +147,7 @@ public sealed class EnemyAttack : MonoBehaviour
             step.y = 0f;
             step.Normalize();
             if (brood) step = brood.Approach(step, dist);
-            float speed = brood ? brood.Speed : ApproachSpeed;
+            float speed = (brood ? brood.Speed : ApproachSpeed) * speedScale;
             float stop = brood ? StrikeRange * 0.9f : StopDistance;
             float move = Mathf.Min(speed * EnemyStatus.MoveFactor(gameObject) * Time.deltaTime, dist - stop);
             bool walked = false;

@@ -406,3 +406,4 @@ DiabloShotCheck.CombatFeel.cs	combat-feel: FAIL no husk in scene
 DiabloShotCheck.CombatFeel.cs	combat-feel: hitReactions={EnemyHealth.HitReactions} paused={health.InHitPause}
 DiabloShotCheck.CombatFeel.cs	combat-feel: rings={AttackTelegraph.RingsShown} active={AttackTelegraph.ActiveMarkers}
 DiabloShotCheck.cs	DONE {index} combat-feel shots
+Enemies/Summoner.cs	Rufer Minion_

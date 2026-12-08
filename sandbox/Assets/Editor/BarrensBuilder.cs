@@ -177,11 +177,22 @@ public static class BarrensBuilder
             SpawnShardback(BarrensLayout.ShardbackPrefix + i, BarrensLayout.ShardbackAnchor(0, i), 14, LootTier.Normal, 1f, 1,
                 ShardGuard.DefaultArc, parent);
         EncounterBuilder.PlacePairs(BarrensLayout.BarrensOffset, EncounterBuilder.BarrensPacks, (i, pos) =>
-            SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, 14, LootTier.Normal, 1f, 1,
-                ShardGuard.DefaultArc, parent));
+        {
+            var role = EnemyRoleBuilder.BarrensSlot(i); // sloplike-enemy-variety: own prefix, no glass shield
+            if (role.HasValue)
+            {
+                var e = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", EnemyRoles.BarrensPrefix(role.Value) + i,
+                    pos, 14, LootTier.Normal, 1f, parent);
+                SandboxBuilder.WireHuskAnimator(e);
+                EnemyRoleBuilder.Convert(e, role.Value);
+            }
+            else
+                SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, 14, LootTier.Normal, 1f, 1,
+                    ShardGuard.DefaultArc, parent);
+        });
         for (int i = 0; i < BarrensLayout.EliteCount; i++)
-            SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), 30, LootTier.Elite, 1.3f, 2,
-                ShardGuard.EliteArc, parent);
+            EnemyRoleBuilder.Affix(SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), 30, LootTier.Elite, 1.3f, 2,
+                ShardGuard.EliteArc, parent), EliteAffix.ForIndex(i + 1));
         for (int i = 0; i < BarrensLayout.AugurCount; i++)
         {
             var a = SpawnBody("Skeletons/Characters/Skeleton_Mage.fbx", BarrensLayout.AugurPrefix + i,
@@ -210,7 +221,7 @@ public static class BarrensBuilder
         SandboxBuilder.WireHuskAnimator(boss);
     }
 
-    static void SpawnShardback(string name, Vector3 pos, int hp, LootTier tier, float scale, int damage, float arc, Transform parent)
+    static GameObject SpawnShardback(string name, Vector3 pos, int hp, LootTier tier, float scale, int damage, float arc, Transform parent)
     {
         var e = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", name, pos, hp, tier, scale, parent);
         var attack = e.AddComponent<EnemyAttack>();
@@ -227,6 +238,7 @@ public static class BarrensBuilder
         slab.transform.localScale = new Vector3(tier == LootTier.Elite ? 1.3f : 0.95f, 1.1f, 0.08f);
         PaintEmissive(slab, GlassTeal * 0.8f);
         SandboxBuilder.WireHuskAnimator(e);
+        return e;
     }
 
     static GameObject SpawnBody(string model, string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
@@ -336,7 +348,7 @@ public static class BarrensBuilder
     public static void VerifyBarrens(UnityEngine.SceneManagement.Scene scene)
     {
         bool root = false, gate = false, hint = false, ret = false, shrine = false;
-        int spires = 0, lights = 0, dunes = 0, shardbacks = 0, augurs = 0, elites = 0;
+        int spires = 0, lights = 0, dunes = 0, shardbacks = 0, augurs = 0, elites = 0, recast = 0;
         bool glasswright = false;
         foreach (var r in scene.GetRootGameObjects())
             foreach (var t in r.GetComponentsInChildren<Transform>(true))
@@ -356,6 +368,8 @@ public static class BarrensBuilder
                 var eh = t.GetComponent<EnemyHealth>();
                 if (n.StartsWith(BarrensLayout.ShardbackPrefix) && t.GetComponent<ShardGuard>() != null
                     && t.GetComponent<EnemyAttack>() != null) shardbacks++;
+                if (n.StartsWith("Springer_B") || n.StartsWith("Flickerin_B") || n.StartsWith("Rufer_B"))
+                    recast++; // sloplike-enemy-variety: re-cast pack slots
                 if (n.StartsWith(BarrensLayout.ElitePrefix) && t.GetComponent<ShardGuard>() != null
                     && eh != null && eh.tier == LootTier.Elite) elites++;
                 if (n.StartsWith(BarrensLayout.AugurPrefix) && t.GetComponent<DuneAugur>() != null
@@ -372,7 +386,7 @@ public static class BarrensBuilder
                   $"shardbacks={shardbacks} augurs={augurs} elites={elites} glasswright={glasswright}");
         if (!root || spires != BarrensLayout.ShardSpires || lights != BarrensLayout.GlassLights
             || dunes != BarrensLayout.Dunes || !gate || !hint || !ret || !shrine
-            || shardbacks != BarrensLayout.ShardbackCount + 2 * EncounterBuilder.BarrensPacks.Length || augurs != BarrensLayout.AugurCount
+            || shardbacks + recast != BarrensLayout.ShardbackCount + 2 * EncounterBuilder.BarrensPacks.Length || augurs != BarrensLayout.AugurCount
             || elites != BarrensLayout.EliteCount || !glasswright)
             throw new System.Exception("Barrens verify failed: zone 4 inventory incomplete.");
         Debug.Log("[BarrensBuilder] Verify: OK (glass barrens + gates present).");

@@ -15,8 +15,20 @@ public static class AttackTelegraph
     const float GroundLift = 0.05f;
     const int PoolSize = 32;
 
+    /// <summary>Marker meaning: threat (red, hurts heroes), mend (green, an enemy heals), summon (violet, an add appears).</summary>
+    public enum Tint { Threat, Mend, Summon }
+
     static readonly Color RimColor = new Color(1f, 0.22f, 0.12f, 0.75f);
     static readonly Color FillColor = new Color(1f, 0.4f, 0.15f, 0.45f);
+    static readonly Color MendRim = new Color(0.25f, 1f, 0.45f, 0.75f);
+    static readonly Color MendFill = new Color(0.3f, 0.9f, 0.5f, 0.4f);
+    static readonly Color SummonRim = new Color(0.75f, 0.35f, 1f, 0.75f);
+    static readonly Color SummonFill = new Color(0.6f, 0.3f, 0.95f, 0.4f);
+
+    static Color Rim(Tint t) => t == Tint.Mend ? MendRim : t == Tint.Summon ? SummonRim : RimColor;
+    static Color Fill(Tint t) => t == Tint.Mend ? MendFill : t == Tint.Summon ? SummonFill : FillColor;
+    /// <summary>Tint of the last marker (test seam).</summary>
+    public static Tint LastTint { get; private set; }
 
     public static int RingsShown;
     public static int LinesShown;
@@ -29,33 +41,35 @@ public static class AttackTelegraph
     static Mesh ringMesh, discMesh, laneMesh;
 
     /// <summary>Circular reach around <paramref name="at"/>, filling for <paramref name="duration"/> seconds.</summary>
-    public static void Ring(Vector3 at, float radius, float duration)
+    public static void Ring(Vector3 at, float radius, float duration, Tint tint = Tint.Threat)
     {
         if (radius <= 0f || duration <= 0f) return;
         RingsShown++;
         LastDuration = duration;
         LastRadius = radius;
+        LastTint = tint;
         var r = EnsureRunner();
         if (r == null) return;
         var feet = new Vector3(at.x, at.y + GroundLift, at.z);
-        r.Spawn(RingMesh(), feet, Quaternion.identity, Vector3.one * radius, RimColor, duration, Grow.None);
-        r.Spawn(DiscMesh(), feet + Vector3.up * 0.005f, Quaternion.identity, Vector3.one * radius, FillColor, duration, Grow.Radial);
+        r.Spawn(RingMesh(), feet, Quaternion.identity, Vector3.one * radius, Rim(tint), duration, Grow.None);
+        r.Spawn(DiscMesh(), feet + Vector3.up * 0.005f, Quaternion.identity, Vector3.one * radius, Fill(tint), duration, Grow.Radial);
     }
 
     /// <summary>Charge lane from <paramref name="from"/> along <paramref name="dir"/>, filling toward the end.</summary>
-    public static void Line(Vector3 from, Vector3 dir, float length, float width, float duration)
+    public static void Line(Vector3 from, Vector3 dir, float length, float width, float duration, Tint tint = Tint.Threat)
     {
         dir.y = 0f;
         if (dir.sqrMagnitude < 0.0001f || length <= 0f || duration <= 0f) return;
         LinesShown++;
         LastDuration = duration;
         LastRadius = length;
+        LastTint = tint;
         var r = EnsureRunner();
         if (r == null) return;
         var rot = Quaternion.LookRotation(dir.normalized);
         var start = new Vector3(from.x, from.y + GroundLift, from.z);
-        r.Spawn(LaneMesh(), start, rot, new Vector3(width, 1f, length), RimColor, duration, Grow.None);
-        r.Spawn(LaneMesh(), start + Vector3.up * 0.005f, rot, new Vector3(width * 0.8f, 1f, length), FillColor, duration, Grow.Forward);
+        r.Spawn(LaneMesh(), start, rot, new Vector3(width, 1f, length), Rim(tint), duration, Grow.None);
+        r.Spawn(LaneMesh(), start + Vector3.up * 0.005f, rot, new Vector3(width * 0.8f, 1f, length), Fill(tint), duration, Grow.Forward);
     }
 
     /// <summary>Live markers (test seam).</summary>

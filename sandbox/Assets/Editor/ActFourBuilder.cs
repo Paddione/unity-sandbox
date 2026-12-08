@@ -136,9 +136,14 @@ public static class ActFourBuilder
     static void SpawnEnemies(Transform parent)
     {
         for (int i = 0; i < ActFourZone.HuskCount; i++)
-            SpawnHusk("Silicon Husk", ActFourZone.HuskPrefix + i, ActFourZone.HuskAnchor(i), 14, LootTier.Normal, 1f, 1, parent);
+        {
+            var h = SpawnHusk("Silicon Husk", ActFourZone.HuskPrefix + i, ActFourZone.HuskAnchor(i), 14, LootTier.Normal, 1f, 1, parent);
+            var role = EnemyRoleBuilder.CrucibleSlot(i); // sloplike-enemy-variety
+            if (role.HasValue) EnemyRoleBuilder.Convert(h, role.Value);
+        }
         for (int i = 0; i < ActFourZone.WardenCount; i++)
-            SpawnHusk("Fan Warden", ActFourZone.WardenPrefix + i, ActFourZone.WardenAnchor(i), 30, LootTier.Elite, 1.3f, 2, parent);
+            EnemyRoleBuilder.Affix(SpawnHusk("Fan Warden", ActFourZone.WardenPrefix + i, ActFourZone.WardenAnchor(i), 30, LootTier.Elite, 1.3f, 2, parent),
+                i % 2 == 0 ? EliteAffix.Kind.Volatile : EliteAffix.Kind.Armored);
     }
 
     /// <summary>Jensen at the south end: boss tier for the target bar, melee through EnemyAttack, transform brain attached.</summary>
@@ -184,13 +189,14 @@ public static class ActFourBuilder
         return e;
     }
 
-    static void SpawnHusk(string kind, string name, Vector3 pos, int hp, LootTier tier, float scale, int damage, Transform parent)
+    static GameObject SpawnHusk(string kind, string name, Vector3 pos, int hp, LootTier tier, float scale, int damage, Transform parent)
     {
         var e = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", name, pos, hp, tier, scale, parent);
         var attack = e.AddComponent<EnemyAttack>();
         attack.damage = damage;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         SandboxBuilder.WireHuskAnimator(e);
+        return e;
     }
 
     static GameObject SpawnBody(string model, string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
@@ -300,7 +306,7 @@ public static class ActFourBuilder
                 }
                 if (n == ZoneGate.MoortorReturnGateName + "_Jensen" && zg != null) ret = true;
                 var eh = t.GetComponent<EnemyHealth>();
-                if (n.StartsWith(ActFourZone.HuskPrefix) && t.GetComponent<EnemyAttack>() != null) husks++;
+                if (n.StartsWith(ActFourZone.HuskPrefix) && (t.GetComponent<EnemyAttack>() != null || t.GetComponent<Leaper>() != null || t.GetComponent<Summoner>() != null)) husks++; // enemy-variety re-cast
                 if (n.StartsWith(ActFourZone.WardenPrefix) && eh != null && eh.tier == LootTier.Elite) wardens++;
                 if (n == JensenBossController.BossName && t.GetComponent<JensenBossController>() != null
                     && eh != null && eh.tier == LootTier.Boss) jensen = true;

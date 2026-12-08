@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -186,7 +187,9 @@ public class BarrensEnemyTests
                 Assert.AreEqual(ShardGuard.EliteArc, h.GetComponent<ShardGuard>().arcDegrees, 0.001f, h.name);
             }
         }
-        Assert.AreEqual(BarrensLayout.ShardbackCount + 18, shardbacks, "Nine pairs guard the empty Barrens pockets.");
+        int recast = Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None).Count(e => e.name.StartsWith("Springer_B") || e.name.StartsWith("Flickerin_B"));
+        Assert.AreEqual(3, recast, "sloplike-enemy-variety re-casts three pack slots");
+        Assert.AreEqual(BarrensLayout.ShardbackCount + 18, shardbacks + recast, "Nine pairs guard the empty Barrens pockets.");
         Assert.AreEqual(BarrensLayout.AugurCount, augurs);
         Assert.AreEqual(BarrensLayout.EliteCount, elites);
         Assert.AreEqual("Prompt-Seher", DiabloTargetBar.DisplayName("Dune Augur_3"));

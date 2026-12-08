@@ -102,7 +102,24 @@ public sealed class EnemyHealth : NetworkBehaviour
             }
             return;
         }
-        PlayHitReaction();
+        if (newV < oldV) PlayHitReaction(); // heals (Flickerin) mirror without a flinch
+    }
+
+    /// <summary>
+    /// sloplike-enemy-variety: restore up to <paramref name="amount"/> HP (capped at max).
+    /// Authority only (host/solo/unspawned); clients mirror NetHP. Returns HP restored.
+    /// </summary>
+    public int Heal(int amount)
+    {
+        if (dead || amount <= 0) return 0;
+        if (IsSpawned && NetworkManager.Singleton != null
+            && NetworkManager.Singleton.IsListening && !IsServer) return 0;
+        int before = hp;
+        hp = Mathf.Min(maxHP, hp + amount);
+        if (IsSpawned && IsServer) NetHP.Value = Mathf.Max(hp, 0);
+        int healed = hp - before;
+        if (healed > 0) Debug.Log($"[Diablo] {gameObject.name} mended +{healed} ({hp}/{maxHP}).");
+        return healed;
     }
 
     /// <summary>Set tier HP after AddComponent (builder: elites, chests).</summary>

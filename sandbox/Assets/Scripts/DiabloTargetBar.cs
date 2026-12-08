@@ -65,7 +65,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
             return;
         }
         SetVisible(true);
-        nameText.text = DisplayName(target.name);
+        nameText.text = DisplayName(target.gameObject);
         nameText.color = TierColor(health.tier);
         fill.fillAmount = health.HPFraction();
         if (pctText != null) pctText.text = PercentText(health.HPFraction());
@@ -77,6 +77,22 @@ public sealed class DiabloTargetBar : MonoBehaviour
             tierBadge.color = TierColor(health.tier);
             tierBadge.transform.parent.GetComponent<Outline>().effectColor = TierColor(health.tier);
         }
+    }
+
+    /// <summary>
+    /// sloplike-enemy-variety: role bodies keep their slot names, so the role
+    /// component names them; an elite affix prefixes the name ("Turbo Schlacke-Mech").
+    /// </summary>
+    public static string DisplayName(GameObject go)
+    {
+        if (go == null) return "";
+        string name;
+        if (go.GetComponent<Leaper>() != null) name = Loc.T("name.enemy.leaper");
+        else if (go.GetComponent<Mender>() != null) name = Loc.T("name.enemy.mender");
+        else if (go.GetComponent<Summoner>() != null) name = Loc.T("name.enemy.summoner");
+        else name = DisplayName(go.name);
+        var affix = go.GetComponent<EliteAffix>();
+        return affix != null ? Loc.F("affix.elite.format", Loc.T(affix.LocKey), name) : name;
     }
 
     /// <summary>

@@ -43,5 +43,7 @@ public static class TelegraphCatalog
         new Entry("Bosses/MuskBossController.cs", "car-ram", MuskBossController.CarTelegraph, "lane"),
         new Entry("Bosses/AltmanBossController.cs", "ram", AltmanBossController.RamTelegraph, "attack-telegraph-line"),
         new Entry("Bosses/MaudeBossController.cs", "ram", MaudeBossController.RamTelegraph, "attack-telegraph-line"),
+        new Entry("Enemies/Leaper.cs", "leap-landing", Leaper.Telegraph, "attack-telegraph-ring"),
+        new Entry("Enemies/EliteAffix.cs", "volatile-blast", EliteAffix.BlastDelay, "attack-telegraph-ring"),
     };
 }

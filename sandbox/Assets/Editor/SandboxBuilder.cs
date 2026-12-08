@@ -776,19 +776,25 @@ public static class SandboxBuilder
 
         MoorbrutEncounter.Place();
         EncounterBuilder.PlacePairs(Vector3.zero, EncounterBuilder.FenPacks, (i, pos) =>
-            SpawnZoneHusk(huskModels[i % huskModels.Length], $"Husk_{LayoutSeeder.HuskCount + i}",
-                pos, 5, LootTier.Normal, 1f, null));
+        {
+            var h = SpawnZoneHusk(huskModels[i % huskModels.Length], $"Husk_{LayoutSeeder.HuskCount + i}",
+                pos, 5, LootTier.Normal, 1f, null);
+            var role = EnemyRoleBuilder.FenSlot(i); // sloplike-enemy-variety: re-cast, not enlarged
+            if (role.HasValue) EnemyRoleBuilder.Convert(h, role.Value);
+        });
 
         // Elite (west alcove).
-        SpawnZoneHusk("Skeletons/Characters/Skeleton_Minion.fbx", "Ash Elite",
+        var ashElite = SpawnZoneHusk("Skeletons/Characters/Skeleton_Minion.fbx", "Ash Elite",
             new Vector3(-12f, 0.05f, 3f), 15, LootTier.Elite, 1.3f,
             new Color(1f, 0.3f, 0.3f));
+        EnemyRoleBuilder.Affix(ashElite, EliteAffix.Kind.Swift);
 
         // Brute (northeast fen, second elite) — local-art pilot: ember hound visual.
         var brute = SpawnZoneHusk("Skeletons/Characters/Skeleton_Warrior.fbx", "Fen Brute",
             new Vector3(9f, 0.05f, -6f), 12, LootTier.Elite, 1.25f,
             new Color(0.8f, 0.2f, 0.2f));
         LocalArtPilotDressing.DressBrute(brute);
+        EnemyRoleBuilder.Affix(brute, EliteAffix.Kind.Armored);
 
         // UI input for the code-built inventory panel. InputSystem module:
         // StandaloneInputModule reads the legacy Input API and throws every
@@ -1337,7 +1343,8 @@ public static class SandboxBuilder
         // act-two-opening S2: Dune Augurs cast shard fields through RangedCaster.
         bool attacks = g.GetComponent<EnemyAttack>() != null || g.GetComponent<AshLancer>() != null
             || (g.GetComponent<DuneAugur>() != null && g.GetComponent<RangedCaster>() != null)
-            || g.GetComponent<IndustrialRobot>() != null; // robots strike through their own tool
+            || g.GetComponent<IndustrialRobot>() != null // robots strike through their own tool
+            || g.GetComponent<Leaper>() != null || g.GetComponent<Mender>() != null || g.GetComponent<Summoner>() != null; // enemy-variety roles
         // Own motion instead of the husk animator (sloplike-boss-fixes F4): industrial robots
         // animate procedurally, the Moorbrut play legacy Walk/Strike clips on their model.
         bool ownMotion = g.GetComponent<IndustrialRobot>() != null

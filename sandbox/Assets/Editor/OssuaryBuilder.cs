@@ -80,12 +80,16 @@ public static class OssuaryBuilder
             SpawnCaster("Bone Warden", EncounterLayout.OssuaryRingAnchor(i),
                 12, LootTier.Normal, 1f, root.transform);
         EncounterBuilder.PlacePairs(OssuaryOffset, EncounterBuilder.OssuaryPacks, (i, pos) =>
-            SpawnCaster("Bone Warden", pos, 12, LootTier.Normal, 1f, root.transform));
+        {
+            var c = SpawnCaster("Bone Warden", pos, 12, LootTier.Normal, 1f, root.transform);
+            var role = EnemyRoleBuilder.OssuarySlot(i); // sloplike-enemy-variety
+            if (role.HasValue) EnemyRoleBuilder.Convert(c, role.Value);
+        });
         EncounterBuilder.EnsureCover(root.transform);
-        SpawnCaster("Bone Warden Elite", OssuaryOffset + new Vector3(-5f, 0.05f, -8f),
-            24, LootTier.Elite, 1.2f, root.transform);
-        SpawnCaster("Bone Warden Elite", OssuaryOffset + new Vector3(5f, 0.05f, -8f),
-            24, LootTier.Elite, 1.2f, root.transform);
+        EnemyRoleBuilder.Affix(SpawnCaster("Bone Warden Elite", OssuaryOffset + new Vector3(-5f, 0.05f, -8f),
+            24, LootTier.Elite, 1.2f, root.transform), EliteAffix.Kind.Volatile);
+        EnemyRoleBuilder.Affix(SpawnCaster("Bone Warden Elite", OssuaryOffset + new Vector3(5f, 0.05f, -8f),
+            24, LootTier.Elite, 1.2f, root.transform), EliteAffix.Kind.Armored);
 
         // The Hollow Abbot (boss, north apse).
         SpawnBoss(OssuaryOffset + new Vector3(0f, 0.05f, -10f), root.transform);
@@ -109,7 +113,7 @@ public static class OssuaryBuilder
         return gate;
     }
 
-    static void SpawnCaster(string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
+    static GameObject SpawnCaster(string name, Vector3 pos, int hp, LootTier tier, float scale, Transform parent)
     {
         GameObject husk;
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -140,6 +144,7 @@ public static class OssuaryBuilder
         husk.AddComponent<RangedCaster>();
         husk.AddComponent<EnemyAttack>().damage = tier == LootTier.Normal ? 1 : 2;
         SandboxBuilder.WireHuskAnimator(husk);
+        return husk;
     }
 
     static void SpawnBoss(Vector3 pos, Transform parent)

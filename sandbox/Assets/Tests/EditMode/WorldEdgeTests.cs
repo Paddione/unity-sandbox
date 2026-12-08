@@ -77,12 +77,13 @@ public class WorldEdgeTests
                 ? enemy.name == "Bone Warden" && d.sqrMagnitude > 100f
                 : AfterRoster(enemy.name, "Husk_", LayoutSeeder.HuskCount) ||
                   AfterRoster(enemy.name, KilnLayout.ThrallPrefix, KilnLayout.ThrallCount) ||
-                  AfterRoster(enemy.name, BarrensLayout.ShardbackPrefix, BarrensLayout.ShardbackCount);
+                  AfterRoster(enemy.name, BarrensLayout.ShardbackPrefix, BarrensLayout.ShardbackCount) ||
+                  (EnemyRoles.Recast(enemy.gameObject) && !enemy.name.StartsWith(ActFourZone.HuskPrefix));
             if (!patrol) continue;
             added++;
             if (Mathf.Max(Mathf.Abs(d.x), Mathf.Abs(d.z)) <= oldWidth / 2f) inner++;
             else quadrants.Add((d.x >= 0f ? 1 : 0) + (d.z >= 0f ? 2 : 0));
-            float range = enemy.GetComponent<RangedCaster>() ? RangedCaster.AggroRange : EnemyAttack.AggroRange;
+            float range = EnemyRoles.AggroRange(enemy.gameObject);
             foreach (var site in safe)
             {
                 var delta = p - site;

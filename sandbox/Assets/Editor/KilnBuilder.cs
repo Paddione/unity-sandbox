@@ -98,9 +98,9 @@ public static class KilnBuilder
                 EncounterLayout.KilnLancerAnchor(0, i), 10, LootTier.Normal, 1f, root.transform, thrall: false,
                 group: EncounterLayout.IsKilnHunterLancer(i) ? EncounterLayout.BackGroup : EncounterLayout.FrontGroup);
         for (int i = 0; i < KilnLayout.EliteCount; i++)
-            SpawnEnemy("Skeletons/Characters/Skeleton_Warrior.fbx", KilnLayout.ElitePrefix + i,
+            EnemyRoleBuilder.Affix(SpawnEnemy("Skeletons/Characters/Skeleton_Warrior.fbx", KilnLayout.ElitePrefix + i,
                 EncounterLayout.KilnEliteAnchor(0, i), 24, LootTier.Elite, 1.25f, root.transform, thrall: true,
-                group: EncounterLayout.BackGroup);
+                group: EncounterLayout.BackGroup), i % 2 == 0 ? EliteAffix.Kind.Swift : EliteAffix.Kind.Armored);
         EncounterBuilder.PlacePairs(KilnLayout.KilnOffset, EncounterBuilder.KilnPacks, (i, pos) =>
             SpawnEnemy("Skeletons/Characters/Skeleton_Minion.fbx", KilnLayout.ThrallPrefix + (KilnLayout.ThrallCount + i),
                 pos, 6, LootTier.Normal, 0.9f, root.transform, thrall: true));

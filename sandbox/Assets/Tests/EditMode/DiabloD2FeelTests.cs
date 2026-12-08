@@ -119,6 +119,7 @@ public class DiabloD2FeelTests
             if (husk.GetComponent<AshLancer>() != null) continue;
             // act-two-opening S2: Dune Augurs are pure casters (RangedCaster + shard field).
             if (husk.GetComponent<DuneAugur>() != null) continue;
+            if (EnemyRoles.Recast(husk.gameObject)) continue; // sloplike-enemy-variety: own brain
             if (husk.TryGetComponent<IndustrialRobot>(out var robot))
             {
                 Assert.IsTrue(robot.enabled, husk.name);
