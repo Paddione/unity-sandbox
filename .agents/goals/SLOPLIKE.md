@@ -18,6 +18,12 @@ Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom 
 rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 ```
 
+## Abgeschlossene Ziele vom 8. Dezember
+
+| Goal | Stand |
+|---|---|
+| `sloplike-act-one-single-boss` | 100 %: Musk ist einziger Akt-I-Boss an `KilnLayout.ActBossPos` (Gate-Boss für `h4`, Kill-Ziel `StoryIds.Musk`, Intro `intro.musk`, Phase-2-Showcase beim Auto-Wechsel, Arrival-Plaza-Schutz); Kilnmother-Körper, `KilnmotherController`, `KilnSectorPattern`, `BurningGround` und die Barks `kilnmother.*` entfernt (`63103dc`). Damit entfällt auch das Kindled-Sektorfinale der Kilnmother; `KindledFinaleReward.OnActOneBossKill` bleibt am Musk-Kill. Alt-Saves ohne Migration: `StoryIds.KillTarget` mappt `Kilnmother` auf `Musk`. Belege: EditMode 846/846, PlayMode 499/499 auf `46ed374`, Autoplay `-seed 0` Exit 0 mit `1:Musk:-` (`docs/sloplike/act-one-single-boss/`) |
+
 ## Abgeschlossene Ziele vom 28. November bis 2. Dezember (zweite Welle)
 
 Eingearbeitet am 2. Dezember (Branch `chore/sloplike-stale-cleanup`); Goal-Verzeichnisse und Stufenpläne unter `.agents/plans/` entfernt. Letzter ungefilterter Volllauf: EditMode 846/846, PlayMode 506/506 auf `678af6f` (`docs/test-runs.jsonl`).
@@ -56,7 +62,6 @@ Folgepunkte, erledigt am 1. Dezember (Branch `feature/sloplike-r1-r3`):
 - Szenen-Rebuild: `SandboxBuilder.BuildDiabloZone` ruft am Ende `AddressablesSetup.Ensure`; nach einem Rebuild blieb `game-content` unverändert (429 Einträge inkl. Husk-/Diablo-/Vendor-Controller).
 
 Weiter offen ohne Goal:
-- Akt I hat zwei Bosse: der Kilnmother-Körper (Gate-Boss für `h4`, Kill-Ziel `Kilnmother`) und Musk daneben (`KilnBuilder.SpawnMusk`, „Fallback, bis die Story landet“). Laut Story-Bibel ist Musk der einzige Akt-I-Boss; das Zusammenlegen ändert Kill-Ziel und Quest-Gate und braucht ein eigenes Goal.
 - Sicherungen der Windows-Spielstände vor dem Migrationslauf: in `LocalLow/Unity Technologies/` je Ordner eine Kopie mit Suffix `-backup-2026-12-01`.
 
 ## Abgeschlossene Ziele vom 27. und 28. November
