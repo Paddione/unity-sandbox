@@ -1,6 +1,7 @@
 # Goal: sloplike-balance-progression
 
 health_goals: [G-DIABLO03, G-DIABLO06]
+plan_refs: [.agents/plans/sloplike-balance-progression/tasks.md]
 
 ## Objective
 Die Schwierigkeitskurve von Lantern Hold bis Akt IV ist messbar und steigt gleichmäßig an: kein Abschnitt ist trivial oder ein Abbruchpunkt. Messung und Tuning laufen über Autoplay, damit jede künftige Änderung die Kurve erneut prüfen kann.
@@ -13,6 +14,7 @@ Die Schwierigkeitskurve von Lantern Hold bis Akt IV ist messbar und steigt gleic
 - D1 Autoplay schreibt je Phase Dauer, Schaden erlitten/ausgeteilt, Tode, Heldenlevel und Heiltränke; Schema-Version wird hochgezählt.
 - D2 Zielbänder je Phase im Repo (`docs/sloplike/balance-targets.json`), Prüfskript mit pytest.
 - D3 Tuning über Daten (HP, Schaden, XP-Kurve), nicht über Code-Sonderfälle.
+- D4 (2026-12-09) Autoplay läuft standardmäßig mit `-autoplay-god`, dort sind Tode nicht messbar. Die Balance-Läufe laufen deshalb sterblich (`AUTOPLAY_MORTAL=1`), und der Autoplay trinkt dann wie ein Spieler unter 40 % HP.
 
 ## Erfolgskriterien
 1. Autoplay-JSON enthält Phasenmetriken — Nachweis: EditMode-Test aufs Schema plus Lauf.
