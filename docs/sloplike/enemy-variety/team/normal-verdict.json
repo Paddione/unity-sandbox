@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "session": "normal",
+  "difficulty": "Normal",
+  "pass": true,
+  "problems": [],
+  "classes": [
+    "hero"
+  ],
+  "serverDifficulty": "[Difficulty] server adopts Normal from client 1: hp x1 damage x1 gold x1 unique x1 affixTier 1, 0 enemies rescaled.",
+  "lead": {
+    "quests": "36/36",
+    "actBossKills": [
+      "1:Musk:-",
+      "2:Glasswright:-",
+      "3:Thewes:-"
+    ],
+    "fellLast": true
+  },
+  "clients": {
+    "client1": {
+      "role": "lead",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 828.03759765625
+    },
+    "client2": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 825.081787109375
+    },
+    "client3": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 821.6053466796875
+    }
+  }
+}

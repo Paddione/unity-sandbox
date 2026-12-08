@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "session": "kindled",
+  "difficulty": "Kindled",
+  "pass": true,
+  "problems": [],
+  "classes": [
+    "hero"
+  ],
+  "serverDifficulty": "[Difficulty] server adopts Kindled from client 1: hp x1.8 damage x1.8 gold x1.5 unique x2 affixTier 2, 166 enemies rescaled.",
+  "lead": {
+    "quests": "36/36",
+    "actBossKills": [
+      "1:Musk:-",
+      "2:Glasswright:-",
+      "3:Thewes:-"
+    ],
+    "fellLast": true
+  },
+  "clients": {
+    "client1": {
+      "role": "lead",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 1152.068115234375
+    },
+    "client2": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 1149.0743408203125
+    },
+    "client3": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 1145.726806640625
+    }
+  }
+}
