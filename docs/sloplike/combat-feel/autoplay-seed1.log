@@ -1,0 +1,206 @@
+[Autoplay] start, god=ON (deterministic cheat), layout seed=1 (husks=0 elite=0 brute=1 props=2 kiln=1)
+[Autoplay] quest-mode:True
+[Autoplay] autoplay-gear:Weapon/ShortSword/Rare/dmg:7/hp:20
+[Autoplay] phase town_waypoints start (Lantern Hold: campfire, vendor, gate pillars)
+[Autoplay] phase town_waypoints: Campfire reached=True
+[Autoplay] phase town_waypoints: Vendor reached=True
+[Autoplay] phase town_waypoints: WaypointShrine_Town reached=True
+[Autoplay] phase town_waypoints: ZGatePillar_0 reached=True
+[Autoplay] phase town_waypoints done
+[Autoplay] phase flask start (gear-slots S2 seam: HealingFlask.TryDrink)
+[Autoplay] phase flask: drank=True charges=0/1
+[Autoplay] phase flask: refilled=True
+[Autoplay] phase flask done
+[Autoplay] quest talk ottilie: Offer h1 walked=True
+[Autoplay] quest talk ottilie: Offer h14 walked=True
+[Autoplay] quest talk ottilie: Offer n8 walked=True
+[Autoplay] quest talk ilsabe: Offer n1 walked=True
+[Autoplay] quest find fuhrfetzen: taken=True
+[Autoplay] quest find siegelband: taken=True
+[Autoplay] quest find fuhrfetzen: taken=True
+[Autoplay] quest find fuhrbrief: taken=True
+[Autoplay] quest find lieferbuch: taken=True
+[Autoplay] quest hunt Fen Brute: killed=True
+[Autoplay] quest talk ilsabe: TurnIn n1 walked=True
+[Autoplay] quest talk ottilie: TurnIn h1 walked=True
+[Autoplay] quest talk ottilie: TurnIn h14 walked=True
+[Autoplay] quest talk ottilie: TurnIn n8 walked=True
+[Autoplay] quest talk ottilie: Offer h2 walked=True
+[Autoplay] quest talk ottilie: Offer n2 walked=True
+[Autoplay] quest talk ottilie: Offer h15 walked=True
+[Autoplay] quest talk ottilie: Talk h15 walked=True
+[Autoplay] quest talk ottilie: Offer n9 walked=True
+[Autoplay] phase combat_fen start (excludeBoss=True) hero=(0,0,13)
+[Autoplay] phase combat_fen: clear (kills=24) census: 127 left, nearest Husk_24 69.9 m at (26,0,24)
+[Autoplay] phase combat_fen done (kills=24, cleared=True)
+[Autoplay] phase gate_FenGate start (expect zoneReached=2) hero=(-25,0,-24)
+[Autoplay] phase gate_FenGate: teleports=1 zoneSaved=True (expectZone=2)
+[Autoplay] phase gate_FenGate done
+[Autoplay] quest shrine Ossuary: discovered=True
+[Autoplay] quest hunt Bone Warden: killed=True
+[Autoplay] quest hunt Bone Warden: killed=True
+[Autoplay] quest find tafelbruch: taken=True
+[Autoplay] nav stall #1: replanned (1 legs)
+[Autoplay] nav stall #2: replanned (1 legs)
+[Autoplay] nav warp #1 to (193.5,-1.0)
+[Autoplay] quest find grabtafel: taken=True
+[Autoplay] quest hunt Bone Warden: killed=True
+[Autoplay] quest find grabtafel: taken=True
+[Autoplay] quest hunt Bone Warden: killed=True
+[Autoplay] nav stall #1: replanned (1 legs)
+[Autoplay] nav stall #2: replanned (1 legs)
+[Autoplay] nav warp #2 to (206.5,-4.5)
+[Autoplay] quest find tafelbruch: taken=True
+[Autoplay] quest find grabtafel: taken=True
+[Autoplay] quest find grablicht: taken=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: TurnIn n2 walked=True
+[Autoplay] quest talk ottilie: TurnIn n9 walked=True
+[Autoplay] quest travel to Ossuary: ok=True hero=(195,1,12)
+[Autoplay] phase combat_ossuary start (excludeBoss=True) hero=(195,0,12)
+[Autoplay] phase combat_ossuary: clear (kills=24) census: 99 left, nearest Husk_25 152.6 m at (28,0,24)
+[Autoplay] phase combat_ossuary done (kills=24, cleared=True)
+[Autoplay] phase boss start (The Hollow Abbot, phase 1 + 2)
+[Autoplay] phase boss: hero=(181,0,22) boss=(202,0,-4)
+[Autoplay] phase boss: fight ended kills=1 hero=(202,0,-5)
+[Autoplay] phase boss: bossKills=1 phaseTwo=1 drop=Seltener Hort des Abts
+[Autoplay] phase boss done (overlay=1 summary='Zeit 152 s  •  Ausgeschaltet 64  •  Gold 823  •  Bester Drop: Seltener Hort des Abts')
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: TurnIn h2 walked=True
+[Autoplay] quest talk ottilie: Offer h3 walked=True
+[Autoplay] quest talk jorin: Talk h3 walked=True
+[Autoplay] quest talk jorin: Offer n3 walked=True
+[Autoplay] quest talk jorin: Offer h16 walked=True
+[Autoplay] quest talk jorin: Offer n10 walked=True
+[Autoplay] quest talk ilsabe: Offer n11 walked=True
+[Autoplay] quest travel to Ossuary: ok=True hero=(195,1,12)
+[Autoplay] phase gate_KilnGate start (expect zoneReached=3) hero=(195,0,12)
+[Autoplay] phase gate_KilnGate: teleports=1 zoneSaved=True (expectZone=3)
+[Autoplay] phase gate_KilnGate done
+[Autoplay] quest shrine Kiln: discovered=True
+[Autoplay] quest hunt Ash Lancer_0: killed=True
+[Autoplay] quest hunt Cinder Thrall_5: killed=True
+[Autoplay] quest hunt Ash Lancer_5: killed=True
+[Autoplay] quest find fuhrliste: taken=True
+[Autoplay] quest hunt Ash Lancer_1: killed=True
+[Autoplay] quest hunt Ash Lancer_4: killed=True
+[Autoplay] quest hunt Ash Lancer_3: killed=True
+[Autoplay] quest hunt Ash Lancer_2: killed=True
+[Autoplay] nav stall #1: replanned (1 legs)
+[Autoplay] nav stall #2: replanned (1 legs)
+[Autoplay] nav warp #3 to (404.0,-2.5)
+[Autoplay] quest find russseite: taken=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk jorin: TurnIn n3 walked=True
+[Autoplay] quest talk jorin: TurnIn h16 walked=True
+[Autoplay] quest talk jorin: TurnIn n10 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n11 walked=True
+[Autoplay] quest travel to Kiln: ok=True hero=(404,1,12)
+[Autoplay] phase combat_kiln start (excludeBoss=True) hero=(404,0,12)
+[Autoplay] nav stall #1: replanned (3 legs)
+[Autoplay] nav stall #2: replanned (3 legs)
+[Autoplay] nav warp #4 to (403.5,10.5)
+[Autoplay] phase combat_kiln: clear (kills=37) census: 50 left, nearest Shardback_12 190.9 m at (568,0,1)
+[Autoplay] phase combat_kiln done (kills=37, cleared=True)
+[Autoplay] quest gate act 1: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase actboss start (Musk, human/robot/car)
+[Autoplay] phase actboss: fight ended kills=1 hero=(427,0,-8)
+[Autoplay] phase actboss: kills=1 robot=1 car=1 rams=12 act=True overlay=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: TurnIn h4 walked=True
+[Autoplay] quest talk ottilie: Offer h5 walked=True
+[Autoplay] quest talk ottilie: Offer h17 walked=True
+[Autoplay] quest talk ottilie: Talk h17 walked=True
+[Autoplay] quest talk merle: Offer h6 walked=True
+[Autoplay] quest talk merle: Offer n4 walked=True
+[Autoplay] quest talk ilsabe: Talk h5 walked=True
+[Autoplay] quest talk ottilie: TurnIn h5 walked=True
+[Autoplay] quest talk ilsabe: Offer n5 walked=True
+[Autoplay] quest travel to Kiln: ok=True hero=(404,1,12)
+[Autoplay] phase gate_BarrensGate start (expect zoneReached=4) hero=(404,0,12)
+[Autoplay] phase gate_BarrensGate: teleports=1 zoneSaved=True (expectZone=4)
+[Autoplay] phase gate_BarrensGate done
+[Autoplay] quest shrine Barrens: discovered=True
+[Autoplay] quest find sehglas: taken=True
+[Autoplay] quest find sehglas: taken=True
+[Autoplay] quest hunt Dune Augur_0: killed=True
+[Autoplay] quest hunt Dune Augur_1: killed=True
+[Autoplay] quest hunt Dune Augur_3: killed=True
+[Autoplay] quest hunt Dune Augur_2: killed=True
+[Autoplay] quest hunt Glass Elite_0: killed=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk merle: TurnIn n4 walked=True
+[Autoplay] quest talk merle: Talk h18 walked=True
+[Autoplay] quest talk merle: Offer n12 walked=True
+[Autoplay] quest talk merle: Talk n12 walked=True
+[Autoplay] quest talk merle: Offer n14 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n5 walked=True
+[Autoplay] quest talk ilsabe: Offer n13 walked=True
+[Autoplay] quest talk ilsabe: Offer n15 walked=True
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] phase combat_barrens start (excludeBoss=True) hero=(605,0,14)
+[Autoplay] phase combat_barrens: clear (kills=32) census: 12 left, nearest Silicon Husk_5 263.7 m at (892,0,-5)
+[Autoplay] phase combat_barrens done (kills=32, cleared=True)
+[Autoplay] quest find sehglas: taken=True
+[Autoplay] quest find glasscherbe: taken=True
+[Autoplay] quest find spendenseite: taken=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk merle: TurnIn n12 walked=True
+[Autoplay] quest talk merle: TurnIn n14 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n13 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n15 walked=True
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] quest gate act 2: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase boss3 start (The Glasswright, phase 1 + 2)
+[Autoplay] phase boss3: fight ended kills=1 hero=(599,0,-23)
+[Autoplay] phase boss3: kills=1 phaseTwo=0 lances=0 novas=0 fields=0 warded=0 zoneBoss=True drop=glasswright-prism overlay=True
+[Autoplay] quest find glasscherbe: taken=True
+[Autoplay] quest find glasscherbe: taken=True
+[Autoplay] quest find glasscherbe: taken=True
+[Autoplay] phase waypoint_home: travelled=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: Talk h9 walked=True
+[Autoplay] quest talk merle: Talk h9 walked=True
+[Autoplay] quest talk ottilie: Offer h10 walked=True
+[Autoplay] quest talk ottilie: Talk h10 walked=True
+[Autoplay] quest talk merle: Talk h10 walked=True
+[Autoplay] quest talk ilsabe: Talk h10 walked=True
+[Autoplay] quest talk ilsabe: Offer n7 walked=True
+[Autoplay] quest talk jorin: Talk h10 walked=True
+[Autoplay] quest talk jorin: Offer n6 walked=True
+[Autoplay] quest talk ottilie: TurnIn h10 walked=True
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] quest find lanzenspitze: taken=True
+[Autoplay] quest find lanzenspitze: taken=True
+[Autoplay] quest find lanzenspitze: taken=True
+[Autoplay] quest find glutspur: taken=True
+[Autoplay] quest find lanzenspitze: taken=True
+[Autoplay] quest find glutspur: taken=True
+[Autoplay] quest find glutspur: taken=True
+[Autoplay] quest find spendenseite: taken=True
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk jorin: TurnIn n6 walked=True
+[Autoplay] quest talk ilsabe: TurnIn n7 walked=True
+[Autoplay] quest gate act 3: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] phase boss4 start (Thewes)
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] phase boss4: finalBoss=True h12=4
+[Autoplay] quest travel to Town: ok=True hero=(2,1,17)
+[Autoplay] quest talk ottilie: Talk h13 walked=True
+[Autoplay] quest travel to Barrens: ok=True hero=(605,1,14)
+[Autoplay] phase h13: decided=True open=False
+[Autoplay] phase boss5 start (Jensen)
+[Autoplay] phase gate_MoortorGate_Jensen start (expect zoneReached=5) hero=(605,0,14)
+[Autoplay] phase gate_MoortorGate_Jensen: teleports=1 zoneSaved=True (expectZone=5)
+[Autoplay] phase gate_MoortorGate_Jensen done
+[Autoplay] nav stall #1: replanned (2 legs)
+[Autoplay] nav stall #2: replanned (2 legs)
+[Autoplay] nav warp #5 to (902.5,12.5)
+[Autoplay] nav stall #1: replanned (1 legs)
+[Autoplay] quest shrine Jensen: discovered=True
+[Autoplay] quest gate act 4: ready=True open=[] boss=True spawns=1 cutscene=True
+[Autoplay] nav stall #1: replanned (2 legs)
+[Autoplay] phase boss5: jensen=True kills=1 h20=4 h21=4
+[Autoplay] phase quests: done=36/36 open=[] caughtUp=[]
+[Autoplay] phase actbosses: kills=[1:Musk:- 2:Glasswright:- 3:Thewes:- 4:Jensen:-] spawns=1,1,1,1 fellLast=True
+[Autoplay] DONE phases=15 huskKills=151 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=0 hpRestored=0 combos=FenShackle=23,Retribution=4,Shatter=5 quests=36/36 navPlans=152 navWarps=5 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
+[Autoplay] result written: /home/patrick/.worktrees/unity-sandbox-3c21c090/feature/sloplike-combat-feel/artifacts/ap-seed1/autoplay-result.json exit=0
