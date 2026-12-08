@@ -1,6 +1,7 @@
 # Goal: sloplike-enemy-variety
 
 health_goals: [G-DIABLO03, G-DIABLO06]
+plan_refs: [.agents/plans/sloplike-enemy-variety/tasks.md]
 
 ## Objective
 Begegnungen verlangen unterschiedliche Antworten: Zonen mischen Gegner mit klar verschiedenen Verhaltensrollen statt überwiegend Nahkampf-Husks. Bestehende Zonen werden umbesetzt, nicht vergrößert.
