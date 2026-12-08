@@ -828,6 +828,7 @@ public static class SandboxBuilder
         ZoneSurfaceBuilder.Apply(); // world-textures: textured floors, pillars, domes, spires
 
         BuildDiabloZonePlayerPrefab();
+        EnemyRoleBuilder.BuildSummonPrefab(); // sloplike-enemy-variety: summons replicate to clients
         AssetDatabase.Refresh();
         DiabloNetworkBootstrap.EnsureZoneNetcode();
 

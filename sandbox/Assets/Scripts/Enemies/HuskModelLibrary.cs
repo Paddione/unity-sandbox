@@ -41,6 +41,22 @@ public static class HuskModelLibrary
     public static GameObject SpawnHusk(string name, Vector3 pos, float scale,
         int hp, LootTier tier, int damage, GameObject model, bool netServer)
     {
+        if (netServer)
+        {
+            // Registered network prefab: clients build the same body from the spawn message.
+            var net = Res.Get<GameObject>(DiabloNetworkBootstrap.SummonPrefabName);
+            if (net != null)
+            {
+                var g = Object.Instantiate(net, pos, Quaternion.identity);
+                g.name = name;
+                g.transform.localScale = Vector3.one * scale;
+                g.GetComponent<EnemyHealth>().SetTier(hp, tier);
+                g.GetComponent<EnemyAttack>().damage = damage;
+                g.GetComponent<NetworkObject>().Spawn();
+                g.GetComponent<EnemyHealth>().SetTier(hp, tier); // NetHP now replicates
+                return g;
+            }
+        }
         model = model != null ? model : TemplateModel();
         GameObject go;
         if (model != null)

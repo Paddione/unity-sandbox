@@ -83,6 +83,7 @@ public static partial class LocCatalog
         E("name.enemy.leaper", "Sprung-Servo", "Hop Servo"),
         E("name.enemy.mender", "Flickerin", "Patcher"),
         E("name.enemy.summoner", "Spawn-Rufer", "Spawn Caller"),
+        E("name.enemy.minion", "Spawn-Drohne", "Spawn Drone"),
         E("affix.elite.swift", "Turbo", "Turbo"),
         E("affix.elite.armored", "Gepanzert", "Armored"),
         E("affix.elite.volatile", "Explosiv", "Volatile"),

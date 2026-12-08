@@ -44,6 +44,43 @@ public static class EnemyRoleBuilder
         Tint(e, tint);
     }
 
+    public const string SummonPrefabPath = "Assets/AddressableAssets/" + DiabloNetworkBootstrap.SummonPrefabName + ".prefab";
+
+    /// <summary>
+    /// Runtime summon body (Abbot adds, Rufer minions) as a registered network prefab:
+    /// KayKit minion, husk brain and animator, NetworkObject. Clients instantiate it from
+    /// the host's spawn message instead of failing on an unregistered runtime object.
+    /// </summary>
+    public static void BuildSummonPrefab()
+    {
+        var model = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/ThirdParty/KayKit/Skeletons/Characters/Skeleton_Minion.fbx");
+        var go = model != null ? (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(model)
+            : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        if (model != null) UnityEditor.PrefabUtility.UnpackPrefabInstance(go,
+            UnityEditor.PrefabUnpackMode.Completely, UnityEditor.InteractionMode.AutomatedAction);
+        go.name = DiabloNetworkBootstrap.SummonPrefabName;
+        go.tag = "Husk";
+        if (go.GetComponent<Collider>() == null)
+        {
+            var col = go.AddComponent<CapsuleCollider>();
+            col.height = 1.7f;
+            col.radius = 0.35f;
+            col.center = new Vector3(0f, 0.85f, 0f);
+        }
+        go.AddComponent<Unity.Netcode.NetworkObject>();
+        var health = go.AddComponent<EnemyHealth>();
+        health.SetTier(5, LootTier.Normal);
+        health.corpseModel = model;
+        go.AddComponent<EnemyAttack>().damage = 1;
+        go.AddComponent<SummonedMinion>();
+        SandboxBuilder.WireHuskAnimator(go);
+        System.IO.Directory.CreateDirectory("Assets/AddressableAssets");
+        UnityEditor.PrefabUtility.SaveAsPrefabAsset(go, SummonPrefabPath);
+        Object.DestroyImmediate(go);
+        Debug.Log("[EnemyRoleBuilder] summon prefab saved: " + SummonPrefabPath);
+    }
+
     public static void Affix(GameObject e, EliteAffix.Kind kind)
     {
         if (e == null) return;

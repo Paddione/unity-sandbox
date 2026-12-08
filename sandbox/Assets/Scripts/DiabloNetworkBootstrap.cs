@@ -10,9 +10,19 @@ using Unity.Netcode.Transports.UTP;
 /// </summary>
 public static class DiabloNetworkBootstrap
 {
+    /// <summary>Runtime husk summons (Abbot adds, Rufer minions): a registered prefab, so
+    /// clients can build the host's spawn (sloplike-enemy-variety).</summary>
+    public const string SummonPrefabName = "NetworkSummonHusk";
+
     public static void RegisterLootPrefab(NetworkManager manager)
     {
-        var loot = Res.Get<GameObject>("NetworkLootDrop");
+        RegisterPrefab(manager, "NetworkLootDrop");
+        RegisterPrefab(manager, SummonPrefabName);
+    }
+
+    static void RegisterPrefab(NetworkManager manager, string address)
+    {
+        var loot = Res.Get<GameObject>(address);
         if (loot == null) return;
         var prefabs = manager.NetworkConfig.Prefabs;
         if (prefabs.Contains(loot)) return;

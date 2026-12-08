@@ -207,7 +207,7 @@ public sealed class CoopAutoplay : MonoBehaviour
         // sloplike-combat-feel: hit reactions and telegraphs also reach the client.
         Log($"feel: hitReactions={EnemyHealth.HitReactions} telegraphRings={AttackTelegraph.RingsShown} evaded={PlayerHealth.EvadedHits}");
         // sloplike-enemy-variety: new roles act on this client too (local brains, host-owned HP).
-        Log($"roles: leaps={Leaper.Leaps} heals={Mender.Heals} summons={Summoner.Summons} affixBlasts={EliteAffix.Blasts}");
+        Log($"roles: leaps={Leaper.Leaps} heals={Mender.Heals} summons={Summoner.Summons} summonsSeen={SummonedMinion.Seen} affixBlasts={EliteAffix.Blasts}");
         DiabloClickController.ExternalDrive = false;
         Finish();
     }

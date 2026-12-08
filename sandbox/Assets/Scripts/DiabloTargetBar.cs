@@ -107,6 +107,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         switch (n)
         {
             case "Kiln Summon": return Loc.T("name.enemy.thrall");
+            case DiabloNetworkBootstrap.SummonPrefabName: return Loc.T("name.enemy.minion");
             case "Hollow Abbot": return Loc.T("name.enemy.abbot");
             case "Musk": return Loc.T("npc.musk.name");
             default: return Loc.Display(n.Replace('_', ' '));

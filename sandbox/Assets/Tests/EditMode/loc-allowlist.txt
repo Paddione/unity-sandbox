@@ -407,7 +407,7 @@ DiabloShotCheck.CombatFeel.cs	combat-feel: hitReactions={EnemyHealth.HitReaction
 DiabloShotCheck.CombatFeel.cs	combat-feel: rings={AttackTelegraph.RingsShown} active={AttackTelegraph.ActiveMarkers}
 DiabloShotCheck.cs	DONE {index} combat-feel shots
 Enemies/Summoner.cs	Rufer Minion_
-Net/CoopAutoplay.cs	roles: leaps={Leaper.Leaps} heals={Mender.Heals} summons={Summoner.Summons} affixBlasts={EliteAffix.Blasts}
+Net/CoopAutoplay.cs	roles: leaps={Leaper.Leaps} heals={Mender.Heals} summons={Summoner.Summons} summonsSeen={SummonedMinion.Seen} affixBlasts={EliteAffix.Blasts}
 SessionAutoplay.cs	roles: leaps={Leaper.Leaps} leapHits={Leaper.HeroHits} heals={Mender.Heals} summons={Summoner.Summons} 
 SessionAutoplay.cs	affixBlasts={EliteAffix.Blasts} armorAbsorbed={EliteAffix.ArmorAbsorbed}
 DiabloShotCheck.EnemyVariety.cs	enemy-variety: leaper state={(leaper != null ? leaper.Current.ToString() : 
