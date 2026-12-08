@@ -706,6 +706,8 @@ zuerst). `Diablo.IsSolo` zählt den Server nicht mit. Library nie bei laufendem
 
 Die 53 verwendeten importierten Modelle haben überarbeitete Geometrien oder Oberflächen. Die Ausrüstung verwendet profilierte Platten und Beschläge sowie materialspezifischen Glanz. Die 15 Story-Fundarten erhalten beim Spielstart eigene Meshes auf ihren bestehenden Triggerobjekten. [Modellvergleich und Bildtafeln](../../docs/world-art/model-realism/README.md).
 
+NormaloBoy und NormaloGirl tragen einen nach unten verjüngten Hoodie und eine Einkaufstasche mit Henkeln und schräg sitzendem Grafikkarton. NormaloGirl hat einen seitlich auslaufenden Zopf. Emberbrand Blade besitzt eine breitere Spitze mit Hitzeschild, Lantern of the Hold einen offenen Bügel und ausgestellte Käfigstreben. Die [Vergleichstafel](../../docs/sloplike/heldensilhouetten/vergleich.webp) zeigt Ausschnitte aus der DiabloZone mit identischer Spielkamera und Ausrichtung je Bildpaar.
+
 ## Belege und Doku
 
 - Design: `docs/one-page-gdd.md`, `docs/mechanics-questions.md` (Q1–Q10), `docs/decision-log.md`,
