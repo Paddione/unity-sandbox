@@ -204,6 +204,8 @@ public sealed class CoopAutoplay : MonoBehaviour
         Log($"route end: hits={hits} roleCasts={roleCasts} deaths={deaths} perZone=[{zoneHits[1]},{zoneHits[2]},{zoneHits[3]},{zoneHits[4]}] " +
             $"kiln={RunProfile.Act.IsUnlocked(ActProgress.Kiln)} actOne={RunProfile.Act.ActOneComplete} " +
             $"zoneBoss={RunProfile.Act.ZoneBossDefeated} connected={Connected()}");
+        // sloplike-combat-feel: hit reactions and telegraphs also reach the client.
+        Log($"feel: hitReactions={EnemyHealth.HitReactions} telegraphRings={AttackTelegraph.RingsShown} evaded={PlayerHealth.EvadedHits}");
         DiabloClickController.ExternalDrive = false;
         Finish();
     }

@@ -88,6 +88,7 @@ Net/CoopAutoplay.cs	kiln={RunProfile.Act.IsUnlocked(ActProgress.Kiln)} actOne={R
 Net/CoopAutoplay.cs	lead left, follower run over
 Net/CoopAutoplay.cs	phase town: next to the host
 Net/CoopAutoplay.cs	result written: {result.WriteTo(dir)} exit={result.exit} phases={string.Join(
+Net/CoopAutoplay.cs	feel: hitReactions={EnemyHealth.HitReactions} telegraphRings={AttackTelegraph.RingsShown} evaded={PlayerHealth.EvadedHits}
 Net/CoopAutoplay.cs	route end: hits={hits} roleCasts={roleCasts} deaths={deaths} perZone=[{zoneHits[1]},{zoneHits[2]},{zoneHits[3]},{zoneHits[4]}] 
 Net/CoopAutoplay.cs	zone {lastZone} → {zone}: hits there {zoneHits[lastZone]}, hero at {Fmt(hero.transform.position)}
 Net/CoopAutoplay.cs	zoneBoss={RunProfile.Act.ZoneBossDefeated} connected={Connected()}
