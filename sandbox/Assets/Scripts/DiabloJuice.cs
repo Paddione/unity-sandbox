@@ -91,6 +91,7 @@ public static class DiabloJuice
     /// <summary>The local hero was struck.</summary>
     public static void OnPlayerHurt(Vector3 at, float amount)
     {
+        if (PlayerHealth.EvadedThisFrame) return; // sloplike-combat-feel: the dash swallowed it
         if (DiabloSettings.ShowDamageNumbers)
             ShowNumber(at + Vector3.up * 2f, $"-{amount:0}", DiabloPalette.Blood, 1.1f);
         Burst(at + Vector3.up * 1.0f, 16, BloodSpray, 3f, 0.6f);

@@ -854,6 +854,7 @@ public sealed class DiabloSkills : MonoBehaviour
         transform.position = from + dir * dist;
         transform.rotation = Quaternion.LookRotation(dir);
         if (cc != null) cc.enabled = true;
+        { var ph = GetComponent<PlayerHealth>(); if (ph != null) ph.EvadeFor(PlayerHealth.DodgeIFrames); }
         SpawnVeilPuff(from);
         SpawnVeilPuff(transform.position);
         ClassAbilityVfx.SpawnVeilStep(from, transform.position);

@@ -51,6 +51,8 @@ public sealed class EnemyAttack : MonoBehaviour
     MoorbrutCombat brood;
     float StrikeRange => brood ? brood.Reach : Range;
     float RecoveryTime => brood ? brood.Recovery : Cooldown;
+    /// <summary>Time from wind-up start to impact (telegraph length).</summary>
+    public float WindupSeconds => brood ? brood.ImpactTime : Windup;
 
     Transform victim;
     HuskAnimator anim;
@@ -168,7 +170,7 @@ public sealed class EnemyAttack : MonoBehaviour
                 CancelWindup();
                 lastStrike = Time.time;
             }
-            else if (Time.time - windupStart >= (brood ? brood.ImpactTime : Windup))
+            else if (Time.time - windupStart >= WindupSeconds)
             {
                 ResolveWindup(hero, dist);
             }
@@ -180,6 +182,8 @@ public sealed class EnemyAttack : MonoBehaviour
             victim = hero;
             windupStart = Time.time;
             anim.OnAttack();
+            // sloplike-combat-feel: the strike's reach fills on the ground until impact.
+            AttackTelegraph.Ring(transform.position, StrikeRange, WindupSeconds);
             if (brood) brood.BeginStrike();
             else transform.localScale = new Vector3(
                 baseScale.x * 1.1f, baseScale.y * 0.85f, baseScale.z * 1.1f);
@@ -204,6 +208,7 @@ public sealed class EnemyAttack : MonoBehaviour
         if (hp == null) return;
         int dealt = DifficultyProfile.Current.ScaleDamage(damage);
         hp.TakeDamage(dealt, transform.position);
+        if (PlayerHealth.EvadedThisFrame) return; // dashed through the swing
         // replayability S2: Thorns reflect flat damage onto the striker.
         var heroEq = hero.GetComponent<Equipment>();
         int thorns = heroEq != null ? heroEq.ThornsDamage() : 0;

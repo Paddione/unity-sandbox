@@ -128,6 +128,7 @@ public static class ClassKitSkills
         if (cc != null) cc.enabled = false;
         hero.position = from + dir * dist;
         if (cc != null) cc.enabled = true;
+        { var ph = hero.GetComponent<PlayerHealth>(); if (ph != null) ph.EvadeFor(PlayerHealth.DodgeIFrames); }
         ClassAbilityVfx.SpawnBogCharge(from, hero.position, dir);
         if (cosmetic) return 0;
         DiabloAudio.PlayBogCharge();
@@ -222,6 +223,7 @@ public static class ClassKitSkills
         if (cc != null) cc.enabled = false;
         hero.position = from + dir * dist;
         if (cc != null) cc.enabled = true;
+        { var ph = hero.GetComponent<PlayerHealth>(); if (ph != null) ph.EvadeFor(PlayerHealth.DodgeIFrames); }
         if (Application.isPlaying)
             PresentationVfx.VeilPuff(from);
         ClassAbilityVfx.SpawnShadowRoll(from, hero.position, dir);

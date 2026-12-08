@@ -27,6 +27,7 @@ public static partial class LocCatalog
         E("hud.party.level", "{0} · St. {1}", "{0} · Lv {1}"),
         E("hud.boss.phase1", "PHASE I", "PHASE I"),
         E("hud.boss.phase2", "PHASE II", "PHASE II"),
+        E("juice.evaded", "Ausgewichen", "Evaded"),
         E("hud.globe.points", "   <color={0}>+{1} Punkte [C]</color>", "   <color={0}>+{1} pts [C]</color>"),
         E("hud.globe.purse", "<color={0}>{1} Gold</color>   •   Stim-Flask [1]: {2}{3}", "<color={0}>{1}g</color>   •   Stim Flask [1]: {2}{3}"),
         E("hud.death.sub", "Der Not-Uplink holt dich zurück in die Signalwacht. Irgendwer zahlt die Rechnung.", "The emergency uplink pulls you back to Signal Hold."),

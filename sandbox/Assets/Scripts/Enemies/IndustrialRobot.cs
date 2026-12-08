@@ -23,7 +23,8 @@ public sealed class IndustrialRobot : NetworkBehaviour
     float nextLook;
     List<Transform> participants;
     EnemyHealth health;
-    const float Warning = 1.25f, Work = 1.5f, Rest = 2.5f;
+    public const float Warning = 1.25f;
+    const float Work = 1.5f, Rest = 2.5f;
 
     void Start()
     {

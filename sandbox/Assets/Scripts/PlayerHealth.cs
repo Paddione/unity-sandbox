@@ -111,9 +111,42 @@ public sealed class PlayerHealth : MonoBehaviour
         return after - before;
     }
 
+    /// <summary>sloplike-combat-feel: invulnerable window of a dash (Shadow Roll, Bog Charge, Veil Step).</summary>
+    public const float DodgeIFrames = 0.35f;
+    /// <summary>Hits the I-frames swallowed this run (test seam).</summary>
+    public static int EvadedHits;
+    /// <summary>Frame of the last evaded hit: hurt feedback skips that frame.</summary>
+    public static int LastEvadeFrame = -1;
+    float evadeUntil = float.NegativeInfinity;
+
+    /// <summary>True while a dash's I-frames run.</summary>
+    public bool Evading => Time.time < evadeUntil;
+
+    /// <summary>Open (or extend) the invulnerable window.</summary>
+    public void EvadeFor(float seconds)
+    {
+        if (seconds <= 0f) return;
+        evadeUntil = Mathf.Max(evadeUntil, Time.time + seconds);
+    }
+
+    /// <summary>True when the hit is swallowed; shows "Ausgewichen" over the hero.</summary>
+    bool TryEvade()
+    {
+        if (!Evading) return false;
+        EvadedHits++;
+        LastEvadeFrame = Time.frameCount;
+        if (Application.isPlaying)
+            DiabloJuice.ShowText(transform.position + Vector3.up * 2f, Loc.T("juice.evaded"), DiabloPalette.Parchment, 1f);
+        return true;
+    }
+
+    /// <summary>True when the hit landing in this frame was evaded (callers skip hurt feedback).</summary>
+    public static bool EvadedThisFrame => LastEvadeFrame == Time.frameCount;
+
     public void TakeDamage(float amount)
     {
         if (amount <= 0f || mirrored) return;
+        if (TryEvade()) return;
         amount = GearUniqueEffects.ShapeIncoming(this, amount, null);
         HeroComboState.OnHeroDamaged(gameObject, amount); // Iron Vow charges Retribution
         amount = AbsorbShield(amount);
@@ -134,6 +167,7 @@ public sealed class PlayerHealth : MonoBehaviour
     public void TakeDamage(float amount, Vector3 fromPos)
     {
         if (amount <= 0f || mirrored) return;
+        if (TryEvade()) return;
         var block = GetComponent<DiabloBlock>();
         bool blocked = block != null && block.BlocksFrom(fromPos);
         if (blocked)

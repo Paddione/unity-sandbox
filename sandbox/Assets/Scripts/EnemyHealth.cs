@@ -102,9 +102,7 @@ public sealed class EnemyHealth : NetworkBehaviour
             }
             return;
         }
-        var anim = GetComponent<HuskAnimator>();
-        if (anim != null) anim.OnHit();
-        StartCoroutine(Flash());
+        PlayHitReaction();
     }
 
     /// <summary>Set tier HP after AddComponent (builder: elites, chests).</summary>
@@ -198,9 +196,7 @@ public sealed class EnemyHealth : NetworkBehaviour
             Die();
             return;
         }
-        var anim = GetComponent<HuskAnimator>();
-        if (anim != null) anim.OnHit();
-        StartCoroutine(Flash());
+        PlayHitReaction();
     }
 
     void Die()
@@ -255,6 +251,52 @@ public sealed class EnemyHealth : NetworkBehaviour
         orb.AddComponent<ToyTrigger>().mode = ToyTrigger.Mode.Pickup;
     }
 
+    /// <summary>sloplike-combat-feel: hit pause on the struck enemy only (real time, never
+    /// <c>Time.timeScale</c>), so co-op clients feel the weight too.</summary>
+    public const float HitPauseSeconds = 0.07f;
+    /// <summary>Scale punch at the hit (back to 1 over the pause).</summary>
+    public const float HitPunchScale = 1.1f;
+    /// <summary>Hit reactions this run, all enemies (test seam).</summary>
+    public static int HitReactions;
+    /// <summary>True while this enemy's animator is held by a hit pause (test seam).</summary>
+    public bool InHitPause { get; private set; }
+
+    /// <summary>
+    /// Hit feedback on every machine that renders this enemy: hit animation,
+    /// red flash, a short animator pause and a scale punch. Solo/host call it
+    /// from <see cref="TakeDamage(int, bool)"/>, clients from the NetHP mirror.
+    /// </summary>
+    public void PlayHitReaction()
+    {
+        HitReactions++;
+        var anim = GetComponent<HuskAnimator>();
+        if (anim != null) anim.OnHit();
+        if (!isActiveAndEnabled) return;
+        StartCoroutine(Flash());
+        StartCoroutine(HitPause());
+    }
+
+    IEnumerator HitPause()
+    {
+        if (InHitPause) yield break;
+        InHitPause = true;
+        var animator = GetComponentInChildren<Animator>();
+        float speed = animator != null ? animator.speed : 1f;
+        if (animator != null) animator.speed = 0f;
+        var baseScale = transform.localScale;
+        transform.localScale = baseScale * HitPunchScale;
+        float start = Time.unscaledTime;
+        while (Time.unscaledTime - start < HitPauseSeconds)
+        {
+            float t = (Time.unscaledTime - start) / HitPauseSeconds;
+            transform.localScale = Vector3.Lerp(baseScale * HitPunchScale, baseScale, t);
+            yield return null;
+        }
+        transform.localScale = baseScale;
+        if (animator != null) animator.speed = speed;
+        InHitPause = false;
+    }
+
     /// <summary>Flashes counted (test seam: proves the flash reached a renderer).</summary>
     public int flashCount;
 
@@ -280,6 +322,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// <summary>Reset run state (scene load / headless tests).</summary>
     public static void ResetRun()
     {
+        HitReactions = 0;
         HusksKilled = 0;
         OrbsDropped = 0;
         ItemsDropped = 0;

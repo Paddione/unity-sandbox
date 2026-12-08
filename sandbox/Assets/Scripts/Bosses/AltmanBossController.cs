@@ -136,6 +136,8 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
                 if (flat.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(flat);
                 EnterRam(RamState.Telegraph, now);
                 ramDir = flat.sqrMagnitude > 0.0001f ? flat.normalized : transform.forward;
+                // sloplike-combat-feel: the charge lane fills over the telegraph.
+                AttackTelegraph.Line(transform.position, ramDir, ChargeLength, HitRadius * 2f, RamTelegraph);
                 break;
             case RamState.Telegraph:
                 if (now - stateSince >= RamTelegraph)
