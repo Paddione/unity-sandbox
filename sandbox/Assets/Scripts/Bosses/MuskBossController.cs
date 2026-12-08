@@ -67,6 +67,9 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         if (hp == null) return;
         // First hit anywhere in robot form: transform and flee (D4 1f).
         if (Current == Phase.Robot && hp.CurrentHP < hp.maxHP) TransformToCar(true);
+        // sloplike-act-one-single-boss: the fight opens when the hero comes in range
+        // (ActBossGate wakes Musk and plays intro.musk first).
+        if (Current == Phase.Human && !introPlayed && HeroInRange(HeroLocator.Solo())) PlaySpawnIntro();
         if (Current == Phase.Human && introPlayed && Time.time - introSince >= IntroToRobot)
             TransformToRobot();
         if (Current == Phase.Robot || Current == Phase.Car) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
@@ -114,8 +117,17 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         VoicelineKey = "musk.line.1f";
         ShowForm(BossForms.Form.Car);
         MuskTweetCard.ShowFlightTweet();
+        CutsceneDirector.TryStartPhaseTwoShowcase("intro.musk", Time.time);
         EnterRam(RamState.Idle, Time.time);
         Debug.Log("[Musk] transformed to car.");
+    }
+
+    bool HeroInRange(Transform hero)
+    {
+        if (hero == null || KilnLayout.PlazaSafe(hero.position)) return false; // fair-fights arrival plaza
+        var flat = hero.position - transform.position;
+        flat.y = 0f;
+        return flat.magnitude <= AggroRange;
     }
 
     /// <summary>Test seam: was the car form reached by a hit (vs collision).</summary>
@@ -130,7 +142,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         switch (ram)
         {
             case RamState.Idle:
-                if (hero == null) return;
+                if (hero == null || KilnLayout.PlazaSafe(hero.position)) return;
                 var flat = hero.position - transform.position;
                 flat.y = 0f;
                 if (flat.magnitude > AggroRange) return;
@@ -242,7 +254,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         Debug.Log("[Musk] slain.");
         if (completed && hero != null && Diablo.IsLocalAuthority())
         {
-            try { KindledFinaleReward.OnKilnmotherKill(hero); }
+            try { KindledFinaleReward.OnActOneBossKill(hero); }
             catch (System.Exception e) { Debug.LogWarning($"[Musk] reward failed: {e.Message}"); }
             SaveService.SaveNow(hero);
         }

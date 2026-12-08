@@ -9,7 +9,7 @@ using UnityEngine;
 /// local hero via <see cref="DiabloClickController.ExternalDrive"/> and plays
 /// the whole Sloplike session: Lantern Hold waypoints, flask, Ashen Fen
 /// clear, FenGate → Ossuary, Bone Wardens and The Hollow Abbot, KilnGate →
-/// Cinder Kiln and The Kilnmother, BarrensGate → Glass Barrens and The
+/// Cinder Kiln and Musk, BarrensGate → Glass Barrens and The
 /// Glasswright, then home by waypoint.
 ///
 /// Quest mode (always on for solo and the co-op host, since
@@ -197,7 +197,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         yield return PhaseBoss(hero, deadline, ok => bossOk = ok);
         if (bossOk) result.Reach(AutoplayResult.PhaseBoss);
         if (questMode) yield return QuestRound(hero, deadline);
-        // act-one S5: the Abbot opened the Kiln gate; fight through zone 3 to the Kilnmother.
+        // act-one S5: the Abbot opened the Kiln gate; fight through zone 3 to Musk.
         bool kilnGateOk = false;
         yield return PhaseGate(hero, ZoneGate.KilnGateName, expectZone: 3, deadline, ok => kilnGateOk = ok);
         if (questMode)
@@ -210,12 +210,12 @@ public sealed class SessionAutoplay : MonoBehaviour
         if (kilnGateOk && kilnOk) result.Reach(AutoplayResult.PhaseZone3);
         yield return QuestsUntilBoss(hero, 1, deadline);
         bool actOk = false;
-        yield return PhaseKilnmother(hero, deadline, ok => actOk = ok);
+        yield return PhaseActBoss(hero, deadline, ok => actOk = ok);
         if (actOk) result.Reach(AutoplayResult.PhaseActBoss);
         var kilnShrine = WaypointShrine.Find("Kiln");
         if (kilnShrine != null) kilnShrine.TryDiscover(hero.gameObject);
         if (questMode) yield return QuestRound(hero, deadline);
-        // act-two-opening S5: the Kilnmother opened the Glass Barrens; fight through zone 4 to the Glasswright.
+        // act-two-opening S5: Musk opened the Glass Barrens; fight through zone 4 to the Glasswright.
         bool barrensGateOk = false;
         yield return PhaseGate(hero, ZoneGate.BarrensGateName, expectZone: ActProgress.Barrens, deadline, ok => barrensGateOk = ok);
         if (questMode)
@@ -580,23 +580,23 @@ public sealed class SessionAutoplay : MonoBehaviour
         onResult?.Invoke(bossKills >= 1);
     }
 
-    /// <summary>act-one S5: fight The Kilnmother until she falls and the Act I screen shows.</summary>
-    IEnumerator PhaseKilnmother(DiabloClickController hero, float deadline, System.Action<bool> onResult = null)
+    /// <summary>act-one S5 / sloplike-act-one-single-boss: fight Musk until he falls and the Act I screen shows.</summary>
+    IEnumerator PhaseActBoss(DiabloClickController hero, float deadline, System.Action<bool> onResult = null)
     {
         onResult?.Invoke(false);
-        int startKills = KilnmotherController.Kills;
-        Log("phase actboss start (The Kilnmother, phase 1 + 2)");
-        var boss = GameObject.Find(KilnLayout.KilnmotherName);
+        int startKills = MuskBossController.Kills;
+        Log("phase actboss start (Musk, human/robot/car)");
+        var boss = GameObject.Find(KilnLayout.ActBossName);
         if (boss == null)
         {
             if (coopLead && RunProfile.Act.ActOneComplete) { Log("phase actboss: already down (party kill)"); phasesDone++; onResult?.Invoke(true); yield break; }
-            Log("phase actboss: FAIL Kilnmother not found");
+            Log("phase actboss: FAIL Musk not found");
             yield break;
         }
-        yield return BossFight(hero, "actboss", boss, () => KilnmotherController.Kills + ActKills(), b => b, 240f, deadline);
+        yield return BossFight(hero, "actboss", boss, () => MuskBossController.Kills + ActKills(), b => b, 240f, deadline);
         if (coopLead) yield return WaitFor(() => RunProfile.Act.ActOneComplete, 15f);
-        int kills = coopLead ? (RunProfile.Act.ActOneComplete ? 1 : 0) : KilnmotherController.Kills - startKills;
-        Log($"phase actboss: kills={kills} phaseTwo={KilnmotherController.PhaseTwoEntries} waves={KilnmotherController.WavesFired} " +
+        int kills = coopLead ? (RunProfile.Act.ActOneComplete ? 1 : 0) : MuskBossController.Kills - startKills;
+        Log($"phase actboss: kills={kills} robot={MuskBossController.RobotEntries} car={MuskBossController.CarEntries} rams={MuskBossController.Rams} " +
             $"act={RunProfile.Act.ActOneComplete} overlay={SessionComplete.ActOneMode}");
         phasesDone++;
         onResult?.Invoke(kills >= 1 && RunProfile.Act.ActOneComplete);

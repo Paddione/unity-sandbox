@@ -20,7 +20,7 @@ public static class KindledFinaleReward
     public static bool HasPending => RunProfile.KindledRewardPending;
 
     /// <summary>Kill hook: grant the first-time claim, then try to pay it out.</summary>
-    public static bool OnKilnmotherKill(GameObject hero, string path = null)
+    public static bool OnActOneBossKill(GameObject hero, string path = null)
     {
         if (!IsKindledRun()) return false;
         if (RunProfile.KindledRewardGranted) return false;

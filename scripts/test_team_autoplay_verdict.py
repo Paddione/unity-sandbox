@@ -7,7 +7,7 @@ SPEC = importlib.util.spec_from_file_location("team_autoplay_verdict", Path(__fi
 tav = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tav)
 
-KILLS = ["1:Kilnmother:-", "2:Glasswright:-", "3:Thewes:-"]
+KILLS = ["1:Musk:-", "2:Glasswright:-", "3:Thewes:-"]
 
 
 def _client(role, cls, difficulty="Normal", **over):
@@ -55,7 +55,7 @@ def test_follower_without_kindled_save_fails(tmp_path):
 
 def test_lead_open_quests_and_boss_order_fail(tmp_path):
     v = tav.judge(_session(tmp_path, client1={"questsOpen": ["h7"], "questsDone": 39,
-                                              "actBossKills": ["1:Kilnmother:h3", "2:Glasswright:-"]}), "Normal")
+                                              "actBossKills": ["1:Musk:h3", "2:Glasswright:-"]}), "Normal")
     assert any(p.startswith("lead: quests") for p in v["problems"])
     assert any(p.startswith("lead: act bosses") for p in v["problems"])
 

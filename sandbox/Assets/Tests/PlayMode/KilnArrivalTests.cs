@@ -23,7 +23,7 @@ public class KilnArrivalTests
         EnemyHealth.ResetRun();
         AshLancer.ResetRun();
         ThrallBlast.ResetRun();
-        KilnmotherController.ResetRun();
+        MuskBossController.ResetRun();
         DiabloProjectile.ResetRun();
         RunProfile.Act.Unlock(ActProgress.Kiln);
 
@@ -48,7 +48,7 @@ public class KilnArrivalTests
         EnemyHealth.ResetRun();
         AshLancer.ResetRun();
         ThrallBlast.ResetRun();
-        KilnmotherController.ResetRun();
+        MuskBossController.ResetRun();
         DiabloProjectile.ResetRun();
         RunProfile.Reset();
         if (SaveService.HasSave()) SaveService.DeleteSave();
@@ -77,13 +77,13 @@ public class KilnArrivalTests
         return go;
     }
 
-    static GameObject SpawnMother()
+    static GameObject SpawnMusk()
     {
-        var go = new GameObject(KilnLayout.KilnmotherName);
+        var go = new GameObject(KilnLayout.ActBossName);
         go.tag = "Husk";
-        go.transform.position = KilnLayout.KilnmotherPos;
-        go.AddComponent<EnemyHealth>().SetTier(KilnmotherController.MaxHP, LootTier.ActBoss);
-        go.AddComponent<KilnmotherController>();
+        go.transform.position = KilnLayout.ActBossPos;
+        go.AddComponent<EnemyHealth>().SetTier(MuskBossController.MaxHP, LootTier.ActBoss);
+        go.AddComponent<MuskBossController>();
         return go;
     }
 
@@ -96,7 +96,7 @@ public class KilnArrivalTests
             all.Add(SpawnLancer(KilnLayout.LancerAnchor(v, i), $"L_{v}_{i}"));
         for (int i = 0; i < KilnLayout.EliteCount; i++)
             all.Add(SpawnThrall(KilnLayout.EliteAnchor(v, i), $"E_{v}_{i}"));
-        all.Add(SpawnMother());
+        all.Add(SpawnMusk());
         return all;
     }
 
@@ -169,7 +169,7 @@ public class KilnArrivalTests
             KilnLayout.ResetPlaza();
             DiabloTestFixture.TeleportHero(hero, KilnLayout.KilnArrival);
             AshLancer.ResetRun();
-            KilnmotherController.ResetRun();
+            MuskBossController.ResetRun();
             var hp = hero.GetComponent<PlayerHealth>();
             hp.Heal(hp.MaxHP);
             var pack = SpawnVariant(v);
@@ -179,14 +179,14 @@ public class KilnArrivalTests
             Assert.AreEqual(hp.MaxHP, hp.CurrentHP, 0.001f, $"variant {v}: standing is safe");
             Assert.Less(MaxDrift(before), 0.5f, $"variant {v}: packs hold");
             Assert.AreEqual(0, AshLancer.Charges, $"variant {v}: no lancer charges");
-            Assert.AreEqual(0, KilnmotherController.WavesFired, $"variant {v}: no mother waves");
+            Assert.AreEqual(0, MuskBossController.Rams, $"variant {v}: no Musk rams");
             Assert.IsFalse(KilnLayout.PlazaBreached, $"variant {v}: still inside");
 
             // Advance out of the plaza: the first fight starts.
             DiabloTestFixture.TeleportHero(hero, KilnLayout.KilnArrival + new Vector3(0f, 0f, -8.5f));
             yield return DiabloTestFixture.WaitSeconds(2.5f);
             Assert.IsTrue(KilnLayout.PlazaBreached, $"variant {v}: advance breaches the plaza");
-            bool triggered = KilnmotherController.WavesFired > 0
+            bool triggered = MuskBossController.Rams > 0
                 || AshLancer.Charges > 0
                 || MaxDrift(before) > 1f;
             Assert.IsTrue(triggered, $"variant {v}: advance triggers the fight");
@@ -212,12 +212,12 @@ public class KilnArrivalTests
         yield return DiabloTestFixture.WaitSeconds(2.5f);
         Assert.AreEqual(hp.MaxHP, hp.CurrentHP, 0.001f, "waypoint arrival is safe");
         Assert.AreEqual(0, AshLancer.Charges);
-        Assert.AreEqual(0, KilnmotherController.WavesFired);
+        Assert.AreEqual(0, MuskBossController.Rams);
 
         DiabloTestFixture.TeleportHero(hero, KilnLayout.WaypointArrival + new Vector3(0f, 0f, -6.5f));
         yield return DiabloTestFixture.WaitSeconds(2.5f);
         Assert.IsTrue(KilnLayout.PlazaBreached, "advancing from the waypoint breaches the plaza");
-        bool triggered = KilnmotherController.WavesFired > 0
+        bool triggered = MuskBossController.Rams > 0
             || AshLancer.Charges > 0;
         Assert.IsTrue(triggered, "advancing from the waypoint triggers the fight");
         Despawn(pack);

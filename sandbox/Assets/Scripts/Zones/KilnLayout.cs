@@ -65,9 +65,9 @@ public static class KilnLayout
         (ActFourZone.ShrineId, ActFourZone.DisplayName, ActProgress.Crucible, ActFourZone.ShrinePos),
     };
 
-    // ---- S4 boss ----
-    public const string KilnmotherName = "The Kilnmother";
-    public static readonly Vector3 KilnmotherPos = KilnOffset + new Vector3(0f, 0.05f, -7.5f);
+    // ---- S4 boss: Musk is the single Act-I boss (sloplike-act-one-single-boss) ----
+    public const string ActBossName = MuskBossController.BossName;
+    public static readonly Vector3 ActBossPos = KilnOffset + new Vector3(0f, 0.05f, -7.5f);
 
     // ---- Fair-fights arrival plaza: stand, orient, advance to trigger ----
     /// <summary>Safe radius around each entry point. The gate arrival and the

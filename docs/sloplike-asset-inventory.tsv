@@ -170,8 +170,6 @@ Assets/AddressableAssets/Voice/bark.glasswright.death.ogg	Sloplike	Runtime asset
 Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.glasswright.phase2.ogg
 Assets/AddressableAssets/Voice/bark.h4.start.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.h4.start.ogg
 Assets/AddressableAssets/Voice/bark.h7.done.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.h7.done.ogg
-Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.death.ogg
-Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.kilnmother.phase2.ogg
 Assets/AddressableAssets/Voice/bark.lancer.fall.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.lancer.fall.ogg
 Assets/AddressableAssets/Voice/bark.maude.3d.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.maude.3d.ogg
 Assets/AddressableAssets/Voice/bark.maude.3e.ogg	Sloplike	Runtime asset: Assets/AddressableAssets/Voice/bark.maude.3e.ogg
@@ -645,7 +643,6 @@ Assets/Scripts/Enemies/CinderThrall.cs	Sloplike	Build scene: Assets/Scenes/Diabl
 Assets/Scripts/Enemies/DuneAugur.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
 Assets/Scripts/Enemies/GlasswrightController.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
 Assets/Scripts/Enemies/IndustrialRobot.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
-Assets/Scripts/Enemies/KilnmotherController.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
 Assets/Scripts/Enemies/RangedCaster.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
 Assets/Scripts/Enemies/RobotGroupGate.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity
 Assets/Scripts/Enemies/ShardGuard.cs	Sloplike	Build scene: Assets/Scenes/DiabloZone.unity

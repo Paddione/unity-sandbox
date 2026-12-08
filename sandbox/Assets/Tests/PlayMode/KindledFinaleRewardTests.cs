@@ -43,7 +43,7 @@ public class KindledFinaleRewardTests
     public IEnumerator Fenwalker_GetsCompatibleRareWeapon()
     {
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
-        Assert.IsTrue(KindledFinaleReward.OnKilnmotherKill(hero, path));
+        Assert.IsTrue(KindledFinaleReward.OnActOneBossKill(hero, path));
         var inv = hero.GetComponent<Inventory>();
         Assert.AreEqual(1, inv.Count);
         var w = inv.Get(0);
@@ -60,7 +60,7 @@ public class KindledFinaleRewardTests
     public IEnumerator Lanternbearer_GetsCompatibleRareWeapon()
     {
         RunProfile.ClassId = ClassCatalog.LanternbearerId;
-        Assert.IsTrue(KindledFinaleReward.OnKilnmotherKill(hero, path));
+        Assert.IsTrue(KindledFinaleReward.OnActOneBossKill(hero, path));
         var w = hero.GetComponent<Inventory>().Get(0);
         Assert.AreEqual(ItemRarity.Rare, w.rarity);
         Assert.IsTrue(Equipment.CanEquip(w, ClassCatalog.HeroId), "single-hero: every weapon fits the hero");
@@ -73,7 +73,7 @@ public class KindledFinaleRewardTests
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
         var inv = hero.GetComponent<Inventory>();
         for (int i = 0; i < Inventory.Capacity; i++) inv.Add(ItemDatabase.CreateStarterSword());
-        Assert.IsFalse(KindledFinaleReward.OnKilnmotherKill(hero, path), "full bag: claim stays open");
+        Assert.IsFalse(KindledFinaleReward.OnActOneBossKill(hero, path), "full bag: claim stays open");
         Assert.IsTrue(RunProfile.KindledRewardPending);
         Assert.IsFalse(RunProfile.KindledRewardGranted);
         inv.RemoveAt(0);
@@ -90,7 +90,7 @@ public class KindledFinaleRewardTests
     {
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
         KindledFinaleReward.ForceSaveFailure = true;
-        Assert.IsFalse(KindledFinaleReward.OnKilnmotherKill(hero, path));
+        Assert.IsFalse(KindledFinaleReward.OnActOneBossKill(hero, path));
         Assert.IsTrue(RunProfile.KindledRewardPending, "claim preserved");
         Assert.IsFalse(RunProfile.KindledRewardGranted);
         Assert.AreEqual(0, hero.GetComponent<Inventory>().Count, "payout rolled back");
@@ -105,7 +105,7 @@ public class KindledFinaleRewardTests
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
         var inv = hero.GetComponent<Inventory>();
         for (int i = 0; i < Inventory.Capacity; i++) inv.Add(ItemDatabase.CreateStarterSword());
-        KindledFinaleReward.OnKilnmotherKill(hero, path);
+        KindledFinaleReward.OnActOneBossKill(hero, path);
         Assert.IsTrue(RunProfile.KindledRewardPending);
         // Reload: pending claim survives, bag is full again after load.
         RunProfile.Reset();
@@ -130,8 +130,8 @@ public class KindledFinaleRewardTests
     public IEnumerator RepeatedBossKill_NoDuplicate()
     {
         RunProfile.ClassId = ClassCatalog.FenwalkerId;
-        Assert.IsTrue(KindledFinaleReward.OnKilnmotherKill(hero, path));
-        Assert.IsFalse(KindledFinaleReward.OnKilnmotherKill(hero, path), "second kill grants nothing");
+        Assert.IsTrue(KindledFinaleReward.OnActOneBossKill(hero, path));
+        Assert.IsFalse(KindledFinaleReward.OnActOneBossKill(hero, path), "second kill grants nothing");
         Assert.AreEqual(1, hero.GetComponent<Inventory>().Count);
         Assert.IsTrue(RunProfile.KindledRewardGranted);
         yield return null;
@@ -144,7 +144,7 @@ public class KindledFinaleRewardTests
         RunProfile.DifficultyUnlocked = true;
         RunProfile.Act.Unlock(ActProgress.Kiln);
         RunProfile.Act.CompleteAct();
-        Assert.IsFalse(KindledFinaleReward.OnKilnmotherKill(hero, path));
+        Assert.IsFalse(KindledFinaleReward.OnActOneBossKill(hero, path));
         Assert.IsFalse(RunProfile.KindledRewardPending);
         Assert.IsFalse(RunProfile.KindledRewardGranted);
         yield return null;

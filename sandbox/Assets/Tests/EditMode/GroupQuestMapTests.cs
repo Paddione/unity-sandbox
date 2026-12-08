@@ -307,7 +307,7 @@ public class GroupQuestMapTests
         StoryBarks.Relay = id => relayed.Add(id);
         Assert.IsTrue(StoryBarks.Say("abbot.phase2"));
         Assert.AreEqual(new[] { "abbot.phase2" }, relayed.ToArray());
-        Assert.IsTrue(StoryBarks.SayRemote("kilnmother.phase2"));
+        Assert.IsTrue(StoryBarks.SayRemote("glasswright.phase2"));
         Assert.AreEqual(1, relayed.Count, "a relayed bark is not sent on");
         Assert.IsFalse(StoryBarks.SayRemote("abbot.phase2"), "the same bark within the repeat window stays one line");
         Assert.AreEqual(2, StoryBarks.relayed);

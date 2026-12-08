@@ -29,15 +29,13 @@ public sealed class StoryBark
 /// </summary>
 public static class StoryBarks
 {
-    public const string Abbot = "abbot", Kilnmother = "kilnmother", Glasswright = "glasswright";
+    public const string Abbot = "abbot", Glasswright = "glasswright";
     public const float RepeatSeconds = 20f;
 
     public static readonly StoryBark[] All =
     {
         new StoryBark("abbot.phase2", Abbot),
         new StoryBark("abbot.death", Abbot),
-        new StoryBark("kilnmother.phase2", Kilnmother),
-        new StoryBark("kilnmother.death", Kilnmother),
         new StoryBark("glasswright.phase2", Glasswright),
         new StoryBark("glasswright.death", Glasswright),
         new StoryBark("h4.start", "n"),
@@ -117,7 +115,6 @@ public static class StoryBarks
     public static void OnKill(string killTarget)
     {
         if (killTarget == StoryIds.Abbot) Say("abbot.death");
-        else if (killTarget == StoryIds.Kilnmother) Say("kilnmother.death");
         else if (killTarget == StoryIds.Glasswright) Say("glasswright.death");
         else if (killTarget == StoryIds.AshLancer) Say("lancer.fall");
         else if (killTarget == StoryIds.CinderThrall) Say("thrall.fall");

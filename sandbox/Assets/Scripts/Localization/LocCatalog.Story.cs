@@ -12,7 +12,6 @@ public static partial class LocCatalog
         E("npc.jorin.name", "Jorin \"Solder\" Hagedorn", "Jorin \"Solder\" Hagedorn"),
         E("npc.merle.name", "Merle \"Proxy\" Sandkamp", "Merle \"Proxy\" Sandkamp"),
         E("npc.abbot.name", "Der Hohle Admin", "The Hollow Admin"),
-        E("npc.kilnmother.name", "Die Taktmutter", "The Clockmother"),
         E("npc.glasswright.name", "RAM Altman", "RAM Altman"),
         E("npc.ottilie.role", "Feed-Wächterin", "Feed Warden"),
         E("npc.ilsabe.role", "Brokerin", "Broker"),

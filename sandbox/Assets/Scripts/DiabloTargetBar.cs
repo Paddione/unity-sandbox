@@ -92,7 +92,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         {
             case "Kiln Summon": return Loc.T("name.enemy.thrall");
             case "Hollow Abbot": return Loc.T("name.enemy.abbot");
-            case "Kilnmother": return Loc.T("name.enemy.kilnmother");
+            case "Musk": return Loc.T("npc.musk.name");
             default: return Loc.Display(n.Replace('_', ' '));
         }
     }
@@ -151,8 +151,8 @@ public sealed class DiabloTargetBar : MonoBehaviour
         if (boss == null) return "";
         var abbot = boss.GetComponent<BossController>();
         if (abbot != null) return abbot.Phase.Value >= 2 ? Loc.T("hud.boss.phase2") : Loc.T("hud.boss.phase1");
-        var kiln = boss.GetComponent<KilnmotherController>();
-        if (kiln != null) return kiln.PhaseTwo ? Loc.T("hud.boss.phase2") : Loc.T("hud.boss.phase1");
+        var musk = boss.GetComponent<MuskBossController>();
+        if (musk != null) return musk.Current == MuskBossController.Phase.Car ? Loc.T("hud.boss.phase2") : Loc.T("hud.boss.phase1");
         var glass = boss.GetComponent<GlasswrightController>();
         if (glass != null) return glass.PhaseTwo ? Loc.T("hud.boss.phase2") : Loc.T("hud.boss.phase1");
         return "";

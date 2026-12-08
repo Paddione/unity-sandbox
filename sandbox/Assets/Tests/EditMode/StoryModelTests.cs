@@ -95,7 +95,7 @@ public class StoryModelTests
             Assert.AreEqual(kv.Value, q.act, kv.Key);
         }
         // Boss quests keep their kill wiring; only the display text names the Sloplike boss.
-        Assert.AreEqual(StoryIds.Kilnmother, StoryCatalog.Get("h4").objectives[0].target);
+        Assert.AreEqual(StoryIds.Musk, StoryCatalog.Get("h4").objectives[0].target);
         Assert.AreEqual(StoryIds.Glasswright, StoryCatalog.Get("h8").objectives[0].target);
         Assert.AreEqual(StoryIds.Thewes, StoryCatalog.Get("h12").objectives[0].target);
     }

@@ -108,9 +108,9 @@ SessionAutoplay.cs	combos={string.Join(
 SessionAutoplay.cs	exceptions={exceptionCount} party={string.Join(
 SessionAutoplay.cs	heals={result.healsCast} hpRestored={result.hpRestored:0} 
 SessionAutoplay.cs	novas={GlasswrightController.NovasFired} fields={GlasswrightController.FieldsCalled} warded={GlassWard.Warded} 
-SessionAutoplay.cs	phase actboss start (The Kilnmother, phase 1 + 2)
-SessionAutoplay.cs	phase actboss: FAIL Kilnmother not found
-SessionAutoplay.cs	phase actboss: kills={kills} phaseTwo={KilnmotherController.PhaseTwoEntries} waves={KilnmotherController.WavesFired} 
+SessionAutoplay.cs	phase actboss start (Musk, human/robot/car)
+SessionAutoplay.cs	phase actboss: FAIL Musk not found
+SessionAutoplay.cs	phase actboss: kills={kills} robot={MuskBossController.RobotEntries} car={MuskBossController.CarEntries} rams={MuskBossController.Rams} 
 SessionAutoplay.cs	phase boss done (overlay={SessionComplete.Shown} summary='{SessionComplete.LastSummary}')
 SessionAutoplay.cs	phase boss start (The Hollow Abbot, phase 1 + 2)
 SessionAutoplay.cs	phase boss3 start (The Glasswright, phase 1 + 2)
@@ -169,7 +169,6 @@ Enemies/BossController.cs	Hollow Abbot
 Enemies/BossController.cs	Husk_Summon_{i}_{PhaseTwoEntries}
 Enemies/GlasswrightController.cs	Glass Pillar_
 Enemies/GlasswrightController.cs	The Glasswright
-Enemies/KilnmotherController.cs	Kiln Summon_{i}_{PhaseTwoEntries}
 Enemies/RangedCaster.cs	Ignore Raycast
 EnemyAttack.cs	Ignore Raycast
 Items/Inventory.cs	({(current != null ? 
@@ -223,7 +222,6 @@ Zones/KilnLayout.cs	Cinder Thrall_
 Zones/KilnLayout.cs	Kiln Elite_
 Zones/KilnLayout.cs	Lantern Hold
 Zones/KilnLayout.cs	Sunken Ossuary
-Zones/KilnLayout.cs	The Kilnmother
 Zones/RiskShrine.cs	Shrine Elite
 Zones/WaypointShrine.cs	Lantern Hold
 Zones/ZoneGate.cs	(net={nmDbg != null && nmDbg.IsListening} server={nmDbg != null && nmDbg.IsServer} 

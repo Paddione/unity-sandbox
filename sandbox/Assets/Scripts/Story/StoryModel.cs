@@ -55,12 +55,15 @@ public static class StoryIds
     public const string Abbot = "Hollow Abbot";
     public const string AshLancer = "Ash Lancer";
     public const string CinderThrall = "Cinder Thrall";
-    public const string Kilnmother = "Kilnmother";
+    /// <summary>Act-I boss (sloplike-act-one-single-boss); replaces the Kilnmother body.</summary>
+    public const string Musk = "Musk";
+    /// <summary>Pre-single-boss kill target; old relays/saves map to <see cref="Musk"/>.</summary>
+    public const string LegacyKilnmother = "Kilnmother";
     public const string DuneAugur = "Dune Augur";
     public const string GlassElite = "Glass Elite";
     public const string Glasswright = "Glasswright";
 
-    /// <summary>Kill-target form of a scene object name: "The Kilnmother(Clone)" → "Kilnmother", "Ash Lancer_3" → "Ash Lancer".</summary>
+    /// <summary>Kill-target form of a scene object name: "Ash Lancer(Clone)" → "Ash Lancer", "Ash Lancer_3" → "Ash Lancer".</summary>
     public static string KillTarget(string objectName)
     {
         if (string.IsNullOrEmpty(objectName)) return "";
@@ -69,6 +72,7 @@ public static class StoryIds
         if (us > 0) n = n.Substring(0, us).Trim();
         if (n.StartsWith("The ")) n = n.Substring(4);
         if (n == "Kiln Summon") n = "Cinder Thrall";
+        if (n == LegacyKilnmother) n = Musk;
         return n;
     }
 }
@@ -229,7 +233,7 @@ public static class StoryCatalog
         }, prereq: "h2", turnIn: false, catchUp: StoryGate.ActOneComplete),
         new StoryQuest("h4", 1, true, StoryIds.Ottilie, new[]
         {
-            Kill(StoryIds.Kilnmother, 1, "quest.h4.obj.kilnmother"),
+            Kill(StoryIds.Musk, 1, "quest.h4.obj.kilnmother"),
         }, prereq: "h3", autoAccept: true, catchUp: StoryGate.ActOneComplete),
         new StoryQuest("h5", 1, true, StoryIds.Ottilie, new[]
         {

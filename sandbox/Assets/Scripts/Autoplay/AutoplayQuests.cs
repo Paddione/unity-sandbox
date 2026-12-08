@@ -11,7 +11,7 @@ public static class AutoplayQuests
     public static readonly string[] Npcs = { StoryIds.Ottilie, StoryIds.Ilsabe, StoryIds.Jorin, StoryIds.Merle };
 
     static readonly HashSet<string> BossTargets = new HashSet<string>
-        { StoryIds.Abbot, StoryIds.Kilnmother, StoryIds.Glasswright };
+        { StoryIds.Abbot, StoryIds.Musk, StoryIds.Glasswright };
 
     public static bool IsBossTarget(string killTarget) => BossTargets.Contains(killTarget);
 

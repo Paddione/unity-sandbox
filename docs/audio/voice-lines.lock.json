@@ -60,18 +60,6 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 9.84
   },
-  "bark.kilnmother.death": {
-   "hash": "5f2ee22c9e14",
-   "speaker": "kilnmother",
-   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 4.92
-  },
-  "bark.kilnmother.phase2": {
-   "hash": "7b3b7960f157",
-   "speaker": "kilnmother",
-   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 6.67
-  },
   "bark.lancer.fall": {
    "hash": "a5adcf0718a5",
    "speaker": "narrator",

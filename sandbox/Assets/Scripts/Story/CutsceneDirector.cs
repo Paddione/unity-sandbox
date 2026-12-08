@@ -51,10 +51,11 @@ public static class CutsceneDirector
             phaseOneAbilities = new[] { "cutscene.ability.abbot.slam", "cutscene.ability.abbot.combo" },
             phaseTwoAbilities = new[] { "cutscene.ability.abbot.summon", "cutscene.ability.abbot.firefan" },
             phaseTwoId = "phase2.abbot", phaseTwoDuration = 4f },
-        new BossIntro { id = "intro.kilnmother", anchorName = KilnLayout.KilnmotherName, triggerRange = 24f, bannerKey = "name.enemy.kilnmother", duration = 9f,
-            phaseOneAbilities = new[] { "cutscene.ability.kilnmother.wave" },
-            phaseTwoAbilities = new[] { "cutscene.ability.kilnmother.field", "cutscene.ability.kilnmother.summon" },
-            phaseTwoId = "phase2.kilnmother", phaseTwoDuration = 4f },
+        // sloplike-act-one-single-boss: Musk is the single Act-I boss; the car chase is his phase 2.
+        new BossIntro { id = "intro.musk", anchorName = KilnLayout.ActBossName, triggerRange = 24f, bannerKey = "npc.musk.name", duration = 9f,
+            phaseOneAbilities = new[] { "cutscene.ability.musk.ram" },
+            phaseTwoAbilities = new[] { "cutscene.ability.musk.car" },
+            phaseTwoId = "phase2.musk", phaseTwoDuration = 4f },
         new BossIntro { id = "intro.glasswright", anchorName = GlasswrightController.BossName, triggerRange = 16f, bannerKey = "name.enemy.glasswright", duration = 9f,
             phaseOneAbilities = new[] { "cutscene.ability.glasswright.lances" },
             phaseTwoAbilities = new[] { "cutscene.ability.glasswright.pillars", "cutscene.ability.glasswright.field" },
@@ -400,12 +401,10 @@ public static class CutsceneDirector
                 case "cutscene.ability.abbot.combo":
                     PresentationVfx.CleaveArc(bossPos, 2.2f);
                     break;
-                case "cutscene.ability.kilnmother.wave":
-                    PresentationVfx.CleaveArc(bossPos, 4f);
-                    PresentationVfx.BossTelegraph(bossPos, 3f);
-                    break;
-                case "cutscene.ability.kilnmother.field":
-                    PresentationVfx.BossTelegraph(heroPos, 2f);
+                case "cutscene.ability.musk.ram":
+                case "cutscene.ability.musk.car":
+                    PresentationVfx.BossTelegraph(bossPos, MuskBossController.HitRadius * 2f);
+                    PresentationVfx.CleaveArc(bossPos, 3f);
                     break;
                 case "cutscene.ability.glasswright.lances":
                     {

@@ -274,8 +274,6 @@ public static partial class LocCatalog
         // ---- Barks (sloplike-cyberpunk-voicelines): Bosse im Kampf, Erzähler an Wendepunkten ----
         E("bark.abbot.phase2", "Account Benno. Account Kaspar. Account Tamm. Hochfahren. Die Datenbank ist noch nicht fertig.", "Account Benno. Account Kaspar. Account Tamm. Spin up. The database isn't done yet."),
         E("bark.abbot.death", "Lies die Logs. Lies sie laut.", "Read the logs. Read them aloud."),
-        E("bark.kilnmother.phase2", "Zwölf Paletten Schrott für einen Feed im Monat. Rechnet nach. Ich habe jede Schicht gezählt.", "Twelve pallets of scrap for one feed a month. Do the math. I counted every shift."),
-        E("bark.kilnmother.death", "Ich habe niemanden geholt. Sie wurden mir geliefert. Von euch.", "I fetched no one. They were shipped to me. By you."),
         E("bark.glasswright.phase2", "Keine Angst vor der Skalierung. Alle Karten gehören in mein Lager. Ich halte sie warm.", "Don't be afraid of scaling. Every card belongs in my warehouse. I'll keep them warm."),
         E("bark.glasswright.death", "Ihr nennt es Monopol. Ich nenne es: nicht loslassen.", "You call it a monopoly. I call it: not letting go."),
         E("bark.h4.start", "Hinter der Schleuse ist die Luft so heiß, dass die Lüfter pfeifen. Irgendwo zählt eine Taktlinie Stückzahlen.", "Past the airlock the air is so hot the fans whine. Somewhere an assembly line counts headcount."),

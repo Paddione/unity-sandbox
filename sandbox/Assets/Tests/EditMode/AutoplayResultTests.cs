@@ -17,7 +17,7 @@ public class AutoplayResultTests
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
     }
 
-    static readonly string[] BossesLast = { "1:Kilnmother:-", "2:Glasswright:-", "3:Thewes:-" };
+    static readonly string[] BossesLast = { "1:Musk:-", "2:Glasswright:-", "3:Thewes:-" };
 
     static AutoplayResult FullRun()
     {

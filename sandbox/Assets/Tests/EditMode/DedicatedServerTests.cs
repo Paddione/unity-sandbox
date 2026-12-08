@@ -47,7 +47,7 @@ public class DedicatedServerTests
         var lead = new AutoplayResult { role = AutoplayResult.RoleLead };
         foreach (var p in AutoplayResult.RequiredPhases) lead.Reach(p);
         Assert.IsFalse(lead.AllPhasesReached(), "act bosses must be proven to fall last");
-        lead.actBossKills.AddRange(new[] { "1:Kilnmother:-", "2:Glasswright:-", "3:Thewes:-" });
+        lead.actBossKills.AddRange(new[] { "1:Musk:-", "2:Glasswright:-", "3:Thewes:-" });
         Assert.IsTrue(lead.AllPhasesReached());
         // Followers follow through the whole campaign, Thewes included.
         var follow = new AutoplayResult { role = AutoplayResult.RoleFollow };

@@ -109,7 +109,7 @@ public class QuestRuleTests
         // quest:h4
         Assert.IsTrue(S().Refresh(Act()));
         Assert.AreEqual(StoryStatus.Active, S().Status("h4"), "h4 auto-accepts");
-        Assert.IsTrue(S().Apply(StoryObjectiveType.Kill, StoryIds.Kilnmother));
+        Assert.IsTrue(S().Apply(StoryObjectiveType.Kill, StoryIds.Musk));
         Assert.AreEqual(StoryStatus.Ready, S().Status("h4"));
         TurnIn("h4");
     }
@@ -146,7 +146,7 @@ public class QuestRuleTests
     }
 
     [Test]
-    public void H4_AutoAcceptKillKilnmotherTurnIn_Completes() // quest:h4
+    public void H4_AutoAcceptKillMuskTurnIn_Completes() // quest:h4
     {
         CompleteH4();
         Assert.AreEqual(StoryStatus.Done, S().Status("h4"));

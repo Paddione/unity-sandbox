@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// sloplike-act-boss-gating: the act bosses (Kilnmother, Glasswright,
+/// sloplike-act-boss-gating: the act bosses (Musk, Glasswright,
 /// Thewes) stay dormant (inactive scene object) until every other quest of
 /// their act is <see cref="StoryStatus.Done"/>. The required set comes from
 /// the catalog: same act, not the boss quest itself and not reachable only
@@ -31,7 +31,7 @@ public static class ActBossGate
 
     public static readonly Boss[] Bosses =
     {
-        new Boss { act = 1, quest = "h4", anchorName = KilnLayout.KilnmotherName, introId = "intro.kilnmother", killTarget = StoryIds.Kilnmother, after = StoryGate.ActOneComplete },
+        new Boss { act = 1, quest = "h4", anchorName = KilnLayout.ActBossName, introId = "intro.musk", killTarget = StoryIds.Musk, after = StoryGate.ActOneComplete },
         new Boss { act = 2, quest = "h8", anchorName = GlasswrightController.BossName, introId = "intro.glasswright", killTarget = StoryIds.Glasswright, after = StoryGate.ZoneBossDefeated },
         new Boss { act = 3, quest = "h12", anchorName = StoryIds.Thewes, introId = "intro.thewes", killTarget = StoryIds.Thewes, after = StoryGate.None },
         new Boss { act = 4, quest = "h21", anchorName = JensenBossController.BossName, introId = "intro.jensen", killTarget = StoryIds.Jensen, after = StoryGate.None },

@@ -185,7 +185,7 @@ public class QuestJourneyTests
     }
 
     [UnityTest]
-    public IEnumerator H4_Journey_KilnmotherKillToDone() // quest:h4
+    public IEnumerator H4_Journey_MuskKillToDone() // quest:h4
     {
         PlayH4();
         Assert.IsTrue(LogShowsDone("h4"), string.Join("\n", StoryQuestUI.Lines(S())));

@@ -432,7 +432,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     {
         if (IsServer) return; // the host books it in GlasswrightController.OnEnemyDeath
         // A client that joined late (or missed a broadcast) catches the act chain up here.
-        if (!RunProfile.Act.ActOneComplete) BookKilnmotherKill();
+        if (!RunProfile.Act.ActOneComplete) BookActOneBossKill();
         bool booked = RunProfile.Act.DefeatZoneBoss();
         if (booked) ActBossGate.NoteKill(StoryIds.Glasswright, RunProfile.Story);
         Debug.Log($"[Net] zone boss kill from host: booked={booked} defeated={RunProfile.Act.ZoneBossDefeated}.");
@@ -486,12 +486,12 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     }
 
     /// <summary>coop-trio: a client books the host's Kilnmother kill (Act I complete, Barrens open).</summary>
-    public static void BookKilnmotherKill()
+    public static void BookActOneBossKill()
     {
         if (!RunProfile.Act.IsUnlocked(ActProgress.Kiln)) RunProfile.Act.Unlock(ActProgress.Kiln);
         bool completed = RunProfile.Act.CompleteAct();
         if (RunProfile.Act.ActOneComplete) SpellbookGate.OnActOneComplete(); // single-hero P5
-        Debug.Log($"[Net] kilnmother kill from host: actCompleted={completed} barrens={RunProfile.Act.IsUnlocked(ActProgress.Barrens)}.");
+        Debug.Log($"[Net] act-one boss kill from host: actCompleted={completed} barrens={RunProfile.Act.IsUnlocked(ActProgress.Barrens)}.");
     }
 
     /// <summary>Server: tell every client the Kilnmother fell (Act I state + autosave).</summary>
@@ -504,9 +504,9 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     [ClientRpc]
     void NotifyActBossKillClientRpc()
     {
-        if (IsServer) return; // the host books it in KilnmotherController.OnEnemyDeath
-        if (!RunProfile.Act.ActOneComplete) ActBossGate.NoteKill(StoryIds.Kilnmother, RunProfile.Story);
-        BookKilnmotherKill();
+        if (IsServer) return; // the host books it in MuskBossController.OnEnemyDeath
+        if (!RunProfile.Act.ActOneComplete) ActBossGate.NoteKill(StoryIds.Musk, RunProfile.Story);
+        BookActOneBossKill();
         SaveLocalHero();
     }
 

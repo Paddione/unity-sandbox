@@ -106,10 +106,7 @@ public static class KilnBuilder
                 pos, 6, LootTier.Normal, 0.9f, root.transform, thrall: true));
         SpawnKilnWardens(root.transform); // S1 hunter group: lancers + zone-bound wardens
 
-        // S4: The Kilnmother at the north end of the ring.
-        SpawnKilnmother(root.transform);
-        // sloplike-act-one-musk-fight: Musk beside the Kilnmother.
-        // The Kilnmother stays as the fallback until the story packet lands.
+        // S4 / sloplike-act-one-single-boss: Musk at the north end of the ring.
         SpawnMusk(root.transform);
         IndustrialRobotBuilder.PopulateKiln(root.transform);
 
@@ -192,19 +189,11 @@ public static class KilnBuilder
         }
     }
 
-    static void SpawnKilnmother(Transform parent)
-    {
-        var boss = SpawnEnemy("Skeletons/Characters/Skeleton_Brute.fbx", KilnLayout.KilnmotherName,
-            KilnLayout.KilnmotherPos, KilnmotherController.MaxHP, LootTier.ActBoss, 2f, parent, thrall: false);
-        Object.DestroyImmediate(boss.GetComponent<AshLancer>());
-        boss.AddComponent<EnemyAttack>().damage = 3;
-        boss.AddComponent<KilnmotherController>();
-    }
-
-    /// <summary>sloplike-act-one-musk-fight: Musk east of the Kilnmother in his
-    /// own forms (human v3, robot v2, car v1; sloplike-hero-boss-redesign) on
-    /// the Skeleton_Warrior rig. MuskBossController drives the form switches;
-    /// the Kilnmother above stays as the fallback.</summary>
+    /// <summary>sloplike-act-one-musk-fight / sloplike-act-one-single-boss: Musk,
+    /// the single Act-I boss, at the north end of the ring in his own forms
+    /// (human v3, robot v2, car v1; sloplike-hero-boss-redesign) on the
+    /// Skeleton_Warrior rig. MuskBossController drives the form switches;
+    /// ActBossGate keeps him dormant until Act I's other quests are done.</summary>
     static void SpawnMusk(Transform parent)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/KayKit/Skeletons/Characters/Skeleton_Warrior.fbx");
@@ -216,7 +205,7 @@ public static class KilnBuilder
         go.name = MuskBossController.BossName;
         go.tag = "Husk";
         go.transform.SetParent(parent, true);
-        go.transform.position = KilnLayout.KilnmotherPos + new Vector3(4f, 0f, 0f);
+        go.transform.position = KilnLayout.ActBossPos;
         go.transform.localScale = Vector3.one * 1.6f;
         go.AddComponent<Unity.Netcode.NetworkObject>();
         var health = go.AddComponent<EnemyHealth>();
@@ -225,7 +214,7 @@ public static class KilnBuilder
         BossFormsBuilder.Dress(go, BossFormAssets.MuskHuman, BossFormAssets.MuskRobot, BossFormAssets.MuskCar,
             BossForms.Form.Car, BossForms.Form.Human, "musk.line.1d", "npc.musk.name");
         SandboxBuilder.WireHuskAnimator(go);
-        go.AddComponent<MuskBossController>().PlaySpawnIntro();
+        go.AddComponent<MuskBossController>();
     }
 
     static GameObject SpawnGate(string name, Vector3 at, Vector3 dest, int zone, bool withHint)
@@ -310,11 +299,11 @@ public static class KilnBuilder
                 if (n.StartsWith(KilnLayout.ThrallPrefix) && t.GetComponent<CinderThrall>() != null) thralls++;
                 if (n.StartsWith(KilnLayout.LancerPrefix) && t.GetComponent<AshLancer>() != null) lancers++;
                 if (n.StartsWith(KilnLayout.ElitePrefix) && t.GetComponent<CinderThrall>() != null) elites++;
-                if (n == KilnLayout.KilnmotherName && t.GetComponent<KilnmotherController>() != null) mother = true;
+                if (n == KilnLayout.ActBossName && t.GetComponent<MuskBossController>() != null) mother = true;
                 if (n.StartsWith("WaypointShrine_") && t.GetComponent<WaypointShrine>() != null) shrines++;
             }
         Debug.Log($"[KilnBuilder] Verify: root={root} domes={domes} embers={embers} gate={gate} hint={hint} ret={ret} " +
-                  $"thralls={thralls} lancers={lancers} elites={elites} kilnmother={mother} shrines={shrines}");
+                  $"thralls={thralls} lancers={lancers} elites={elites} musk={mother} shrines={shrines}");
         if (!root || domes < KilnDomes || embers < EmberLights || !gate || !hint || !ret
             || thralls != KilnLayout.ThrallCount + 2 * EncounterBuilder.KilnPacks.Length || lancers != KilnLayout.LancerCount
             || elites != KilnLayout.EliteCount || !mother || shrines != KilnLayout.Shrines.Length)

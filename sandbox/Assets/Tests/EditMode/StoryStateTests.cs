@@ -96,7 +96,7 @@ public class StoryStateTests
     [Test]
     public void KillTarget_StripsSceneSuffixes()
     {
-        Assert.AreEqual("Kilnmother", StoryIds.KillTarget("The Kilnmother(Clone)"));
+        Assert.AreEqual(StoryIds.Musk, StoryIds.KillTarget("The Kilnmother(Clone)"), "legacy name maps to Musk");
         Assert.AreEqual("Ash Lancer", StoryIds.KillTarget("Ash Lancer_3"));
         Assert.AreEqual("Cinder Thrall", StoryIds.KillTarget("Kiln Summon_1"));
         Assert.AreEqual("Glasswright", StoryIds.KillTarget("The Glasswright"));

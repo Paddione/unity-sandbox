@@ -37,7 +37,7 @@ public class CoopActBookingTests
     [Test]
     public void KilnmotherKill_CompletesActOne_EvenWithoutTheAbbotBroadcast()
     {
-        DiabloNetworkPlayer.BookKilnmotherKill();
+        DiabloNetworkPlayer.BookActOneBossKill();
         Assert.IsTrue(RunProfile.Act.ActOneComplete);
         Assert.IsTrue(RunProfile.Act.IsUnlocked(ActProgress.Barrens));
         Assert.IsFalse(RunProfile.Act.ZoneBossDefeated);

@@ -100,11 +100,11 @@ public class ActBossGateTests
     [Test]
     public void Boss_StaysDormantUntilTheLastQuest_ThenWakesOnceWithCutscene()
     {
-        boss = new GameObject(KilnLayout.KilnmotherName);
+        boss = new GameObject(KilnLayout.ActBossName);
         boss.transform.position = new Vector3(80f, 0f, 40f);
         var required = new List<string>(ActBossGate.RequiredQuests(1));
         ActBossGate.Tick(1f);
-        Assert.IsFalse(boss.activeSelf, "fresh run: no Kilnmother");
+        Assert.IsFalse(boss.activeSelf, "fresh run: no Musk");
         FinishAll(required.GetRange(0, required.Count - 1));
         ActBossGate.Tick(2f);
         Assert.IsFalse(boss.activeSelf, "one quest still open");
@@ -113,7 +113,7 @@ public class ActBossGateTests
         ActBossGate.Tick(3f);
         Assert.IsTrue(boss.activeSelf);
         Assert.AreEqual(1, ActBossGate.Spawns[0]);
-        Assert.AreEqual("intro.kilnmother", CutsceneDirector.ActiveId);
+        Assert.AreEqual("intro.musk", CutsceneDirector.ActiveId);
         Assert.IsTrue(CutsceneDirector.SpawnMode);
         ActBossGate.Tick(4f);
         Assert.AreEqual(1, ActBossGate.Spawns[0], "wakes exactly once");
@@ -122,14 +122,14 @@ public class ActBossGateTests
     [Test]
     public void SpawnCutscene_FramesTheBossDuringEveryShowcaseAndReturnsWithoutCaptions()
     {
-        boss = new GameObject(KilnLayout.KilnmotherName);
+        boss = new GameObject(KilnLayout.ActBossName);
         boss.transform.position = new Vector3(80f, 0f, 40f);
         var cam = camGo.GetComponent<Camera>();
         var before = camGo.transform.position;
         FinishAll(ActBossGate.RequiredQuests(1));
         ActBossGate.Tick(10f);
-        Assert.AreEqual("intro.kilnmother", CutsceneDirector.ActiveId);
-        string banner = Loc.T("name.enemy.kilnmother");
+        Assert.AreEqual("intro.musk", CutsceneDirector.ActiveId);
+        string banner = Loc.T("npc.musk.name");
         for (float t = 10f; t <= 18.9f; t += 0.5f)
         {
             CutsceneDirector.Tick(t);
@@ -139,7 +139,7 @@ public class ActBossGateTests
             Assert.That(v.y, Is.InRange(0.1f, 0.9f), $"boss on screen (y) at {t}");
             Assert.AreEqual(banner, CutsceneDirector.BannerText, $"only the boss name shows at {t}");
         }
-        Assert.AreEqual(1, CutsceneDirector.ShowcaseCastCount("cutscene.ability.kilnmother.wave"), "phase-1 ability shown");
+        Assert.AreEqual(1, CutsceneDirector.ShowcaseCastCount("cutscene.ability.musk.ram"), "phase-1 ability shown");
         CutsceneDirector.Tick(19.5f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.AreEqual(before, camGo.transform.position, "camera back on the hero");
@@ -160,7 +160,7 @@ public class ActBossGateTests
     [Test]
     public void BusyCutscene_DefersTheSpawnIntroUntilFree()
     {
-        boss = new GameObject(KilnLayout.KilnmotherName);
+        boss = new GameObject(KilnLayout.ActBossName);
         var abbot = new GameObject(BossController.BossName);
         try
         {
@@ -168,11 +168,11 @@ public class ActBossGateTests
             FinishAll(ActBossGate.RequiredQuests(1));
             ActBossGate.Tick(1f);
             Assert.IsTrue(boss.activeSelf);
-            Assert.AreNotEqual("intro.kilnmother", CutsceneDirector.ActiveId);
+            Assert.AreNotEqual("intro.musk", CutsceneDirector.ActiveId);
             Assert.IsFalse(RunProfile.Story.Flags.Contains(ActBossGate.SpawnFlag(1)));
             CutsceneDirector.Skip();
             ActBossGate.Tick(2f);
-            Assert.AreEqual("intro.kilnmother", CutsceneDirector.ActiveId, "plays once the other sequence ended");
+            Assert.AreEqual("intro.musk", CutsceneDirector.ActiveId, "plays once the other sequence ended");
         }
         finally { Object.DestroyImmediate(abbot); }
     }
@@ -180,7 +180,7 @@ public class ActBossGateTests
     [Test]
     public void DefeatedAct_NeverHidesTheBoss()
     {
-        boss = new GameObject(KilnLayout.KilnmotherName);
+        boss = new GameObject(KilnLayout.ActBossName);
         RunProfile.Act.Unlock(ActProgress.Kiln);
         RunProfile.Act.CompleteAct();
         ActBossGate.Tick(1f);
@@ -191,7 +191,7 @@ public class ActBossGateTests
     [Test]
     public void ArenaEntry_NoLongerTriggersActBossIntros()
     {
-        boss = new GameObject(KilnLayout.KilnmotherName);
+        boss = new GameObject(KilnLayout.ActBossName);
         boss.transform.position = hero.transform.position + new Vector3(3f, 0f, 0f);
         CutsceneDirector.Tick(1f);
         Assert.IsFalse(CutsceneDirector.Active, "act bosses introduce themselves on spawn only");
@@ -200,8 +200,8 @@ public class ActBossGateTests
     [Test]
     public void KillLog_RecordsOpenQuestsAtTheKill()
     {
-        StoryDirector.BookKill(KilnLayout.KilnmotherName);
-        StringAssert.StartsWith("1:Kilnmother:h1,", ActBossGate.KillLog[0]);
+        StoryDirector.BookKill(KilnLayout.ActBossName);
+        StringAssert.StartsWith("1:Musk:h1,", ActBossGate.KillLog[0]);
         FinishAll(ActBossGate.RequiredQuests(2));
         StoryDirector.BookKill(GlasswrightController.BossName);
         Assert.AreEqual("2:Glasswright:-", ActBossGate.KillLog[1]);

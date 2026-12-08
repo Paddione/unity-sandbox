@@ -14,14 +14,13 @@ public class KilnEnemyConfigTests
         RunProfile.Reset();
         ThrallBlast.ResetRun();
         AshLancer.ResetRun();
-        BurningGround.ResetRun();
     }
 
     [TearDown]
     public void Teardown() => RunProfile.Reset();
 
     [Test]
-    public void Scene_HasPacksLancersElitesAndKilnmother()
+    public void Scene_HasPacksLancersElitesAndMusk()
     {
         EditorSceneManager.OpenScene(ZonePath, OpenSceneMode.Single);
         for (int i = 0; i < KilnLayout.ThrallCount; i++)
@@ -36,10 +35,10 @@ public class KilnEnemyConfigTests
             Assert.IsNotNull(GameObject.Find(KilnLayout.LancerPrefix + i).GetComponent<AshLancer>());
         for (int i = 0; i < KilnLayout.EliteCount; i++)
             Assert.AreEqual(LootTier.Elite, GameObject.Find(KilnLayout.ElitePrefix + i).GetComponent<EnemyHealth>().tier);
-        var mother = GameObject.Find(KilnLayout.KilnmotherName);
-        Assert.IsNotNull(mother.GetComponent<KilnmotherController>());
-        var hp = mother.GetComponent<EnemyHealth>();
-        Assert.AreEqual(KilnmotherController.MaxHP, hp.maxHP);
+        var musk = GameObject.Find(KilnLayout.ActBossName);
+        Assert.IsNotNull(musk.GetComponent<MuskBossController>());
+        var hp = musk.GetComponent<EnemyHealth>();
+        Assert.AreEqual(MuskBossController.MaxHP, hp.maxHP);
         Assert.AreEqual(LootTier.ActBoss, hp.tier);
     }
 
@@ -112,7 +111,7 @@ public class KilnEnemyConfigTests
             for (int i = 0; i < KilnLayout.LancerCount; i++) if (!Reach(KilnLayout.LancerAnchor(v, i))) fails.Add($"v{v} lancer {i}");
             for (int i = 0; i < KilnLayout.EliteCount; i++) if (!Reach(KilnLayout.EliteAnchor(v, i))) fails.Add($"v{v} elite {i}");
         }
-        if (!Reach(KilnLayout.KilnmotherPos)) fails.Add("kilnmother");
+        if (!Reach(KilnLayout.ActBossPos)) fails.Add("musk");
         if (!Reach(KilnLayout.KilnReturnPos)) fails.Add("return gate");
         Assert.IsEmpty(fails, string.Join(", ", fails));
     }
@@ -176,36 +175,6 @@ public class KilnEnemyConfigTests
         Assert.AreEqual(AshLancer.State.Idle, lancer.Current);
         Assert.AreEqual(Vector3.zero, lancerGo.transform.position);
         Object.DestroyImmediate(lancerGo);
-        Object.DestroyImmediate(hero);
-    }
-
-    [Test]
-    public void FireWave_HitsInTheRingButNotInTheGap()
-    {
-        var w = new FireWave(Vector3.zero, 0f, 0f); // gap points along +X
-        float tAt5 = 5f / KilnmotherController.WaveSpeed;
-        Assert.IsTrue(w.Overlaps(tAt5, new Vector3(0f, 0f, 5f)), "ring at 5 m, outside the gap");
-        Assert.IsFalse(w.Overlaps(tAt5, new Vector3(5f, 0f, 0f)), "inside the 60° gap");
-        Assert.IsFalse(w.Overlaps(tAt5, new Vector3(0f, 0f, 8f)), "ring not there yet");
-    }
-
-    [Test]
-    public void BurningGround_DamagesOnlyInsideAfterTelegraph()
-    {
-        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var hero = new GameObject(DiabloNetworkPlayer.HeroName);
-        var hp = hero.AddComponent<PlayerHealth>();
-        var field = BurningGround.Spawn(Vector3.zero);
-        float t0 = Time.time;
-        field.Tick(t0 + 0.5f, hero.transform);
-        Assert.AreEqual(0, BurningGround.Ticks, "telegraph");
-        field.Tick(t0 + BurningGround.Telegraph + 1.01f, hero.transform);
-        Assert.AreEqual(1, BurningGround.Ticks);
-        Assert.AreEqual(Equipment.BaseMaxHP - 1f, hp.CurrentHP, 0.001f);
-        hero.transform.position = new Vector3(3f, 0f, 0f);
-        field.Tick(t0 + BurningGround.Telegraph + 2.02f, hero.transform);
-        Assert.AreEqual(1, BurningGround.Ticks, "outside: no burn");
-        Object.DestroyImmediate(field.gameObject);
         Object.DestroyImmediate(hero);
     }
 

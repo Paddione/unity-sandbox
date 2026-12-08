@@ -82,10 +82,10 @@ public class StoryVoiceTests
     [Test]
     public void Barks_BossKillsMapAndRepeatIsSuppressed()
     {
-        StoryBarks.OnKill(StoryIds.KillTarget("The Kilnmother(Clone)"));
+        StoryBarks.OnKill(StoryIds.KillTarget("The Glasswright(Clone)"));
         Assert.IsTrue(StoryBarks.TryTake(out var bark));
-        Assert.AreEqual("kilnmother.death", bark.id);
-        Assert.IsFalse(StoryBarks.Say("kilnmother.death"));
+        Assert.AreEqual("glasswright.death", bark.id);
+        Assert.IsFalse(StoryBarks.Say("glasswright.death"));
         StoryBarks.OnKill("Husk");
         Assert.IsFalse(StoryBarks.TryTake(out _));
         Assert.IsFalse(StoryBarks.Say("no.such.bark"));

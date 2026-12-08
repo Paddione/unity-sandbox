@@ -301,9 +301,9 @@ public class CutsceneDirectorTests
     [Test]
     public void PhaseTwoShowcase_SkipEndsAndRestores()
     {
-        SpawnBoss(KilnLayout.KilnmotherName, new Vector3(10f, 0f, 0f));
+        SpawnBoss(KilnLayout.ActBossName, new Vector3(10f, 0f, 0f));
         hero.transform.position = new Vector3(5f, 0f, 0f);
-        Assert.IsTrue(CutsceneDirector.TryStartPhaseTwoShowcase("intro.kilnmother", 10f));
+        Assert.IsTrue(CutsceneDirector.TryStartPhaseTwoShowcase("intro.musk", 10f));
         Assert.IsTrue(CutsceneDirector.Skip());
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.IsFalse(CutsceneDirector.HoldBosses);

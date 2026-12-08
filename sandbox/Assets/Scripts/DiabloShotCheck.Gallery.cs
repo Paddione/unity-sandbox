@@ -466,19 +466,18 @@ public sealed partial class DiabloShotCheck
             yield return Wait(0.8f);
             yield return Shot("thrall_pack");
         }
-        // sloplike-act-boss-gating: the Kilnmother appears with her spawn cutscene once Act I's other quests are done.
-        yield return SpawnCutsceneShot(1, "kilnmother_spawn_cutscene");
-        var mother = GameObject.Find(KilnLayout.KilnmotherName);
-        if (mother != null)
+        // sloplike-act-one-single-boss: Musk, the single Act-I boss, appears with his spawn cutscene once Act I's other quests are done.
+        yield return SpawnCutsceneShot(1, "musk_spawn_cutscene");
+        var musk = GameObject.Find(KilnLayout.ActBossName);
+        if (musk != null)
         {
-            TeleportHero(hero, mother.transform.position + new Vector3(0f, 0f, 6f));
-            Face(hero, mother.transform.position - hero.transform.position);
-            var mc = mother.GetComponent<KilnmotherController>();
-            if (mc != null) { mc.EnterPhaseTwo(); mc.FireWaveNow(Time.time); }
-            BurningGround.Spawn(hero.transform.position + new Vector3(2f, 0f, -1f));
+            TeleportHero(hero, musk.transform.position + new Vector3(0f, 0f, 6f));
+            Face(hero, musk.transform.position - hero.transform.position);
+            var mc = musk.GetComponent<MuskBossController>();
+            if (mc != null) { mc.PlaySpawnIntro(); mc.TransformToRobot(); mc.TransformToCar(true); }
             hero.distance = 13f;
             yield return Wait(1.4f);
-            yield return Shot("kilnmother_phase2");
+            yield return Shot("musk_car_phase");
         }
         SessionComplete.ShowActComplete(hero.gameObject);
         yield return Wait(0.5f);

@@ -15,7 +15,7 @@ public static class AutoplayCombat
     }
 
     public static bool IsBoss(GameObject go) =>
-        go != null && (go.GetComponent<BossController>() != null || go.GetComponent<KilnmotherController>() != null
+        go != null && (go.GetComponent<BossController>() != null || go.GetComponent<MuskBossController>() != null
             || go.GetComponent<GlasswrightController>() != null || go.name == StoryIds.Thewes);
 
     public static int CountHusks(bool excludeBoss)

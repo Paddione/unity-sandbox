@@ -26,7 +26,7 @@ def test_speakers_resolve_constants_and_flags():
     assert by_key["dlg.h1.done.2"]["speaker"] == "narrator"
     assert by_key["dlg.h3.talk.jorin.1"]["speaker"] == "jorin"
     assert by_key["dlg.h9.talk.merle.5"]["speaker"] == "merle"  # "M + \"|!n4\""
-    assert by_key["bark.kilnmother.death"]["speaker"] == "kilnmother"
+    assert by_key["bark.glasswright.death"]["speaker"] == "glasswright"
     assert by_key["bark.h7.done"]["speaker"] == "narrator"
 
 

@@ -100,7 +100,7 @@ public class EncounterLayoutTests
     {
         Assert.IsFalse(EncounterLayout.PassedChoke(EncounterLayout.KilnArrival), "arrival before the choke");
         Assert.IsFalse(EncounterLayout.PassedChoke(new Vector3(0f, 1f, 2f)), "fen never past the kiln choke");
-        Assert.IsTrue(EncounterLayout.PassedChoke(KilnLayout.KilnmotherPos), "boss behind the choke");
+        Assert.IsTrue(EncounterLayout.PassedChoke(KilnLayout.ActBossPos), "boss behind the choke");
     }
 
     [Test]
@@ -118,7 +118,7 @@ public class EncounterLayoutTests
         EncounterLayout.ResetEncounter();
         Assert.IsTrue(EncounterLayout.GroupActive(EncounterLayout.FrontGroup, EncounterLayout.KilnArrival));
         Assert.IsFalse(EncounterLayout.GroupActive(EncounterLayout.BackGroup, EncounterLayout.KilnArrival));
-        EncounterLayout.NoteHeroPosition(KilnLayout.KilnmotherPos);
+        EncounterLayout.NoteHeroPosition(KilnLayout.ActBossPos);
         Assert.IsTrue(EncounterLayout.GroupActive(EncounterLayout.BackGroup, EncounterLayout.KilnArrival), "release latches");
         EncounterLayout.ResetEncounter();
         Assert.IsFalse(EncounterLayout.GroupActive(EncounterLayout.BackGroup, EncounterLayout.KilnArrival));
