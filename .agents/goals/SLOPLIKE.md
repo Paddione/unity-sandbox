@@ -22,6 +22,7 @@ rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 
 | Goal | Stand |
 |---|---|
+| `sloplike-combat-feel` | 100 %: Jeder Gegnerangriff ist mindestens 0,4 s telegraphiert (`TelegraphCatalog` + Quellscan-Test; Bodenring mit Füllscheibe `Vfx/AttackTelegraph.Ring` für Husk-/Moorbrut-Wind-ups, Rammbahn `AttackTelegraph.Line` für Altman/Maude). Treffer pausieren den getroffenen Gegner 0,07 s mit Skalierungsimpuls (`EnemyHealth.PlayHitReaction`, auch im Koop-Client-Pfad `OnNetHPChanged`, ohne `Time.timeScale`). Shadow Roll, Bog Charge und Veil Step geben 0,35 s I-Frames (`PlayerHealth.EvadeFor`, Text „Ausgewichen“). Belege: EditMode 850/850, PlayMode 504/504, Koop-Paar Client `hitReactions=284 telegraphRings=117`, Autoplay `-seed 0`/`-seed 1` Exit 0 ohne Tod, Windows-Shots und Perf-A/B (Median 0,99 über drei routengleiche Paare, schlechtestes Fenster unter 96 % GPU-Fremdlast nicht belastbar) unter `docs/sloplike/combat-feel/`. Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
 | `sloplike-act-one-single-boss` | 100 %: Musk ist einziger Akt-I-Boss an `KilnLayout.ActBossPos` (Gate-Boss für `h4`, Kill-Ziel `StoryIds.Musk`, Intro `intro.musk`, Phase-2-Showcase beim Auto-Wechsel, Arrival-Plaza-Schutz); Kilnmother-Körper, `KilnmotherController`, `KilnSectorPattern`, `BurningGround` und die Barks `kilnmother.*` entfernt (`63103dc`). Damit entfällt auch das Kindled-Sektorfinale der Kilnmother; `KindledFinaleReward.OnActOneBossKill` bleibt am Musk-Kill. Alt-Saves ohne Migration: `StoryIds.KillTarget` mappt `Kilnmother` auf `Musk`. Belege: EditMode 846/846, PlayMode 499/499 auf `46ed374`, Autoplay `-seed 0` Exit 0 mit `1:Musk:-` (`docs/sloplike/act-one-single-boss/`) |
 
 ## Abgeschlossene Ziele vom 28. November bis 2. Dezember (zweite Welle)
@@ -326,7 +327,13 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
 - Shift halten: Block (`DiabloBlock`), frontal 120°, 50 % Schadensreduktion, 40 % Lauftempo, LMB/RMB
   gesperrt. Frontal geblockte feindliche Projektile kehren um und schädigen Gegner.
   `PlayerHealth.TakeDamage(amount, fromPos)` ist richtungsabhängig; Bodenfeuer und Zonen-Burns wirken voll.
+- Gegner-Telegraphs (`sloplike-combat-feel`): jeder Angriff mit Spielerschaden steht in `Enemies/TelegraphCatalog`
+  (Wind-up ≥ 0,4 s, Quellscan-Test). Husk- und Moorbrut-Schläge malen einen Bodenring mit Füllscheibe
+  (`Vfx/AttackTelegraph`, additiv, Pool 32, unskalierte Zeit), Altman/Maude eine Rammbahn.
+- Ausweichen: Shadow Roll, Bog Charge und Veil Step geben 0,35 s I-Frames (`PlayerHealth.EvadeFor`);
+  ein verworfener Treffer zeigt „Ausgewichen“ statt Treffer-Feedback.
 - Treffer-Feel: Animation, Impact-Sound, Hit-Flash an KayKit-Kind-Renderern, Knockback 1,5/0,5 m radial vom Landepunkt,
+  Trefferpause 0,07 s mit Skalierungsimpuls nur am getroffenen Gegner (`EnemyHealth.PlayHitReaction`, auch auf Koop-Clients),
   Solo-Hit-Stop (stellt `Time.timeScale` immer wieder her, aus bei Netcode), Zielbalken
   `DiabloTargetBar` oben mit 3-s-Fade, keine Schadenszahlen.
 
