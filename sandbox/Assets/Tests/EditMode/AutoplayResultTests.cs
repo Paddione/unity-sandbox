@@ -38,12 +38,34 @@ public class AutoplayResultTests
         foreach (var key in new[] { "schema", "commit", "started", "duration_s", "phases", "exceptions", "fps_windows", "exit" })
             StringAssert.Contains($"\"{key}\"", json, key);
         var back = AutoplayResult.FromJson(json);
-        Assert.AreEqual(1, back.schema);
+        Assert.AreEqual(2, back.schema);
         Assert.AreEqual("abc123", back.commit);
         Assert.AreEqual(73.5f, back.duration_s, 0.001f);
         CollectionAssert.AreEqual(AutoplayResult.RequiredPhases, back.phases);
         CollectionAssert.AreEqual(new[] { 45f, 52.5f }, back.fps_windows);
         Assert.AreEqual(0, back.exit);
+    }
+
+    [Test]
+    public void PhaseMetrics_RecordDeltasSincePreviousPhase()
+    {
+        var r = new AutoplayResult();
+        r.RecordPhase("town", new AutoplayResult.MetricSnapshot { t = 10f, damageTaken = 0f, damageDealt = 5, deaths = 0, heroLevel = 1, potions = 1, burstPeak = 0.1f });
+        r.RecordPhase("zone1", new AutoplayResult.MetricSnapshot { t = 70f, damageTaken = 30f, damageDealt = 205, deaths = 0, heroLevel = 3, potions = 2, burstPeak = 0.4f, maxHP = 60f });
+        r.RecordPhase("zone1", new AutoplayResult.MetricSnapshot { t = 99f, damageTaken = 99f }); // first reach wins
+        Assert.AreEqual(2, r.phase_metrics.Count);
+        var z = r.phase_metrics[1];
+        Assert.AreEqual("zone1", z.phase);
+        Assert.AreEqual(60f, z.duration_s, 0.001f);
+        Assert.AreEqual(30f, z.damage_taken, 0.001f);
+        Assert.AreEqual(200, z.damage_dealt);
+        Assert.AreEqual(3, z.hero_level);
+        Assert.AreEqual(1, z.potions);
+        Assert.AreEqual(0.4f, z.burst_peak, 0.001f);
+        Assert.AreEqual(0.5f, z.hp_lost_per_min, 0.001f); // 30 dmg / 60 max HP / 1 min
+        var back = AutoplayResult.FromJson(r.ToJson());
+        Assert.AreEqual(2, back.phase_metrics.Count);
+        Assert.AreEqual(200, back.phase_metrics[1].damage_dealt);
     }
 
     [Test]

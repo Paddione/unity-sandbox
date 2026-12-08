@@ -53,6 +53,7 @@ public sealed class SessionAutoplay : MonoBehaviour
     bool questMode;
     int startBosses;
     readonly AutoplayResult result = new AutoplayResult();
+    AutoplayBalanceProbe balance;
     float startedAt;
     AutoplayMover mover;
     AutoplayQuestLedger ledger;
@@ -128,6 +129,10 @@ public sealed class SessionAutoplay : MonoBehaviour
             Finish(1);
             yield break;
         }
+        // sloplike-balance-progression: per-phase metrics; a mortal run drinks like a player.
+        balance = gameObject.AddComponent<AutoplayBalanceProbe>();
+        balance.Bind(hero.gameObject, !godMode);
+        result.mortal = !godMode;
         if (HasArg(MapFlag))
         {
             // Perf proof with the overlay map open: force overlay (not the saved fullscreen choice).
@@ -176,15 +181,15 @@ public sealed class SessionAutoplay : MonoBehaviour
         yield return PhaseTownWaypoints(hero, deadline, ok => townOk = ok);
         bool flaskOk = false;
         yield return PhaseFlask(hero, ok => flaskOk = ok);
-        if (townOk && flaskOk) result.Reach(AutoplayResult.PhaseTown);
+        if (townOk && flaskOk) Reach(AutoplayResult.PhaseTown);
         if (questMode) yield return QuestRound(hero, deadline);
         bool fenOk = false;
         yield return FightLoop(hero, "fen", excludeBoss: true, maxDist: 40f, budget: 120f, deadline: deadline, ok => fenOk = ok);
-        if (fenOk) result.Reach(AutoplayResult.PhaseZone1);
+        if (fenOk) Reach(AutoplayResult.PhaseZone1);
         if (questMode) yield return QuestRound(hero, deadline);
         bool fenGateOk = false;
         yield return PhaseGate(hero, ZoneGate.FenGateName, expectZone: 2, deadline, ok => fenGateOk = ok);
-        if (fenGateOk) result.Reach(AutoplayResult.PhaseGate);
+        if (fenGateOk) Reach(AutoplayResult.PhaseGate);
         if (questMode)
         {
             yield return DiscoverShrine(hero, "Ossuary", deadline);
@@ -192,10 +197,10 @@ public sealed class SessionAutoplay : MonoBehaviour
         }
         bool ossuaryOk = false;
         yield return FightLoop(hero, "ossuary", excludeBoss: true, maxDist: 80f, budget: 150f, deadline: deadline, ok => ossuaryOk = ok);
-        if (ossuaryOk) result.Reach(AutoplayResult.PhaseZone2);
+        if (ossuaryOk) Reach(AutoplayResult.PhaseZone2);
         bool bossOk = false;
         yield return PhaseBoss(hero, deadline, ok => bossOk = ok);
-        if (bossOk) result.Reach(AutoplayResult.PhaseBoss);
+        if (bossOk) Reach(AutoplayResult.PhaseBoss);
         if (questMode) yield return QuestRound(hero, deadline);
         // act-one S5: the Abbot opened the Kiln gate; fight through zone 3 to Musk.
         bool kilnGateOk = false;
@@ -207,11 +212,11 @@ public sealed class SessionAutoplay : MonoBehaviour
         }
         bool kilnOk = false;
         yield return FightLoop(hero, "kiln", excludeBoss: true, maxDist: 40f, budget: 180f, deadline: deadline, ok => kilnOk = ok);
-        if (kilnGateOk && kilnOk) result.Reach(AutoplayResult.PhaseZone3);
+        if (kilnGateOk && kilnOk) Reach(AutoplayResult.PhaseZone3);
         yield return QuestsUntilBoss(hero, 1, deadline);
         bool actOk = false;
         yield return PhaseActBoss(hero, deadline, ok => actOk = ok);
-        if (actOk) result.Reach(AutoplayResult.PhaseActBoss);
+        if (actOk) Reach(AutoplayResult.PhaseActBoss);
         var kilnShrine = WaypointShrine.Find("Kiln");
         if (kilnShrine != null) kilnShrine.TryDiscover(hero.gameObject);
         if (questMode) yield return QuestRound(hero, deadline);
@@ -225,11 +230,11 @@ public sealed class SessionAutoplay : MonoBehaviour
         }
         bool barrensOk = false;
         yield return FightLoop(hero, "barrens", excludeBoss: true, maxDist: 40f, budget: 260f, deadline: deadline, ok => barrensOk = ok);
-        if (barrensGateOk && barrensOk) result.Reach(AutoplayResult.PhaseZone4);
+        if (barrensGateOk && barrensOk) Reach(AutoplayResult.PhaseZone4);
         yield return QuestsUntilBoss(hero, 2, deadline);
         bool zoneBossOk = false;
         yield return PhaseGlasswright(hero, deadline, ok => zoneBossOk = ok);
-        if (zoneBossOk) result.Reach(AutoplayResult.PhaseBoss3);
+        if (zoneBossOk) Reach(AutoplayResult.PhaseBoss3);
         // Home by waypoint: Barrens → Lantern Hold.
         var barrensShrine = WaypointShrine.Find("Barrens");
         if (barrensShrine != null) barrensShrine.TryDiscover(hero.gameObject);
@@ -240,7 +245,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         Log($"phase waypoint_home: travelled={home} hero={Fmt(hero.transform.position)}");
         if (bossOk && actOk && zoneBossOk && home && RunProfile.Act.ActOneComplete
             && RunProfile.Act.ZoneBossDefeated && (coopLead || SessionComplete.ZoneBossMode))
-            result.Reach(AutoplayResult.PhaseComplete);
+            Reach(AutoplayResult.PhaseComplete);
         yield return QuestsUntilBoss(hero, 3, deadline);
         yield return PhaseThewes(hero, deadline);
         // Co-op lead: the kill RPC outruns the server's story broadcast; H13 needs H12 Done here.
@@ -288,7 +293,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         result.questsDone = ledger.Done(s).Count;
         result.questsOpen = ledger.Open(s);
         result.questsCaughtUp = ledger.CaughtUp(s);
-        if (result.questsOpen.Count == 0 && result.questsCaughtUp.Count == 0) result.Reach(AutoplayResult.PhaseQuests);
+        if (result.questsOpen.Count == 0 && result.questsCaughtUp.Count == 0) Reach(AutoplayResult.PhaseQuests);
         string open = string.Join(",", result.questsOpen);
         string caught = string.Join(",", result.questsCaughtUp);
         Log($"phase quests: done={result.questsDone}/{result.questsTotal} open=[{open}] caughtUp=[{caught}]");
@@ -674,7 +679,7 @@ public sealed class SessionAutoplay : MonoBehaviour
                 Log("phase boss4: already down (party kill)");
                 phasesDone++;
                 onResult?.Invoke(true);
-                result.Reach(AutoplayResult.PhaseFinalBoss);
+                Reach(AutoplayResult.PhaseFinalBoss);
                 yield break;
             }
             Log("phase boss4: FAIL Thewes not found");
@@ -697,7 +702,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         Log($"phase boss4: finalBoss={down} h12={RunProfile.Story.Status("h12")}");
         phasesDone++;
         onResult?.Invoke(down);
-        if (down) result.Reach(AutoplayResult.PhaseFinalBoss);
+        if (down) Reach(AutoplayResult.PhaseFinalBoss);
     }
 
     /// <summary>
@@ -744,7 +749,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         bool down = RunProfile.Story.Status("h21") == StoryStatus.Done;
         Log($"phase boss5: jensen={down} kills={JensenBossController.Kills} h20={RunProfile.Story.Status("h20")} h21={RunProfile.Story.Status("h21")}");
         phasesDone++;
-        if (down) result.Reach(AutoplayResult.PhaseJensen);
+        if (down) Reach(AutoplayResult.PhaseJensen);
     }
 
     // ------------------------------------------------------------------ quests
@@ -942,6 +947,17 @@ public sealed class SessionAutoplay : MonoBehaviour
             if (d < bestD) { bestD = d; best = e.gameObject; }
         }
         return best;
+    }
+
+    /// <summary>Reach a phase and record its balance metrics on first reach.</summary>
+    void Reach(string phase)
+    {
+        if (result.phases.Contains(phase)) return;
+        result.Reach(phase);
+        if (balance == null) return;
+        result.RecordPhase(phase, balance.Take());
+        var m = result.phase_metrics[result.phase_metrics.Count - 1];
+        Log($"balance {m.phase}: t={m.duration_s:F0}s taken={m.damage_taken:F0} dealt={m.damage_dealt} deaths={m.deaths} level={m.hero_level} potions={m.potions} burst={m.burst_peak:F2} hpPerMin={m.hp_lost_per_min:F2}");
     }
 
     void TickGod(DiabloClickController hero)

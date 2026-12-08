@@ -115,6 +115,10 @@ public sealed class PlayerHealth : MonoBehaviour
     public const float DodgeIFrames = 0.35f;
     /// <summary>Hits the I-frames swallowed this run (test seam).</summary>
     public static int EvadedHits;
+    /// <summary>sloplike-balance-progression: damage that landed on this hero (after block, shield, evade).</summary>
+    public float DamageTaken { get; private set; }
+    /// <summary>sloplike-balance-progression: deaths of this hero (respawns at Lantern Hold).</summary>
+    public int Deaths { get; private set; }
     /// <summary>Frame of the last evaded hit: hurt feedback skips that frame.</summary>
     public static int LastEvadeFrame = -1;
     float evadeUntil = float.NegativeInfinity;
@@ -152,6 +156,7 @@ public sealed class PlayerHealth : MonoBehaviour
         amount = AbsorbShield(amount);
         GearUniqueEffects.OnDamaged(this);
         if (amount <= 0f) return;
+        DamageTaken += amount;
         currentHP = Mathf.Clamp(CurrentHP - amount, 0f, MaxHP);
     }
 
@@ -192,6 +197,7 @@ public sealed class PlayerHealth : MonoBehaviour
             }
         }
         if (amount <= 0f) return;
+        DamageTaken += amount;
         currentHP = Mathf.Clamp(CurrentHP - amount, 0f, MaxHP);
     }
 
@@ -238,6 +244,7 @@ public sealed class PlayerHealth : MonoBehaviour
         if (cc != null) cc.enabled = true;
         Physics.SyncTransforms();
         currentHP = MaxHP;
+        Deaths++;
         LastDeathTime = Time.time;
         Debug.Log("[Diablo] Hero died — respawned at Lantern Hold.");
     }

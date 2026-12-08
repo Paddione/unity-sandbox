@@ -25,6 +25,8 @@ public sealed class EnemyHealth : NetworkBehaviour
         NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     public static int HusksKilled;
+    /// <summary>sloplike-balance-progression: damage applied to enemies on this authority (party total).</summary>
+    public static int DamageDealt;
     public static int OrbsDropped;
     public static int ItemsDropped;
 
@@ -198,6 +200,7 @@ public sealed class EnemyHealth : NetworkBehaviour
         if (IsSpawned && NetworkManager.Singleton != null
             && NetworkManager.Singleton.IsListening && !IsServer) return;
         hp -= amount;
+        DamageDealt += amount;
         if (IsSpawned && IsServer) NetHP.Value = Mathf.Max(hp, 0);
         DiabloJuice.OnEnemyHit(transform.position, amount, crit);
         // S3: host replicates the number including the crit flag; clients
@@ -341,6 +344,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     {
         HitReactions = 0;
         HusksKilled = 0;
+        DamageDealt = 0;
         OrbsDropped = 0;
         ItemsDropped = 0;
     }

@@ -3,14 +3,15 @@ using UnityEngine;
 
 /// <summary>
 /// Result contract between <see cref="SessionAutoplay"/> and the dotfiles
-/// health probe G-DIABLO06 (sloplike-loop-guard, schema 1):
+/// health probe G-DIABLO06 (sloplike-loop-guard, schema 2 adds <c>phase_metrics</c> for
+/// sloplike-balance-progression):
 /// <c>{"schema":1,"commit","started","duration_s","phases":[...],"exceptions","fps_windows":[...],"exit"}</c>.
 /// Pure data + helpers so EditMode tests can pin the format.
 /// </summary>
 [System.Serializable]
 public sealed class AutoplayResult
 {
-    public const int Schema = 1;
+    public const int Schema = 2;
     public const string FileName = "autoplay-result.json";
 
     public const string PhaseTown = "town";
@@ -87,6 +88,68 @@ public sealed class AutoplayResult
     public bool finalBossDefeated;
     /// <summary>sloplike-team-autoplay K3: the save now starts the next run on Kindled.</summary>
     public bool nextRunKindled;
+    /// <summary>sloplike-balance-progression: true when the hero ran without -autoplay-god.</summary>
+    public bool mortal;
+    /// <summary>sloplike-balance-progression: one entry per reached phase, deltas since the previous one.</summary>
+    public List<PhaseMetric> phase_metrics = new List<PhaseMetric>();
+
+    /// <summary>Per-phase balance numbers (judged by scripts/balance_check.py).</summary>
+    [System.Serializable]
+    public sealed class PhaseMetric
+    {
+        public string phase;
+        public float duration_s;
+        public float damage_taken;
+        public int damage_dealt;
+        public int deaths;
+        public int hero_level;
+        public int potions;
+        /// <summary>Worst 5-s damage window in this phase, as a fraction of max HP.</summary>
+        public float burst_peak;
+        /// <summary>damage_taken / max HP per minute of the phase.</summary>
+        public float hp_lost_per_min;
+    }
+
+    /// <summary>Cumulative run counters at one moment (the driver samples them).</summary>
+    public struct MetricSnapshot
+    {
+        public float t;
+        public float damageTaken;
+        public int damageDealt;
+        public int deaths;
+        public int heroLevel;
+        public int potions;
+        /// <summary>Peak burst since the previous snapshot (not cumulative).</summary>
+        public float burstPeak;
+        public float maxHP;
+    }
+
+    MetricSnapshot lastSnapshot;
+    bool hasSnapshot;
+
+    /// <summary>Record the metrics of a phase on its first reach, as deltas since the previous record.</summary>
+    public void RecordPhase(string phase, MetricSnapshot now)
+    {
+        if (string.IsNullOrEmpty(phase)) return;
+        foreach (var m in phase_metrics) if (m.phase == phase) return;
+        var prev = hasSnapshot ? lastSnapshot : new MetricSnapshot();
+        float duration = now.t - prev.t;
+        float taken = now.damageTaken - prev.damageTaken;
+        phase_metrics.Add(new PhaseMetric
+        {
+            phase = phase,
+            duration_s = duration,
+            damage_taken = taken,
+            damage_dealt = now.damageDealt - prev.damageDealt,
+            deaths = now.deaths - prev.deaths,
+            hero_level = now.heroLevel,
+            potions = now.potions - prev.potions,
+            burst_peak = now.burstPeak,
+            hp_lost_per_min = now.maxHP > 0f && duration > 0f ? taken / now.maxHP / (duration / 60f) : 0f,
+        });
+        lastSnapshot = now;
+        hasSnapshot = true;
+    }
 
     public const string RoleSolo = "solo";
     public const string RoleHost = "host";

@@ -22,6 +22,7 @@
 #     advisory only since 2026-11-22: performance is proven on Windows with the
 #     GPU (scripts/shotcheck-windows.sh --autoplay, 60 fps @1080p). Set
 #     AUTOPLAY_FPS_STRICT=1 to let the Linux gate fail the run again.
+#     AUTOPLAY_MORTAL=1 runs without -autoplay-god (balance runs; the hero drinks below 40 % HP).
 #
 # Exit = autoplay exit (max with fps-gate only under AUTOPLAY_FPS_STRICT=1);
 # 2 = hang, 3 = Unity project busy (build).
@@ -73,12 +74,15 @@ case "$MODE" in
   *) echo "run-autoplay: AUTOPLAY_DISPLAY must be auto|wslg|xvfb|xvfb-gpu, got $MODE" >&2; exit 1 ;;
 esac
 
+# sloplike-balance-progression: AUTOPLAY_MORTAL=1 drops the god cheat (balance runs judge deaths).
+GOD=(-autoplay-god)
+[ "${AUTOPLAY_MORTAL:-0}" = 1 ] && GOD=()
 rm -f "$OUT/autoplay-result.json"
 echo "run-autoplay: running autoplay (display $MODE, timeout ${TIMEOUT}s, log $LOG)"
 set +e
 timeout --kill-after=30 "$TIMEOUT" "${LAUNCH[@]}" \
   "$PLAYER" -screen-width 1280 -screen-height 720 -screen-fullscreen 0 \
-  -autoplay -autoplay-god -autoplay-out "$OUT" -autoplay-commit "$COMMIT" \
+  -autoplay "${GOD[@]}" -autoplay-out "$OUT" -autoplay-commit "$COMMIT" \
   -logFile "$LOG" "$@"
 RC=$?
 set -e
