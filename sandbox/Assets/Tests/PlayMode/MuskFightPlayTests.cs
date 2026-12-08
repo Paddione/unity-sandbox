@@ -14,6 +14,7 @@ public class MuskFightPlayTests
     public void Setup()
     {
         RunProfile.Reset();
+        CutsceneDirector.ResetRun();
         MuskBossController.ResetRun();
         MuskTweetCard.ResetRun();
         SessionComplete.ResetRun();
@@ -38,11 +39,18 @@ public class MuskFightPlayTests
         MuskBossController.ResetRun();
         MuskTweetCard.ResetRun();
         SessionComplete.ResetRun();
+        CutsceneDirector.ResetRun();
         RunProfile.Reset();
     }
 
     GameObject Musk(Vector3 at)
     {
+        // sloplike-act-one-single-boss: Musk is the Act-I gate boss; release him
+        // (Act I's other quests done, spawn cutscene already played).
+        var parts = new System.Collections.Generic.List<string>();
+        foreach (var id in ActBossGate.RequiredQuests(1)) parts.Add(id + ":" + StoryStatus.Done + ":");
+        RunProfile.Story.Merge(string.Join(";", parts));
+        RunProfile.Story.Flags.Add(ActBossGate.SpawnFlag(1));
         var go = new GameObject(MuskBossController.BossName);
         go.tag = "Husk";
         go.transform.position = at;
