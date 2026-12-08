@@ -267,6 +267,8 @@ public sealed class SessionAutoplay : MonoBehaviour
         result.combos = ClassCombos.TriggeredLines();
         result.navPlans = mover.Nav.Plans;
         result.navWarps = mover.Warps;
+        Log($"roles: leaps={Leaper.Leaps} leapHits={Leaper.HeroHits} heals={Mender.Heals} summons={Summoner.Summons} " +
+            $"affixBlasts={EliteAffix.Blasts} armorAbsorbed={EliteAffix.ArmorAbsorbed}"); // sloplike-enemy-variety
         Log($"DONE phases={phasesDone} huskKills={huskKills} bossKills={bossKills} " +
             $"phaseTwo={BossController.PhaseTwoEntries} overlay={SessionComplete.Shown} " +
             $"exceptions={exceptionCount} party={string.Join(",", result.partyRoles)} " +

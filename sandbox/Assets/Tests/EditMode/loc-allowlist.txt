@@ -407,3 +407,15 @@ DiabloShotCheck.CombatFeel.cs	combat-feel: hitReactions={EnemyHealth.HitReaction
 DiabloShotCheck.CombatFeel.cs	combat-feel: rings={AttackTelegraph.RingsShown} active={AttackTelegraph.ActiveMarkers}
 DiabloShotCheck.cs	DONE {index} combat-feel shots
 Enemies/Summoner.cs	Rufer Minion_
+Net/CoopAutoplay.cs	roles: leaps={Leaper.Leaps} heals={Mender.Heals} summons={Summoner.Summons} affixBlasts={EliteAffix.Blasts}
+SessionAutoplay.cs	roles: leaps={Leaper.Leaps} leapHits={Leaper.HeroHits} heals={Mender.Heals} summons={Summoner.Summons} 
+SessionAutoplay.cs	affixBlasts={EliteAffix.Blasts} armorAbsorbed={EliteAffix.ArmorAbsorbed}
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: leaper state={(leaper != null ? leaper.Current.ToString() : 
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: FAIL no leaper
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: mender channeling={(mender != null && mender.Channeling)} heals={Mender.Heals}
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: FAIL no mender
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: summons={Summoner.Summons} live={(caller != null ? caller.LiveMinions : -1)}
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: FAIL no summoner
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: affix bar '{DiabloTargetBar.DisplayName(armored.gameObject)}'
+DiabloShotCheck.EnemyVariety.cs	enemy-variety: FAIL no armored elite
+DiabloShotCheck.cs	DONE {index} enemy-variety shots

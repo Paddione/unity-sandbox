@@ -16,3 +16,4 @@
 {"commit": "9d2d2b4", "duration_s": 58.1, "label": "sloplike-goal-closeout windows-player", "note": "sloplike-goal-closeout windows-player", "size_mb": 211, "target": "windows-player", "ts": "2026-12-01T18:13:27Z"}
 {"commit": "56c79e8", "duration_s": 65.7, "label": "sloplike-r1-r3 windows-player", "note": "sloplike-r1-r3 windows-player", "size_mb": 211, "target": "windows-player", "ts": "2026-12-01T19:31:15Z"}
 {"commit": "1173bbe", "duration_s": 28.2, "label": "server-addressables target-restore", "note": "server-addressables target-restore", "size_mb": 176, "target": "windows-player", "ts": "2026-12-01T21:23:32Z"}
+{"commit": "5484a11", "duration_s": 44.2, "label": "sloplike-enemy-variety windows-player", "note": "sloplike-enemy-variety windows-player", "size_mb": 180, "target": "windows-player", "ts": "2026-12-08T21:35:14Z"}
