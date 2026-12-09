@@ -45,7 +45,7 @@ public sealed class ShardField : MonoBehaviour
     public const float Telegraph = 1.0f;
     public const float Active = 3f;
     public const float TickInterval = 0.75f;
-    public const int Damage = 1;
+    public const int Damage = 2; // sloplike-balance-progression: was 1
 
     public static int Fields;
     public static int HeroHits;
