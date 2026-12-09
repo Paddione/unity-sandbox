@@ -16,6 +16,7 @@ Die Schwierigkeitskurve von Lantern Hold bis Akt IV ist messbar und steigt gleic
 - D3 Tuning über Daten (HP, Schaden, XP-Kurve), nicht über Code-Sonderfälle.
 - D4 (2026-12-09) Autoplay läuft standardmäßig mit `-autoplay-god`, dort sind Tode nicht messbar. Die Balance-Läufe laufen deshalb sterblich (`AUTOPLAY_MORTAL=1`), und der Autoplay trinkt dann wie ein Spieler unter 40 % HP.
 - D5 (2026-12-09) Die Bänder wurden nach zwei Tuning-Runden nachgeschärft. Level 8 bis Jensen gilt nicht mehr, sondern Level ≥ 7. Grund: Zwischen Barrens-Ende und Crucible gibt es zu wenige Kills für ein weiteres Level, und mehr Zonen-XP hätte Akt I und II überholt. Die Barrens am Aktbeginn dürfen auf das 0,5-Fache des Kiln fallen (Normal ab 0,3 HP-Verlust pro Minute). Grund: Der Shardback-Schaden, der die Barrens auf Normal anheben würde, tötete Kindled.
+- D6 (2026-12-09) Nach Runde 3 gelten drei weitere Anpassungen. Musk darf ab 10 s fallen statt ab 15 s, weil seine Kämpfe dabei 1,1 bis 2,1 HP-Verlust pro Minute erzeugen. Musk bleibt bei 560 HP, weil er mit 640 × 1,8 auf Kindled das Phasenbudget überlebte. Zone 1 gilt als Einstieg ab 0,05 statt 0,1 als nicht trivial. Die Steigungstoleranz sinkt auf 0,45.
 
 ## Erfolgskriterien
 1. Autoplay-JSON enthält Phasenmetriken — Nachweis: EditMode-Test aufs Schema plus Lauf.

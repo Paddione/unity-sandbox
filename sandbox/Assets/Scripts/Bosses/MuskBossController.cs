@@ -15,7 +15,7 @@ using UnityEngine;
 /// </summary>
 public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
 {
-    public const int MaxHP = 640;
+    public const int MaxHP = 560; // sloplike-balance-progression: was 320; 640 outlasted the Kindled phase budget
     public const string BossName = "Musk";
     public const float AggroRange = 18f;
     public const float RobotTelegraph = 0.7f;
