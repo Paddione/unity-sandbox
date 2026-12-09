@@ -19,6 +19,8 @@ public static class SectorRules
     public const float EliteHpMul = 2.2f;
     public const float WardenHpMul = 4f;
     public static readonly int[] WaveSizes = { 6, 8, 10 };
+    /// <summary>Zone enemies within this radius of the arena centre leave when a run starts.</summary>
+    public const float SealRadius = 20f;
 
     /// <summary>Behaviour roles cycled through a wave; four kinds so every wave holds at least three.</summary>
     public enum Kind { Melee, Leap, Support, Summoner }

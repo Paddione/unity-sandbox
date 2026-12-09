@@ -168,6 +168,26 @@ public class SectorRunTests
     }
 
     [UnityTest]
+    public IEnumerator Start_SealsTheArena_ZoneEnemiesNearbyLeave_FarOnesStay()
+    {
+        var centre = SectorRules.Arenas[SectorRules.ArenaIndex(1, 11)];
+        var near = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        near.name = "Zone Husk_near";
+        near.transform.position = centre + new Vector3(5f, 0f, 3f);
+        near.AddComponent<EnemyHealth>().SetTier(10, LootTier.Normal);
+        var far = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        far.name = "Zone Husk_far";
+        far.transform.position = centre + new Vector3(SectorRules.SealRadius + 5f, 0f, 0f);
+        far.AddComponent<EnemyHealth>().SetTier(10, LootTier.Normal);
+        var run = SectorRun.Begin(hero, 1, 11);
+        yield return null;
+        Assert.AreEqual(1, run.Sealed);
+        Assert.IsTrue(near == null, "zone enemy inside the seal radius left");
+        Assert.IsTrue(far != null, "zone enemy outside stays");
+        Object.DestroyImmediate(far);
+    }
+
+    [UnityTest]
     public IEnumerator TimeOut_EndsWithoutReward_AndClearsTheWave()
     {
         var run = SectorRun.Begin(hero, 1, 3);

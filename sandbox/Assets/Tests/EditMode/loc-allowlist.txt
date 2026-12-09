@@ -335,6 +335,10 @@ SessionAutoplay.cs	perf: no WorldMapUI on the hero, map stays closed
 DiabloShotCheck.CharSelect.cs	)} controller={(ctrl != null)} camDist={camDist:0.0} pause={pause} class={RunProfile.ClassId} name={RunProfile.Hero.heroName}
 DiabloShotCheck.cs	DONE {index} charselect shots
 DiabloShotCheck.cs	DONE {index} menu shots
+DiabloShotCheck.cs	DONE {index} sector shots
+DiabloShotCheck.Sector.cs	FAIL no sector terminal
+DiabloShotCheck.Sector.cs	FAIL sector run did not start
+DiabloShotCheck.Sector.cs	FAIL sector not cleared
 DiabloShotCheck.CharSelect.cs	NEW_HERO_RELOAD {(ok ? 
 Menu/ClassSelectUI.cs	[Class] Fresh hero stands after the reload.
 Menu/ClassSelectUI.cs	[Class] Resumed the saved hero after the reload.

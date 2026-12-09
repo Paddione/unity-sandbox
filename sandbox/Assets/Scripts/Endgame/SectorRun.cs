@@ -34,6 +34,8 @@ public sealed class SectorRun : MonoBehaviour
     public float ReturnAt { get; private set; } = -1f;
     public SectorCache Cache { get; private set; }
     public IReadOnlyList<EnemyHealth> WaveEnemies => wave;
+    /// <summary>Zone enemies removed from the arena when the run began.</summary>
+    public int Sealed { get; private set; }
 
     readonly List<EnemyHealth> wave = new List<EnemyHealth>();
     GameObject hero;
@@ -77,8 +79,9 @@ public sealed class SectorRun : MonoBehaviour
         State = Phase.Running;
         BuildHud();
         ZoneTravel.TeleportHero(hero, SectorRules.ArrivalFor(Arena));
+        Sealed = SealArena(SectorRules.Arenas[Arena]);
         SpawnWave(0);
-        Debug.Log($"[Sector] start tier={tier} arena={Arena} seed={seed}");
+        Debug.Log($"[Sector] start tier={tier} arena={Arena} seed={seed} sealed={Sealed}");
     }
 
     void Update() => Tick(Time.deltaTime);
@@ -133,6 +136,36 @@ public sealed class SectorRun : MonoBehaviour
             }
         }
         Debug.Log($"[Sector] wave {index + 1}/{SectorRules.WaveSizes.Length} enemies={wave.Count}");
+    }
+
+    /// <summary>
+    /// Seal the arena: the zone's own enemies within <see cref="SectorRules.SealRadius"/>
+    /// leave, so the waves are the whole fight and "cleared" means cleared.
+    /// Bosses (any component named *Boss*) stay untouched.
+    /// </summary>
+    static int SealArena(Vector3 centre)
+    {
+        int n = 0;
+        float r2 = SectorRules.SealRadius * SectorRules.SealRadius;
+        foreach (var e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+        {
+            if (e == null || e.IsDead) continue;
+            var d = e.transform.position - centre;
+            d.y = 0f;
+            if (d.sqrMagnitude > r2 || IsBoss(e.gameObject)) continue;
+            var no = e.GetComponent<Unity.Netcode.NetworkObject>();
+            if (no != null && no.IsSpawned) no.Despawn(true);
+            else Destroy(e.gameObject);
+            n++;
+        }
+        return n;
+    }
+
+    static bool IsBoss(GameObject go)
+    {
+        foreach (var c in go.GetComponents<MonoBehaviour>())
+            if (c != null && c.GetType().Name.Contains("Boss")) return true;
+        return false;
     }
 
     EnemyHealth Spawn(string name, Vector3 at, float hpMul, int dmgBonus, LootTier tier, float scale)
