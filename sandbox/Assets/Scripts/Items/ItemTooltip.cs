@@ -34,6 +34,7 @@ public sealed class ItemTooltip : MonoBehaviour
     Text hoverMeta;
     Text hoverBody;
     Text hoverHint;
+    Outline hoverRing;
 
     ItemInstance item;
     Equipment equipment;
@@ -133,6 +134,7 @@ public sealed class ItemTooltip : MonoBehaviour
         hoverTag.text = tradeTag ?? "";
         hoverTitle.text = LootDrop.ItemLabel(item);
         hoverTitle.color = DiabloPalette.Rarity(item.rarity);
+        HudChrome.SetTipRing(hoverRing, DiabloPalette.Rarity(item.rarity));
         hoverMeta.text = MetaLine(item);
         hoverBody.text = compare ? CompareBody(item, worn, equipment) : PlainBody(item, equipment);
         hoverHint.gameObject.SetActive(equippable && !compare && !ReferenceEquals(worn, item));
@@ -313,50 +315,31 @@ public sealed class ItemTooltip : MonoBehaviour
         fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        equippedCard = MakeCard(root, "EquippedCard", DiabloPalette.ParchmentDim);
+        equippedCard = MakeCard(root, "EquippedCard", DiabloPalette.ParchmentDim, out _);
         var eqTag = CardText(equippedCard.transform, "Tag", 12, DiabloPalette.TrimGold, FontStyle.Bold);
         eqTag.text = Loc.T("inv.tip.equipped");
-        equippedTitle = CardText(equippedCard.transform, "Title", 17, DiabloPalette.Parchment, FontStyle.Bold);
-        equippedBody = CardText(equippedCard.transform, "Body", 14, DiabloPalette.Parchment, FontStyle.Normal);
+        equippedTitle = CardText(equippedCard.transform, "Title", 18, DiabloPalette.Parchment, FontStyle.Bold, display: true);
+        HudChrome.TipRule(equippedCard.transform);
+        equippedBody = CardText(equippedCard.transform, "Body", 15, DiabloPalette.Parchment, FontStyle.Normal);
 
-        var hoverCard = MakeCard(root, "HoverCard", DiabloPalette.TrimGold);
+        var hoverCard = MakeCard(root, "HoverCard", DiabloPalette.TrimGold, out hoverRing);
         hoverTag = CardText(hoverCard.transform, "Tag", 12, DiabloPalette.TrimGold, FontStyle.Bold);
-        hoverTitle = CardText(hoverCard.transform, "Title", 18, DiabloPalette.Parchment, FontStyle.Bold);
-        hoverMeta = CardText(hoverCard.transform, "Meta", 13, DiabloPalette.ParchmentDim, FontStyle.Normal);
-        hoverBody = CardText(hoverCard.transform, "Body", 14, DiabloPalette.Parchment, FontStyle.Normal);
-        hoverHint = CardText(hoverCard.transform, "Hint", 12, DiabloPalette.ParchmentDim, FontStyle.Italic);
+        hoverTitle = CardText(hoverCard.transform, "Title", 19, DiabloPalette.Parchment, FontStyle.Bold, display: true);
+        hoverMeta = CardText(hoverCard.transform, "Meta", 14, DiabloPalette.ParchmentDim, FontStyle.Normal);
+        HudChrome.TipRule(hoverCard.transform);
+        hoverBody = CardText(hoverCard.transform, "Body", 15, DiabloPalette.Parchment, FontStyle.Normal);
+        hoverHint = CardText(hoverCard.transform, "Hint", 13, DiabloPalette.ParchmentDim, FontStyle.Italic);
         rootGo.SetActive(false);
     }
 
-    static GameObject MakeCard(Transform parent, string name, Color edge)
+    static GameObject MakeCard(Transform parent, string name, Color ring, out Outline ringOutline)
     {
         var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
-        var bg = go.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.TooltipBackground();
-        bg.type = Image.Type.Sliced;
-        bg.raycastTarget = false;
-        var outline = go.AddComponent<Outline>();
-        outline.effectColor = new Color(edge.r, edge.g, edge.b, 0.55f);
-        outline.effectDistance = new Vector2(1.5f, -1.5f);
-        var v = go.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(14, 14, 10, 12);
-        v.spacing = 4f;
-        v.childControlWidth = true;
-        v.childControlHeight = true;
-        v.childForceExpandWidth = true;
-        v.childForceExpandHeight = false;
-        DiabloUIFactory.SetLayout(go, prefW: CardWidth);
+        ringOutline = HudChrome.TipCard(go, ring, CardWidth);
         return go;
     }
 
-    static Text CardText(Transform parent, string name, int size, Color color, FontStyle style)
-    {
-        var t = DiabloUIFactory.MakeText(parent, name, "", size, color, TextAnchor.UpperLeft);
-        t.fontStyle = style;
-        t.raycastTarget = false;
-        t.horizontalOverflow = HorizontalWrapMode.Wrap;
-        t.verticalOverflow = VerticalWrapMode.Overflow;
-        return t;
-    }
+    static Text CardText(Transform parent, string name, int size, Color color, FontStyle style, bool display = false)
+        => HudChrome.TipText(parent, name, size, color, style, display);
 }

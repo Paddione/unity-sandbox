@@ -20,9 +20,9 @@ public sealed class DiabloCharacterUI : MonoBehaviour
     Text headerSubText;
     Text attrPointsText;
     Text skillPointsText;
-    Text strengthText;
-    Text vitalityText;
-    Text focusText;
+    Text strengthText, strengthFx;
+    Text vitalityText, vitalityFx;
+    Text focusText, focusFx;
     Text detailText;
     Image portraitImg;
     readonly List<(DiabloSkills.Skill skill, Text label, Button plus)> skillRows = new List<(DiabloSkills.Skill, Text, Button)>();
@@ -118,10 +118,13 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         skillPointsText.text = Loc.F("char.skillpoints", sheet.freeSkillPoints);
         skillPointsText.color = sheet.freeSkillPoints > 0 ? DiabloPalette.GoldBright : DiabloPalette.ParchmentDim;
 
-        strengthText.text = Loc.F("char.strength.line", sheet.strength, sheet.strength * CharacterSheet.StrengthMeleePerPoint);
-        vitalityText.text = Loc.F("char.vitality.line", sheet.vitality, sheet.VitalityLife());
+        strengthText.text = sheet.strength.ToString();
+        strengthFx.text = Loc.F("char.tile.strength.fx", sheet.strength * CharacterSheet.StrengthMeleePerPoint);
+        vitalityText.text = sheet.vitality.ToString();
+        vitalityFx.text = Loc.F("char.tile.vitality.fx", sheet.VitalityLife());
         float factor = RunProfile.Class.focusSkillFactor;
-        focusText.text = Loc.F("char.focus.line", sheet.focus, (sheet.FocusSkillMultiplier(factor) - 1f) * 100f, (1f - sheet.CooldownMultiplier()) * 100f);
+        focusText.text = sheet.focus.ToString();
+        focusFx.text = Loc.F("char.tile.focus.fx", (sheet.FocusSkillMultiplier(factor) - 1f) * 100f, (1f - sheet.CooldownMultiplier()) * 100f);
 
         foreach (var (skill, text, plus) in skillRows)
         {
@@ -140,9 +143,10 @@ public sealed class DiabloCharacterUI : MonoBehaviour
     string RowText(CharacterSheet sheet, DiabloSkills.Skill skill)
     {
         int rank = sheet.GetRank(skill);
-        string line = $"{DiabloSkills.SkillName(skill)}  {RankPips(rank)}";
+        string line = $"<b>{DiabloSkills.SkillName(skill)}</b>";
         if (sheet.IsEmpowered(skill))
-            line += "  " + Loc.T("char.skill.empowered");
+            line += Loc.F("char.skill.empowered.tag", DiabloPalette.ToHex(DiabloPalette.GoldCoin), Loc.T("char.skill.empowered"));
+        line += "\n" + RankPips(rank);
         if (skill == DiabloSkills.Skill.Cleave)
         {
             string variant = RunProfile.GetSkillVariant(RunProfile.Class.id, skill);
@@ -167,16 +171,10 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         }
         else if (skill == DiabloSkills.Skill.Wisps && skills != null)
             line += Loc.F("char.skill.wisps", skills.WispCountFor(sheet.wispsRank));
-        return line;
+        return line.Replace("  (", $"  <color={DiabloPalette.ToHex(DiabloPalette.ParchmentDim)}>(").Replace(")", ")</color>");
     }
 
-    static string RankPips(int rank)
-    {
-        var sb = new System.Text.StringBuilder();
-        for (int i = 0; i < CharacterSheet.MaxSkillRank; i++)
-            sb.Append(i < rank ? '●' : '○');
-        return sb.ToString();
-    }
+    static string RankPips(int rank) => HudChrome.Pips(rank, CharacterSheet.MaxSkillRank);
 
     public void SpendFireball() => SpendRank(DiabloSkills.Skill.Fireball);
     public void SpendArrow() => SpendRank(DiabloSkills.Skill.Arrow);
@@ -277,94 +275,98 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         building = true;
         var canvasGo = new GameObject("CharacterCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 10);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above minimap and quest tracker
 
-        var panelGo = DiabloUIFactory.MakePanel(canvasGo.transform, "Panel", new Vector2(530f, 650f), new Vector2(-18f, 0f));
-        // Six-skill classes (Lanternbearer) plus variant lines outgrow a fixed height: fit to content.
-        var fit = panelGo.AddComponent<ContentSizeFitter>();
+        // Character sheet (story-figur spec): menu panel on the right edge,
+        // attribute tiles, skill rows with 44 px buttons, detail card, key footer.
+        var pr = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(PanelWidth, 900f), Vector2.zero,
+            Loc.T("char.title"), () => SetOpen(false), spacing: 10f);
+        pr.anchorMin = pr.anchorMax = pr.pivot = new Vector2(1f, 0.5f);
+        pr.anchoredPosition = new Vector2(-18f, 0f);
+        // Six-skill classes plus variant lines outgrow a fixed height: fit to content.
+        var fit = pr.gameObject.AddComponent<ContentSizeFitter>();
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        var pr = panelGo.GetComponent<RectTransform>();
-        pr.anchorMin = new Vector2(1f, 0.5f);
-        pr.anchorMax = new Vector2(1f, 0.5f);
-        pr.pivot = new Vector2(1f, 0.5f);
+        var panelGo = pr.gameObject;
+        panelGo.GetComponent<VerticalLayoutGroup>().childControlHeight = true;
 
-        var layout = panelGo.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(16, 16, 14, 14);
-        layout.spacing = 7f;
-        layout.childControlWidth = true;
-        layout.childControlHeight = false;
-
-        DiabloUIFactory.MakeHeader(panelGo.transform, Loc.T("char.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => SetOpen(false));
-
-        // Portrait + Hero Class card
-        var topRow = DiabloUIFactory.MakeHorizontalRow(panelGo.transform, "HeroIdentityRow", 12f, 68f);
-        topRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
-        var pFrame = new GameObject("PortraitSlot", typeof(RectTransform));
-        pFrame.transform.SetParent(topRow.transform, false);
-        DiabloUIFactory.SetLayout(pFrame, prefH: 64f, prefW: 64f);
-        var pfImg = pFrame.AddComponent<Image>();
-        pfImg.sprite = DiabloMenuArt.SlotBackground(ItemRarity.Unique, 64);
-        pfImg.type = Image.Type.Sliced;
-
-        var pGo = new GameObject("Portrait", typeof(RectTransform));
-        pGo.transform.SetParent(pFrame.transform, false);
-        portraitImg = pGo.AddComponent<Image>();
-        portraitImg.sprite = DiabloMenuArt.ClassPortrait(RunProfile.ClassId);
+        var topRow = HudChrome.Row(panelGo.transform, "HeroIdentityRow", 72f, 14f);
+        var pFrame = HudChrome.Img(topRow.transform, "PortraitSlot", null, DiabloPalette.MenuChip);
+        var pfo = pFrame.gameObject.AddComponent<Outline>();
+        pfo.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        pfo.effectDistance = new Vector2(1f, -1f);
+        DiabloUIFactory.SetLayout(pFrame.gameObject, prefH: 72f, prefW: 72f);
+        portraitImg = HudChrome.Img(pFrame.transform, "Portrait", DiabloMenuArt.ClassPortrait(RunProfile.ClassId), Color.white);
         portraitImg.preserveAspect = true;
-        var pir = pGo.GetComponent<RectTransform>();
-        pir.anchorMin = Vector2.zero;
-        pir.anchorMax = Vector2.one;
-        pir.offsetMin = new Vector2(4f, 4f);
-        pir.offsetMax = new Vector2(-4f, -4f);
+        HudChrome.Stretch(portraitImg.rectTransform, 4f);
+        headerSubText = HudChrome.Body(topRow.transform, "HeroClassSub", "", 16, DiabloPalette.Parchment);
+        headerSubText.horizontalOverflow = HorizontalWrapMode.Wrap;
+        DiabloUIFactory.SetLayout(headerSubText.gameObject, prefH: 72f, flexW: 1f);
 
-        headerSubText = DiabloUIFactory.MakeText(topRow.transform, "HeroClassSub", "", 16, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(headerSubText.gameObject, prefH: 60f, flexW: 1f);
+        HudChrome.SectionLabel(panelGo.transform, "AttrSection", Loc.T("char.section.attr"));
+        var attrRow = HudChrome.Row(panelGo.transform, "AttrRow", 84f, 10f, expand: true);
+        AttrTile(attrRow.transform, "STR", Loc.T("char.tile.strength"), out strengthText, out strengthFx,
+            Loc.T("char.strength.tip"), () => StatHoverData("strength"));
+        AttrTile(attrRow.transform, "VIT", Loc.T("char.tile.vitality"), out vitalityText, out vitalityFx,
+            Loc.T("char.vitality.tip"), () => StatHoverData("vitality"));
+        AttrTile(attrRow.transform, "FOC", Loc.T("char.tile.focus"), out focusText, out focusFx,
+            Loc.T("char.focus.tip"), () => StatHoverData("focus"));
+        attrPointsText = HudChrome.Hint(panelGo.transform, "AttrTemplate", Loc.T("char.attrpoints.zero"), 14);
 
-        DiabloUIFactory.MakeDivider(panelGo.transform);
-
-        attrPointsText = DiabloUIFactory.MakeText(panelGo.transform, "AttrTemplate", Loc.T("char.attrpoints.zero"), 16, DiabloPalette.GoldBright);
-        attrPointsText.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(attrPointsText.gameObject, prefH: 24f, flexW: 1f);
-
-        AddLabelRow(panelGo.transform, "STR", out strengthText,
-            Loc.T("char.strength.tip"), infoProvider: () => StatHoverData("strength"));
-        AddLabelRow(panelGo.transform, "VIT", out vitalityText,
-            Loc.T("char.vitality.tip"), infoProvider: () => StatHoverData("vitality"));
-        AddLabelRow(panelGo.transform, "FOC", out focusText,
-            Loc.T("char.focus.tip"), infoProvider: () => StatHoverData("focus"));
-
-        DiabloUIFactory.MakeDivider(panelGo.transform);
-
-        skillPointsText = DiabloUIFactory.MakeText(panelGo.transform, "SkillPoints", Loc.T("char.skillpoints.zero"), 16, DiabloPalette.GoldBright);
-        skillPointsText.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(skillPointsText.gameObject, prefH: 24f, flexW: 1f);
+        var skillHead = HudChrome.Row(panelGo.transform, "SkillHead", 28f, 10f);
+        var sl = HudChrome.Display(skillHead.transform, "SkillSection", Loc.T("char.section.skills"), 15, DiabloPalette.TrimGold);
+        DiabloUIFactory.SetLayout(sl.gameObject, prefH: 28f, flexW: 1f);
+        skillPointsText = HudChrome.Body(skillHead.transform, "SkillPoints", Loc.T("char.skillpoints.zero"), 15, DiabloPalette.GoldCoin,
+            TextAnchor.MiddleRight, bold: true);
+        DiabloUIFactory.SetLayout(skillPointsText.gameObject, prefH: 28f, prefW: 240f);
 
         var skillsGo = new GameObject("SkillRowsContainer", typeof(RectTransform));
         skillsGo.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(skillsGo, prefH: 214f, flexW: 1f);
+        DiabloUIFactory.SetLayout(skillsGo, prefH: 0f, flexW: 1f);
         var sv = skillsGo.AddComponent<VerticalLayoutGroup>();
-        sv.spacing = 6f;
+        sv.spacing = SkillRowSpacing;
         sv.childControlWidth = true;
-        sv.childControlHeight = false;
+        sv.childControlHeight = true;
+        sv.childForceExpandHeight = false;
         skillSection = skillsGo.transform;
 
         panelRoot = panelGo.transform;
         BuildSkillRows();
-        variantText = DiabloUIFactory.MakeText(panelGo.transform, "VariantLines", "", 13, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(variantText.gameObject, prefH: 54f, flexW: 1f);
+        variantText = HudChrome.Hint(panelGo.transform, "VariantLines", "", 13, 40f);
+        variantText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-        var tipCard = new GameObject("DetailCard", typeof(RectTransform));
-        tipCard.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(tipCard, prefH: 52f, flexW: 1f);
-        var tcBg = tipCard.AddComponent<Image>();
-        tcBg.sprite = DiabloMenuArt.TooltipBackground();
-        tcBg.type = Image.Type.Sliced;
-        var tv = tipCard.AddComponent<VerticalLayoutGroup>();
-        tv.padding = new RectOffset(10, 10, 6, 6);
-        detailText = DiabloUIFactory.MakeText(tipCard.transform, "Detail", Loc.T("char.hint"), 13, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(detailText.gameObject, prefH: 38f, flexW: 1f);
+        var tipCard = HudChrome.Inset(panelGo.transform, "DetailCard", 64f);
+        detailText = HudChrome.Body(tipCard.transform, "Detail", Loc.T("char.hint"), 14, DiabloPalette.ParchmentDim, TextAnchor.UpperLeft);
+        detailText.horizontalOverflow = HorizontalWrapMode.Wrap;
+        HudChrome.Stretch(detailText.rectTransform, 12f);
 
+        HudChrome.PinBottom(HudChrome.KeyFooter(panelGo.transform, "Footer",
+            ("C", Loc.T("vendor.key.toggle")), ("Esc", Loc.T("town.key.close"))), 44f);
         building = false;
+    }
+
+    const float PanelWidth = 560f;
+    const float SkillRowHeight = 56f;
+    const float SkillRowSpacing = 8f;
+
+    /// <summary>Attribute tile "Row&lt;key&gt;": caption, Cinzel value, effect line, hover breakdown.</summary>
+    void AttrTile(Transform parent, string key, string caption, out Text value, out Text effect, string tooltip,
+        System.Func<(string title, string meta, string body, string hint)> infoProvider)
+    {
+        var box = HudChrome.Inset(parent, "Row" + key);
+        box.raycastTarget = true; // hover target
+        DiabloUIFactory.SetLayout(box.gameObject, prefH: 84f, flexW: 1f);
+        var c = HudChrome.Body(box.transform, "Caption", caption, 13, DiabloPalette.ParchmentDim);
+        HudChrome.TopLeft(c.rectTransform, 14f, 8f, 150f, 18f);
+        value = HudChrome.Display(box.transform, "ValueLabel", "", 24, DiabloPalette.GoldCoin);
+        HudChrome.TopLeft(value.rectTransform, 14f, 26f, 150f, 30f);
+        effect = HudChrome.Body(box.transform, "Effect", "", 13, DiabloPalette.Parchment);
+        effect.horizontalOverflow = HorizontalWrapMode.Overflow;
+        HudChrome.TopLeft(effect.rectTransform, 14f, 58f, 150f, 18f);
+        var hover = box.gameObject.AddComponent<HoverInfoSource>();
+        hover.Bind(gameObject, infoProvider, onEnter: () =>
+        {
+            if (detailText != null && !string.IsNullOrEmpty(tooltip)) detailText.text = tooltip;
+        });
     }
 
     /// <summary>One rank row per class skill (rebuilt cleanly inside dedicated container above DetailCard).</summary>
@@ -386,16 +388,20 @@ public sealed class DiabloCharacterUI : MonoBehaviour
             var sk = skill;
             AddRow(parent, HeroLoadout.Keys[slot], spr, out Text text, out Button plus, () => SpendRank(sk),
                 Loc.F("char.skill.tip", HeroLoadout.KeyLabel(slot), DiabloSkills.SkillName(sk), CharacterSheet.MaxSkillRank)
-                    + "\n" + DiabloSkills.SkillDescription(sk), 44f, () => SkillHoverData(sk));
+                    + "\n" + DiabloSkills.SkillDescription(sk), SkillRowHeight, () => SkillHoverData(sk));
             skillRows.Add((sk, text, plus));
             if (SkillVariantCatalog.VariantIds(cls.id, sk).Length >= 2)
             {
-                var vBtn = DiabloUIFactory.MakeSmallButton(text.transform.parent, Loc.T("char.variant.btn"), () => CycleVariant(sk), 30f, 118f);
-                vBtn.gameObject.name = "VariantButton";
+                var vBtn = HudChrome.MenuButton(text.transform.parent, "VariantButton", Loc.T("char.variant.btn"), MenuButtonKind.Plain,
+                    () => CycleVariant(sk), 14);
+                DiabloUIFactory.SetLayout(vBtn.gameObject, prefH: 44f, prefW: 120f);
                 vBtn.transform.SetSiblingIndex(plus.transform.GetSiblingIndex());
                 variantButtons.Add((sk, vBtn, vBtn.GetComponentInChildren<Text>()));
             }
         }
+        var le = parent.GetComponent<LayoutElement>();
+        if (le != null && parent == skillSection)
+            le.preferredHeight = Mathf.Max(0, skillRows.Count) * (SkillRowHeight + SkillRowSpacing) - SkillRowSpacing;
         builtFor = LoadoutKey();
     }
 
@@ -413,85 +419,41 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         return (data.title, data.meta, data.body, "");
     }
 
-    /// <summary>
-    /// Attribute row without a spend button (sloplike-levelup-empower D3):
-    /// auto-assigned values stay read-only, only the hover breakdown remains.
-    /// </summary>
-    void AddLabelRow(Transform parent, string key, out Text value, string tooltip,
-        System.Func<(string title, string meta, string body, string hint)> infoProvider = null)
-    {
-        var row = new GameObject("Row" + key, typeof(RectTransform));
-        row.transform.SetParent(parent, false);
-        DiabloUIFactory.SetLayout(row, prefH: 38f, flexW: 1f);
-        var bg = row.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.TooltipBackground();
-        bg.type = Image.Type.Sliced;
-
-        var hz = row.AddComponent<HorizontalLayoutGroup>();
-        hz.padding = new RectOffset(8, 8, 4, 4);
-        hz.spacing = 8f;
-        hz.childAlignment = TextAnchor.MiddleLeft;
-        hz.childControlWidth = true;
-        hz.childControlHeight = false;
-        hz.childForceExpandWidth = false;
-
-        value = DiabloUIFactory.MakeText(row.transform, "ValueLabel", "", 15, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(value.gameObject, prefH: 30f, flexW: 1f);
-
-        if (!string.IsNullOrEmpty(tooltip) || infoProvider != null)
-        {
-            var hover = row.AddComponent<HoverInfoSource>();
-            hover.Bind(gameObject, infoProvider, onEnter: () =>
-            {
-                if (detailText != null && !string.IsNullOrEmpty(tooltip)) detailText.text = tooltip;
-            });
-        }
-    }
-
     void AddRow(Transform parent, string key, Sprite iconSprite, out Text value, out Button plusBtn,
-        UnityEngine.Events.UnityAction onPlus, string tooltip, float height = 38f,
+        UnityEngine.Events.UnityAction onPlus, string tooltip, float height = SkillRowHeight,
         System.Func<(string title, string meta, string body, string hint)> infoProvider = null)
     {
-        var row = new GameObject("Row" + key, typeof(RectTransform));
-        row.transform.SetParent(parent, false);
+        var bg = HudChrome.Inset(parent, "Row" + key);
+        bg.raycastTarget = true; // hover target
+        var row = bg.gameObject;
         DiabloUIFactory.SetLayout(row, prefH: height, flexW: 1f);
-        var bg = row.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.TooltipBackground();
-        bg.type = Image.Type.Sliced;
-
         var hz = row.AddComponent<HorizontalLayoutGroup>();
-        hz.padding = new RectOffset(8, 8, 4, 4);
-        hz.spacing = 8f;
+        hz.padding = new RectOffset(6, 8, 6, 6);
+        hz.spacing = 10f;
         hz.childAlignment = TextAnchor.MiddleLeft;
         hz.childControlWidth = true;
         hz.childControlHeight = false;
         hz.childForceExpandWidth = false;
 
+        var slot = HudChrome.Img(row.transform, "SkillSlot", DiabloMenuArt.SlotBackground(null, 64), Color.white);
+        slot.type = Image.Type.Sliced;
+        DiabloUIFactory.SetLayout(slot.gameObject, prefH: 44f, prefW: 44f);
         if (iconSprite != null)
         {
-            var slotGo = new GameObject("SkillSlot", typeof(RectTransform));
-            slotGo.transform.SetParent(row.transform, false);
-            DiabloUIFactory.SetLayout(slotGo, prefH: 34f, prefW: 34f);
-            var sImg = slotGo.AddComponent<Image>();
-            sImg.sprite = DiabloMenuArt.SlotBackground(null, 64);
-            sImg.type = Image.Type.Sliced;
-            var iGo = new GameObject("Icon", typeof(RectTransform));
-            iGo.transform.SetParent(slotGo.transform, false);
-            var iImg = iGo.AddComponent<Image>();
-            iImg.sprite = iconSprite;
-            iImg.preserveAspect = true;
-            var ir = iGo.GetComponent<RectTransform>();
-            ir.anchorMin = Vector2.zero;
-            ir.anchorMax = Vector2.one;
-            ir.offsetMin = new Vector2(3f, 3f);
-            ir.offsetMax = new Vector2(-3f, -3f);
+            var icon = HudChrome.Img(slot.transform, "Icon", iconSprite, Color.white);
+            icon.preserveAspect = true;
+            HudChrome.Stretch(icon.rectTransform, 3f);
         }
+        var k = HudChrome.Body(slot.transform, "Key", key, 11, DiabloPalette.GoldCoin, TextAnchor.LowerRight, bold: true);
+        HudChrome.Stretch(k.rectTransform, 2f);
 
-        value = DiabloUIFactory.MakeText(row.transform, "ValueLabel", "", 15, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(value.gameObject, prefH: 30f, flexW: 1f);
+        value = HudChrome.Body(row.transform, "ValueLabel", "", 15, DiabloPalette.Parchment);
+        value.horizontalOverflow = HorizontalWrapMode.Wrap;
+        value.lineSpacing = 0.95f;
+        DiabloUIFactory.SetLayout(value.gameObject, prefH: height - 8f, flexW: 1f);
 
-        plusBtn = DiabloUIFactory.MakeButton(row.transform, "Plus", "+", 18, true, DiabloPalette.GoldBright, onPlus);
-        DiabloUIFactory.SetLayout(plusBtn.gameObject, prefH: 30f, prefW: 38f);
+        plusBtn = HudChrome.MenuButton(row.transform, "Plus", "+", MenuButtonKind.Gold, onPlus, 20);
+        DiabloUIFactory.SetLayout(plusBtn.gameObject, prefH: 44f, prefW: 44f);
 
         if (!string.IsNullOrEmpty(tooltip) || infoProvider != null)
         {

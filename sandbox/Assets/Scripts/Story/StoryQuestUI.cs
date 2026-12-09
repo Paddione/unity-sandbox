@@ -65,15 +65,16 @@ public sealed class StoryQuestUI : MonoBehaviour
     public void Refresh()
     {
         EnsureBuilt();
-        foreach (Transform child in list) Destroy(child.gameObject);
+        HudChrome.ClearChildren(list);
         var s = StoryDirector.State;
         AddOffers(s);
         AddSection(s, true);
         AddSection(s, false);
+        AddDone(s);
         bool any = false;
         foreach (var q in StoryCatalog.All)
             if (s.Status(q.id) > StoryStatus.Available) { any = true; break; }
-        if (!any) AddRow(Loc.T("story.log.empty"), DiabloPalette.ParchmentDim, 15);
+        if (!any) HudChrome.FlowText(list, "EmptyHint", Loc.T("story.log.empty"), 16, DiabloPalette.ParchmentDim);
     }
 
     void AddSection(StoryState s, bool main)
@@ -83,31 +84,45 @@ public sealed class StoryQuestUI : MonoBehaviour
         {
             if (q.main != main) continue;
             int status = s.Status(q.id);
-            if (status == StoryStatus.Locked || status == StoryStatus.Available) continue;
+            if (status == StoryStatus.Locked || status == StoryStatus.Available || status == StoryStatus.Done) continue;
             if (!header)
             {
-                AddRow(Loc.T(main ? "story.log.main" : "story.log.side"), DiabloPalette.TrimGold, 16);
+                Section(Loc.T(main ? "story.log.main" : "story.log.side"));
                 header = true;
             }
-            string mark = status == StoryStatus.Done ? " ✓" : status == StoryStatus.Ready ? " !" : "";
-            string title = Loc.F("story.log.act", q.act) + ": " + Loc.T(q.TitleKey) + mark;
-            if (status == StoryStatus.Done)
-            {
-                AddRow(title, DiabloPalette.ParchmentDim, 17);
-                continue;
-            }
-            AddTrackRow(s, q, title);
-            AddRow(Loc.T(q.SummaryKey), DiabloPalette.ParchmentDim, 13);
-            int zone = WhereZone(q.id);
-            if (zone > 0) AddRow("  " + Loc.F("story.log.where", ActProgress.ZoneName(zone)), DiabloPalette.FenSteel, 13);
-            for (int i = 0; i < q.objectives.Length; i++)
-            {
-                var o = q.objectives[i];
-                string row = "  " + Loc.T(o.textKey);
-                if (o.count > 1) row += "  " + s.Count(q.id, i) + "/" + o.count;
-                else if (s.ObjectiveDone(q, i)) row += " ✓";
-                AddRow(row, s.ObjectiveDone(q, i) ? DiabloPalette.ParchmentDim : DiabloPalette.Parchment, 14);
-            }
+            AddQuestCard(s, q, status);
+        }
+    }
+
+    /// <summary>One card per open task: title, act, ready mark, track switch, summary, zone and objectives.</summary>
+    void AddQuestCard(StoryState s, StoryQuest q, int status)
+    {
+        bool tracked = StoryTracking.IsTracked(s, q.id);
+        var card = HudChrome.ContentCard(list, "Quest_" + q.id, tracked);
+        var row = HudChrome.Row(card, "QuestTrackRow_" + q.id, 44f, 10f);
+        var title = HudChrome.Display(row.transform, "QuestTitle", Loc.T(q.TitleKey), 17, DiabloPalette.GoldBright);
+        title.horizontalOverflow = HorizontalWrapMode.Wrap;
+        DiabloUIFactory.SetLayout(title.gameObject, prefH: 44f, flexW: 1f);
+        HudChrome.Tag(row.transform, "Act", Loc.F("story.log.act", q.act), false);
+        if (status == StoryStatus.Ready) HudChrome.Tag(row.transform, "Ready", Loc.T("story.log.ready"), true);
+        string id = q.id;
+        HudChrome.Chip(row.transform, "Track_" + q.id, Loc.T(tracked ? "story.log.tracked" : "story.log.track"), tracked,
+            () => ToggleTrack(id), 150f);
+
+        HudChrome.FlowText(card, "Summary", Loc.T(q.SummaryKey), 15, DiabloPalette.ParchmentDim);
+        int zone = WhereZone(q.id);
+        if (zone > 0) HudChrome.FlowText(card, "Where", Loc.F("story.log.where", ActProgress.ZoneName(zone)), 14, DiabloPalette.FenSteel);
+        string gold = DiabloPalette.ToHex(DiabloPalette.GoldCoin);
+        string dim = DiabloPalette.ToHex(DiabloPalette.ParchmentDim);
+        for (int i = 0; i < q.objectives.Length; i++)
+        {
+            var o = q.objectives[i];
+            bool done = s.ObjectiveDone(q, i);
+            string text = Loc.T(o.textKey);
+            string row2 = done ? Loc.F("story.log.obj.done", dim, text)
+                : o.count > 1 ? Loc.F("story.log.obj.count", text, gold, s.Count(q.id, i), o.count)
+                : Loc.F("story.log.obj.open", text);
+            HudChrome.FlowText(card, "QuestRow", row2, 16, done ? DiabloPalette.ParchmentDim : DiabloPalette.Parchment);
         }
     }
 
@@ -115,24 +130,33 @@ public sealed class StoryQuestUI : MonoBehaviour
     {
         var offers = StoryTracking.Offers(s);
         if (offers.Count == 0) return;
-        AddRow(Loc.T("story.log.offers"), DiabloPalette.TrimGold, 16);
+        Section(Loc.T("story.log.offers"));
+        string dim = DiabloPalette.ToHex(DiabloPalette.ParchmentDim);
         foreach (var q in offers)
-            AddRow(Loc.F("story.log.offer", Loc.T(q.TitleKey), Loc.T("npc." + q.giver + ".name")), DiabloPalette.LanternEmber, 15);
+        {
+            var card = HudChrome.ContentCard(list, "Offer_" + q.id, false, 10);
+            HudChrome.FlowText(card, "QuestRow",
+                Loc.F("story.log.offer", Loc.T(q.TitleKey), $"<color={dim}>" + Loc.T("npc." + q.giver + ".name") + "</color>"),
+                16, DiabloPalette.LanternEmber);
+        }
     }
 
-    /// <summary>Title of an open task with its track switch on the right.</summary>
-    void AddTrackRow(StoryState s, StoryQuest q, string title)
+    /// <summary>Finished tasks as one dim line each, below the open ones.</summary>
+    void AddDone(StoryState s)
     {
-        var row = DiabloUIFactory.MakeHorizontalRow(list, "QuestTrackRow_" + q.id, 8f, 28f);
-        var hz = row.GetComponent<HorizontalLayoutGroup>();
-        hz.childForceExpandWidth = false;
-        var t = DiabloUIFactory.MakeText(row.transform, "QuestTitle", title, 17, DiabloPalette.GoldBright);
-        DiabloUIFactory.SetLayout(t.gameObject, prefH: 28f, flexW: 1f);
-        bool tracked = StoryTracking.IsTracked(s, q.id);
-        string id = q.id;
-        var btn = DiabloUIFactory.MakeSmallButton(row.transform, "", () => ToggleTrack(id), 28f, 130f);
-        btn.name = "Track_" + q.id;
-        DiabloUIFactory.StyleButtonActive(btn, tracked, Loc.T(tracked ? "story.log.tracked" : "story.log.track"));
+        bool header = false;
+        foreach (var q in StoryCatalog.All)
+        {
+            if (s.Status(q.id) != StoryStatus.Done) continue;
+            if (!header) { Section(Loc.T("story.log.done")); header = true; }
+            HudChrome.FlowText(list, "QuestRow", "✓  " + Loc.F("story.log.act", q.act) + "  ·  " + Loc.T(q.TitleKey), 15, DiabloPalette.ParchmentDim);
+        }
+    }
+
+    void Section(string text)
+    {
+        var t = HudChrome.SectionLabel(list, "Section", text.ToUpperInvariant());
+        t.rectTransform.sizeDelta = new Vector2(0f, 26f);
     }
 
     /// <summary>Flips tracking of <paramref name="questId"/> and redraws (button and test seam).</summary>
@@ -152,13 +176,6 @@ public sealed class StoryQuestUI : MonoBehaviour
         return 0;
     }
 
-    void AddRow(string text, Color color, int size)
-    {
-        var t = DiabloUIFactory.MakeText(list, "QuestRow", text, size, color);
-        t.horizontalOverflow = HorizontalWrapMode.Wrap;
-        DiabloUIFactory.SetLayout(t.gameObject, prefH: size + 10f, flexW: 1f);
-    }
-
     void EnsureBuilt()
     {
         if (canvas != null) return;
@@ -166,30 +183,13 @@ public sealed class StoryQuestUI : MonoBehaviour
         canvasGo.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 24);
         canvas.enabled = false;
-        var panel = DiabloUIFactory.MakePanel(canvasGo.transform, "LogPanel", new Vector2(720f, 820f), Vector2.zero);
-        var backing = new GameObject("LogBacking", typeof(RectTransform), typeof(LayoutElement));
-        backing.transform.SetParent(panel.transform, false);
-        backing.GetComponent<LayoutElement>().ignoreLayout = true;
-        var bimg = backing.AddComponent<Image>();
-        bimg.color = DiabloPalette.Abyss;
-        bimg.raycastTarget = false;
-        var brt = bimg.rectTransform;
-        brt.anchorMin = Vector2.zero; brt.anchorMax = Vector2.one;
-        brt.offsetMin = new Vector2(8f, 8f); brt.offsetMax = new Vector2(-8f, -8f);
-        var v = panel.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(20, 20, 16, 16);
-        v.spacing = 8f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(panel.transform, Loc.T("story.log.title"), null, () => SetOpen(false));
-        var listGo = new GameObject("LogList", typeof(RectTransform));
-        listGo.transform.SetParent(panel.transform, false);
-        DiabloUIFactory.SetLayout(listGo, prefH: 700f, flexW: 1f);
-        var lv = listGo.AddComponent<VerticalLayoutGroup>();
-        lv.spacing = 4f;
-        lv.childControlWidth = true;
-        lv.childControlHeight = false;
-        lv.childForceExpandHeight = false;
-        list = listGo.transform;
+        HudChrome.Scrim(canvasGo.transform);
+        var panel = HudChrome.TownPanel(canvasGo.transform, "LogPanel", new Vector2(800f, 900f), Vector2.zero,
+            Loc.T("story.log.title"), () => SetOpen(false));
+        HudChrome.Hint(panel, "Lead", Loc.T("story.log.lead"));
+        list = HudChrome.ListScroll(panel, "LogList", 900f - 82f - 60f - 34f, 12f);
+        list.GetComponent<VerticalLayoutGroup>().childControlHeight = true;
+        HudChrome.PinBottom(HudChrome.KeyFooter(panel, "Footer",
+            ("J", Loc.T("vendor.key.toggle")), ("Esc", Loc.T("town.key.close"))), 44f);
     }
 }

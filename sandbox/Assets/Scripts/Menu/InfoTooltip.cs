@@ -113,42 +113,20 @@ public sealed class InfoTooltip : MonoBehaviour
         root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);
         root.pivot = new Vector2(0f, 1f);
 
-        var bg = rootGo.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.TooltipBackground();
-        bg.type = Image.Type.Sliced;
-        bg.raycastTarget = false;
-        var outline = rootGo.AddComponent<Outline>();
-        var edge = DiabloPalette.TrimGold;
-        outline.effectColor = new Color(edge.r, edge.g, edge.b, 0.55f);
-        outline.effectDistance = new Vector2(1.5f, -1.5f);
-
-        var v = rootGo.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(14, 14, 10, 12);
-        v.spacing = 4f;
-        v.childControlWidth = true;
-        v.childControlHeight = true;
-        v.childForceExpandWidth = true;
-        v.childForceExpandHeight = false;
+        HudChrome.TipCard(rootGo, DiabloPalette.TrimGold, CardWidth);
 
         var fit = rootGo.AddComponent<ContentSizeFitter>();
         fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        DiabloUIFactory.SetLayout(rootGo, prefW: CardWidth);
 
-        titleText = CardText(rootGo.transform, "Title", 18, DiabloPalette.GoldBright, FontStyle.Bold);
-        metaText = CardText(rootGo.transform, "Meta", 13, DiabloPalette.ParchmentDim, FontStyle.Normal);
-        bodyText = CardText(rootGo.transform, "Body", 14, DiabloPalette.Parchment, FontStyle.Normal);
-        hintText = CardText(rootGo.transform, "Hint", 12, DiabloPalette.ParchmentDim, FontStyle.Italic);
+        titleText = HudChrome.TipText(rootGo.transform, "Title", 19, DiabloPalette.GoldBright, FontStyle.Bold, display: true);
+        metaText = CardText(rootGo.transform, "Meta", 14, DiabloPalette.ParchmentDim, FontStyle.Normal);
+        HudChrome.TipRule(rootGo.transform);
+        bodyText = CardText(rootGo.transform, "Body", 15, DiabloPalette.Parchment, FontStyle.Normal);
+        hintText = CardText(rootGo.transform, "Hint", 13, DiabloPalette.ParchmentDim, FontStyle.Italic);
         rootGo.SetActive(false);
     }
 
     static Text CardText(Transform parent, string name, int size, Color color, FontStyle style)
-    {
-        var t = DiabloUIFactory.MakeText(parent, name, "", size, color, TextAnchor.UpperLeft);
-        t.fontStyle = style;
-        t.raycastTarget = false;
-        t.horizontalOverflow = HorizontalWrapMode.Wrap;
-        t.verticalOverflow = VerticalWrapMode.Overflow;
-        return t;
-    }
+        => HudChrome.TipText(parent, name, size, color, style);
 }

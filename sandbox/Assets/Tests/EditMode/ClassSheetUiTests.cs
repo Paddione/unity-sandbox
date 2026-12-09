@@ -114,7 +114,7 @@ public class ClassSheetUiTests
         Assert.AreEqual(new Vector2(1920f, 1080f), scaler.referenceResolution);
         var texts = hero.GetComponentsInChildren<Text>();
         bool sawWisps = false;
-        foreach (var t in texts) if (t.text.StartsWith("Micro-Drohnen")) sawWisps = true;
+        foreach (var t in texts) if (t.name == "ValueLabel" && t.text.Contains("Micro-Drohnen")) sawWisps = true;
         Assert.IsTrue(sawWisps, "Wisps row rendered");
     }
 
@@ -139,7 +139,7 @@ public class ClassSheetUiTests
         // Attribute rows carry no "Plus" button anymore (auto-assignment, D3).
         foreach (var row in new[] { "RowSTR", "RowVIT", "RowFOC" })
         {
-            var rowGo = ui.transform.Find("CharacterCanvas/Panel/" + row);
+            var rowGo = ui.transform.Find("CharacterCanvas/Panel/AttrRow/" + row);
             Assert.IsNotNull(rowGo, row + " exists");
             var plus = rowGo.Find("Plus");
             Assert.IsNull(plus, row + " has no spend button");

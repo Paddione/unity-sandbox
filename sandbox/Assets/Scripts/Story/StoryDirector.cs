@@ -285,8 +285,10 @@ public sealed class StoryDirector : MonoBehaviour
         // sloplike-map-overlay: the zone map (M) draws its own quest column
         // and legend; the world HUD tracker (sorting order 25 > map 24) must not
         // bleed over the open map panel.
+        // sloplike-ui-story-figur: the same holds for the character sheet on the right edge.
         var map = GetComponent<WorldMapUI>();
-        bool mapOpen = map != null && map.IsOpen;
+        var sheet = GetComponent<DiabloCharacterUI>();
+        bool mapOpen = (map != null && map.IsOpen) || (sheet != null && sheet.IsOpen);
         if (trackerPanel != null)
         {
             bool any = !string.IsNullOrEmpty(trackerText.text);

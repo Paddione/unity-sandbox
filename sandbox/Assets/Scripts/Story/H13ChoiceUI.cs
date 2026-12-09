@@ -86,31 +86,58 @@ public sealed class H13ChoiceUI : MonoBehaviour
         open = null;
     }
 
-    void Awake()
+    void Awake() => Build();
+
+    /// <summary>Builds the overlay once (Awake; edit-mode tests call it directly).</summary>
+    public void Build()
     {
+        if (transform.Find("H13Canvas") != null) return;
+        // Decision panel (story-figur spec): warning ring, no close button —
+        // the choice is final and opens Act IV.
         var canvasGo = new GameObject("H13Canvas");
         canvasGo.transform.SetParent(transform, false);
         DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 55);
-        var panel = DiabloUIFactory.MakePanel(canvasGo.transform, "H13Panel", new Vector2(640f, 300f), Vector2.zero);
-        var title = DiabloUIFactory.MakeText(panel.transform, "H13Title", Loc.T("quest.h13.title"), 26, DiabloPalette.TrimGold,
-            TextAnchor.MiddleCenter, font: DiabloUIFactory.DisplayFont);
-        Place(title.rectTransform, new Vector2(0f, 105f), new Vector2(580f, 44f));
-        var body = DiabloUIFactory.MakeText(panel.transform, "H13Body", Loc.T("quest.h13.summary"), 17, DiabloPalette.Parchment,
-            TextAnchor.MiddleCenter, font: DiabloUIFactory.BodyFont);
-        Place(body.rectTransform, new Vector2(0f, 25f), new Vector2(580f, 110f));
-        var shatter = DiabloUIFactory.MakeButton(panel.transform, "H13Shatter", Loc.T("h13.choice.shatter"), 18, primary: true,
-            onClick: () => Choose(true));
-        Place(shatter.GetComponent<RectTransform>(), new Vector2(-140f, -95f), new Vector2(240f, 48f));
-        var hold = DiabloUIFactory.MakeButton(panel.transform, "H13Hold", Loc.T("h13.choice.hold"), 18,
-            onClick: () => Choose(false));
-        Place(hold.GetComponent<RectTransform>(), new Vector2(140f, -95f), new Vector2(240f, 48f));
+        HudChrome.Scrim(canvasGo.transform);
+        var panel = HudChrome.MenuPanel(canvasGo.transform, "H13Panel", new Vector2(800f, 560f), warning: true);
+
+        var title = HudChrome.Display(panel, "H13Title", Loc.T("quest.h13.title").ToUpperInvariant(), 21, DiabloPalette.TrimGold);
+        HudChrome.TopLeft(title.rectTransform, 22f, 0f, 756f, HudChrome.MenuHeaderHeight);
+        var line = HudChrome.Img(panel, "Line", null, DiabloPalette.PanelEdge);
+        HudChrome.TopLeft(line.rectTransform, 0f, HudChrome.MenuHeaderHeight - 1f, 800f, 1f);
+
+        var body = HudChrome.Body(panel, "H13Body", Loc.T("quest.h13.summary"), 18, DiabloPalette.Parchment, TextAnchor.UpperLeft);
+        body.horizontalOverflow = HorizontalWrapMode.Wrap;
+        HudChrome.TopLeft(body.rectTransform, 28f, 86f, 744f, 84f);
+
+        Card(panel, "ShatterCard", 28f, Loc.T("h13.choice.shatter"), Loc.T("h13.choice.shatter.desc"),
+            "H13Shatter", MenuButtonKind.Primary, () => Choose(true));
+        Card(panel, "HoldCard", 28f + 363f + 18f, Loc.T("h13.choice.hold"), Loc.T("h13.choice.hold.desc"),
+            "H13Hold", MenuButtonKind.Gold, () => Choose(false));
+
+        var warn = HudChrome.Img(panel, "FinalNote", null, DiabloPalette.MenuDanger);
+        var wo = warn.gameObject.AddComponent<Outline>();
+        wo.effectColor = DiabloPalette.MenuPrimaryEdge;
+        wo.effectDistance = new Vector2(1f, -1f);
+        HudChrome.TopLeft(warn.rectTransform, 28f, 476f, 744f, 50f);
+        var wt = HudChrome.Body(warn.transform, "Text", Loc.T("h13.choice.final"), 15, DiabloPalette.MenuDangerText);
+        HudChrome.Stretch(wt.rectTransform, 0f);
+        wt.rectTransform.offsetMin = new Vector2(14f, 0f);
     }
 
-    static void Place(RectTransform rt, Vector2 pos, Vector2 size)
+    static void Card(Transform panel, string name, float x, string title, string desc, string buttonName,
+        MenuButtonKind kind, UnityEngine.Events.UnityAction onClick)
     {
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = pos;
-        rt.sizeDelta = size;
+        var card = HudChrome.Inset(panel, name);
+        if (kind == MenuButtonKind.Primary) card.GetComponent<Outline>().effectColor = DiabloPalette.MenuPrimaryEdge;
+        else card.GetComponent<Outline>().effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        HudChrome.TopLeft(card.rectTransform, x, 186f, 363f, 270f);
+        var t = HudChrome.Display(card.transform, "Title", title, 18, DiabloPalette.Parchment);
+        HudChrome.TopLeft(t.rectTransform, 18f, 16f, 327f, 28f);
+        var d = HudChrome.Body(card.transform, "Desc", desc, 16, DiabloPalette.ParchmentDim, TextAnchor.UpperLeft);
+        d.horizontalOverflow = HorizontalWrapMode.Wrap;
+        HudChrome.TopLeft(d.rectTransform, 18f, 54f, 327f, 120f);
+        var b = HudChrome.MenuButton(card.transform, buttonName, title, kind, onClick, 17);
+        HudChrome.Anchor((RectTransform)b.transform, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(327f, 48f));
     }
 
     void OnDestroy()

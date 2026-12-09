@@ -431,3 +431,5 @@ DiabloShotCheck.cs	DONE {index} town shots
 DiabloShotCheck.Town.cs	Cryptwarden Plate
 DiabloShotCheck.Town.cs	Emberbrand Blade
 DiabloShotCheck.Town.cs	TOWN panels shot shrine={(shrineGo != null)} smithPick={pick} contract={ContractProgress.HasContract}
+DiabloShotCheck.cs	DONE {index} story shots
+DiabloShotCheck.Story.cs	STORY panels shot dialog={(plan.dialog != null)} h1={state.Status(

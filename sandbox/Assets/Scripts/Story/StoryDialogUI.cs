@@ -25,7 +25,10 @@ public sealed class StoryDialogUI : MonoBehaviour
     public int LineIndex => index;
 
     Canvas canvas;
-    Text speakerText, bodyText, buttonText, sharedText;
+    const float PanelWidth = 1100f, PanelHeight = 230f, PanelBottom = 200f, TextLeft = 142f;
+
+    Text speakerText, bodyText, buttonText, sharedText, progressText, keysText, initialsText;
+    Image portrait;
     ulong sharedFrom;
     StoryDialog dialog;
     StoryTalkPlan plan;
@@ -179,12 +182,17 @@ public sealed class StoryDialogUI : MonoBehaviour
     {
         int i = lines[index];
         string speaker = StoryDialog.Speaker(dialog.speakers[i]);
-        speakerText.text = speaker == "n" ? "" : Loc.T("npc." + speaker + ".name");
+        bool narrator = speaker == "n";
+        speakerText.text = narrator ? "" : Loc.T("npc." + speaker + ".name");
+        portrait.gameObject.SetActive(!narrator);
+        initialsText.text = narrator ? "" : Initials(speakerText.text);
+        progressText.text = HudChrome.Pips(index + 1, Mathf.Min(lines.Count, 12)) + "   " + Loc.F("story.dialog.progress", index + 1, lines.Count);
         bodyText.text = Loc.T(dialog.Key(i));
         LastLineDuration = StoryVoice.Play(dialog.Key(i));
-        bodyText.fontStyle = speaker == "n" ? FontStyle.Italic : FontStyle.Normal;
+        bodyText.fontStyle = narrator ? FontStyle.Italic : FontStyle.Normal;
         buttonText.text = IsShared ? Loc.T("story.dialog.hide")
             : Loc.T(index + 1 < lines.Count ? "story.dialog.continue" : "story.dialog.end");
+        keysText.text = Loc.T(IsShared ? "story.dialog.keys.shared" : "story.dialog.keys");
     }
 
     void EnsureBuilt()
@@ -195,24 +203,56 @@ public sealed class StoryDialogUI : MonoBehaviour
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 26);
         canvas.enabled = false;
 
-        var panel = DiabloUIFactory.MakePanel(canvasGo.transform, "DialogPanel", new Vector2(860f, 190f), new Vector2(0f, -330f));
-        var v = panel.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(22, 22, 14, 14);
-        v.spacing = 8f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        speakerText = DiabloUIFactory.MakeText(panel.transform, "Speaker", "", 18, DiabloPalette.TrimGold);
-        DiabloUIFactory.SetLayout(speakerText.gameObject, prefH: 26f, flexW: 1f);
-        bodyText = DiabloUIFactory.MakeText(panel.transform, "Body", "", 19, DiabloPalette.Parchment);
+        // Bottom dialog (story-figur spec): 1100×230, 80 px above the screen edge.
+        var panel = HudChrome.MenuPanel(canvasGo.transform, "DialogPanel", new Vector2(PanelWidth, PanelHeight));
+        HudChrome.Anchor(panel, new Vector2(0.5f, 0f), new Vector2(0f, PanelBottom), new Vector2(PanelWidth, PanelHeight));
+
+        portrait = HudChrome.Img(panel, "Portrait", null, DiabloPalette.MenuChip);
+        var ring = portrait.gameObject.AddComponent<Outline>();
+        ring.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        ring.effectDistance = new Vector2(1f, -1f);
+        HudChrome.TopLeft(portrait.rectTransform, 24f, 20f, 96f, 96f);
+        initialsText = HudChrome.Display(portrait.transform, "Initials", "", 34, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);
+        HudChrome.Stretch(initialsText.rectTransform, 0f);
+
+        speakerText = HudChrome.Display(panel, "Speaker", "", 19, DiabloPalette.TrimGold);
+        HudChrome.TopLeft(speakerText.rectTransform, TextLeft, 18f, 620f, 30f);
+        progressText = HudChrome.Body(panel, "Progress", "", 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleRight);
+        HudChrome.TopLeft(progressText.rectTransform, PanelWidth - 24f - 320f, 18f, 320f, 30f);
+
+        bodyText = HudChrome.Body(panel, "Body", "", 21, DiabloPalette.Parchment, TextAnchor.UpperLeft);
         bodyText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        DiabloUIFactory.SetLayout(bodyText.gameObject, prefH: 84f, flexW: 1f);
-        var btn = DiabloUIFactory.MakeSmallButton(panel.transform, "", () => Advance(), 36f, 180f);
-        buttonText = btn.GetComponentInChildren<Text>();
+        bodyText.verticalOverflow = VerticalWrapMode.Overflow;
+        bodyText.lineSpacing = 1.1f;
+        HudChrome.TopLeft(bodyText.rectTransform, TextLeft, 56f, PanelWidth - TextLeft - 24f, 100f);
+
+        keysText = HudChrome.Body(panel, "Keys", Loc.T("story.dialog.keys"), 14, DiabloPalette.ParchmentDim);
+        HudChrome.Anchor(keysText.rectTransform, new Vector2(0f, 0f), new Vector2(TextLeft, 16f), new Vector2(600f, 44f));
+
+        var btn = HudChrome.MenuButton(panel, "AdvanceButton", "", MenuButtonKind.Primary, () => Advance());
+        HudChrome.Anchor((RectTransform)btn.transform, new Vector2(1f, 0f), new Vector2(-24f, 16f), new Vector2(180f, 44f));
+        buttonText = btn.transform.Find("Label").GetComponent<Text>();
+
         // Listener banner above the panel: "<hero> spricht mit <npc>".
-        sharedText = DiabloUIFactory.MakeText(canvasGo.transform, "DialogShared", "", 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
-        var sr = sharedText.rectTransform;
-        sr.anchoredPosition = new Vector2(0f, -222f);
-        sr.sizeDelta = new Vector2(860f, 24f);
+        sharedText = HudChrome.Body(canvasGo.transform, "DialogShared", "", 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
+        HudChrome.Anchor(sharedText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, PanelBottom + PanelHeight + 10f), new Vector2(PanelWidth, 24f));
         sharedText.enabled = false;
+    }
+
+    /// <summary>Two-letter badge from a display name ("Otti \"Ping\" Voss" → "OV").</summary>
+    public static string Initials(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return "";
+        var words = new List<string>();
+        foreach (var w in name.Split(' '))
+        {
+            string t = w.Trim();
+            if (t.Length == 0 || t[0] == '"' || t[0] == '„' || t[0] == '“') continue;
+            words.Add(t);
+        }
+        if (words.Count == 0) return name.Substring(0, 1).ToUpperInvariant();
+        string a = words[0].Substring(0, 1);
+        string b = words.Count > 1 ? words[words.Count - 1].Substring(0, 1) : "";
+        return (a + b).ToUpperInvariant();
     }
 }
