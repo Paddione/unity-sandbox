@@ -427,3 +427,7 @@ SessionAutoplay.cs	balance {m.phase}: t={m.duration_s:F0}s taken={m.damage_taken
 SessionAutoplay.cs	phase {label}: hero died, returning to zone {zone} by waypoint
 Endgame/SectorRun.cs	Sector Drone_
 Endgame/SectorRun.cs	Sector Warden
+DiabloShotCheck.cs	DONE {index} town shots
+DiabloShotCheck.Town.cs	Cryptwarden Plate
+DiabloShotCheck.Town.cs	Emberbrand Blade
+DiabloShotCheck.Town.cs	TOWN panels shot shrine={(shrineGo != null)} smithPick={pick} contract={ContractProgress.HasContract}
