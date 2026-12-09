@@ -1,15 +1,15 @@
 [Autoplay] start, god=off, layout seed=1 (husks=0 elite=0 brute=1 props=2 kiln=1)
-[Autoplay] balance town: t=7s taken=1 dealt=44 deaths=0 level=2 potions=1 burst=0.03 hpPerMin=0.24
-[Autoplay] balance zone1: t=59s taken=8 dealt=569 deaths=0 level=4 potions=0 burst=0.12 hpPerMin=0.14
-[Autoplay] balance gate: t=5s taken=0 dealt=0 deaths=0 level=4 potions=0 burst=0.00 hpPerMin=0.00
-[Autoplay] balance zone2: t=67s taken=55 dealt=547 deaths=0 level=5 potions=1 burst=0.32 hpPerMin=0.68
-[Autoplay] balance boss: t=9s taken=34 dealt=293 deaths=0 level=5 potions=0 burst=0.42 hpPerMin=3.13
-[Autoplay] balance zone3: t=77s taken=68 dealt=774 deaths=0 level=6 potions=1 burst=0.47 hpPerMin=0.63
-[Autoplay] balance actboss: t=21s taken=21 dealt=564 deaths=0 level=6 potions=0 burst=0.21 hpPerMin=0.69
-[Autoplay] balance zone4: t=108s taken=94 dealt=1328 deaths=0 level=7 potions=1 burst=0.22 hpPerMin=0.53
-[Autoplay] balance boss3: t=31s taken=9 dealt=433 deaths=0 level=7 potions=0 burst=0.09 hpPerMin=0.18
-[Autoplay] balance complete: t=7s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.09 hpPerMin=0.00
-[Autoplay] balance boss4: t=44s taken=16 dealt=438 deaths=0 level=7 potions=0 burst=0.16 hpPerMin=0.22
-[Autoplay] balance boss5: t=32s taken=23 dealt=762 deaths=0 level=7 potions=0 burst=0.21 hpPerMin=0.44
+[Autoplay] balance town: t=7s taken=0 dealt=52 deaths=0 level=2 potions=1 burst=0.00 hpPerMin=0.00
+[Autoplay] balance zone1: t=46s taken=13 dealt=452 deaths=0 level=3 potions=0 burst=0.15 hpPerMin=0.37
+[Autoplay] balance gate: t=7s taken=0 dealt=0 deaths=0 level=3 potions=0 burst=0.00 hpPerMin=0.00
+[Autoplay] balance zone2: t=62s taken=44 dealt=604 deaths=0 level=5 potions=1 burst=0.34 hpPerMin=0.59
+[Autoplay] balance boss: t=9s taken=29 dealt=257 deaths=0 level=5 potions=0 burst=0.40 hpPerMin=2.72
+[Autoplay] balance zone3: t=73s taken=67 dealt=776 deaths=0 level=6 potions=1 burst=0.36 hpPerMin=0.65
+[Autoplay] balance actboss: t=24s taken=26 dealt=585 deaths=0 level=6 potions=0 burst=0.21 hpPerMin=0.78
+[Autoplay] balance zone4: t=106s taken=102 dealt=1312 deaths=0 level=7 potions=2 burst=0.33 hpPerMin=0.59
+[Autoplay] balance boss3: t=33s taken=10 dealt=448 deaths=0 level=7 potions=0 burst=0.10 hpPerMin=0.19
+[Autoplay] balance complete: t=7s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.10 hpPerMin=0.00
+[Autoplay] balance boss4: t=43s taken=10 dealt=423 deaths=0 level=7 potions=0 burst=0.10 hpPerMin=0.14
+[Autoplay] balance boss5: t=35s taken=8 dealt=701 deaths=0 level=7 potions=0 burst=0.10 hpPerMin=0.14
 [Autoplay] balance quests: t=0s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.00 hpPerMin=0.00
-[Autoplay] DONE phases=15 huskKills=150 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=2 hpRestored=5 combos=FenShackle=27,Retribution=12,Shatter=6 quests=36/36 navPlans=140 navWarps=4 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
+[Autoplay] DONE phases=15 huskKills=142 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=1 hpRestored=4 combos=FenShackle=26,Retribution=14,Shatter=8 quests=36/36 navPlans=147 navWarps=4 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests

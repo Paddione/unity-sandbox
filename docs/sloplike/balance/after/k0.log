@@ -1,17 +1,17 @@
 [Autoplay] start, god=off, layout seed=0 (husks=2 elite=2 brute=2 props=1 kiln=0)
-[Autoplay] balance town: t=11s taken=2 dealt=12 deaths=0 level=1 potions=1 burst=0.10 hpPerMin=0.55
-[Autoplay] balance zone1: t=82s taken=31 dealt=1006 deaths=0 level=4 potions=0 burst=0.20 hpPerMin=0.38
+[Autoplay] balance town: t=11s taken=2 dealt=12 deaths=0 level=1 potions=1 burst=0.10 hpPerMin=0.56
+[Autoplay] balance zone1: t=86s taken=22 dealt=961 deaths=0 level=4 potions=0 burst=0.20 hpPerMin=0.26
 [Autoplay] balance gate: t=6s taken=0 dealt=0 deaths=0 level=4 potions=0 burst=0.00 hpPerMin=0.00
-[Autoplay] balance zone2: t=74s taken=117 dealt=969 deaths=0 level=5 potions=2 burst=0.41 hpPerMin=1.31
-[Autoplay] balance boss: t=15s taken=60 dealt=501 deaths=0 level=5 potions=0 burst=0.76 hpPerMin=3.29
+[Autoplay] balance zone2: t=66s taken=86 dealt=961 deaths=0 level=5 potions=1 burst=0.51 hpPerMin=1.08
+[Autoplay] balance boss: t=17s taken=66 dealt=508 deaths=0 level=5 potions=0 burst=0.85 hpPerMin=3.33
 [Autoplay] phase kiln: hero died, returning to zone 3 by waypoint
-[Autoplay] balance zone3: t=129s taken=168 dealt=1066 deaths=1 level=6 potions=4 burst=0.78 hpPerMin=0.92
-[Autoplay] phase actboss: hero died, returning to zone 3 by waypoint
-[Autoplay] balance actboss: t=27s taken=100 dealt=1001 deaths=1 level=6 potions=0 burst=0.42 hpPerMin=2.63
-[Autoplay] balance zone4: t=117s taken=223 dealt=2038 deaths=0 level=7 potions=3 burst=0.52 hpPerMin=1.16
-[Autoplay] balance boss3: t=40s taken=94 dealt=789 deaths=0 level=7 potions=1 burst=0.67 hpPerMin=1.44
-[Autoplay] balance complete: t=10s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.26 hpPerMin=0.00
-[Autoplay] balance boss4: t=44s taken=73 dealt=772 deaths=0 level=7 potions=4 burst=0.49 hpPerMin=1.01
-[Autoplay] balance boss5: t=42s taken=46 dealt=1218 deaths=0 level=7 potions=1 burst=0.36 hpPerMin=0.67
+[Autoplay] balance zone3: t=138s taken=257 dealt=1295 deaths=1 level=6 potions=5 burst=0.96 hpPerMin=1.32
+[Autoplay] balance actboss: t=25s taken=85 dealt=1011 deaths=0 level=6 potions=0 burst=0.44 hpPerMin=2.40
+[Autoplay] phase barrens: hero died, returning to zone 4 by waypoint
+[Autoplay] balance zone4: t=150s taken=189 dealt=1785 deaths=1 level=7 potions=5 burst=0.94 hpPerMin=0.77
+[Autoplay] balance boss3: t=38s taken=53 dealt=788 deaths=0 level=7 potions=1 burst=0.37 hpPerMin=0.84
+[Autoplay] balance complete: t=12s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.18 hpPerMin=0.00
+[Autoplay] balance boss4: t=48s taken=53 dealt=784 deaths=0 level=7 potions=1 burst=0.37 hpPerMin=0.68
+[Autoplay] balance boss5: t=41s taken=32 dealt=1224 deaths=0 level=7 potions=0 burst=0.18 hpPerMin=0.48
 [Autoplay] balance quests: t=0s taken=0 dealt=0 deaths=0 level=7 potions=0 burst=0.00 hpPerMin=0.00
-[Autoplay] DONE phases=15 huskKills=145 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=0 hpRestored=0 combos=FenShackle=41,Retribution=26,Shatter=16 quests=36/36 navPlans=171 navWarps=9 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
+[Autoplay] DONE phases=15 huskKills=143 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=0 hpRestored=0 combos=FenShackle=40,Retribution=21,Shatter=25 quests=36/36 navPlans=189 navWarps=13 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
