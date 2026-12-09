@@ -106,19 +106,37 @@ public sealed class AutoplayNav
     }
 
     /// <summary>Nearest walkable cell centre around <paramref name="p"/> (spiral, up to 4 m), else p.</summary>
-    public Vector3 NearestWalkable(Vector3 p)
+    public Vector3 NearestWalkable(Vector3 p) => NearestWalkable(p, avoidGates: false);
+
+    /// <summary>
+    /// Warp target: like <see cref="NearestWalkable(Vector3)"/>, but with
+    /// <paramref name="avoidGates"/> never a cell inside or next to a zone gate trigger.
+    /// A warp onto the Kiln return gate threw the team lead back to the Ossuary
+    /// mid-fight (sloplike-balance-progression team runs).
+    /// </summary>
+    public Vector3 NearestWalkable(Vector3 p, bool avoidGates)
     {
         var c = CellOf(p);
-        if (Walkable(c)) return PosOf(c, p.y);
+        if (Walkable(c) && !(avoidGates && NearGate(PosOf(c, p.y)))) return PosOf(c, p.y);
         for (int r = 1; r <= 8; r++)
             for (int dx = -r; dx <= r; dx++)
                 for (int dz = -r; dz <= r; dz++)
                 {
                     if (Mathf.Abs(dx) != r && Mathf.Abs(dz) != r) continue;
                     var n = new Vector2Int(c.x + dx, c.y + dz);
-                    if (Walkable(n)) return PosOf(n, p.y);
+                    if (Walkable(n) && !(avoidGates && NearGate(PosOf(n, p.y)))) return PosOf(n, p.y);
                 }
         return p;
+    }
+
+    public const float GateClearance = 2f;
+
+    /// <summary>True when a zone gate trigger lies within <see cref="GateClearance"/> of <paramref name="p"/>.</summary>
+    public static bool NearGate(Vector3 p)
+    {
+        foreach (var c in Physics.OverlapSphere(new Vector3(p.x, 1f, p.z), GateClearance, ~0, QueryTriggerInteraction.Collide))
+            if (c != null && c.GetComponentInParent<ZoneGate>() != null) return true;
+        return false;
     }
 }
 
@@ -226,7 +244,7 @@ public sealed class AutoplayMover
         // Last resort: step onto the next validated waypoint (or the nearest free cell toward it).
         var dir = next - pos;
         dir.y = 0f;
-        var hop = nav.NearestWalkable(dir.magnitude > 2.5f ? pos + dir.normalized * 2.5f : next);
+        var hop = nav.NearestWalkable(dir.magnitude > 2.5f ? pos + dir.normalized * 2.5f : next, avoidGates: true);
         hop.y = pos.y;
         var cc = hero.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
