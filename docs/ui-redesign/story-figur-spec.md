@@ -24,7 +24,7 @@ Artboards: Canvas `JHgZfCWrHt6N8P1cdHwR4G`, Seite „Story & Figur“ (Story-Dia
 
 - Initialen statt Porträtbild im Dialog: Für NPCs gibt es keine Porträt-Sprites.
 - Der Figurenbogen-Titel bleibt „FIGUR UND FERTIGKEITEN (C)“ (bestehender Katalogtext); die Fußzeile nennt die Taste zusätzlich.
-- Die Folge-Texte der H13-Karten nennen nur, dass Akt IV sich öffnet. Der Spielausgang hängt nicht von der Wahl ab, daher kein weiterer Unterschied im Text.
+- Die Folge-Texte der H13-Karten nennen nur die Öffnung von Akt IV, die `StoryDirector.BookDecision` bei beiden Wahlen bucht. Weitere Folgen der Wahl stehen nicht auf den Karten.
 - Karte und HUD bleiben unverändert (Goal-Entscheidung D1: nur angleichen). Angeglichen wurde der Tracker, der Figurenbogen und Karte nicht mehr überdeckt.
 
 ## Tests
