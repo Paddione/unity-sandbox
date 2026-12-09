@@ -1,0 +1,7 @@
+balance-check: FAIL Kindled seed 0
+  zone4: hp_lost_per_min=0.269250750541687 outside [0.52, 3.6]
+  zone4: hero_level=6 outside [7, 11]
+  boss3: hero_level=6 outside [7, 12]
+  boss4: hero_level=6 outside [7, 13]
+  boss5: hero_level=6 outside [8, 14]
+  zone4: hp_lost_per_min=0.27 drops below 0.6 x zone3 (1.04)

@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "note": "sloplike-balance-progression: bands per difficulty and phase for mortal autoplay runs (AUTOPLAY_MORTAL=1); judged by scripts/balance_check.py. hp_lost_per_min = damage taken / max HP per minute; burst_peak = worst 5-s window / max HP.",
+  "difficulties": {
+    "Normal": {
+      "phases": {
+        "zone1": {
+          "duration_s": [
+            30,
+            180
+          ],
+          "hp_lost_per_min": [
+            0.1,
+            0.8
+          ],
+          "burst_peak": [
+            0,
+            0.6
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            3,
+            6
+          ]
+        },
+        "zone2": {
+          "duration_s": [
+            30,
+            180
+          ],
+          "hp_lost_per_min": [
+            0.25,
+            1.2
+          ],
+          "burst_peak": [
+            0,
+            0.7
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            4,
+            7
+          ]
+        },
+        "boss": {
+          "duration_s": [
+            5,
+            90
+          ],
+          "hp_lost_per_min": [
+            0.2,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            4,
+            8
+          ]
+        },
+        "zone3": {
+          "duration_s": [
+            40,
+            200
+          ],
+          "hp_lost_per_min": [
+            0.35,
+            1.5
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            5,
+            9
+          ]
+        },
+        "actboss": {
+          "duration_s": [
+            15,
+            120
+          ],
+          "hp_lost_per_min": [
+            0.2,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            5,
+            10
+          ]
+        },
+        "zone4": {
+          "duration_s": [
+            40,
+            200
+          ],
+          "hp_lost_per_min": [
+            0.35,
+            1.8
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            7,
+            11
+          ]
+        },
+        "boss3": {
+          "duration_s": [
+            15,
+            150
+          ],
+          "hp_lost_per_min": [
+            0.2,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            7,
+            12
+          ]
+        },
+        "boss4": {
+          "duration_s": [
+            15,
+            150
+          ],
+          "hp_lost_per_min": [
+            0.2,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            7,
+            13
+          ]
+        },
+        "boss5": {
+          "duration_s": [
+            15,
+            150
+          ],
+          "hp_lost_per_min": [
+            0.2,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            0.8
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            8,
+            14
+          ]
+        }
+      },
+      "rules": {
+        "no_deaths_before": "boss",
+        "level_never_drops": true,
+        "rising": {
+          "metric": "hp_lost_per_min",
+          "phases": [
+            "zone1",
+            "zone2",
+            "zone3",
+            "zone4"
+          ],
+          "tolerance": 0.6
+        }
+      }
+    },
+    "Kindled": {
+      "phases": {
+        "zone1": {
+          "duration_s": [
+            30,
+            270
+          ],
+          "hp_lost_per_min": [
+            0.15,
+            1.6
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            3,
+            6
+          ]
+        },
+        "zone2": {
+          "duration_s": [
+            30,
+            270
+          ],
+          "hp_lost_per_min": [
+            0.38,
+            2.4
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            0
+          ],
+          "hero_level": [
+            4,
+            7
+          ]
+        },
+        "boss": {
+          "duration_s": [
+            5,
+            135
+          ],
+          "hp_lost_per_min": [
+            0.3,
+            6.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            4,
+            8
+          ]
+        },
+        "zone3": {
+          "duration_s": [
+            40,
+            300
+          ],
+          "hp_lost_per_min": [
+            0.52,
+            3.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            5,
+            9
+          ]
+        },
+        "actboss": {
+          "duration_s": [
+            15,
+            180
+          ],
+          "hp_lost_per_min": [
+            0.3,
+            6.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            5,
+            10
+          ]
+        },
+        "zone4": {
+          "duration_s": [
+            40,
+            300
+          ],
+          "hp_lost_per_min": [
+            0.52,
+            3.6
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            7,
+            11
+          ]
+        },
+        "boss3": {
+          "duration_s": [
+            15,
+            225
+          ],
+          "hp_lost_per_min": [
+            0.3,
+            6.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            7,
+            12
+          ]
+        },
+        "boss4": {
+          "duration_s": [
+            15,
+            225
+          ],
+          "hp_lost_per_min": [
+            0.3,
+            6.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            7,
+            13
+          ]
+        },
+        "boss5": {
+          "duration_s": [
+            15,
+            225
+          ],
+          "hp_lost_per_min": [
+            0.3,
+            6.0
+          ],
+          "burst_peak": [
+            0,
+            1.0
+          ],
+          "deaths": [
+            0,
+            1
+          ],
+          "hero_level": [
+            8,
+            14
+          ]
+        }
+      },
+      "rules": {
+        "no_deaths_before": "boss",
+        "level_never_drops": true,
+        "rising": {
+          "metric": "hp_lost_per_min",
+          "phases": [
+            "zone1",
+            "zone2",
+            "zone3",
+            "zone4"
+          ],
+          "tolerance": 0.6
+        }
+      }
+    }
+  }
+}

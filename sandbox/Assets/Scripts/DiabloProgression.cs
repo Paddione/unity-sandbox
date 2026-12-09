@@ -155,7 +155,8 @@ public sealed class DiabloProgression : MonoBehaviour
     /// </summary>
     public static void AwardKill(LootTier tier, Vector3 at)
     {
-        int xp = XpFor(tier);
+        // sloplike-balance-progression: deeper zones pay more XP per kill.
+        int xp = UnityEngine.Mathf.RoundToInt(XpFor(tier) * BalanceTable.ZoneXpMul(ZoneMap.IndexAt(at)));
         var nm = NetworkManager.Singleton;
         if (nm != null && nm.IsListening && nm.IsServer && nm.SpawnManager != null)
         {

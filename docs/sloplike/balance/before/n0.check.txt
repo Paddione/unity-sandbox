@@ -1,0 +1,12 @@
+balance-check: FAIL Normal seed 0
+  actboss: duration_s=13.806488037109375 outside [15, 120]
+  actboss: hp_lost_per_min=0.05112685635685921 outside [0.2, 3.0]
+  zone4: hp_lost_per_min=0.1241476908326149 outside [0.35, 1.8]
+  zone4: hero_level=6 outside [7, 11]
+  boss3: hp_lost_per_min=0.11320576816797256 outside [0.2, 3.0]
+  boss3: hero_level=6 outside [7, 12]
+  boss4: hp_lost_per_min=0.050778504461050034 outside [0.2, 3.0]
+  boss4: hero_level=6 outside [7, 13]
+  boss5: hp_lost_per_min=0.1620110124349594 outside [0.2, 3.0]
+  boss5: hero_level=6 outside [8, 14]
+  zone4: hp_lost_per_min=0.12 drops below 0.6 x zone3 (0.78)

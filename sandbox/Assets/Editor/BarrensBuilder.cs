@@ -114,6 +114,9 @@ public static class BarrensBuilder
     static readonly Vector3 MoortorArrival = BarrensLayout.BarrensOffset + new Vector3(0f, 1f, -18.5f);
     static readonly Vector3 MoortorReturnPos = BarrensLayout.BarrensOffset + new Vector3(-4f, 1f, -18f);
     static readonly Vector3 MoortorReturnArrival = BarrensLayout.BarrensOffset + new Vector3(4f, 1f, -13.5f);
+    /// <summary>sloplike-balance-progression: Shardback hits (was 1/2; the Barrens were the easiest zone).</summary>
+    public const int ShardbackDamage = 3;
+    public const int ShardbackEliteDamage = 4;
     static readonly Vector3 ThewesPos = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, -19f);
 
     /// <summary>
@@ -137,7 +140,7 @@ public static class BarrensBuilder
         var thewes = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", StoryIds.Thewes,
             ThewesPos, GlasswrightController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = thewes.AddComponent<EnemyAttack>();
-        attack.damage = 3;
+        attack.damage = 5; // sloplike-balance-progression: was 3, late bosses barely hurt
         attack.encounterGroup = EncounterLayout.FrontGroup;
         // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude (rams, barks 3e/3f).
         thewes.AddComponent<MaudeBossController>();
@@ -174,7 +177,7 @@ public static class BarrensBuilder
     static void SpawnEnemies(Transform parent)
     {
         for (int i = 0; i < BarrensLayout.ShardbackCount; i++)
-            SpawnShardback(BarrensLayout.ShardbackPrefix + i, BarrensLayout.ShardbackAnchor(0, i), 14, LootTier.Normal, 1f, 1,
+            SpawnShardback(BarrensLayout.ShardbackPrefix + i, BarrensLayout.ShardbackAnchor(0, i), 14, LootTier.Normal, 1f, ShardbackDamage,
                 ShardGuard.DefaultArc, parent);
         EncounterBuilder.PlacePairs(BarrensLayout.BarrensOffset, EncounterBuilder.BarrensPacks, (i, pos) =>
         {
@@ -187,11 +190,11 @@ public static class BarrensBuilder
                 EnemyRoleBuilder.Convert(e, role.Value);
             }
             else
-                SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, 14, LootTier.Normal, 1f, 1,
+                SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, 14, LootTier.Normal, 1f, ShardbackDamage,
                     ShardGuard.DefaultArc, parent);
         });
         for (int i = 0; i < BarrensLayout.EliteCount; i++)
-            EnemyRoleBuilder.Affix(SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), 30, LootTier.Elite, 1.3f, 2,
+            EnemyRoleBuilder.Affix(SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), 30, LootTier.Elite, 1.3f, ShardbackEliteDamage,
                 ShardGuard.EliteArc, parent), EliteAffix.ForIndex(i + 1));
         for (int i = 0; i < BarrensLayout.AugurCount; i++)
         {
@@ -209,7 +212,7 @@ public static class BarrensBuilder
         var boss = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", GlasswrightController.BossName,
             BarrensLayout.GlasswrightPos, GlasswrightController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = boss.AddComponent<EnemyAttack>();
-        attack.damage = 3;
+        attack.damage = 5; // sloplike-balance-progression: was 3, late bosses barely hurt
         attack.encounterGroup = EncounterLayout.FrontGroup;
         // sloplike-boss-fixes F3: RAM Altman fights (rams), the Glasswright brain only books the kill.
         boss.AddComponent<GlasswrightController>().altmanFight = true;

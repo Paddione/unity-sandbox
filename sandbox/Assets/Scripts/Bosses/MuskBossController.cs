@@ -15,7 +15,7 @@ using UnityEngine;
 /// </summary>
 public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
 {
-    public const int MaxHP = 320;
+    public const int MaxHP = 480;
     public const string BossName = "Musk";
     public const float AggroRange = 18f;
     public const float RobotTelegraph = 0.7f;
@@ -24,7 +24,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     public const float CarChargeSpeed = 18f;
     public const float ChargeLength = 9f;
     public const float HitRadius = 1.5f;
-    public const int RamDamage = 4;
+    public const int RamDamage = 6;
     public const float RamRecover = 1.2f;
     public const float IntroToRobot = 2f;
 

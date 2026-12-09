@@ -20,7 +20,7 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
     public const float RamChargeSpeed = 15f;
     public const float ChargeLength = 8f;
     public const float HitRadius = 1.5f;
-    public const int RamDamage = 3;
+    public const int RamDamage = 5;
     public const float RamRecover = 1.1f;
     public const float IntroToMaude = 2f;
 
