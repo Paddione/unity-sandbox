@@ -115,6 +115,9 @@ public static class BarrensBuilder
     static readonly Vector3 MoortorReturnPos = BarrensLayout.BarrensOffset + new Vector3(-4f, 1f, -18f);
     static readonly Vector3 MoortorReturnArrival = BarrensLayout.BarrensOffset + new Vector3(4f, 1f, -13.5f);
     /// <summary>sloplike-balance-progression: Shardback hits (was 1/2; the Barrens were the easiest zone).</summary>
+    /// <summary>sloplike-balance-progression: was 14/30, a level-7 hero cut them down in one swing.</summary>
+    public const int ShardbackHP = 28;
+    public const int ShardbackEliteHP = 50;
     public const int ShardbackDamage = 5;
     public const int ShardbackEliteDamage = 6;
     static readonly Vector3 ThewesPos = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, -19f);
@@ -177,7 +180,7 @@ public static class BarrensBuilder
     static void SpawnEnemies(Transform parent)
     {
         for (int i = 0; i < BarrensLayout.ShardbackCount; i++)
-            SpawnShardback(BarrensLayout.ShardbackPrefix + i, BarrensLayout.ShardbackAnchor(0, i), 14, LootTier.Normal, 1f, ShardbackDamage,
+            SpawnShardback(BarrensLayout.ShardbackPrefix + i, BarrensLayout.ShardbackAnchor(0, i), ShardbackHP, LootTier.Normal, 1f, ShardbackDamage,
                 ShardGuard.DefaultArc, parent);
         EncounterBuilder.PlacePairs(BarrensLayout.BarrensOffset, EncounterBuilder.BarrensPacks, (i, pos) =>
         {
@@ -185,16 +188,16 @@ public static class BarrensBuilder
             if (role.HasValue)
             {
                 var e = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", EnemyRoles.BarrensPrefix(role.Value) + i,
-                    pos, 14, LootTier.Normal, 1f, parent);
+                    pos, ShardbackHP, LootTier.Normal, 1f, parent);
                 SandboxBuilder.WireHuskAnimator(e);
                 EnemyRoleBuilder.Convert(e, role.Value);
             }
             else
-                SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, 14, LootTier.Normal, 1f, ShardbackDamage,
+                SpawnShardback(BarrensLayout.ShardbackPrefix + (BarrensLayout.ShardbackCount + i), pos, ShardbackHP, LootTier.Normal, 1f, ShardbackDamage,
                     ShardGuard.DefaultArc, parent);
         });
         for (int i = 0; i < BarrensLayout.EliteCount; i++)
-            EnemyRoleBuilder.Affix(SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), 30, LootTier.Elite, 1.3f, ShardbackEliteDamage,
+            EnemyRoleBuilder.Affix(SpawnShardback(BarrensLayout.ElitePrefix + i, BarrensLayout.EliteAnchor(0, i), ShardbackEliteHP, LootTier.Elite, 1.3f, ShardbackEliteDamage,
                 ShardGuard.EliteArc, parent), EliteAffix.ForIndex(i + 1));
         for (int i = 0; i < BarrensLayout.AugurCount; i++)
         {

@@ -24,7 +24,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     public const float CarChargeSpeed = 18f;
     public const float ChargeLength = 9f;
     public const float HitRadius = 1.5f;
-    public const int RamDamage = 6;
+    public const int RamDamage = 5;
     public const float RamRecover = 1.2f;
     public const float IntroToRobot = 2f;
 
