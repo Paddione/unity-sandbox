@@ -46,3 +46,20 @@ Build: `Games\sloplike` nach `scripts/stage-windows.sh`, Held Stufe 5–8, Norma
 - Trefferreaktion fühlt sich gewichtig an, ohne zu bremsen (ja/nein)?
 - Ausweichen lesbar und fair (ja/nein)?
 - Auffälligkeiten:
+
+## Sloplike Sektor-Runs (sloplike-sector-runs, Eigner-Abnahme)
+
+Voraussetzung: ein Held nach dem Jensen-Kill (Quest `h21` mindestens „bereit“). Das Sektor-Terminal steht in Lantern Hold auf freier Fläche neben dem Ankunftspunkt (leuchtender Bildschirm mit goldener Bake), Taste `T` am Terminal.
+
+1. Terminal vor dem Jensen-Kill: gesperrt mit Hinweis.
+2. Stufe 1 starten: Teleport auf einen Boss-Boden (Kiln, Barrens oder Schmelze), drei Wellen (6/8/10, am Ende ein Sektorwächter), Zeitlimit 4:00 oben in der Mitte.
+3. Nach der dritten Welle: Truhe öffnen, 2+ Gegenstände mindestens selten, nach 6 s Rückkehr nach Lantern Hold; Stufe 2 ist wählbar.
+4. Zeit ablaufen lassen oder sterben: Rückkehr ohne Truhe, beste Stufe unverändert.
+5. Höhere Stufe (z. B. 5): Gegner spürbar zäher, Truhe größer.
+
+### Verdikt (bitte ausfüllen)
+
+- Lohnt sich ein weiterer Run nach dem ersten (ja/nein)?
+- Stufe 1 direkt nach Jensen fair, Stufe 5 fordernd (ja/nein)?
+- Zeitlimit 240 s passend (zu knapp / passt / zu lang)?
+- Auffälligkeiten:

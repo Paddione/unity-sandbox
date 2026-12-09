@@ -1,0 +1,8 @@
+[Sector] wave 1/3 enemies=6
+[Sector] start tier=5 arena=0 seed=2113861393 sealed=32
+[Sector] wave 2/3 enemies=8
+[Sector] wave 3/3 enemies=11
+[Sector] cleared tier=5 best=5 timeLeft=233,6
+[Sector] cache opened tier=5 items=3
+[ShotCheck] sector tier=5 best=5 spilled=3
+[ShotCheck] DONE 7 sector shots
