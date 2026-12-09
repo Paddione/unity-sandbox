@@ -118,7 +118,7 @@ public static class BarrensBuilder
     /// <summary>sloplike-balance-progression: was 14/30, a level-7 hero cut them down in one swing.</summary>
     public const int ShardbackHP = 28;
     public const int ShardbackEliteHP = 50;
-    public const int ShardbackDamage = 5;
+    public const int ShardbackDamage = 4;
     public const int ShardbackEliteDamage = 6;
     static readonly Vector3 ThewesPos = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, -19f);
 

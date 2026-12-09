@@ -407,6 +407,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         float end = Time.realtimeSinceStartup + budget;
         bool cleared = false;
         int teleportsAtStart = ZoneGate.Teleports;
+        int fightZone = ZoneMap.IndexAt(hero.transform.position);
         var aside = new HashSet<GameObject>();
         GameObject current = null;
         float currentHp = 0f, currentSince = 0f;
@@ -414,6 +415,11 @@ public sealed class SessionAutoplay : MonoBehaviour
         while (Time.realtimeSinceStartup < end && Time.realtimeSinceStartup < deadline)
         {
             TickGod(hero);
+            if (DiedSinceLastCheck(hero))
+            {
+                yield return ReturnAfterDeath(hero, fightZone, label);
+                continue;
+            }
             if (ZoneGate.Teleports != teleportsAtStart)
             {
                 // A gate fired mid-fight: the zone is not cleared, it was left.
@@ -526,10 +532,16 @@ public sealed class SessionAutoplay : MonoBehaviour
         int startKills = kills();
         float end = Time.realtimeSinceStartup + budget;
         mover.Reset();
+        int bossZone = boss != null ? ZoneMap.IndexAt(boss.transform.position) : ZoneMap.IndexAt(hero.transform.position);
         while (kills() <= startKills && Time.realtimeSinceStartup < end && Time.realtimeSinceStartup < deadline)
         {
             TickGod(hero);
             if (boss == null) break; // destroyed after death, bookkeeping runs in Update
+            if (DiedSinceLastCheck(hero))
+            {
+                yield return ReturnAfterDeath(hero, bossZone, label);
+                continue;
+            }
             var target = pick(boss);
             if (questMode)
             {
@@ -781,6 +793,25 @@ public sealed class SessionAutoplay : MonoBehaviour
         yield return Walk(hero, shrine.transform.position, 1.5f, 30f, deadline);
         bool found = shrine.TryDiscover(hero.gameObject) || RunProfile.Act.Waypoints.Contains(id);
         Log($"quest shrine {id}: discovered={found}");
+    }
+
+    int deathsSeen;
+
+    /// <summary>Mortal balance runs: true once per hero death (respawn at Lantern Hold).</summary>
+    bool DiedSinceLastCheck(DiabloClickController hero)
+    {
+        var health = hero.GetComponent<PlayerHealth>();
+        if (health == null || health.Deaths <= deathsSeen) return false;
+        deathsSeen = health.Deaths;
+        return true;
+    }
+
+    /// <summary>After a death, return to the fight by waypoint like a player would.</summary>
+    IEnumerator ReturnAfterDeath(DiabloClickController hero, int zone, string label)
+    {
+        Log($"phase {label}: hero died, returning to zone {zone} by waypoint");
+        yield return TravelToZone(hero, zone);
+        mover.Reset();
     }
 
     IEnumerator TravelToZone(DiabloClickController hero, int zone)
