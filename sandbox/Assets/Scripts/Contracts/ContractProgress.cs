@@ -36,6 +36,20 @@ public static class ContractProgress
         return true;
     }
 
+    /// <summary>
+    /// Give up the active contract (sloplike-ui-stadt Q2). Only an Active,
+    /// unfinished contract can be dropped: the board offers return, no gold
+    /// moves. Complete and Claimed stay (the reward or the run's claim is kept).
+    /// </summary>
+    public static bool TryAbandon()
+    {
+        if (!HasContract || Status != ContractStatus.Active) return false;
+        var id = ActiveOffer != null ? ActiveOffer.id : string.Empty;
+        Reset();
+        Debug.Log($"[Contract] Abandoned {id}.");
+        return true;
+    }
+
     /// <summary>Mark the reward paid (board claim path only).</summary>
     public static bool MarkClaimed()
     {

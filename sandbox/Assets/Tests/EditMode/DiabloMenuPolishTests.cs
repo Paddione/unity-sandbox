@@ -105,7 +105,7 @@ public class DiabloMenuPolishTests
     }
 
     [Test]
-    public void VendorUI_ColumnsAndRowHoldersHaveVerticalLayoutGroups()
+    public void VendorUI_ColumnsAndRowHoldersHaveLayoutGroups()
     {
         var go = new GameObject("HeroVendorLayout");
         go.AddComponent<Wallet>();
@@ -117,8 +117,8 @@ public class DiabloMenuPolishTests
         var bRows = go.transform.Find("VendorCanvas/Panel/Columns/BagColumn/Scroll/Viewport/BagRows");
         Assert.IsNotNull(vRows);
         Assert.IsNotNull(bRows);
-        Assert.IsNotNull(vRows.GetComponent<VerticalLayoutGroup>());
-        Assert.IsNotNull(bRows.GetComponent<VerticalLayoutGroup>());
+        Assert.IsNotNull(vRows.GetComponent<LayoutGroup>(), "wares grid lays out its tiles");
+        Assert.IsNotNull(bRows.GetComponent<LayoutGroup>(), "bag grid lays out its tiles");
         Object.DestroyImmediate(go);
     }
 

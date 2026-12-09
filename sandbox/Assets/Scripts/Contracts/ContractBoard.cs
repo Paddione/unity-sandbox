@@ -106,6 +106,7 @@ public sealed class ContractBoard : MonoBehaviour, IUsable
         if (hero == null) return;
         var heroUI = hero.GetComponent<DiabloContractUI>();
         if (heroUI == null) heroUI = hero.AddComponent<DiabloContractUI>();
+        heroUI.Board = this;
         heroUI.SetOpen(true);
         Debug.Log("[Contract] Board opened.");
     }

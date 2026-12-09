@@ -49,9 +49,7 @@ public sealed class DiabloWaypointUI : MonoBehaviour
     public void Refresh()
     {
         if (list == null) return;
-        foreach (Transform c in list)
-            if (Application.isPlaying) Destroy(c.gameObject);
-            else DestroyImmediate(c.gameObject);
+        HudChrome.ClearChildren(list);
 
         var dests = WaypointShrine.Destinations();
         if (emptyHint != null) emptyHint.gameObject.SetActive(dests.Count == 0);
@@ -75,49 +73,39 @@ public sealed class DiabloWaypointUI : MonoBehaviour
 
     void BuildRow(string id, string caption, RowState state)
     {
-        bool nearby = state == RowState.Here;
+        var b = HudChrome.MenuButton(list, "Waypoint_" + id, caption, MenuButtonKind.Plain, () =>
         {
-
-            var go = new GameObject("Waypoint_" + id, typeof(RectTransform));
-            go.transform.SetParent(list, false);
-            DiabloUIFactory.SetLayout(go, prefH: 48f, flexW: 1f);
-            var img = go.AddComponent<Image>();
-            img.sprite = DiabloMenuArt.ButtonBackground(!nearby);
-            img.type = Image.Type.Sliced;
-            var b = go.AddComponent<Button>();
-            b.interactable = state == RowState.Travel;
-            if (state == RowState.Locked) img.color = new Color(0.55f, 0.52f, 0.5f, 0.75f);
-            b.onClick.AddListener(() =>
-            {
-                DiabloAudio.PlayUIClick();
-                WaypointShrine.Travel(id, gameObject);
-                SetOpen(false);
-            });
-
-            var hz = go.AddComponent<HorizontalLayoutGroup>();
-            hz.padding = new RectOffset(12, 12, 4, 4);
-            hz.spacing = 10f;
-            hz.childAlignment = TextAnchor.MiddleLeft;
-            hz.childControlWidth = true;
-            hz.childControlHeight = false;
-            hz.childForceExpandWidth = false;
-
-            var sigil = DiabloMenuArt.MenuArtSprite("WaypointSigil");
-            if (sigil != null)
-            {
-                var iGo = new GameObject("Sigil", typeof(RectTransform));
-                iGo.transform.SetParent(go.transform, false);
-                DiabloUIFactory.SetLayout(iGo, prefH: 32f, prefW: 32f);
-                var iImg = iGo.AddComponent<Image>();
-                iImg.sprite = sigil;
-                iImg.preserveAspect = true;
-                iImg.raycastTarget = false;
-            }
-
-            var label = DiabloUIFactory.MakeText(go.transform, "DestLabel", caption, 17,
-                state == RowState.Travel ? DiabloPalette.GoldBright
-                : state == RowState.Locked ? DiabloPalette.DisabledText : DiabloPalette.ParchmentDim);
-            DiabloUIFactory.SetLayout(label.gameObject, prefH: 36f, flexW: 1f);
+            DiabloAudio.PlayUIClick();
+            WaypointShrine.Travel(id, gameObject);
+            SetOpen(false);
+        }, 17, 56f);
+        DiabloUIFactory.SetLayout(b.gameObject, prefH: 56f, flexW: 1f);
+        HudChrome.StyleChip(b, state == RowState.Here);
+        b.interactable = state == RowState.Travel;
+        var label = b.transform.Find("Label").GetComponent<Text>();
+        label.name = "DestLabel";
+        label.alignment = TextAnchor.MiddleLeft;
+        label.rectTransform.offsetMin = new Vector2(64f, 0f);
+        label.color = state == RowState.Travel ? DiabloPalette.Parchment
+            : state == RowState.Locked ? DiabloPalette.DisabledText : DiabloPalette.GoldCoin;
+        if (state == RowState.Locked)
+        {
+            b.GetComponent<Image>().color = DiabloPalette.MenuInset;
+            b.GetComponent<Outline>().effectColor = DiabloPalette.MenuInsetEdge;
+        }
+        var sigil = DiabloMenuArt.MenuArtSprite("WaypointSigil");
+        if (sigil != null)
+        {
+            var img = HudChrome.Img(b.transform, "Sigil", sigil, state == RowState.Locked ? new Color(1f, 1f, 1f, 0.35f) : Color.white);
+            img.preserveAspect = true;
+            HudChrome.Anchor(img.rectTransform, new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(30f, 30f));
+            img.rectTransform.pivot = new Vector2(0f, 0.5f);
+        }
+        if (state == RowState.Travel)
+        {
+            var arrow = HudChrome.Body(b.transform, "Go", "›", 26, DiabloPalette.TrimGold, TextAnchor.MiddleRight, bold: true);
+            HudChrome.Stretch(arrow.rectTransform, 0f);
+            arrow.rectTransform.offsetMax = new Vector2(-18f, 0f);
         }
     }
 
@@ -126,33 +114,19 @@ public sealed class DiabloWaypointUI : MonoBehaviour
         var canvasGo = new GameObject("WaypointCanvas");
         canvasGo.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 12);
+        HudChrome.Scrim(canvasGo.transform);
 
-        var panel = DiabloUIFactory.MakePanel(canvasGo.transform, "Panel", new Vector2(480f, 440f), Vector2.zero);
-        var v = panel.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(18, 18, 16, 16);
-        v.spacing = 10f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
+        var panel = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(600f, 740f), Vector2.zero,
+            Loc.T("waypoint.title"), () => SetOpen(false), spacing: 10f);
 
-        DiabloUIFactory.MakeHeader(panel.transform, Loc.T("waypoint.title"), DiabloMenuArt.MenuArtSprite("WaypointSigil"), () => SetOpen(false));
+        HudChrome.Hint(panel, "WaypointSub", Loc.T("waypoint.sub"), 15, 24f);
 
-        var sub = DiabloUIFactory.MakeText(panel.transform, "WaypointSub", Loc.T("waypoint.sub"), 14, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(sub.gameObject, prefH: 22f, flexW: 1f);
-
-        emptyHint = DiabloUIFactory.MakeText(panel.transform, "EmptyHint", Loc.T("waypoint.empty"), 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
+        emptyHint = HudChrome.Body(panel, "EmptyHint", Loc.T("waypoint.empty"), 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
         DiabloUIFactory.SetLayout(emptyHint.gameObject, prefH: 36f, flexW: 1f);
         emptyHint.gameObject.SetActive(false);
 
-        var listGo = new GameObject("List", typeof(RectTransform));
-        listGo.transform.SetParent(panel.transform, false);
-        DiabloUIFactory.SetLayout(listGo, prefH: 256f, flexW: 1f);
-        var lv = listGo.AddComponent<VerticalLayoutGroup>();
-        lv.spacing = 8f;
-        lv.childControlWidth = true;
-        lv.childControlHeight = false;
-        list = listGo.transform;
+        list = HudChrome.ListScroll(panel, "List", 520f, 10f);
 
-        var hint = DiabloUIFactory.MakeText(panel.transform, "EscHint", Loc.T("waypoint.footer"), 13, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(hint.gameObject, prefH: 22f, flexW: 1f);
+        HudChrome.PinBottom(HudChrome.KeyFooter(panel, "Footer", (Loc.T("waypoint.key.click"), Loc.T("waypoint.key.travel")), ("Esc", Loc.T("town.key.close"))), 44f);
     }
 }

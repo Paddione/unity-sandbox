@@ -322,23 +322,75 @@ public sealed class DiabloVendorUI : MonoBehaviour
         return local != null;
     }
 
-    /// <summary>Rebuild gold label, wares column, bag column and inspect bar.</summary>
+    // ---- sloplike-ui-stadt: wares grid, filter chips, selection + buy button ----
+
+    TownFilter filter = TownFilter.All;
+    int selectedOffer = -1;
+    Button[] filterChips;
+    Button buyButton;
+
+    /// <summary>Active ware filter (chip bar; test seam).</summary>
+    public TownFilter Filter => filter;
+
+    /// <summary>Selected offer index (-1 = none). Clicking a ware selects it, the buy button buys it.</summary>
+    public int SelectedOffer => selectedOffer;
+
+    public void SetFilter(TownFilter f)
+    {
+        EnsureBuilt();
+        filter = f;
+        if (selectedOffer >= 0 && (stock == null || selectedOffer >= stock.offers.Count
+            || !HudChrome.MatchesFilter(stock.offers[selectedOffer].item, f)))
+            selectedOffer = -1;
+        HudChrome.StyleFilterBar(filterChips, filter);
+        Refresh();
+    }
+
+    public void SelectOffer(int index)
+    {
+        EnsureBuilt();
+        selectedOffer = stock != null && index >= 0 && index < stock.offers.Count ? index : -1;
+        Refresh();
+        if (selectedOffer >= 0)
+            InspectItem(stock.offers[selectedOffer].item, Loc.F("vendor.buy.offer", stock.offers[selectedOffer].price));
+    }
+
+    /// <summary>Buy the selected offer (buy button hook).</summary>
+    public void BuySelected()
+    {
+        if (selectedOffer < 0) { SetNotice(Loc.T("vendor.buy.pick")); Refresh(); return; }
+        int index = selectedOffer;
+        selectedOffer = -1;
+        BuyOffer(index);
+    }
+
+    /// <summary>Rebuild gold label, wares grid, bag grid and buy button.</summary>
     public void Refresh()
     {
         EnsureBuilt();
         if (goldText != null)
             goldText.text = wallet != null ? Loc.F("vendor.purse", wallet.Gold) : Loc.T("vendor.purse.none");
+        if (stock != null && selectedOffer >= stock.offers.Count) selectedOffer = -1;
         RebuildVendor();
         RebuildBag();
+        RefreshBuyButton();
         if (noticeText != null) noticeText.text = Notice;
+    }
+
+    void RefreshBuyButton()
+    {
+        if (buyButton == null) return;
+        var label = buyButton.transform.Find("Label")?.GetComponent<Text>();
+        bool has = stock != null && selectedOffer >= 0 && selectedOffer < stock.offers.Count;
+        if (label != null)
+            label.text = has ? Loc.F("vendor.buy.offer", stock.offers[selectedOffer].price) : Loc.T("vendor.buy.pick");
+        buyButton.interactable = has;
     }
 
     void RebuildVendor()
     {
         if (vendorList == null) return;
-        foreach (Transform child in vendorList)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(vendorList);
         if (stock == null)
         {
             if (vendorDetailText != null) vendorDetailText.text = Loc.T("vendor.notice.nostock");
@@ -353,33 +405,23 @@ public sealed class DiabloVendorUI : MonoBehaviour
         {
             int index = i;
             var offer = stock.offers[i];
+            if (!HudChrome.MatchesFilter(offer.item, filter)) continue;
             bool afford = gold >= offer.price;
-            bool classFit = Equipment.CanEquip(offer.item, RunProfile.ClassId);
-            string sub = afford
-                ? (classFit ? $"[{ItemText.Rarity(offer.item.rarity)}]  {ItemText.Slot(offer.item.slot)}" : Loc.F("vendor.row.otherclass", DiabloInventoryUI.WorseColor))
-                : Loc.F("vendor.row.needgold", DiabloInventoryUI.WorseColor, offer.price);
-            var btn = MakeItemRow(
-                vendorList,
-                offer.item.baseType,
-                offer.item.rarity,
-                LootDrop.ItemLabel(offer.item),
-                sub,
-                $"{offer.price}g",
-                DiabloPalette.Rarity(offer.item.rarity),
+            var tile = HudChrome.ItemTile(vendorList, "TradeRow", offer.item, $"{offer.price}g",
                 afford ? DiabloPalette.GoldBright : DiabloPalette.Blood,
-                () => BuyOffer(index),
+                index == selectedOffer,
+                () => SelectOffer(index),
                 () => InspectItem(offer.item, Loc.F("vendor.buy.offer", offer.price)));
-            btn.interactable = true;
-            ItemTooltip.AttachHover(btn.gameObject, gameObject, () => offer.item, Loc.F("vendor.buy.offer", offer.price));
+            if (!Equipment.CanEquip(offer.item, RunProfile.ClassId))
+                tile.GetComponent<Image>().color = new Color(0.6f, 0.55f, 0.55f, 1f);
+            ItemTooltip.AttachHover(tile.gameObject, gameObject, () => offer.item, Loc.F("vendor.buy.offer", offer.price));
         }
     }
 
     void RebuildBag()
     {
         if (bagList == null) return;
-        foreach (Transform child in bagList)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(bagList);
         if (inventory == null)
         {
             if (bagDetailText != null) bagDetailText.text = Loc.T("vendor.notice.nobag");
@@ -394,26 +436,12 @@ public sealed class DiabloVendorUI : MonoBehaviour
             int index = i;
             var item = inventory.Get(i);
             int price = VendorStock.SellPrice(item);
-            var sellRow = MakeItemRow(
-                bagList,
-                item.baseType,
-                item.rarity,
-                LootDrop.ItemLabel(item),
-                $"[{ItemText.Rarity(item.rarity)}]  {ItemText.Slot(item.slot)}",
-                $"+{price}g",
-                DiabloPalette.Rarity(item.rarity),
-                DiabloInventoryUI.BetterColor != null ? DiabloPalette.TrimGold : DiabloPalette.Parchment,
-                () => SellBagIndex(index),
-                () => InspectItem(item, Loc.F("vendor.sell", price)));
-            ItemTooltip.AttachHover(sellRow.gameObject, gameObject, () => item, Loc.F("vendor.sell", price));
+            var tile = HudChrome.ItemTile(bagList, "SellRow", item, $"+{price}g", DiabloPalette.TrimGold, false,
+                () => SellBagIndex(index), () => InspectItem(item, Loc.F("vendor.sell", price)));
+            ItemTooltip.AttachHover(tile.gameObject, gameObject, () => item, Loc.F("vendor.sell", price));
         }
-        // S5 details: the newest bag item pre-fills the compare box until the hero hovers a row.
-        if (inspectText != null && inventory.Count > 0)
-        {
-            var last = inventory.Get(inventory.Count - 1);
-            inspectText.supportRichText = true;
-            inspectText.text = ItemDetailsView.Render(last, null);
-        }
+        for (int i = inventory.Count; i < inventory.Slots; i++)
+            HudChrome.Inset(bagList, "EmptySlot");
     }
 
     void InspectItem(ItemInstance item, string tradeTag)
@@ -424,211 +452,94 @@ public sealed class DiabloVendorUI : MonoBehaviour
         inspectText.text = $"<b>{LootDrop.ItemLabel(item)}</b> ({tradeTag}) vs {eqName}:\n{DiabloInventoryUI.CompareSummary(item, eq)}";
     }
 
+    // Artboard geometry (docs/ui-redesign/stadt-spec.md): trade panel left, bag sheet right.
+    const float PanelW = 900f, PanelH = 960f, BagW = 860f, Gap = 40f;
+    const float WaresTop = 172f; // header 64+18, filter row 44+12, wares heading 22+12
+
     void BuildUI()
     {
         var canvasGo = new GameObject("VendorCanvas");
         canvasGo.SetActive(false);
         canvasGo.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        HudChrome.Scrim(canvasGo.transform);
 
-        var panelGo = DiabloUIFactory.MakePanel(canvasGo.transform, "Panel", new Vector2(840f, 740f), Vector2.zero);
-        panel = panelGo.transform;
-        var layout = panelGo.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(16, 16, 14, 14);
-        layout.spacing = 8f;
-        layout.childControlWidth = true;
-        layout.childControlHeight = false;
+        float left = -(PanelW + Gap + BagW) * 0.5f;
+        var p = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(PanelW, PanelH),
+            new Vector2(left + PanelW * 0.5f, 0f), Loc.T("vendor.title"), () => SetOpen(false));
+        panel = p;
 
-        DiabloUIFactory.MakeHeader(panelGo.transform, Loc.T("vendor.title"), DiabloMenuArt.MenuArtSprite("PortraitVendor"), () => SetOpen(false));
+        // Filter chips + purse
+        var top = HudChrome.Row(p, "PurseRow", HudChrome.MenuButtonHeight, 8f);
+        filterChips = HudChrome.FilterBar(top.transform, "FilterBar", filter, SetFilter);
+        HudChrome.Spacer(top.transform).GetComponent<LayoutElement>().flexibleWidth = 1f;
+        goldText = HudChrome.Body(top.transform, "GoldLabel", Loc.T("vendor.purse.none"), 18, DiabloPalette.GoldCoin, TextAnchor.MiddleRight, bold: true);
+        DiabloUIFactory.SetLayout(goldText.gameObject, prefH: 44f, prefW: 220f);
 
-        // Merchant Purse Bar
-        var purseRow = DiabloUIFactory.MakeHorizontalRow(panelGo.transform, "PurseRow", 10f, 34f);
-        purseRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
-        var coinSpr = DiabloMenuArt.MenuArtSprite("GoldCoin");
-        if (coinSpr != null)
-        {
-            var cGo = new GameObject("CoinIcon", typeof(RectTransform));
-            cGo.transform.SetParent(purseRow.transform, false);
-            DiabloUIFactory.SetLayout(cGo, prefH: 28f, prefW: 28f);
-            var ci = cGo.AddComponent<Image>();
-            ci.sprite = coinSpr;
-            ci.preserveAspect = true;
-        }
-        goldText = DiabloUIFactory.MakeText(purseRow.transform, "GoldLabel", Loc.T("vendor.purse.none"), 18, DiabloPalette.GoldBright);
-        goldText.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(goldText.gameObject, prefH: 30f, flexW: 1f);
-        var hintLbl = DiabloUIFactory.MakeText(purseRow.transform, "VendorHint", Loc.T("vendor.footer"), 13, DiabloPalette.ParchmentDim, TextAnchor.MiddleRight);
-        DiabloUIFactory.SetLayout(hintLbl.gameObject, prefH: 30f, prefW: 340f);
+        var head = HudChrome.Row(p, "WaresHead", 22f, 8f);
+        var wl = HudChrome.SectionLabel(head.transform, "Heading", Loc.T("vendor.wares").ToUpperInvariant());
+        DiabloUIFactory.SetLayout(wl.gameObject, prefH: 22f, prefW: 200f);
+        vendorDetailText = HudChrome.Body(head.transform, "Subtitle", "", 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleRight);
+        DiabloUIFactory.SetLayout(vendorDetailText.gameObject, prefH: 22f, flexW: 1f);
 
-        // Two cleanly aligned columns (Vendor Wares | Your Bag) with VerticalLayoutGroup!
+        // Columns: wares grid in the panel, the bag sheet docked to the right of it.
         var colsGo = new GameObject("Columns", typeof(RectTransform));
-        colsGo.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(colsGo, prefH: 404f, flexW: 1f);
+        colsGo.transform.SetParent(p, false);
+        DiabloUIFactory.SetLayout(colsGo, prefH: 318f, flexW: 1f);
         var cols = colsGo.AddComponent<HorizontalLayoutGroup>();
-        cols.spacing = 12f;
         cols.childControlWidth = true;
         cols.childControlHeight = true;
         cols.childForceExpandWidth = true;
         cols.childForceExpandHeight = true;
+        var vCol = new GameObject("VendorColumn", typeof(RectTransform));
+        vCol.transform.SetParent(colsGo.transform, false);
+        HudChrome.Column(vCol, 0, 0, 0, 0, 0f);
+        vendorList = HudChrome.TileGrid(vCol.transform, "VendorRows", 96f, 10f, 8, 318f);
 
-        vendorList = MakeColumn(colsGo.transform, "VendorColumn", Loc.T("vendor.wares"), out vendorDetailText);
-        bagList = MakeColumn(colsGo.transform, "BagColumn", Loc.T("vendor.yourbag"), out bagDetailText);
+        BuildBagSheet(colsGo.transform);
 
-        // Inspection comparison box
-        var inspBox = new GameObject("InspectBox", typeof(RectTransform));
-        inspBox.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(inspBox, prefH: 88f, flexW: 1f); // 40 px went to the sell-all row
-        var ibImg = inspBox.AddComponent<Image>();
-        ibImg.sprite = DiabloMenuArt.TooltipBackground();
-        ibImg.type = Image.Type.Sliced;
-        var iv = inspBox.AddComponent<VerticalLayoutGroup>();
-        iv.padding = new RectOffset(12, 12, 8, 8);
-        iv.childControlWidth = true;
-        iv.childControlHeight = false;
-        inspectText = DiabloUIFactory.MakeText(inspBox.transform, "InspectText",
-            Loc.T("vendor.hint"), 14, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(inspectText.gameObject, prefH: 72f, flexW: 1f);
-        DiabloUIFactory.FitToBox(inspectText, 14);
+        inspectText = HudChrome.CompareCard(p, "InspectBox", Loc.T("vendor.hint"), 150f);
+
+        var act = HudChrome.Row(p, "BuyRow", 50f, 10f);
+        buyButton = HudChrome.MenuButton(act.transform, "BuySelectedButton", Loc.T("vendor.buy.pick"), MenuButtonKind.Primary, BuySelected, 17, 50f);
+        DiabloUIFactory.SetLayout(buyButton.gameObject, prefH: 50f, prefW: 300f);
+        HudChrome.Spacer(act.transform).GetComponent<LayoutElement>().flexibleWidth = 1f;
+        var resale = HudChrome.Body(act.transform, "ResaleHint", Loc.T("vendor.resale"), 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleRight);
+        DiabloUIFactory.SetLayout(resale.gameObject, prefH: 50f, prefW: 300f);
 
         // sloplike-vendor-sell-all: one button sells every Rare in the bag after a confirm with the gold sum.
-        var sellRow = DiabloUIFactory.MakeHorizontalRow(panelGo.transform, "SellAllRow", 8f, 34f);
-        sellAllButton = DiabloUIFactory.MakeSmallButton(sellRow.transform, Loc.T("vendor.sellall"), () => RequestSellAllRares(), 32f);
-        sellAllButton.name = "SellAllRaresButton";
-        sellConfirmText = DiabloUIFactory.MakeText(sellRow.transform, "SellAllConfirmText", "", 14, DiabloPalette.GoldBright, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(sellConfirmText.gameObject, prefH: 32f, flexW: 2f);
-        sellYesButton = DiabloUIFactory.MakeSmallButton(sellRow.transform, Loc.T("vendor.sellall.yes"), () => ConfirmSellAllRares(), 32f);
-        sellYesButton.name = "SellAllYesButton";
-        sellNoButton = DiabloUIFactory.MakeSmallButton(sellRow.transform, Loc.T("vendor.sellall.no"), () => CancelSellAllRares(), 32f);
-        sellNoButton.name = "SellAllNoButton";
+        var sellRow = HudChrome.Row(p, "SellAllRow", HudChrome.MenuButtonHeight, 8f);
+        sellAllButton = HudChrome.MenuButton(sellRow.transform, "SellAllRaresButton", Loc.T("vendor.sellall"), MenuButtonKind.Gold, () => RequestSellAllRares());
+        DiabloUIFactory.SetLayout(sellAllButton.gameObject, prefH: 44f, prefW: 260f);
+        sellConfirmText = HudChrome.Body(sellRow.transform, "SellAllConfirmText", "", 15, DiabloPalette.GoldCoin, TextAnchor.MiddleLeft);
+        DiabloUIFactory.SetLayout(sellConfirmText.gameObject, prefH: 44f, flexW: 1f);
+        sellYesButton = HudChrome.MenuButton(sellRow.transform, "SellAllYesButton", Loc.T("vendor.sellall.yes"), MenuButtonKind.Primary, () => ConfirmSellAllRares());
+        DiabloUIFactory.SetLayout(sellYesButton.gameObject, prefH: 44f, prefW: 150f);
+        sellNoButton = HudChrome.MenuButton(sellRow.transform, "SellAllNoButton", Loc.T("vendor.sellall.no"), MenuButtonKind.Dim, () => CancelSellAllRares());
+        DiabloUIFactory.SetLayout(sellNoButton.gameObject, prefH: 44f, prefW: 150f);
         ShowSellConfirm(false);
 
-        noticeText = DiabloUIFactory.MakeText(panelGo.transform, "Notice", "", 14, DiabloPalette.GoldBright, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(noticeText.gameObject, prefH: 22f, flexW: 1f);
+        noticeText = HudChrome.StatusRow(p, "Notice", DiabloPalette.TrimGold, 44f, 15);
+
+        HudChrome.PinBottom(HudChrome.KeyFooter(p, "Footer", ("V", Loc.T("vendor.key.toggle")), ("1", Loc.T("vendor.key.flask")), ("Esc", Loc.T("town.key.close"))), 44f);
         // Explicit footer close (direct child "SmallButton": the save-on-close contract tests click it).
-        DiabloUIFactory.MakeSmallButton(panelGo.transform, Loc.T("town.close"), () => SetOpen(false), 34f);
+        HudChrome.FooterClose(p, Loc.T("town.close"), () => SetOpen(false));
     }
 
-    Transform MakeColumn(Transform parent, string name, string heading, out Text subtitle)
+    /// <summary>Bag sheet (sell side) docked right of the trade panel; stays under Panel so clicks count as inside.</summary>
+    void BuildBagSheet(Transform columns)
     {
-        var col = new GameObject(name, typeof(RectTransform));
-        col.transform.SetParent(parent, false);
-        var colBg = col.AddComponent<Image>();
-        colBg.sprite = DiabloMenuArt.TooltipBackground();
-        colBg.type = Image.Type.Sliced;
-
-        var cv = col.AddComponent<VerticalLayoutGroup>();
-        cv.padding = new RectOffset(10, 10, 8, 8);
-        cv.spacing = 6f;
-        cv.childControlWidth = true;
-        cv.childControlHeight = false;
-
-        var head = DiabloUIFactory.MakeText(col.transform, "Heading", heading, 16, DiabloPalette.TrimGold);
-        head.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(head.gameObject, prefH: 22f, flexW: 1f);
-
-        subtitle = DiabloUIFactory.MakeText(col.transform, "Subtitle", "", 12, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(subtitle.gameObject, prefH: 18f, flexW: 1f);
-
-        // Scrollable item container so up to 20 bag items NEVER overflow!
-        var scrollGo = new GameObject("Scroll", typeof(RectTransform));
-        scrollGo.transform.SetParent(col.transform, false);
-        DiabloUIFactory.SetLayout(scrollGo, prefH: 334f, flexW: 1f, flexH: 1f);
-        var sr = scrollGo.AddComponent<ScrollRect>();
-        sr.horizontal = false;
-        sr.vertical = true;
-        sr.scrollSensitivity = 28f;
-
-        var vpGo = new GameObject("Viewport", typeof(RectTransform));
-        vpGo.transform.SetParent(scrollGo.transform, false);
-        vpGo.AddComponent<RectMask2D>();
-        var vpImg = vpGo.AddComponent<Image>();
-        vpImg.color = new Color(0f, 0f, 0f, 0.01f);
-        var vpr = vpGo.GetComponent<RectTransform>();
-        vpr.anchorMin = Vector2.zero;
-        vpr.anchorMax = Vector2.one;
-        vpr.offsetMin = vpr.offsetMax = Vector2.zero;
-        sr.viewport = vpr;
-
-        var rows = new GameObject(name == "VendorColumn" ? "VendorRows" : "BagRows", typeof(RectTransform));
-        rows.transform.SetParent(vpGo.transform, false);
-        var rr = rows.GetComponent<RectTransform>();
-        rr.anchorMin = new Vector2(0f, 1f);
-        rr.anchorMax = new Vector2(1f, 1f);
-        rr.pivot = new Vector2(0.5f, 1f);
-        rr.offsetMin = rr.offsetMax = Vector2.zero;
-        var rv = rows.AddComponent<VerticalLayoutGroup>();
-        rv.spacing = 4f;
-        rv.childControlWidth = true;
-        rv.childControlHeight = false;
-        rv.childForceExpandHeight = false;
-        var csf = rows.AddComponent<ContentSizeFitter>();
-        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        sr.content = rr;
-        return rows.transform;
-    }
-
-    Button MakeItemRow(Transform parent, string baseType, ItemRarity rarity, string title, string sub, string priceStr,
-        Color titleCol, Color priceCol, UnityEngine.Events.UnityAction onClick, UnityEngine.Events.UnityAction onHover)
-    {
-        var go = new GameObject("TradeRow", typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        DiabloUIFactory.SetLayout(go, prefH: 48f, flexW: 1f);
-        var bg = go.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.ButtonBackground(false);
-        bg.type = Image.Type.Sliced;
-        var btn = go.AddComponent<Button>();
-        btn.onClick.AddListener(onClick);
-
-        var hz = go.AddComponent<HorizontalLayoutGroup>();
-        hz.padding = new RectOffset(6, 8, 4, 4);
-        hz.spacing = 8f;
-        hz.childAlignment = TextAnchor.MiddleLeft;
-        hz.childControlWidth = true;
-        hz.childControlHeight = false;
-        hz.childForceExpandWidth = false;
-
-        var slot = new GameObject("Slot", typeof(RectTransform));
-        slot.transform.SetParent(go.transform, false);
-        DiabloUIFactory.SetLayout(slot, prefH: 38f, prefW: 38f);
-        var sImg = slot.AddComponent<Image>();
-        sImg.sprite = DiabloMenuArt.SlotBackground(rarity, 64);
-        sImg.type = Image.Type.Sliced;
-        sImg.raycastTarget = false;
-
-        var iGo = new GameObject("Icon", typeof(RectTransform));
-        iGo.transform.SetParent(slot.transform, false);
-        var iImg = iGo.AddComponent<Image>();
-        iImg.sprite = DiabloMenuArt.ItemIcon(baseType, rarity);
-        iImg.preserveAspect = true;
-        iImg.raycastTarget = false;
-        var ir = iGo.GetComponent<RectTransform>();
-        ir.anchorMin = Vector2.zero;
-        ir.anchorMax = Vector2.one;
-        ir.offsetMin = new Vector2(4f, 4f);
-        ir.offsetMax = new Vector2(-4f, -4f);
-
-        var col = new GameObject("TextCol", typeof(RectTransform));
-        col.transform.SetParent(go.transform, false);
-        DiabloUIFactory.SetLayout(col, prefH: 40f, flexW: 1f);
-        var v = col.AddComponent<VerticalLayoutGroup>();
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        var tLbl = DiabloUIFactory.MakeText(col.transform, "Title", title, 14, titleCol);
-        DiabloUIFactory.SetLayout(tLbl.gameObject, prefH: 20f, flexW: 1f);
-        var sLbl = DiabloUIFactory.MakeText(col.transform, "Sub", sub, 12, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(sLbl.gameObject, prefH: 16f, flexW: 1f);
-
-        var pLbl = DiabloUIFactory.MakeText(go.transform, "Price", priceStr, 14, priceCol, TextAnchor.MiddleRight);
-        pLbl.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(pLbl.gameObject, prefH: 32f, prefW: 62f);
-
-        if (EventSystem.current != null && onHover != null)
-        {
-            var trig = go.AddComponent<EventTrigger>();
-            var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-            entry.callback.AddListener(_ => onHover());
-            trig.triggers.Add(entry);
-        }
-        return btn;
+        var sheet = HudChrome.MenuPanel(columns, "BagColumn", new Vector2(BagW, PanelH));
+        var le = sheet.gameObject.AddComponent<LayoutElement>();
+        le.ignoreLayout = true;
+        sheet.anchorMin = sheet.anchorMax = sheet.pivot = new Vector2(1f, 1f);
+        sheet.anchoredPosition = new Vector2(22f + Gap + BagW, WaresTop);
+        HudChrome.MenuHeader(sheet, Loc.T("vendor.yourbag"), null);
+        bagDetailText = HudChrome.Body(sheet, "Subtitle", "", 15, DiabloPalette.ParchmentDim);
+        HudChrome.TopLeft(bagDetailText.rectTransform, 22f, 80f, BagW - 44f, 24f);
+        bagList = HudChrome.TileGrid(sheet, "BagRows", 92f, 10f, 8, 0f);
+        HudChrome.TopLeft((RectTransform)bagList.parent.parent, 22f, 116f, BagW - 44f, PanelH - 116f - 70f);
+        var hint = HudChrome.Body(sheet, "BagHint", Loc.T("vendor.bag.hint"), 15, DiabloPalette.ParchmentDim);
+        HudChrome.TopLeft(hint.rectTransform, 22f, PanelH - 56f, BagW - 44f, 30f);
     }
 }

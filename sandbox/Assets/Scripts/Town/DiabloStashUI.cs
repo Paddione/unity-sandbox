@@ -95,27 +95,46 @@ public sealed class DiabloStashUI : MonoBehaviour
     public string CountLine() =>
         Loc.F("stash.count", RunProfile.Stash.Count, Stash.Capacity, (inventory != null ? inventory.Count : 0), inventory != null ? inventory.Slots : Inventory.Capacity);
 
+    TownFilter filter = TownFilter.All;
+    Button[] filterChips;
+
+    /// <summary>Active stash filter (chip bar; test seam).</summary>
+    public TownFilter Filter => filter;
+
+    public void SetFilter(TownFilter f)
+    {
+        EnsureBuilt();
+        filter = f;
+        HudChrome.StyleFilterBar(filterChips, filter);
+        Refresh();
+    }
+
     public void Refresh()
     {
         EnsureBuilt();
         if (countText != null) countText.text = CountLine();
-        Rebuild(stashList, RunProfile.Stash.Count, i => RunProfile.Stash.Get(i), "Take", i => TakeStashIndex(i));
-        Rebuild(bagList, inventory != null ? inventory.Count : 0, i => inventory.Get(i), "Store", i => StoreBagIndex(i));
+        Rebuild(stashList, RunProfile.Stash.Count, Stash.Capacity, i => RunProfile.Stash.Get(i), true, i => TakeStashIndex(i));
+        Rebuild(bagList, inventory != null ? inventory.Count : 0, inventory != null ? inventory.Slots : 0, i => inventory.Get(i), false, i => StoreBagIndex(i));
     }
 
-    void Rebuild(Transform list, int count, System.Func<int, ItemInstance> get, string verb, System.Action<int> onClick)
+    void Rebuild(Transform list, int count, int capacity, System.Func<int, ItemInstance> get, bool filtered, System.Action<int> onClick)
     {
         if (list == null) return;
-        foreach (Transform child in list)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(list);
+        int shown = 0;
         for (int i = 0; i < count; i++)
         {
             int index = i;
             var item = get(i);
             if (item == null) continue;
-            MakeRowButton(list, item, verb, () => onClick(index));
+            if (filtered && !HudChrome.MatchesFilter(item, filter)) continue;
+            var tile = HudChrome.ItemTile(list, "StashButton", item, null, DiabloPalette.Parchment, false,
+                () => onClick(index), () => InspectItem(item));
+            ItemTooltip.AttachHover(tile.gameObject, gameObject, () => item);
+            shown++;
         }
+        int empties = filtered && filter != TownFilter.All ? 0 : capacity - shown;
+        for (int i = 0; i < empties; i++) HudChrome.Inset(list, "EmptySlot");
     }
 
     void InspectItem(ItemInstance item)
@@ -126,158 +145,57 @@ public sealed class DiabloStashUI : MonoBehaviour
         inspectText.text = $"<b>{LootDrop.ItemLabel(item)}</b> vs {eqName}:\n{DiabloInventoryUI.CompareSummary(item, eq)}";
     }
 
+    // Artboard geometry (docs/ui-redesign/stadt-spec.md): stash panel left, bag sheet right.
+    const float PanelW = 900f, PanelH = 960f, BagW = 860f, Gap = 40f;
+    const float GridTop = 172f; // header 64+18, filter row 44+12, count line 22+12
+
     void BuildUI()
     {
         var canvasGo = new GameObject("StashCanvas");
         canvasGo.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas.enabled = IsOpen; // the full-screen scrim must never linger while closed
+        HudChrome.Scrim(canvasGo.transform);
 
-        var panelGo = DiabloUIFactory.MakePanel(canvasGo.transform, "Panel", new Vector2(820f, 650f), Vector2.zero);
-        var layout = panelGo.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(16, 16, 14, 14);
-        layout.spacing = 8f;
-        layout.childControlWidth = true;
-        layout.childControlHeight = false;
+        float left = -(PanelW + Gap + BagW) * 0.5f;
+        var p = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(PanelW, PanelH),
+            new Vector2(left + PanelW * 0.5f, 0f), Loc.T("stash.title"), () => SetOpen(false));
 
-        DiabloUIFactory.MakeHeader(panelGo.transform, Loc.T("stash.title"), DiabloMenuArt.MenuArtSprite("StashChestIcon"), () => SetOpen(false));
+        var top = HudChrome.Row(p, "FilterRow", HudChrome.MenuButtonHeight, 8f);
+        filterChips = HudChrome.FilterBar(top.transform, "FilterBar", filter, SetFilter);
 
-        countText = DiabloUIFactory.MakeText(panelGo.transform, "CountLine", Loc.T("stash.count.zero"), 16, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(countText.gameObject, prefH: 26f, flexW: 1f);
+        var head = HudChrome.Row(p, "ChestHead", 22f, 8f);
+        var hl = HudChrome.SectionLabel(head.transform, "Heading", Loc.T("stash.chest"));
+        DiabloUIFactory.SetLayout(hl.gameObject, prefH: 22f, flexW: 1f);
+        countText = HudChrome.Body(head.transform, "CountLine", Loc.T("stash.count.zero"), 15, DiabloPalette.Parchment, TextAnchor.MiddleRight);
+        DiabloUIFactory.SetLayout(countText.gameObject, prefH: 22f, prefW: 380f);
 
         var colsGo = new GameObject("Columns", typeof(RectTransform));
-        colsGo.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(colsGo, prefH: 416f, flexW: 1f);
+        colsGo.transform.SetParent(p, false);
+        DiabloUIFactory.SetLayout(colsGo, prefH: 530f, flexW: 1f);
         var cols = colsGo.AddComponent<HorizontalLayoutGroup>();
-        cols.spacing = 12f;
         cols.childControlWidth = true;
         cols.childControlHeight = true;
         cols.childForceExpandWidth = true;
         cols.childForceExpandHeight = true;
+        var sCol = new GameObject("StashColumn", typeof(RectTransform));
+        sCol.transform.SetParent(colsGo.transform, false);
+        HudChrome.Column(sCol, 0, 0, 0, 0, 0f);
+        stashList = HudChrome.TileGrid(sCol.transform, "Rows", 96f, 10f, 8, 530f);
 
-        stashList = MakeColumn(colsGo.transform, "StashColumn", Loc.T("stash.chest"));
-        bagList = MakeColumn(colsGo.transform, "BagColumn", Loc.T("stash.bag"));
+        var sheet = HudChrome.MenuPanel(colsGo.transform, "BagColumn", new Vector2(BagW, PanelH));
+        sheet.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        sheet.anchorMin = sheet.anchorMax = sheet.pivot = new Vector2(1f, 1f);
+        sheet.anchoredPosition = new Vector2(22f + Gap + BagW, GridTop);
+        HudChrome.MenuHeader(sheet, Loc.T("stash.bag"), null);
+        bagList = HudChrome.TileGrid(sheet, "Rows", 92f, 10f, 8, 0f);
+        HudChrome.TopLeft((RectTransform)bagList.parent.parent, 22f, 84f, BagW - 44f, PanelH - 84f - 70f);
+        var bh = HudChrome.Body(sheet, "BagHint", Loc.T("stash.bag.hint"), 15, DiabloPalette.ParchmentDim);
+        HudChrome.TopLeft(bh.rectTransform, 22f, PanelH - 56f, BagW - 44f, 30f);
 
-        var inspBox = new GameObject("InspectBox", typeof(RectTransform));
-        inspBox.transform.SetParent(panelGo.transform, false);
-        DiabloUIFactory.SetLayout(inspBox, prefH: 92f, flexW: 1f);
-        var ibImg = inspBox.AddComponent<Image>();
-        ibImg.sprite = DiabloMenuArt.TooltipBackground();
-        ibImg.type = Image.Type.Sliced;
-        var iv = inspBox.AddComponent<VerticalLayoutGroup>();
-        iv.padding = new RectOffset(12, 12, 8, 8);
-        inspectText = DiabloUIFactory.MakeText(inspBox.transform, "InspectText",
-            Loc.T("stash.hint"), 14, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(inspectText.gameObject, prefH: 74f, flexW: 1f);
-    }
+        inspectText = HudChrome.CompareCard(p, "InspectBox", Loc.T("stash.hint"), 150f);
 
-    static Transform MakeColumn(Transform parent, string name, string heading)
-    {
-        var col = new GameObject(name, typeof(RectTransform));
-        col.transform.SetParent(parent, false);
-        var bg = col.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.TooltipBackground();
-        bg.type = Image.Type.Sliced;
-        var cv = col.AddComponent<VerticalLayoutGroup>();
-        cv.padding = new RectOffset(10, 10, 8, 8);
-        cv.spacing = 6f;
-        cv.childControlWidth = true;
-        cv.childControlHeight = false;
-
-        var lbl = DiabloUIFactory.MakeText(col.transform, "Heading", heading, 15, DiabloPalette.TrimGold);
-        lbl.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(lbl.gameObject, prefH: 24f, flexW: 1f);
-
-        var scrollGo = new GameObject("Scroll", typeof(RectTransform));
-        scrollGo.transform.SetParent(col.transform, false);
-        DiabloUIFactory.SetLayout(scrollGo, prefH: 366f, flexW: 1f, flexH: 1f);
-        var sr = scrollGo.AddComponent<ScrollRect>();
-        sr.horizontal = false;
-        sr.vertical = true;
-        sr.scrollSensitivity = 28f;
-
-        var vp = new GameObject("Viewport", typeof(RectTransform));
-        vp.transform.SetParent(scrollGo.transform, false);
-        vp.AddComponent<RectMask2D>();
-        var vpImg = vp.AddComponent<Image>();
-        vpImg.color = new Color(0f, 0f, 0f, 0.01f);
-        var vpr = vp.GetComponent<RectTransform>();
-        vpr.anchorMin = Vector2.zero;
-        vpr.anchorMax = Vector2.one;
-        vpr.offsetMin = vpr.offsetMax = Vector2.zero;
-        sr.viewport = vpr;
-
-        var rows = new GameObject("Rows", typeof(RectTransform));
-        rows.transform.SetParent(vp.transform, false);
-        var rr = rows.GetComponent<RectTransform>();
-        rr.anchorMin = new Vector2(0f, 1f);
-        rr.anchorMax = new Vector2(1f, 1f);
-        rr.pivot = new Vector2(0.5f, 1f);
-        rr.offsetMin = rr.offsetMax = Vector2.zero;
-        var rv = rows.AddComponent<VerticalLayoutGroup>();
-        rv.spacing = 4f;
-        rv.childControlWidth = true;
-        rv.childControlHeight = false;
-        rv.childForceExpandHeight = false;
-        var csf = rows.AddComponent<ContentSizeFitter>();
-        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        sr.content = rr;
-        return rows.transform;
-    }
-
-    Button MakeRowButton(Transform parent, ItemInstance item, string verb, UnityEngine.Events.UnityAction onClick)
-    {
-        var go = new GameObject("StashButton", typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        DiabloUIFactory.SetLayout(go, prefH: 46f, flexW: 1f);
-        var bg = go.AddComponent<Image>();
-        bg.sprite = DiabloMenuArt.ButtonBackground(false);
-        bg.type = Image.Type.Sliced;
-        var button = go.AddComponent<Button>();
-        button.onClick.AddListener(onClick);
-
-        var hz = go.AddComponent<HorizontalLayoutGroup>();
-        hz.padding = new RectOffset(6, 8, 4, 4);
-        hz.spacing = 8f;
-        hz.childAlignment = TextAnchor.MiddleLeft;
-        hz.childControlWidth = true;
-        hz.childControlHeight = false;
-        hz.childForceExpandWidth = false;
-
-        var slot = new GameObject("Slot", typeof(RectTransform));
-        slot.transform.SetParent(go.transform, false);
-        DiabloUIFactory.SetLayout(slot, prefH: 36f, prefW: 36f);
-        var sImg = slot.AddComponent<Image>();
-        sImg.sprite = DiabloMenuArt.SlotBackground(item.rarity, 64);
-        sImg.type = Image.Type.Sliced;
-        sImg.raycastTarget = false;
-
-        var iconGo = new GameObject("Icon", typeof(RectTransform));
-        iconGo.transform.SetParent(slot.transform, false);
-        var icon = iconGo.AddComponent<Image>();
-        icon.sprite = DiabloMenuArt.ItemIcon(item.baseType, item.rarity);
-        icon.preserveAspect = true;
-        icon.raycastTarget = false;
-        var ir = iconGo.GetComponent<RectTransform>();
-        ir.anchorMin = Vector2.zero;
-        ir.anchorMax = Vector2.one;
-        ir.offsetMin = new Vector2(3f, 3f);
-        ir.offsetMax = new Vector2(-3f, -3f);
-
-        var lbl = DiabloUIFactory.MakeText(go.transform, "ItemLabel",
-            $"<b>{LootDrop.ItemLabel(item)}</b>", 14, DiabloPalette.Rarity(item.rarity));
-        DiabloUIFactory.SetLayout(lbl.gameObject, prefH: 34f, flexW: 1f);
-
-        var tag = DiabloUIFactory.MakeText(go.transform, "ActionTag", verb, 13, DiabloPalette.TrimGold, TextAnchor.MiddleRight);
-        DiabloUIFactory.SetLayout(tag.gameObject, prefH: 30f, prefW: 48f);
-
-        if (EventSystem.current != null)
-        {
-            var trig = go.AddComponent<EventTrigger>();
-            var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-            entry.callback.AddListener(_ => InspectItem(item));
-            trig.triggers.Add(entry);
-        }
-        ItemTooltip.AttachHover(go, gameObject, () => item);
-        return button;
+        HudChrome.PinBottom(HudChrome.KeyFooter(p, "Footer", ("Esc", Loc.T("town.key.closesave"))), 44f);
+        HudChrome.FooterClose(p, Loc.T("town.close"), () => SetOpen(false));
     }
 }

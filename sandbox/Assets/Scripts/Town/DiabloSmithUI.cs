@@ -128,18 +128,41 @@ public sealed class DiabloSmithUI : MonoBehaviour
         Refresh();
     }
 
+    Text goldValue, materialValue;
+    Button salvageButton, reforgeButton;
+
+    /// <summary>Zerlegt den gewählten Taschen-Gegenstand (Zerlegen-Button).</summary>
+    public void SalvageSelected()
+    {
+        if (selectedBag < 0) { Say(Loc.T("smith.msg.pickitem")); Refresh(); return; }
+        SalvageIndex(selectedBag);
+    }
+
     /// <summary>Gold/Material und alle Listen aus dem State neu aufbauen.</summary>
     public void Refresh()
     {
         EnsureBuilt();
         SmithingService.ReforgeCost(out int mat, out int gold);
-        if (purseText != null)
-            purseText.text = wallet != null
-                ? Loc.F("smith.purse", wallet.Gold, RunProfile.SmithingMaterial, mat, gold)
-                : Loc.T("smith.purse.none");
+        if (goldValue != null) goldValue.text = wallet != null ? wallet.Gold.ToString() : "—";
+        if (materialValue != null) materialValue.text = RunProfile.SmithingMaterial.ToString();
+        if (purseText != null) purseText.text = Loc.F("smith.cost", mat, gold);
         RebuildBag();
         RebuildAffixes();
         RebuildReplacements();
+        var item = inventory != null ? inventory.Get(selectedBag) : null;
+        if (salvageButton != null)
+        {
+            int y = item != null ? SmithingService.SalvageYield(item) : 0;
+            salvageButton.interactable = item != null && y > 0;
+            var l = salvageButton.transform.Find("Label")?.GetComponent<Text>();
+            if (l != null) l.text = y > 0 ? Loc.F("smith.btn.salvage", y) : Loc.T("smith.btn.salvage.none");
+        }
+        if (reforgeButton != null)
+        {
+            var l = reforgeButton.transform.Find("Label")?.GetComponent<Text>();
+            if (l != null) l.text = Loc.F("smith.btn.reforge.cost", mat, gold);
+            reforgeButton.interactable = item != null && selectedAffix >= 0 && !string.IsNullOrEmpty(selectedReplacement);
+        }
         if (messageText != null) messageText.text = LastMessage;
     }
 
@@ -148,21 +171,15 @@ public sealed class DiabloSmithUI : MonoBehaviour
     void RebuildBag()
     {
         if (bagList == null) return;
-        foreach (Transform child in bagList)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(bagList);
         if (inventory == null) return;
         for (int i = 0; i < inventory.Count; i++)
         {
             int index = i;
             var item = inventory.Get(i);
             int yield = SmithingService.SalvageYield(item);
-            string mark = index == selectedBag ? "» " : "";
-            var btn = MakeRowButton(bagList,
-                mark + Loc.F("smith.bag.row", LootDrop.ItemLabel(item), ItemText.Rarity(item.rarity), item.affixTier) +
-                (yield > 0 ? Loc.F("smith.bag.yield", yield) : Loc.T("smith.bag.noyield")),
-                DiabloPalette.Rarity(item.rarity));
-            btn.onClick.AddListener(() => SelectBag(index));
+            var btn = HudChrome.ItemTile(bagList, "Row", item, yield > 0 ? "+" + yield : null, DiabloPalette.GoldCoin,
+                index == selectedBag, () => SelectBag(index));
             ItemTooltip.AttachHover(btn.gameObject, gameObject, () => item);
         }
     }
@@ -170,9 +187,7 @@ public sealed class DiabloSmithUI : MonoBehaviour
     void RebuildAffixes()
     {
         if (affixList == null) return;
-        foreach (Transform child in affixList)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(affixList);
         var item = inventory != null ? inventory.Get(selectedBag) : null;
         if (detailText != null)
             detailText.text = item == null ? Loc.T("smith.msg.pickitem") :
@@ -183,153 +198,90 @@ public sealed class DiabloSmithUI : MonoBehaviour
         for (int i = 0; i < item.affixes.Count; i++)
         {
             int index = i;
-            var a = item.affixes[i];
-            string mark = index == selectedAffix ? "» " : "";
-            var btn = MakeRowButton(affixList, $"{mark}{AffixLibrary.Describe(a)}", DiabloPalette.Parchment);
-            btn.onClick.AddListener(() => SelectAffix(index));
+            bool locked = item.reforgeIndexPlusOne != 0; // one reforge per item binds every stat
+            HudChrome.ListRow(affixList, "Row", AffixLibrary.Describe(item.affixes[i]), locked ? Loc.T("smith.locked") : null,
+                index == selectedAffix, locked, () => SelectAffix(index));
         }
     }
 
     void RebuildReplacements()
     {
         if (replacementList == null) return;
-        foreach (Transform child in replacementList)
-            if (Application.isPlaying) Destroy(child.gameObject);
-            else DestroyImmediate(child.gameObject);
+        HudChrome.ClearChildren(replacementList);
         var item = inventory != null ? inventory.Get(selectedBag) : null;
         if (item == null || selectedAffix < 0) return;
         foreach (var key in SmithingService.ReplacementCandidates(item))
         {
             var def = AffixLibrary.Get(key);
             def.Range(item.affixTier, out float min, out float max);
-            string mark = key == selectedReplacement ? "» " : "";
-            string label = mark + Loc.F("smith.replacement.row", AffixLibrary.StatName(key), min, max, item.affixTier);
-            var btn = MakeRowButton(replacementList, label, DiabloPalette.Parchment);
-            btn.onClick.AddListener(() => SelectReplacement(key));
+            HudChrome.ListRow(replacementList, "Row", AffixLibrary.StatName(key),
+                Loc.F("smith.range", min, max, item.affixTier), key == selectedReplacement, false, () => SelectReplacement(key));
         }
-        var go = MakeRowButton(replacementList, Loc.T("smith.btn.reforge"), DiabloPalette.Parchment);
-        go.onClick.AddListener(ReforgeSelected);
     }
 
-    // ---------- build (HD-Skalierung wie VendorUI) ----------
+    // ---------- build (sloplike-ui-stadt, docs/ui-redesign/stadt-spec.md) ----------
 
     void BuildUI()
     {
         building = true;
         var canvasGo = new GameObject("SmithCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = canvasGo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 11;
-        var scaler = canvasGo.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
-        canvasGo.AddComponent<GraphicRaycaster>();
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas.enabled = IsOpen; // the full-screen scrim must never linger while closed
+        HudChrome.Scrim(canvasGo.transform);
 
-        var panelGo = new GameObject("Panel");
-        panelGo.transform.SetParent(canvasGo.transform, false);
-        var panel = panelGo.AddComponent<Image>();
-        panel.sprite = DiabloMenuArt.PanelBackground();
-        panel.type = Image.Type.Sliced;
-        var rect = panelGo.GetComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(760f, 560f);
-        rect.anchoredPosition = Vector2.zero;
-        var layout = panelGo.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(14, 14, 12, 12);
-        layout.spacing = 6f;
-        layout.childControlWidth = true;
-        layout.childControlHeight = false;
+        var p = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(900f, 960f), Vector2.zero,
+            Loc.T("smith.title"), () => SetOpen(false));
 
-        var headerGo = new GameObject("Header");
-        headerGo.transform.SetParent(panelGo.transform, false);
-        var headerImg = headerGo.AddComponent<Image>();
-        headerImg.sprite = DiabloMenuArt.HeaderBanner();
-        headerImg.type = Image.Type.Sliced;
-        headerGo.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 52f);
-        MakeBannerLabel(headerGo.transform, Loc.T("smith.title"), 20);
-        purseText = MakeLabel(panelGo.transform, Loc.T("smith.purse.none"), 17);
-        detailText = MakeLabel(panelGo.transform, "", 13);
-        messageText = MakeLabel(panelGo.transform, "", 13);
+        var stats = HudChrome.Row(p, "PurseRow", 64f, 12f);
+        goldValue = HudChrome.StatTile(stats.transform, "GoldTile", Loc.T("smith.gold"), 180f);
+        materialValue = HudChrome.StatTile(stats.transform, "MaterialTile", Loc.T("smith.material"), 180f);
+        purseText = HudChrome.StatTile(stats.transform, "CostTile", Loc.T("smith.costlabel"));
+        purseText.font = DiabloUIFactory.BodyFont;
+        purseText.fontSize = 17;
+        purseText.color = DiabloPalette.Parchment;
 
-        var colsGo = new GameObject("Columns");
-        colsGo.transform.SetParent(panelGo.transform, false);
+        var bh = HudChrome.Row(p, "BagHead", 22f, 8f);
+        var s1 = HudChrome.SectionLabel(bh.transform, "Heading", Loc.T("smith.step.item"));
+        DiabloUIFactory.SetLayout(s1.gameObject, prefH: 22f, flexW: 1f);
+        var yh = HudChrome.Body(bh.transform, "YieldHint", Loc.T("smith.yield.hint"), 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleRight);
+        DiabloUIFactory.SetLayout(yh.gameObject, prefH: 22f, prefW: 400f);
+        bagList = HudChrome.TileGrid(p, "BagRows", 92f, 10f, 8, 194f);
+
+        detailText = HudChrome.Hint(p, "Detail", "", 15);
+
+        var colsGo = new GameObject("Columns", typeof(RectTransform));
+        colsGo.transform.SetParent(p, false);
+        DiabloUIFactory.SetLayout(colsGo, prefH: 252f, flexW: 1f);
         var cols = colsGo.AddComponent<HorizontalLayoutGroup>();
-        cols.spacing = 10f;
+        cols.spacing = 16f;
         cols.childControlWidth = true;
         cols.childControlHeight = true;
+        cols.childForceExpandWidth = true;
+        cols.childForceExpandHeight = true;
+        affixList = MakeColumn(colsGo.transform, "AffixColumn", Loc.T("smith.step.affix"));
+        replacementList = MakeColumn(colsGo.transform, "ReplacementColumn", Loc.T("smith.step.replacement"));
 
-        bagList = MakeColumn(colsGo.transform, Loc.T("smith.col.bag"));
-        affixList = MakeColumn(colsGo.transform, Loc.T("smith.col.affix"));
-        replacementList = MakeColumn(colsGo.transform, Loc.T("smith.col.replacement"));
+        messageText = HudChrome.StatusRow(p, "Message", DiabloPalette.TrimGold, 44f, 15);
 
-        MakeLabel(panelGo.transform, Loc.T("smith.footer"), 13);
-        var closeBtn = MakeSmallButton(panelGo.transform, Loc.T("town.close"));
-        closeBtn.onClick.AddListener(() => SetOpen(false));
+        var act = HudChrome.Row(p, "ActionRow", 54f, 10f);
+        salvageButton = HudChrome.MenuButton(act.transform, "SalvageButton", Loc.T("smith.btn.salvage.none"), MenuButtonKind.Danger, SalvageSelected, 16, 50f);
+        DiabloUIFactory.SetLayout(salvageButton.gameObject, prefH: 50f, prefW: 260f);
+        HudChrome.Spacer(act.transform).GetComponent<LayoutElement>().flexibleWidth = 1f;
+        reforgeButton = HudChrome.MenuButton(act.transform, "ReforgeButton", Loc.T("smith.btn.reforge"), MenuButtonKind.Primary, ReforgeSelected, 17, 54f);
+        DiabloUIFactory.SetLayout(reforgeButton.gameObject, prefH: 54f, prefW: 340f);
+
+        HudChrome.PinBottom(HudChrome.KeyFooter(p, "Footer", ("F", Loc.T("vendor.key.toggle")), ("Esc", Loc.T("town.key.closesave"))), 44f);
+        HudChrome.FooterClose(p, Loc.T("town.close"), () => SetOpen(false));
         building = false;
     }
 
-    Transform MakeColumn(Transform parent, string title)
+    Transform MakeColumn(Transform parent, string name, string title)
     {
-        var col = new GameObject(title);
+        var col = new GameObject(name, typeof(RectTransform));
         col.transform.SetParent(parent, false);
-        MakeLabel(col.transform, title, 14);
-        var rows = new GameObject("Rows");
-        rows.transform.SetParent(col.transform, false);
-        return rows.transform;
-    }
-
-    static Text MakeLabel(Transform parent, string text, int size)
-    {
-        var go = new GameObject("Label");
-        go.transform.SetParent(parent, false);
-        var t = go.AddComponent<Text>();
-        t.text = text;
-        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        t.fontSize = size;
-        t.color = Color.white;
-        return t;
-    }
-
-    static Text MakeBannerLabel(Transform parent, string text, int size)
-    {
-        var t = MakeLabel(parent, text, size);
-        var rt = t.GetComponent<RectTransform>();
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = Vector2.zero;
-        rt.offsetMax = Vector2.zero;
-        t.alignment = TextAnchor.MiddleCenter;
-        return t;
-    }
-
-    static Button MakeRowButton(Transform parent, string text, Color color)
-    {
-        var go = new GameObject("Row");
-        go.transform.SetParent(parent, false);
-        var img = go.AddComponent<Image>();
-        img.color = color;
-        var btn = go.AddComponent<Button>();
-        var label = MakeBannerLabel(go.transform, text, 13);
-        label.color = Color.black;
-        var rt = go.GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(0f, 26f);
-        return btn;
-    }
-
-    static Button MakeSmallButton(Transform parent, string text)
-    {
-        var go = new GameObject("Button");
-        go.transform.SetParent(parent, false);
-        go.AddComponent<Image>().color = DiabloPalette.Parchment;
-        var btn = go.AddComponent<Button>();
-        var label = MakeBannerLabel(go.transform, text, 14);
-        label.color = Color.black;
-        go.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 30f);
-        return btn;
+        HudChrome.Column(col, 0, 0, 0, 0, 8f);
+        HudChrome.SectionLabel(col.transform, "Heading", title);
+        return HudChrome.ListScroll(col.transform, "Rows", 222f);
     }
 }

@@ -31,7 +31,7 @@ public static partial class LocCatalog
         E("vendor.sellall.done", "{0} Rares für {1} Gold verkauft.", "Sold {0} Rares for {1} gold."),
         E("vendor.sellall.none", "Keine Rares in der Tasche.", "No Rares in your bag."),
         E("vendor.bag.empty", "Deine Tasche ist leer. Im Schrottsektor findet sich genug Hardware.", "Your bag is empty. Loot the Scrap Sector to trade."),
-        E("vendor.offers.count", "{0} Stück im Bestand. Anklicken kauft.", "{0} items in stock. Click to buy."),
+        E("vendor.offers.count", "{0} Stück im Bestand. Anklicken wählt aus.", "{0} items in stock. Click to select."),
         E("vendor.notice.bagfull", "Die Tasche ist voll ({0}/{1}). Erst verkaufen oder zerlegen.", "Bag is full ({0}/{1}) — sell or discard first."),
         E("vendor.notice.bought", "{0} gekauft.", "Bought {0}."),
         E("vendor.notice.sold", "{0} verkauft.", "Sold {0}."),
