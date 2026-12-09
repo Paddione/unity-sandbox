@@ -109,6 +109,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(StoryFlag))
+        {
+            yield return StoryPanelShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} story shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(MenuFlag))
         {
             yield return MenuPanelShots();
