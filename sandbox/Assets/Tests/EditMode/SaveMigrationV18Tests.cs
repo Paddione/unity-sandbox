@@ -9,7 +9,7 @@ public class SaveMigrationV18Tests
         var outcome = SaveMigrations.Migrate(json, out var save, out int from);
         Assert.AreEqual(SaveMigrations.Outcome.Migrated, outcome);
         Assert.AreEqual(17, from);
-        Assert.AreEqual(18, save.v);
+        Assert.AreEqual(SaveGame.CurrentVersion, save.v); // the chain continues past v18 (v19: sector runs)
         return save;
     }
 

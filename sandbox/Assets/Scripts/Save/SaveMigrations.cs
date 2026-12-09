@@ -60,6 +60,7 @@ public static class SaveMigrations
         if (save.v == 15) V15ToV16(save);
         if (save.v == 16) V16ToV17(save);
         if (save.v == 17) V17ToV18(save);
+        if (save.v == 18) V18ToV19(save);
         return Outcome.Migrated;
     }
 
@@ -312,6 +313,15 @@ public static class SaveMigrations
         }
         save.classId = ClassCatalog.HeroId;
         save.v = 18;
+    }
+
+    /// <summary>v18 → v19 (sloplike-sector-runs): no sector tier cleared; a hero past the
+    /// Jensen kill unlocks the terminal through the story on load.</summary>
+    static void V18ToV19(SaveGame save)
+    {
+        save.sectorUnlocked = false;
+        save.sectorBest = 0;
+        save.v = 19;
     }
 
     static int RemovePotions(System.Collections.Generic.List<ItemInstance> items)

@@ -10,7 +10,7 @@ using UnityEngine;
 [System.Serializable]
 public sealed class SaveGame
 {
-    public const int CurrentVersion = 18;
+    public const int CurrentVersion = 19;
 
     public int v = CurrentVersion;
     public int level = 1;
@@ -95,6 +95,10 @@ public sealed class SaveGame
     public ItemInstance equipmentBoots;
     public ItemInstance equipmentBelt;
     public int uniquePity;
+
+    // v19 (sloplike-sector-runs): endgame unlock (sticky over new campaigns) and best cleared tier.
+    public bool sectorUnlocked;
+    public int sectorBest;
 }
 
 /// <summary>Frozen board contract (zone-contracts S1, save v5): the accepted

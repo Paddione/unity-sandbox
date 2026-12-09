@@ -13,6 +13,10 @@ public static class RunProfile
     public const string Kindled = "Kindled";
 
     public static string Difficulty = Normal;
+    /// <summary>Sector terminal open (sloplike-sector-runs, save v19); survives new campaigns.</summary>
+    public static bool SectorUnlocked;
+    /// <summary>Best cleared sector tier (save v19); 0 = none.</summary>
+    public static int SectorBest;
     public static bool DifficultyUnlocked;
     public static int RunSeed = NewSeed();
     public static Stash Stash = new Stash();
@@ -78,6 +82,8 @@ public static class RunProfile
     {
         Difficulty = Normal;
         DifficultyUnlocked = false;
+        SectorUnlocked = false;
+        SectorBest = 0;
         RunSeed = NewSeed();
         Stash = new Stash();
         ClassId = ClassCatalog.HeroId;

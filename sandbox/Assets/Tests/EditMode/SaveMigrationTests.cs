@@ -77,10 +77,10 @@ public class SaveMigrationTests
     }
 
     [Test]
-    public void CurrentVersion_IsEighteen()
+    public void CurrentVersion_IsNineteen()
     {
-        Assert.AreEqual(18, SaveGame.CurrentVersion, "v18: action bars, spellbook gate (single-hero)");
-        Assert.AreEqual(18, new SaveGame().v);
+        Assert.AreEqual(19, SaveGame.CurrentVersion, "v19: sector runs (sloplike-sector-runs); v18: action bars, spellbook gate");
+        Assert.AreEqual(19, new SaveGame().v);
     }
 
     [Test]

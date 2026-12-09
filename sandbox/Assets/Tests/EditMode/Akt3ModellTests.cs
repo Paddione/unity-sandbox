@@ -204,6 +204,6 @@ public class Akt3ModellTests
     public void Save_V16_Bleibt()
     {
         // S1: kein Save-Eingriff, keine Migration — S3 verdrahtet Save/Koop.
-        Assert.AreEqual(18, SaveGame.CurrentVersion, "Akt III braucht kein eigenes Feld; v17 kam mit bagSlots, v18 mit den Aktionsleisten");
+        Assert.AreEqual(19, SaveGame.CurrentVersion, "Akt III braucht kein eigenes Feld; v17 kam mit bagSlots, v18 mit den Aktionsleisten, v19 mit den Sektor-Runs");
     }
 }

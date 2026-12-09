@@ -132,6 +132,8 @@ public static class SaveService
         {
             zoneReached = Mathf.Max(1, zoneReached),
             difficultyUnlocked = RunProfile.DifficultyUnlocked,
+            sectorUnlocked = RunProfile.SectorUnlocked,
+            sectorBest = Mathf.Max(0, RunProfile.SectorBest),
             difficulty = RunProfile.Difficulty,
             runSeed = RunProfile.RunSeed,
             stash = RunProfile.Stash.ToList(),
@@ -236,6 +238,8 @@ public static class SaveService
             foreach (var item in save.bag)
                 if (item != null) inv.Add(item);
         RunProfile.DifficultyUnlocked = save.difficultyUnlocked;
+        RunProfile.SectorUnlocked = save.sectorUnlocked;
+        RunProfile.SectorBest = Mathf.Max(0, save.sectorBest);
         RunProfile.Difficulty = string.IsNullOrEmpty(save.difficulty) ? RunProfile.Normal : save.difficulty;
         RunProfile.RunSeed = save.runSeed;
         RunProfile.Stash = Stash.FromList(save.stash);

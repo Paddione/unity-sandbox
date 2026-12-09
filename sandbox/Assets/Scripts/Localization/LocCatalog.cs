@@ -53,6 +53,7 @@ public static partial class LocCatalog
         yield return Item;
         yield return Account;
         yield return Join;
+        yield return Sector;
         yield return Settings;
         yield return Menu;
         yield return Class;

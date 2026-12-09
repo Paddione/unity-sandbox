@@ -420,3 +420,5 @@ DiabloShotCheck.EnemyVariety.cs	enemy-variety: FAIL no armored elite
 DiabloShotCheck.cs	DONE {index} enemy-variety shots
 SessionAutoplay.cs	balance {m.phase}: t={m.duration_s:F0}s taken={m.damage_taken:F0} dealt={m.damage_dealt} deaths={m.deaths} level={m.hero_level} potions={m.potions} burst={m.burst_peak:F2} hpPerMin={m.hp_lost_per_min:F2}
 SessionAutoplay.cs	phase {label}: hero died, returning to zone {zone} by waypoint
+Endgame/SectorRun.cs	Sector Drone_
+Endgame/SectorRun.cs	Sector Warden
