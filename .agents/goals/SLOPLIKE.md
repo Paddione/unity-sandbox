@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-02 (Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-09 (Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -17,6 +17,13 @@ Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom 
 ```sh
 rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 ```
+
+## Abgeschlossene Ziele vom 9. Dezember
+
+| Goal | Stand |
+|---|---|
+| `sloplike-sector-runs` | 100 %: Wiederholbares Endgame nach dem Jensen-Kill. Sektor-Terminal zur Laufzeit in Lantern Hold (`Endgame/SectorTerminal`, freie Fläche per `FindFreeSpot`, gesperrt bis `h21` ≥ bereit, danach dauerhaft über `RunProfile.SectorUnlocked`), Fenster mit Stufenwahl 1 bis beste + 1 (`SectorTerminalUI`, Menü-Bausteine). Ein Run (`SectorRun`) teleportiert auf einen Boss-Boden (Kiln/Barrens/Schmelze, aus Stufe und Seed), entfernt Zonengegner im Umkreis 20 m, spawnt drei Wellen 6/8/10 mit Springer/Flickerin/Rufer, je eine Elite mit Affix und am Ende einen Sektorwächter mit zwei Affixen; HP ×(1+0,25·(S−1)), Schaden ×(1+0,15·(S−1)), Zeitlimit 240 s. Erfolg: Truhe `SectorCache` mit 2+⌊S/3⌋ Gegenständen auf Stufe 17+S, mindestens selten, Unique-Chance min(10 %+4 %·S, 50 %), dann Rückkehr nach 6 s. Zeitablauf oder Tod: Rückkehr ohne Belohnung. Save v19 (`sectorUnlocked`, `sectorBest`, Migration v18→v19). Belege: EditMode 865/865 (`da4bb72`), PlayMode 519/519 (`c3c1526`), `SectorRulesTests`, `SectorRunTests`, Windows-Shots `-sector-shots` unter `docs/sloplike/sector-runs/`. Live-Koop-Nachweis offen als Folgearbeit (Spawns laufen über `NetworkSummonHusk`); Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
+| `sloplike-ui-menues` | 100 %: Sieben Menü-Artboards umgesetzt (Start, Figur, Pause, Einstellungen, Konto, Koop, Dialoge) mit `HudChrome.Menu.cs` und `MenuSettingsPanel`; nur Cinzel/Alegreya, Klickflächen ≥ 44 px. Spec `docs/ui-redesign/menues-spec.md`, Vorher/Nachher-Shots `docs/ui-redesign/menues/`, `MenuRedesignTests`. Abweichung: eine Klassenkarte (Einzelheld) |
 
 ## Abgeschlossene Ziele vom 8. Dezember
 
