@@ -14,7 +14,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook
 {
     public const string BossName = "Jensen";
     public const string KillTarget = "Jensen";
-    public const int MaxHP = 750;
+    public const int MaxHP = 600;
     public const float PhaseTwoFraction = 0.5f;
     /// <summary>Defeat pointe flag (story flag, no new persisted field).</summary>
     public const string PointeFlag = "act4.pointe.stillindians";
