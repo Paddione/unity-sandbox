@@ -135,95 +135,63 @@ public sealed class JoinPanel : MonoBehaviour
         return Loc.F("join.status.connecting", current.Address, current.Port);
     }
 
+    /// <summary>Artboard "Koop": 800×580, one-click server on top, Direct and Relay side by side, status line.</summary>
+    public static readonly Vector2 PanelSize = new Vector2(800f, 580f);
+
     void Build()
     {
         var canvasGo = new GameObject("JoinCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = canvasGo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 30;
-        var scaler = canvasGo.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
-        canvasGo.AddComponent<GraphicRaycaster>();
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 30);
+        HudChrome.Scrim(canvasGo.transform, "Scrim", new Color(0.020f, 0.016f, 0.031f, 0.6f));
 
-        var panel = Panel(canvasGo.transform, "Panel", new Vector2(620f, 560f), Vector2.zero);
-        Label(panel.transform, Loc.T("menu.coop"), 28, new Vector2(0f, 235f), new Vector2(560f, 44f)).color = DiabloPalette.TrimGold;
-        Button(panel.transform, "Join server", Loc.T("join.btn.server"), new Vector2(0f, 185f), () => JoinServer());
-        Label(panel.transform, Loc.T("join.hint"), 16, new Vector2(0f, 150f), new Vector2(560f, 30f));
-        AddressField = Field(panel.transform, "AddressField", $"{JoinArgs.PublicServerAddress}:{JoinArgs.DefaultPort}", new Vector2(0f, 100f));
-        Button(panel.transform, "Host", Loc.T("join.btn.host"), new Vector2(-190f, 35f), () => Host());
-        Button(panel.transform, "Join", Loc.T("join.btn.join"), new Vector2(0f, 35f), () => Join());
-        Button(panel.transform, "Close", Loc.T("join.btn.close"), new Vector2(190f, 35f), () => SetOpen(false));
-        Label(panel.transform, Loc.T("join.codelabel"), 16, new Vector2(0f, -25f), new Vector2(560f, 30f));
-        CodeField = Field(panel.transform, "CodeField", "", new Vector2(0f, -70f));
-        Button(panel.transform, "HostRelay", Loc.T("join.btn.hostrelay"), new Vector2(-95f, -135f), () => HostRelay());
-        Button(panel.transform, "JoinByCode", Loc.T("join.btn.joincode"), new Vector2(95f, -135f), () => JoinByCode());
-        Status = Label(panel.transform, "", 16, new Vector2(0f, -195f), new Vector2(560f, 40f));
+        var panel = HudChrome.MenuPanel(canvasGo.transform, "Panel", PanelSize);
+        HudChrome.MenuHeader(panel, Loc.T("menu.coop").ToUpperInvariant(), null, crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
+        var close = HudChrome.CloseButton(panel, "Button_Close", () => SetOpen(false));
+        HudChrome.TopLeft((RectTransform)close.transform, PanelSize.x - 56f, 10f, 44f, 44f);
+
+        // One-click server.
+        Box(panel, "ServerBox", 24f, 84f, 752f, 84f);
+        Put(HudChrome.Display(panel, "ServerTitle", Loc.T("join.server.title"), 15, DiabloPalette.TrimGold), 40f, 100f, 480f, 22f);
+        Put(HudChrome.Body(panel, "ServerHint", Loc.T("join.server.hint"), 15, DiabloPalette.ParchmentDim), 40f, 124f, 480f, 24f);
+        Button(panel, "JoinServer", Loc.T("join.btn.server"), MenuButtonKind.Primary, 550f, 100f, 210f, 52f, () => JoinServer());
+
+        // Direct (left) and relay (right).
+        const float colY = 184f, colW = 368f, colH = 196f;
+        Box(panel, "DirectBox", 24f, colY, colW, colH);
+        Put(HudChrome.Display(panel, "DirectTitle", Loc.T("join.direct.title"), 15, DiabloPalette.TrimGold), 40f, colY + 16f, 336f, 22f);
+        Put(HudChrome.Body(panel, "DirectHint", Loc.T("join.direct.hint"), 14, DiabloPalette.ParchmentDim), 40f, colY + 44f, 336f, 22f);
+        AddressField = HudChrome.MenuField(panel, "AddressField", $"{JoinArgs.PublicServerAddress}:{JoinArgs.DefaultPort}", 64, fontSize: 17);
+        AddressField.GetComponent<Image>().color = DiabloPalette.MenuPanel;
+        HudChrome.TopLeft((RectTransform)AddressField.transform, 40f, colY + 74f, 336f, 48f);
+        Button(panel, "Host", Loc.T("join.btn.host"), MenuButtonKind.Plain, 40f, colY + 134f, 163f, 44f, () => Host());
+        Button(panel, "Join", Loc.T("join.btn.join"), MenuButtonKind.Gold, 213f, colY + 134f, 163f, 44f, () => Join());
+
+        const float rx = 24f + colW + 16f;
+        Box(panel, "RelayBox", rx, colY, colW, colH);
+        Put(HudChrome.Display(panel, "RelayTitle", Loc.T("join.relay.title"), 15, DiabloPalette.TrimGold), rx + 16f, colY + 16f, 336f, 22f);
+        Put(HudChrome.Body(panel, "RelayHint", Loc.T("join.codelabel"), 14, DiabloPalette.ParchmentDim), rx + 16f, colY + 44f, 336f, 22f);
+        CodeField = HudChrome.MenuField(panel, "CodeField", "", 16, placeholder: Loc.T("join.code.placeholder"), font: DiabloUIFactory.DisplayFont);
+        CodeField.GetComponent<Image>().color = DiabloPalette.MenuPanel;
+        HudChrome.TopLeft((RectTransform)CodeField.transform, rx + 16f, colY + 74f, 336f, 48f);
+        Button(panel, "HostRelay", Loc.T("join.btn.hostrelay"), MenuButtonKind.Plain, rx + 16f, colY + 134f, 163f, 44f, () => HostRelay());
+        Button(panel, "JoinByCode", Loc.T("join.btn.joincode"), MenuButtonKind.Gold, rx + 189f, colY + 134f, 163f, 44f, () => JoinByCode());
+
+        Status = HudChrome.StatusRow(panel, "StatusRow", DiabloPalette.TrimGold);
+        HudChrome.TopLeft((RectTransform)Status.transform.parent, 24f, PanelSize.y - 68f, 752f, 48f);
     }
 
-    static GameObject Panel(Transform parent, string name, Vector2 size, Vector2 pos)
+    static void Box(Transform panel, string name, float x, float y, float w, float h)
     {
-        var go = new GameObject(name, typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        var img = go.AddComponent<Image>();
-        img.sprite = DiabloMenuArt.PanelBackground();
-        img.type = Image.Type.Sliced;
-        var r = go.GetComponent<RectTransform>();
-        r.sizeDelta = size;
-        r.anchoredPosition = pos;
-        return go;
+        var box = HudChrome.Inset(panel, name);
+        HudChrome.TopLeft(box.rectTransform, x, y, w, h);
     }
 
-    static Text Label(Transform parent, string text, int size, Vector2 pos, Vector2 box)
-    {
-        var go = new GameObject("Label", typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        var label = go.AddComponent<Text>();
-        label.text = text;
-        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        label.fontSize = size;
-        label.alignment = TextAnchor.MiddleCenter;
-        label.color = DiabloPalette.Parchment;
-        var r = go.GetComponent<RectTransform>();
-        r.sizeDelta = box;
-        r.anchoredPosition = pos;
-        return label;
-    }
+    static void Put(Text t, float x, float y, float w, float h) => HudChrome.TopLeft(t.rectTransform, x, y, w, h);
 
-    static InputField Field(Transform parent, string name, string value, Vector2 pos)
+    static void Button(Transform panel, string id, string label, MenuButtonKind kind, float x, float y, float w, float h, UnityEngine.Events.UnityAction onClick)
     {
-        var go = new GameObject(name, typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        var img = go.AddComponent<Image>();
-        img.sprite = DiabloMenuArt.TabBackground(false);
-        img.type = Image.Type.Sliced;
-        var r = go.GetComponent<RectTransform>();
-        r.sizeDelta = new Vector2(420f, 46f);
-        r.anchoredPosition = pos;
-        var text = Label(go.transform, "", 18, Vector2.zero, new Vector2(400f, 40f));
-        text.supportRichText = false;
-        var field = go.AddComponent<InputField>();
-        field.textComponent = text;
-        field.characterLimit = 64;
-        field.text = value;
-        return field;
-    }
-
-    static void Button(Transform parent, string id, string text, Vector2 pos, UnityEngine.Events.UnityAction onClick)
-    {
-        var go = new GameObject("Button_" + id, typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        var img = go.AddComponent<Image>();
-        img.sprite = DiabloMenuArt.TabBackground(false);
-        img.type = Image.Type.Sliced;
-        var b = go.AddComponent<Button>();
-        b.onClick.AddListener(onClick);
-        var r = go.GetComponent<RectTransform>();
-        r.sizeDelta = new Vector2(170f, 48f);
-        r.anchoredPosition = pos;
-        Label(go.transform, text, 18, Vector2.zero, new Vector2(170f, 48f));
+        var b = HudChrome.MenuButton(panel, "Button_" + id, label, kind, onClick, h > 48f ? 17 : 15, h);
+        HudChrome.TopLeft((RectTransform)b.transform, x, y, w, h);
     }
 }

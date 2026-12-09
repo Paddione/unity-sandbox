@@ -36,7 +36,9 @@ public sealed class PauseMenuUI : MonoBehaviour
     GameObject mainCard;
     GameObject settingsCard;
     Text statusLabel;
+    Text nameLabel;
     Image portraitImage;
+    Outline portraitFrame;
     readonly List<UnityEngine.Events.UnityAction> settingsRefreshes = new List<UnityEngine.Events.UnityAction>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -171,10 +173,11 @@ public sealed class PauseMenuUI : MonoBehaviour
         var wallet = hero != null ? hero.GetComponent<Wallet>() : null;
         int lv = prog != null ? prog.Level : 1;
         int gold = wallet != null ? wallet.Gold : 0;
-        string accent = DiabloPalette.ToHex(DiabloPalette.ClassAccent(RunProfile.ClassId));
+        var accent = DiabloPalette.ClassAccent(RunProfile.ClassId);
         string heroName = string.IsNullOrEmpty(RunProfile.Hero.heroName) ? RunProfile.Class.displayName : RunProfile.Hero.heroName;
-        statusLabel.text = Loc.F("menu.pause.banner", accent, heroName) +
-            Loc.F("menu.pause.status", RunProfile.Class.displayName, lv, gold, Loc.Display(RunProfile.Difficulty));
+        if (nameLabel != null) { nameLabel.text = heroName; nameLabel.color = accent; }
+        statusLabel.text = Loc.F("menu.pause.status", RunProfile.Class.displayName, lv, gold, Loc.Display(RunProfile.Difficulty));
+        if (portraitFrame != null) portraitFrame.effectColor = accent;
         if (portraitImage != null)
         {
             var portrait = DiabloMenuArt.ClassPortrait(RunProfile.ClassId);
@@ -183,80 +186,67 @@ public sealed class PauseMenuUI : MonoBehaviour
         }
     }
 
+    /// <summary>Artboard "Pause": 460×640 panel, hero banner, resume as main action, key badges.</summary>
+    public static readonly Vector2 PanelSize = new Vector2(460f, 640f);
+
     void Build()
     {
         var canvasGo = new GameObject("PauseCanvas");
         canvasGo.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 24);
+        HudChrome.Scrim(canvasGo.transform);
 
-        var scrim = new GameObject("Scrim", typeof(RectTransform));
-        scrim.transform.SetParent(canvasGo.transform, false);
-        var sImg = scrim.AddComponent<Image>();
-        sImg.color = new Color(0.03f, 0.02f, 0.04f, 0.78f);
-        var sr = scrim.GetComponent<RectTransform>();
-        sr.anchorMin = Vector2.zero;
-        sr.anchorMax = Vector2.one;
-        sr.offsetMin = sr.offsetMax = Vector2.zero;
+        var card = HudChrome.MenuPanel(canvasGo.transform, "PausePanel", PanelSize);
+        mainCard = card.gameObject;
+        HudChrome.Column(mainCard, 0, 0, 0, 0, 0f);
+        HudChrome.MenuHeader(card, Loc.T("menu.pause.title"), () => SetOpen(false), crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
 
-        // Main pause card
-        mainCard = DiabloUIFactory.MakePanel(canvasGo.transform, "PausePanel", new Vector2(460f, 600f), Vector2.zero);
-        var v = mainCard.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(22, 22, 18, 20);
-        v.spacing = 10f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
+        var body = new GameObject("PauseBody", typeof(RectTransform));
+        body.transform.SetParent(card, false);
+        DiabloUIFactory.SetLayout(body, prefH: PanelSize.y - HudChrome.MenuHeaderHeight, flexW: 1f);
+        HudChrome.Column(body, 22, 22, 18, 16, 10f);
 
-        DiabloUIFactory.MakeHeader(mainCard.transform, Loc.T("menu.pause.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => SetOpen(false));
-        // Hero banner: class portrait in a rare frame next to class, level, gold and difficulty.
-        var banner = DiabloUIFactory.MakeHorizontalRow(mainCard.transform, "HeroBanner", 12f, 68f);
-        var bannerRow = banner.GetComponent<HorizontalLayoutGroup>();
-        if (bannerRow != null) bannerRow.childAlignment = TextAnchor.MiddleCenter;
-        var frame = new GameObject("PortraitFrame", typeof(RectTransform));
-        frame.transform.SetParent(banner.transform, false);
-        DiabloUIFactory.SetLayout(frame, prefH: 64f, prefW: 64f);
-        var frameImg = frame.AddComponent<Image>();
-        frameImg.sprite = DiabloMenuArt.SlotBackground(ItemRarity.Rare, 64);
-        frameImg.type = Image.Type.Sliced;
+        // Hero banner: portrait in the class colour, name, class/level/gold/mode.
+        var banner = HudChrome.Inset(body.transform, "HeroBanner", 68f);
+        var frame = HudChrome.Img(banner.transform, "PortraitFrame", null, DiabloPalette.MenuChip);
+        HudChrome.Anchor(frame.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(52f, 52f));
+        portraitFrame = frame.gameObject.AddComponent<Outline>();
+        portraitFrame.effectColor = DiabloPalette.TrimGold;
+        portraitFrame.effectDistance = new Vector2(2f, -2f);
         var pGo = new GameObject("Portrait", typeof(RectTransform));
         pGo.transform.SetParent(frame.transform, false);
         portraitImage = pGo.AddComponent<Image>();
         portraitImage.preserveAspect = true;
         portraitImage.raycastTarget = false;
-        var pr = pGo.GetComponent<RectTransform>();
-        pr.anchorMin = Vector2.zero;
-        pr.anchorMax = Vector2.one;
-        pr.offsetMin = new Vector2(5f, 5f);
-        pr.offsetMax = new Vector2(-5f, -5f);
-        statusLabel = DiabloUIFactory.MakeText(banner.transform, "HeroStatus", "", 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
-        DiabloUIFactory.SetLayout(statusLabel.gameObject, prefH: 60f, flexW: 1f);
-        DiabloUIFactory.MakeDivider(mainCard.transform);
+        HudChrome.Stretch(pGo.GetComponent<RectTransform>(), 3f);
+        nameLabel = HudChrome.Body(banner.transform, "HeroName", "", 17, DiabloPalette.TrimGold, bold: true);
+        HudChrome.TopLeft(nameLabel.rectTransform, 78f, 10f, 330f, 24f);
+        statusLabel = HudChrome.Body(banner.transform, "HeroStatus", "", 15, DiabloPalette.ParchmentDim);
+        HudChrome.TopLeft(statusLabel.rectTransform, 78f, 34f, 330f, 24f);
 
-        AddMenuButton(mainCard.transform, "ResumeButton", Loc.T("menu.pause.resume"), true, () => SetOpen(false));
-        AddMenuButton(mainCard.transform, "InventoryButton", Loc.T("menu.pause.inventory"), false, OpenInventory);
-        AddMenuButton(mainCard.transform, "CharacterButton", Loc.T("menu.pause.character"), false, OpenCharacter);
-        AddMenuButton(mainCard.transform, "SettingsButton", Loc.T("menu.pause.settings"), false, ShowSettings);
-        DiabloUIFactory.MakeDivider(mainCard.transform);
-        AddMenuButton(mainCard.transform, "SaveMenuButton", Loc.T("menu.pause.mainmenu"), false, ReturnToMainMenu);
-        AddMenuButton(mainCard.transform, "QuitButton", Loc.T("menu.pause.quit"), false, QuitGame);
-        var keys = DiabloUIFactory.MakeText(mainCard.transform, "PauseHotkeys", Loc.T("menu.pause.hotkeys"), 12, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
+        var resume = AddMenuButton(body.transform, "ResumeButton", Loc.T("menu.pause.resume"), MenuButtonKind.Primary, () => SetOpen(false), 50f);
+        HudChrome.KeyBadge(resume.transform, Loc.T("key.esc"), true);
+        var inv = AddMenuButton(body.transform, "InventoryButton", Loc.T("menu.pause.inventory.plain"), MenuButtonKind.Plain, OpenInventory);
+        HudChrome.KeyBadge(inv.transform, "I", false);
+        var ch = AddMenuButton(body.transform, "CharacterButton", Loc.T("menu.pause.character.plain"), MenuButtonKind.Plain, OpenCharacter);
+        HudChrome.KeyBadge(ch.transform, "C", false);
+        AddMenuButton(body.transform, "SettingsButton", Loc.T("menu.pause.settings"), MenuButtonKind.Plain, ShowSettings);
+        HudChrome.Line(body.transform);
+        AddMenuButton(body.transform, "SaveMenuButton", Loc.T("menu.pause.mainmenu"), MenuButtonKind.Plain, ReturnToMainMenu);
+        AddMenuButton(body.transform, "QuitButton", Loc.T("menu.pause.quit"), MenuButtonKind.Dim, QuitGame);
+        HudChrome.Spacer(body.transform, 0f, 1f);
+        var keys = HudChrome.Body(body.transform, "PauseHotkeys", Loc.T("menu.pause.hotkeys"), 13, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
         DiabloUIFactory.SetLayout(keys.gameObject, prefH: 22f, flexW: 1f);
 
-        // Embedded settings modal card
-        settingsCard = DiabloUIFactory.MakePanel(canvasGo.transform, "PauseSettingsPanel", new Vector2(560f, 600f), Vector2.zero);
-        var sv = settingsCard.AddComponent<VerticalLayoutGroup>();
-        sv.padding = new RectOffset(22, 22, 18, 20);
-        sv.spacing = 8f;
-        sv.childControlWidth = true;
-        sv.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(settingsCard.transform, Loc.T("menu.settings.title"), DiabloMenuArt.MenuArtSprite("SettingsCog"), ShowMain);
-        DiabloUIFactory.BuildSettingsWidgets(settingsCard.transform, settingsRefreshes, onBack: ShowMain);
-        settingsCard.SetActive(false);
+        settingsCard = MenuSettingsPanel.Build(canvasGo.transform, "PauseSettingsPanel", settingsRefreshes, ShowMain).Root;
         canvas.enabled = false;
     }
 
-    static void AddMenuButton(Transform parent, string name, string label, bool primary, UnityEngine.Events.UnityAction onClick)
+    static Button AddMenuButton(Transform parent, string name, string label, MenuButtonKind kind, UnityEngine.Events.UnityAction onClick, float height = 48f)
     {
-        var btn = DiabloUIFactory.MakeButton(parent, name, label, 17, primary, null, onClick);
-        DiabloUIFactory.SetLayout(btn.gameObject, prefH: 44f, flexW: 1f);
+        var btn = HudChrome.MenuButton(parent, name, label, kind, onClick, kind == MenuButtonKind.Primary ? 17 : 16, height);
+        DiabloUIFactory.SetLayout(btn.gameObject, prefH: height, flexW: 1f);
+        HudChrome.AlignLeft(btn);
+        return btn;
     }
 }

@@ -37,5 +37,7 @@ public static partial class LocCatalog
         E("account.err.signin", "Anmeldung fehlgeschlagen.", "Could not sign in."),
         E("account.err.nopass", "Gib dein Passwort ein.", "Enter your password."),
         E("account.err.signoutfirst", "Melde dich erst ab, um ein weiteres Konto zu erstellen.", "Sign out first to create another account."),
+        E("account.section.name", "ANZEIGENAME", "DISPLAY NAME"),
+        E("account.section.account", "KONTO", "ACCOUNT"),
     };
 }

@@ -86,5 +86,18 @@ public static partial class LocCatalog
         E("menu.create.start", "Als {0} starten", "Start as {0}"),
         E("menu.create.name.rule", "Name: 2–16 Zeichen, nur Buchstaben, Ziffern, - und _.", "Name: 2–16 characters, letters, digits, - and _ only."),
         E("menu.create.preview", "VORSCHAU", "PREVIEW"),
+        E("menu.newhero.lead", "Neu beginnen als <color={1}><b>{0}</b></color>?", "Begin a new <color={1}><b>{0}</b></color>?"),
+        E("menu.newhero.detail", "Das ersetzt {0} beim ersten automatischen Speichern.", "This replaces {0} at the first autosave."),
+        E("menu.class.role.hero", "Kombiniert, was er will", "Combines whatever they like"),
+        E("menu.class.badge.hero", "FLEXIBEL", "FLEXIBLE"),
+        E("menu.class.badge.tank", "SCHILD", "TANK"),
+        E("menu.class.badge.healer", "HEILUNG", "HEALER"),
+        E("menu.class.badge.dps", "SCHADEN", "DAMAGE"),
+        E("menu.create.classlabel", "Klasse:", "Class:"),
+        E("menu.herochoice.hint", "Dein Konto und dieser PC haben verschiedene Figuren. Welche behalten? Die andere wird auf diesem PC gesichert.", "Your account and this PC have different heroes. Keep which? The other one is backed up on this PC."),
+        E("menu.herochoice.stats", "Stufe {0}  •  {1} Gold", "Level {0}  •  {1} gold"),
+        E("menu.herochoice.keep", "Diese behalten", "Keep this one"),
+        E("menu.pause.inventory.plain", "Inventar und Hardware", "Inventory & Hardware"),
+        E("menu.pause.character.plain", "Figur und Skills", "Character & Skills"),
     };
 }

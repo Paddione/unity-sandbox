@@ -622,6 +622,8 @@ public static class DiabloUIFactory
 public sealed class LootKeyBindButton : MonoBehaviour
 {
     public Button button;
+    /// <summary>Optional look for menu-kit buttons (the settings window); default is the tab style.</summary>
+    public System.Action<Button> restyle;
     bool wasCapturing;
 
     public static string Label() => LootClick.CapturingKey
@@ -637,7 +639,7 @@ public sealed class LootKeyBindButton : MonoBehaviour
     {
         // The arming click itself must not bind (mouse is no key, but stay safe).
         if (LootClick.CapturingKey && wasCapturing) LootClick.PollKeyCapture();
-        if (wasCapturing != LootClick.CapturingKey || LootClick.CapturingKey) Style(button);
+        if (wasCapturing != LootClick.CapturingKey || LootClick.CapturingKey) (restyle ?? Style)(button);
         wasCapturing = LootClick.CapturingKey;
     }
 

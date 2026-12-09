@@ -37,9 +37,29 @@ public static class DiabloPalette
     public static readonly Color HudPanel = new Color(0.078f, 0.063f, 0.102f, 0.90f);
     public static readonly Color BarTrack = new Color(0.043f, 0.035f, 0.063f, 1f);
     public static readonly Color ButtonPlain = new Color(0.17f, 0.14f, 0.19f, 1f);   // #2B2330
+    // Menu redesign (canvas page "Menüs", docs/ui-redesign/menues-spec.md).
+    public static readonly Color MenuPanel = new Color(0.078f, 0.063f, 0.102f, 1f);  // #14101A opaque
+    public static readonly Color MenuInset = new Color(0.059f, 0.047f, 0.075f, 1f);  // #0F0C13 fields, status rows
+    public static readonly Color MenuInsetEdge = new Color(0.165f, 0.133f, 0.188f, 1f); // #2A2230
+    public static readonly Color MenuRowLine = new Color(0.133f, 0.106f, 0.153f, 1f); // #221B27
+    public static readonly Color MenuChip = new Color(0.102f, 0.082f, 0.125f, 1f);   // #1A1520
+    public static readonly Color MenuChipActive = new Color(0.169f, 0.125f, 0.094f, 1f); // #2B2018
+    public static readonly Color MenuGoldButton = new Color(0.122f, 0.094f, 0.071f, 1f); // #1F1812
+    public static readonly Color MenuPrimary = new Color(0.463f, 0.102f, 0.102f, 1f); // #761A1A
+    public static readonly Color MenuPrimaryEdge = new Color(0.627f, 0.188f, 0.188f, 1f); // #A03030
+    public static readonly Color MenuDanger = new Color(0.169f, 0.078f, 0.094f, 1f);  // #2B1418
+    public static readonly Color MenuDangerText = new Color(0.949f, 0.627f, 0.627f, 1f); // #F2A0A0
+    public static readonly Color MenuPreview = new Color(0.067f, 0.051f, 0.086f, 1f); // #110D16
+    public static readonly Color MenuSwitchOn = new Color(0.353f, 0.247f, 0.078f, 1f); // #5A3F14
+    public static readonly Color MenuKnobOff = new Color(0.420f, 0.373f, 0.322f, 1f); // #6B5F52
+    public static readonly Color MenuScrim = new Color(0.020f, 0.016f, 0.031f, 0.62f); // rgba(5,4,8,.62)
+    public static readonly Color MenuSkillText = new Color(0.812f, 0.761f, 0.675f, 1f); // #CFC2AC
+    public static readonly Color MenuRing = new Color(0.95f, 0.69f, 0.20f, 0.20f);   // gold ring, drawn by 4 outline copies
+    public static readonly Color MenuWarnRing = new Color(0.70f, 0.07f, 0.09f, 0.30f); // blood ring (warning dialogs)
 
     public static Color ClassAccent(string classId)
     {
+        if (classId == ClassCatalog.HeroId) return EffectEmber; // Normalo: orange (menu canvas)
         if (classId == ClassCatalog.LanternbearerId) return LanternEmber;
         if (classId == ClassCatalog.RogueId) return RogueVerdant;
         return FenSteel;

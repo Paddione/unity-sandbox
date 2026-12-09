@@ -2,7 +2,6 @@
 # Format: <path under Assets/Scripts><TAB><literal>.
 Menu/ClassSelectUI.cs	SLOPLIKE
 Menu/MainMenu.cs	SLOPLIKE
-Net/JoinPanel.cs	Join server
 Net/AccountRules.cs	Invalid username or password
 Net/AccountRules.cs	already exists
 Items/ItemDatabase.cs	Cryptwarden Plate
@@ -196,7 +195,6 @@ DiabloUIFactory.cs	FPS
 DiabloLifeGlobe.cs	{Mathf.RoundToInt(fpsSmooth)} FPS
 DiabloTargetBar.cs	Hollow Abbot
 DiabloTargetBar.cs	Kiln Summon
-Menu/ClassSelectUI.cs	<color={DiabloPalette.ToHex(DiabloPalette.TrimGold)}>[{key}]</color> {DiabloSkills.SkillName(sk)}
 Contracts/ContractCatalog.cs	Ash Elite
 Contracts/ContractCatalog.cs	Bone Warden
 Contracts/ContractCatalog.cs	Crypt Relic
@@ -336,6 +334,7 @@ SessionAutoplay.cs	perf: zone map open, mode={map.Mode}
 SessionAutoplay.cs	perf: no WorldMapUI on the hero, map stays closed
 DiabloShotCheck.CharSelect.cs	)} controller={(ctrl != null)} camDist={camDist:0.0} pause={pause} class={RunProfile.ClassId} name={RunProfile.Hero.heroName}
 DiabloShotCheck.cs	DONE {index} charselect shots
+DiabloShotCheck.cs	DONE {index} menu shots
 DiabloShotCheck.CharSelect.cs	NEW_HERO_RELOAD {(ok ? 
 Menu/ClassSelectUI.cs	[Class] Fresh hero stands after the reload.
 Menu/ClassSelectUI.cs	[Class] Resumed the saved hero after the reload.

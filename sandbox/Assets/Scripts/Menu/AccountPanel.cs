@@ -20,52 +20,66 @@ public sealed class AccountPanel
     public bool IsOpen => Root != null && Root.activeSelf;
 
     /// <summary>Build the (hidden) panel under the start-screen canvas.</summary>
+    public static readonly Vector2 PanelSize = new Vector2(560f, 680f);
+
     public static AccountPanel Build(Transform canvas)
     {
         var p = new AccountPanel();
-        p.Root = DiabloUIFactory.MakePanel(canvas, "AccountPanel", new Vector2(560f, 640f), Vector2.zero);
-        var v = p.Root.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(24, 24, 18, 20);
-        v.spacing = 10f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(p.Root.transform, Loc.T("account.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), () => p.SetOpen(false));
+        var panel = HudChrome.MenuPanel(canvas, "AccountPanel", PanelSize);
+        p.Root = panel.gameObject;
+        HudChrome.Column(p.Root, 0, 0, 0, 0, 0f);
+        HudChrome.MenuHeader(panel, Loc.T("account.title"), () => p.SetOpen(false), "CloseAccountButton",
+            crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
 
-        var hint = DiabloUIFactory.MakeText(p.Root.transform, "NameHint",
-            Loc.T("account.namehint"), 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
-        DiabloUIFactory.SetLayout(hint.gameObject, prefH: 24f, flexW: 1f);
-        p.NameField = Field(p.Root.transform, "NameField", PlayerAccount.DisplayName, PlayerNames.MaxLength);
+        var body = new GameObject("AccountBody", typeof(RectTransform));
+        body.transform.SetParent(panel, false);
+        DiabloUIFactory.SetLayout(body, prefH: PanelSize.y - HudChrome.MenuHeaderHeight, flexW: 1f);
+        HudChrome.Column(body, 24, 24, 20, 20, 12f);
 
-        var row = DiabloUIFactory.MakeHorizontalRow(p.Root.transform, "NameButtons", 12f, 44f);
-        var save = DiabloUIFactory.MakeButton(row.transform, "SaveNameButton", Loc.T("account.savename"), 16, true, DiabloPalette.GoldBright, () => p.SaveName());
-        DiabloUIFactory.SetLayout(save.gameObject, prefH: 42f, flexW: 1f);
-        var close = DiabloUIFactory.MakeButton(row.transform, "CloseAccountButton", Loc.T("join.btn.close"), 16, false, null, () => p.SetOpen(false));
-        DiabloUIFactory.SetLayout(close.gameObject, prefH: 42f, flexW: 1f);
+        // S1: the name other players see.
+        HudChrome.SectionLabel(body.transform, "NameSection", Loc.T("account.section.name"));
+        HudChrome.Hint(body.transform, "NameHint", Loc.T("account.namehint"));
+        p.NameField = HudChrome.MenuField(body.transform, "NameField", PlayerAccount.DisplayName, PlayerNames.MaxLength);
+        HudChrome.Hint(body.transform, "NameRule", Loc.F("account.name.rule", PlayerNames.MinLength, PlayerNames.MaxLength), 13, 18f);
+        var save = HudChrome.MenuButton(body.transform, "SaveNameButton", Loc.T("account.savename"), MenuButtonKind.Gold, () => p.SaveName());
+        DiabloUIFactory.SetLayout(save.gameObject, prefH: 44f, flexW: 1f);
 
-        // S2: account (username + password); a guest's identity carries over on Loc.T("account.signup").
-        DiabloUIFactory.MakeDivider(p.Root.transform, 6f);
-        var acctHint = DiabloUIFactory.MakeText(p.Root.transform, "AccountHint",
-            Loc.T("account.accounthint"), 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
-        DiabloUIFactory.SetLayout(acctHint.gameObject, prefH: 24f, flexW: 1f);
-        p.UserField = Field(p.Root.transform, "UserField", "", AccountRules.UserMax);
-        p.UserField.placeholder = Placeholder(p.UserField, Loc.T("account.username"));
-        p.PassField = Field(p.Root.transform, "PassField", "", AccountRules.PassMax, password: true);
-        p.PassField.placeholder = Placeholder(p.PassField, Loc.T("account.password"));
+        // S2: account (username + password); a guest's identity carries over on sign-up.
+        HudChrome.Line(body.transform, "Divider", null, 6f);
+        HudChrome.SectionLabel(body.transform, "AccountSection", Loc.T("account.section.account"));
+        HudChrome.Hint(body.transform, "AccountHint", Loc.T("account.accounthint"));
+        p.credentials = HudChrome.Row(body.transform, "Credentials", 74f, 12f, expand: true).gameObject;
+        p.UserField = LabeledField(p.credentials.transform, "User", Loc.T("account.username"), AccountRules.UserMax, false);
+        p.PassField = LabeledField(p.credentials.transform, "Pass", Loc.T("account.password"), AccountRules.PassMax, true);
 
-        p.signedOutRow = DiabloUIFactory.MakeHorizontalRow(p.Root.transform, "SignInButtons", 12f, 44f);
-        var signIn = DiabloUIFactory.MakeButton(p.signedOutRow.transform, "SignInButton", Loc.T("account.signin"), 16, true, DiabloPalette.GoldBright, () => p.SignIn());
-        DiabloUIFactory.SetLayout(signIn.gameObject, prefH: 42f, flexW: 1f);
-        var signUp = DiabloUIFactory.MakeButton(p.signedOutRow.transform, "SignUpButton", Loc.T("account.signup"), 16, false, null, () => p.SignUp());
-        DiabloUIFactory.SetLayout(signUp.gameObject, prefH: 42f, flexW: 1f);
-        p.signOutRow = DiabloUIFactory.MakeHorizontalRow(p.Root.transform, "SignOutButtons", 12f, 44f);
-        var signOut = DiabloUIFactory.MakeButton(p.signOutRow.transform, "SignOutButton", Loc.T("account.signout"), 16, false, DiabloPalette.ParchmentDim, () => p.SignOut());
-        DiabloUIFactory.SetLayout(signOut.gameObject, prefH: 42f, flexW: 1f);
+        p.signedOutRow = HudChrome.Row(body.transform, "SignInButtons", 48f, 12f, expand: true).gameObject;
+        var signIn = HudChrome.MenuButton(p.signedOutRow.transform, "SignInButton", Loc.T("account.signin"), MenuButtonKind.Primary, () => p.SignIn(), 16, 48f);
+        DiabloUIFactory.SetLayout(signIn.gameObject, prefH: 48f, flexW: 1f);
+        var signUp = HudChrome.MenuButton(p.signedOutRow.transform, "SignUpButton", Loc.T("account.signup"), MenuButtonKind.Plain, () => p.SignUp(), 16, 48f);
+        DiabloUIFactory.SetLayout(signUp.gameObject, prefH: 48f, flexW: 1f);
+        p.signOutRow = HudChrome.Row(body.transform, "SignOutButtons", 48f, 12f, expand: true).gameObject;
+        var signOut = HudChrome.MenuButton(p.signOutRow.transform, "SignOutButton", Loc.T("account.signout"), MenuButtonKind.Dim, () => p.SignOut(), 16, 48f);
+        DiabloUIFactory.SetLayout(signOut.gameObject, prefH: 48f, flexW: 1f);
 
-        p.Status = DiabloUIFactory.MakeText(p.Root.transform, "AccountStatus", "", 15, DiabloPalette.Parchment, TextAnchor.MiddleLeft);
-        DiabloUIFactory.SetLayout(p.Status.gameObject, prefH: 48f, flexW: 1f);
+        HudChrome.Spacer(body.transform, 0f, 1f);
+        p.Status = HudChrome.StatusRow(body.transform, "AccountStatus", DiabloPalette.Shield, 48f, 15);
         PlayerAccount.AccountChanged += p.Refresh;
         p.Root.SetActive(false);
         return p;
+    }
+
+    GameObject credentials;
+
+    /// <summary>Small label above a 48 px field (Benutzername / Passwort).</summary>
+    static InputField LabeledField(Transform row, string id, string label, int limit, bool password)
+    {
+        var col = new GameObject(id + "Column", typeof(RectTransform));
+        col.transform.SetParent(row, false);
+        DiabloUIFactory.SetLayout(col, prefH: 74f, flexW: 1f);
+        HudChrome.Column(col, 0, 0, 0, 0, 6f);
+        var l = HudChrome.Body(col.transform, "Label", label, 14, DiabloPalette.Parchment);
+        DiabloUIFactory.SetLayout(l.gameObject, prefH: 20f, flexW: 1f);
+        return HudChrome.MenuField(col.transform, id + "Field", "", limit, password, fontSize: 17);
     }
 
     public void SetOpen(bool open)
@@ -84,8 +98,7 @@ public sealed class AccountPanel
         Status.text = StatusLine();
         bool account = PlayerAccount.SignedIn && !PlayerAccount.IsGuest;
         signedOutRow.SetActive(!account);
-        UserField.gameObject.SetActive(!account);
-        PassField.gameObject.SetActive(!account);
+        credentials.SetActive(!account);
         signOutRow.SetActive(account);
     }
 
@@ -128,18 +141,6 @@ public sealed class AccountPanel
         if (Root != null) Refresh();
     }
 
-    static Text Placeholder(InputField field, string text)
-    {
-        var t = DiabloUIFactory.MakeText(field.transform, "Placeholder", text, 18, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
-        t.fontStyle = FontStyle.Italic;
-        var tr = t.rectTransform;
-        tr.anchorMin = Vector2.zero;
-        tr.anchorMax = Vector2.one;
-        tr.offsetMin = new Vector2(12f, 2f);
-        tr.offsetMax = new Vector2(-12f, -2f);
-        return t;
-    }
-
     /// <summary>Who is signed in (pure enough for the panel; offline reads as such).</summary>
     public static string StatusLine()
     {
@@ -163,29 +164,5 @@ public sealed class AccountPanel
         if (Root == null) return;
         NameField.text = shown ?? PlayerAccount.DisplayName;
         Status.text = shown != null ? Loc.F("account.name.done", shown) : Loc.T("account.name.failed");
-    }
-
-    /// <summary>Layout-driven text field in the start-screen style.</summary>
-    public static InputField Field(Transform parent, string name, string value, int limit, bool password = false)
-    {
-        var go = new GameObject(name, typeof(RectTransform));
-        go.transform.SetParent(parent, false);
-        DiabloUIFactory.SetLayout(go, prefH: 44f, flexW: 1f);
-        var img = go.AddComponent<Image>();
-        img.sprite = DiabloMenuArt.TabBackground(false);
-        img.type = Image.Type.Sliced;
-        var text = DiabloUIFactory.MakeText(go.transform, "Text", "", 18, DiabloPalette.Parchment, TextAnchor.MiddleLeft);
-        text.supportRichText = false;
-        var tr = text.rectTransform;
-        tr.anchorMin = Vector2.zero;
-        tr.anchorMax = Vector2.one;
-        tr.offsetMin = new Vector2(12f, 2f);
-        tr.offsetMax = new Vector2(-12f, -2f);
-        var field = go.AddComponent<InputField>();
-        field.textComponent = text;
-        field.characterLimit = limit;
-        if (password) field.contentType = InputField.ContentType.Password;
-        field.text = value ?? "";
-        return field;
     }
 }

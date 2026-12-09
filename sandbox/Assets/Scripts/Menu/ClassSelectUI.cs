@@ -216,7 +216,7 @@ public sealed class ClassSelectUI : MonoBehaviour
             PendingCustomizeClass = null;
             if (customizeModal != null) customizeModal.SetActive(false);
             CancelNew();
-            if (mainContent != null) mainContent.SetActive(true);
+            SetMainVisible(true);
             ShowSettings(false);
             RefreshContinueAndDiff();
         }
@@ -264,7 +264,15 @@ public sealed class ClassSelectUI : MonoBehaviour
     HeroPreviewView previewView;
     /// <summary>True while the embedded 3D draft preview stands (test seam).</summary>
     public bool PreviewVisible => previewView != null && previewView.IsLive;
-    Text genderValue, hairValue, hairColorValue, buildValue, customizeHint;
+    Text hairColorValue, customizeHint;
+    Button[] genderChips, hairChips, buildChips, colorChips;
+    GameObject showcase;
+    HeroPreviewView showcaseView;
+    Text showcaseName;
+    Button startBtn;
+    Text startLabel;
+    Text confirmLead;
+    HeroChoiceView cloudCard, localCard;
     Button customizeStartBtn;
     Text customizeStartLabel;
     InputField heroNameField;
@@ -301,9 +309,11 @@ public sealed class ClassSelectUI : MonoBehaviour
         DiabloAudio.PlayUIClick();
         PendingNewClass = ClassCatalog.Get(classId).id;
         var cls = ClassCatalog.Get(PendingNewClass);
-        confirmBody.text = Loc.F("menu.newhero.body", cls.displayName, replaced);
+        string accent = DiabloPalette.ToHex(DiabloPalette.ClassAccent(cls.id));
+        confirmLead.text = Loc.F("menu.newhero.lead", cls.displayName, accent);
+        confirmBody.text = Loc.F("menu.newhero.detail", replaced);
         confirmGoLabel.text = Loc.F("menu.newhero.go", cls.displayName);
-        if (mainContent != null) mainContent.SetActive(false);
+        SetMainVisible(false);
         confirmModal.SetActive(true);
     }
 
@@ -318,7 +328,7 @@ public sealed class ClassSelectUI : MonoBehaviour
     {
         PendingNewClass = null;
         if (confirmModal != null) confirmModal.SetActive(false);
-        if (mainContent != null && !CustomizeVisible) mainContent.SetActive(true);
+        if (!CustomizeVisible) SetMainVisible(true);
     }
 
     // ---- character-creation step ----
@@ -333,7 +343,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         PendingCustomizeClass = ClassCatalog.Get(classId).id;
         DraftProfile = HeroProfile.CreateDefault(draftRng);
         draftNameEdited = false;
-        if (mainContent != null) mainContent.SetActive(false);
+        SetMainVisible(false);
         if (confirmModal != null) confirmModal.SetActive(false);
         customizeModal.SetActive(true);
         RefreshCustomize();
@@ -345,7 +355,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         PendingCustomizeClass = null;
         if (previewView != null) previewView.Hide();
         if (customizeModal != null) customizeModal.SetActive(false);
-        if (mainContent != null) mainContent.SetActive(true);
+        SetMainVisible(true);
         ApplyToHero();
     }
 
@@ -363,17 +373,62 @@ public sealed class ClassSelectUI : MonoBehaviour
     void RefreshCustomize()
     {
         var p = DraftProfile;
+        string clsName = ClassCatalog.Get(PendingCustomizeClass ?? ClassCatalog.HeroId).displayName;
         if (customizeClassLabel != null)
-            customizeClassLabel.text = Loc.F("menu.create.class", ClassCatalog.Get(PendingCustomizeClass ?? ClassCatalog.FenwalkerId).displayName);
-        if (genderValue != null)
-            genderValue.text = Loc.T(p.gender == (int)HeroGender.Female ? "menu.create.gender.female"
-                : p.gender == (int)HeroGender.Male ? "menu.create.gender.male" : "menu.create.gender.nonbinary");
-        if (hairValue != null) hairValue.text = Loc.T($"menu.create.hair.{Mathf.Clamp(p.hairStyle, 0, 5)}");
-        if (hairColorValue != null) hairColorValue.text = Loc.T($"menu.create.haircolor.{Mathf.Clamp(p.hairColor, 0, 9)}");
-        if (buildValue != null) buildValue.text = Loc.T($"menu.create.build.{Mathf.Clamp(p.build, 0, 2)}");
+        {
+            customizeClassLabel.text = clsName;
+            customizeClassLabel.color = DiabloPalette.ClassAccent(PendingCustomizeClass ?? ClassCatalog.HeroId);
+        }
+        if (customizeHint != null) customizeHint.color = DiabloPalette.ParchmentDim;
+        StyleChips(genderChips, p.gender);
+        StyleChips(hairChips, p.hairStyle);
+        StyleChips(buildChips, p.build);
+        if (colorChips != null)
+            for (int i = 0; i < colorChips.Length; i++)
+            {
+                var ring = colorChips[i].GetComponent<Outline>();
+                bool on = i == p.hairColor;
+                ring.effectColor = on ? DiabloPalette.TrimGold : DiabloPalette.PanelEdge;
+                ring.effectDistance = on ? new Vector2(3f, -3f) : new Vector2(1f, -1f);
+            }
+        if (hairColorValue != null)
+            hairColorValue.text = Loc.T("menu.create.haircolor").ToUpperInvariant() + "  ·  " + Loc.T($"menu.create.haircolor.{Mathf.Clamp(p.hairColor, 0, 9)}");
         if (heroNameField != null && heroNameField.text != p.heroName) heroNameField.SetTextWithoutNotify(p.heroName);
-        if (customizeStartLabel != null)
-            customizeStartLabel.text = Loc.F("menu.create.start", ClassCatalog.Get(PendingCustomizeClass ?? ClassCatalog.FenwalkerId).displayName);
+        if (customizeStartLabel != null) customizeStartLabel.text = Loc.F("menu.create.start", clsName);
+    }
+
+    static void StyleChips(Button[] chips, int selected)
+    {
+        if (chips == null) return;
+        for (int i = 0; i < chips.Length; i++) HudChrome.StyleChip(chips[i], i == selected);
+    }
+
+    /// <summary>Chip pick: gender (a fresh name unless the player typed one).</summary>
+    public void SetGender(int g)
+    {
+        var p = DraftProfile;
+        p.gender = Mathf.Clamp(g, 0, 2);
+        if (!draftNameEdited) p.heroName = HeroNames.RandomName((HeroGender)p.gender, draftRng);
+        DraftProfile = p; RefreshCustomize(); PreviewDraft();
+    }
+
+    public void SetHair(int style)
+    {
+        var p = DraftProfile; p.hairStyle = Mathf.Clamp(style, 0, HeroAppearance.HairStyleCount - 1);
+        DraftProfile = p; RefreshCustomize(); PreviewDraft();
+    }
+
+    public void SetHairColor(int color)
+    {
+        var p = DraftProfile; p.hairColor = Mathf.Clamp(color, 0, HeroAppearance.HairColorCount - 1);
+        DiabloAudio.PlayUIClick();
+        DraftProfile = p; RefreshCustomize(); PreviewDraft();
+    }
+
+    public void SetBuild(int build)
+    {
+        var p = DraftProfile; p.build = Mathf.Clamp(build, 0, HeroAppearance.BuildCount - 1);
+        DraftProfile = p; RefreshCustomize(); PreviewDraft();
     }
 
     public void CycleGender()
@@ -425,7 +480,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         string clean = HeroNames.Clean(raw);
         if (clean == null)
         {
-            if (customizeHint != null) customizeHint.text = Loc.T("menu.create.name.rule");
+            if (customizeHint != null) { customizeHint.text = Loc.T("menu.create.name.rule"); customizeHint.color = DiabloPalette.MenuDangerText; }
             return;
         }
         var p = DraftProfile; p.heroName = clean; DraftProfile = p;
@@ -475,7 +530,7 @@ public sealed class ClassSelectUI : MonoBehaviour
     public void ShowSettings(bool visible)
     {
         if (canvas == null) Build();
-        if (mainContent != null) mainContent.SetActive(!visible);
+        SetMainVisible(!visible);
         if (settingsModal != null) settingsModal.SetActive(visible);
         if (visible) foreach (var r in settingsRefreshes) r?.Invoke();
     }
@@ -525,13 +580,16 @@ public sealed class ClassSelectUI : MonoBehaviour
         if (diffBadgeText != null) diffBadgeText.text = DiabloInventoryUI.DifficultyText();
         if (diffToggleBtn != null)
         {
-            // Locked: the badge already explains how to unlock Kindled, a dead button only repeats it.
+            // Locked: the label already explains how to unlock Overclocked, a dead button only repeats it.
             diffToggleBtn.gameObject.SetActive(RunProfile.DifficultyUnlocked);
             diffToggleBtn.interactable = RunProfile.DifficultyUnlocked;
-            DiabloUIFactory.StyleButtonActive(diffToggleBtn, RunProfile.Difficulty == RunProfile.Kindled,
-                RunProfile.DifficultyUnlocked ? Loc.F("menu.mode.current", Loc.Display(RunProfile.Difficulty)) : Loc.T("menu.mode.locked"));
+            HudChrome.StyleChip(diffToggleBtn, RunProfile.Difficulty == RunProfile.Kindled);
         }
     }
+
+    /// <summary>Artboard "Start & Klassenwahl": left column 1171×972 at (58, 54), preview column right.</summary>
+    public static readonly Vector2 MainColumnSize = new Vector2(1171f, 972f);
+    public const float CardsRowHeight = 600f;
 
     void Build()
     {
@@ -540,11 +598,11 @@ public sealed class ClassSelectUI : MonoBehaviour
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 25);
         fadeGroup = canvasGo.AddComponent<CanvasGroup>();
 
-        // Full-viewport obsidian backdrop covering gameplay HUD behind start screen cleanly
+        // Full-viewport backdrop over the gameplay HUD, key art, then a veil.
         var backdropBase = new GameObject("BackdropFill", typeof(RectTransform));
         backdropBase.transform.SetParent(canvasGo.transform, false);
         var baseImg = backdropBase.AddComponent<Image>();
-        baseImg.color = new Color(0.03f, 0.03f, 0.05f, 1f);
+        baseImg.color = DiabloPalette.Abyss;
         Stretch(backdropBase.GetComponent<RectTransform>());
 
         var keyArt = DiabloMenuArt.MenuArtSprite("StartupBackdrop");
@@ -559,63 +617,67 @@ public sealed class ClassSelectUI : MonoBehaviour
             artImg.raycastTarget = false;
             Stretch(artGo.GetComponent<RectTransform>());
         }
-
-        // Subtle atmospheric left-to-right veil so hero cards on left stay crisp while hearth glows right
         var veilGo = new GameObject("BackdropVignette", typeof(RectTransform));
         veilGo.transform.SetParent(canvasGo.transform, false);
         var vImg = veilGo.AddComponent<Image>();
-        vImg.color = new Color(0.035f, 0.03f, 0.055f, 0.40f);
+        vImg.color = new Color(0.035f, 0.03f, 0.055f, 0.55f);
         vImg.raycastTarget = false;
         Stretch(veilGo.GetComponent<RectTransform>());
 
-        // Main left-anchored expedition container (leaves right hearth heroes framed cleanly!)
+        // Preview column (right): label, class name, standing figure.
+        showcase = new GameObject("HeroShowcase", typeof(RectTransform));
+        showcase.transform.SetParent(canvasGo.transform, false);
+        var sr = (RectTransform)showcase.transform;
+        sr.anchorMin = sr.anchorMax = sr.pivot = new Vector2(1f, 0.5f);
+        sr.anchoredPosition = new Vector2(-60f, 0f);
+        sr.sizeDelta = new Vector2(560f, 912f);
+        var sLabel = HudChrome.Body(showcase.transform, "ShowcaseLabel", Loc.T("menu.create.preview"), 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
+        HudChrome.TopLeft(sLabel.rectTransform, 0f, 0f, 560f, 20f);
+        showcaseName = HudChrome.Display(showcase.transform, "ShowcaseName", "", 30, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);
+        HudChrome.TopLeft(showcaseName.rectTransform, 0f, 22f, 560f, 40f);
+        var glow = HudChrome.Img(showcase.transform, "ShowcaseGlow", HudChrome.Circle(), new Color(0.96f, 0.56f, 0.18f, 0.10f));
+        HudChrome.TopLeft(glow.rectTransform, 30f, 160f, 500f, 700f);
+        var shadow = HudChrome.Img(showcase.transform, "ShowcaseShadow", HudChrome.Circle(), new Color(0f, 0f, 0f, 0.55f));
+        HudChrome.TopLeft(shadow.rectTransform, 70f, 862f, 420f, 26f);
+        var figFrame = new GameObject("ShowcaseFigure", typeof(RectTransform));
+        figFrame.transform.SetParent(showcase.transform, false);
+        HudChrome.TopLeft((RectTransform)figFrame.transform, 0f, 72f, 560f, 812f);
+        showcaseView = HeroPreviewView.AttachTo((RectTransform)figFrame.transform, null, turntable: true);
+
+        // Main column (left).
         mainContent = new GameObject("MainContainer", typeof(RectTransform));
         mainContent.transform.SetParent(canvasGo.transform, false);
         var mrt = mainContent.GetComponent<RectTransform>();
-        mrt.anchorMin = new Vector2(0.03f, 0.05f);
-        mrt.anchorMax = new Vector2(0.64f, 0.95f);
-        mrt.offsetMin = mrt.offsetMax = Vector2.zero;
+        mrt.anchorMin = mrt.anchorMax = mrt.pivot = new Vector2(0f, 0.5f);
+        mrt.anchoredPosition = new Vector2(58f, 0f);
+        mrt.sizeDelta = MainColumnSize;
+        HudChrome.Column(mainContent, 0, 0, 0, 0, 14f);
 
-        var mv = mainContent.AddComponent<VerticalLayoutGroup>();
-        mv.spacing = 12f;
-        mv.childControlWidth = true;
-        mv.childControlHeight = false;
-
-        // Title Crest Row
-        var brandRow = DiabloUIFactory.MakeHorizontalRow(mainContent.transform, "BrandRow", 16f, 84f);
-        brandRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+        // Title row: crest, SLOPLIKE + subtitle, account button.
+        var brandRow = HudChrome.Row(mainContent.transform, "BrandRow", 84f, 18f);
         var crestSprite = DiabloMenuArt.MenuArtSprite("CrestSloplike");
         if (crestSprite != null)
         {
-            var crestGo = new GameObject("Crest", typeof(RectTransform));
-            crestGo.transform.SetParent(brandRow.transform, false);
-            DiabloUIFactory.SetLayout(crestGo, prefH: 80f, prefW: 80f);
-            var cImg = crestGo.AddComponent<Image>();
-            cImg.sprite = crestSprite;
-            cImg.preserveAspect = true;
-            cImg.raycastTarget = false;
+            var crest = HudChrome.Img(brandRow.transform, "Crest", crestSprite, Color.white);
+            crest.preserveAspect = true;
+            DiabloUIFactory.SetLayout(crest.gameObject, prefH: 80f, prefW: 72f);
         }
         var titleCol = new GameObject("TitleCol", typeof(RectTransform));
         titleCol.transform.SetParent(brandRow.transform, false);
-        DiabloUIFactory.SetLayout(titleCol, prefH: 82f, flexW: 1f);
-        var tv = titleCol.AddComponent<VerticalLayoutGroup>();
-        tv.spacing = 2f;
-        tv.childControlWidth = true;
-        tv.childControlHeight = false;
-        var mainTitle = DiabloUIFactory.MakeText(titleCol.transform, "GameTitle", "SLOPLIKE", 40, DiabloPalette.GoldBright, TextAnchor.MiddleLeft);
-        mainTitle.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(mainTitle.gameObject, prefH: 46f, flexW: 1f);
-        var subTitle = DiabloUIFactory.MakeText(titleCol.transform, "Subtitle", Loc.T("menu.start.subtitle"), 16, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft);
-        DiabloUIFactory.SetLayout(subTitle.gameObject, prefH: 24f, flexW: 1f);
+        DiabloUIFactory.SetLayout(titleCol, prefH: 84f, flexW: 1f);
+        HudChrome.Column(titleCol, 0, 0, 10, 0, 2f);
+        var mainTitle = HudChrome.Display(titleCol.transform, "GameTitle", "SLOPLIKE", 46, DiabloPalette.GoldCoin);
+        DiabloUIFactory.SetLayout(mainTitle.gameObject, prefH: 50f, flexW: 1f);
+        HudChrome.Hint(titleCol.transform, "Subtitle", Loc.T("menu.start.subtitle"), 16, 22f);
 
         // accounts S1: who other players will see; click to rename.
-        var accountBtn = DiabloUIFactory.MakeButton(brandRow.transform, "AccountButton", "", 15, false, null, () =>
+        var accountBtn = HudChrome.MenuButton(brandRow.transform, "AccountButton", "", MenuButtonKind.Plain, () =>
         {
             DiabloAudio.PlayUIClick();
             Account.SetOpen(true);
-        });
+        }, 15);
         DiabloUIFactory.SetLayout(accountBtn.gameObject, prefH: 44f, prefW: 280f);
-        accountLabel = accountBtn.GetComponentInChildren<Text>();
+        accountLabel = accountBtn.transform.Find("Label").GetComponent<Text>();
         PlayerAccount.NameChanged += RefreshAccountLabel;
         RefreshAccountLabel();
         CloudHeroSync.Synced += OnCloudSynced;
@@ -623,9 +685,10 @@ public sealed class ClassSelectUI : MonoBehaviour
         if (!Application.isBatchMode)
             _ = CloudHeroSync.SignInAndSyncAsync(); // online name + cloud hero; offline keeps the local ones
 
-        DiabloUIFactory.MakeDivider(mainContent.transform, 6f);
+        var rule = HudChrome.Line(mainContent.transform, "TitleRule", null, 0f);
+        rule.color = new Color(0.95f, 0.69f, 0.20f, 0.6f);
 
-        // Class Selection Card Deck
+        // Class cards.
         var cardsRow = new GameObject("CardsRow", typeof(RectTransform));
         cardsRow.transform.SetParent(mainContent.transform, false);
         DiabloUIFactory.SetLayout(cardsRow, prefH: CardsRowHeight, flexW: 1f);
@@ -635,88 +698,93 @@ public sealed class ClassSelectUI : MonoBehaviour
         ch.childControlHeight = true;
         ch.childForceExpandWidth = true;
         ch.childForceExpandHeight = true;
-
         foreach (var cls in ClassCatalog.All)
             BuildClassCard(cardsRow.transform, cls);
 
-        // Continue Expedition Button (shown when save file exists)
-        continueBtn = DiabloUIFactory.MakeButton(mainContent.transform, "ContinueButton", Loc.T("menu.continue.button"), 18, true, DiabloPalette.GoldBright, () => Continue());
+        // Main action: start the selected class (red), then continue (gold).
+        startBtn = HudChrome.MenuButton(mainContent.transform, "StartSelectedButton", "", MenuButtonKind.Primary, () => RequestNew(SelectedClass), 20, 60f);
+        DiabloUIFactory.SetLayout(startBtn.gameObject, prefH: 60f, flexW: 1f);
+        startLabel = startBtn.transform.Find("Label").GetComponent<Text>();
+        startLabel.font = DiabloUIFactory.DisplayFont;
+
+        continueBtn = HudChrome.MenuButton(mainContent.transform, "ContinueButton", Loc.T("menu.continue.button"), MenuButtonKind.Gold, () => Continue(), 16, 48f);
         DiabloUIFactory.SetLayout(continueBtn.gameObject, prefH: 48f, flexW: 1f);
-        continueLabel = continueBtn.GetComponentInChildren<Text>();
+        continueLabel = continueBtn.transform.Find("Label").GetComponent<Text>();
 
-        // Footer Controls: Difficulty + Settings + Quit
-        var footerRow = DiabloUIFactory.MakeHorizontalRow(mainContent.transform, "FooterBar", 10f, 42f);
-        diffBadgeText = DiabloUIFactory.MakeText(footerRow.transform, "DiffLabel", DiabloInventoryUI.DifficultyText(), 14, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(diffBadgeText.gameObject, prefH: 38f, prefW: 260f, flexW: 1f);
-
-        diffToggleBtn = DiabloUIFactory.MakeSmallButton(footerRow.transform, Loc.T("menu.mode.normal"), () =>
+        // Footer: mode, Overclocked toggle, co-op, server, settings, quit.
+        var footerRow = HudChrome.Row(mainContent.transform, "FooterBar", 44f, 10f);
+        diffBadgeText = HudChrome.Body(footerRow.transform, "DiffLabel", DiabloInventoryUI.DifficultyText(), 15, DiabloPalette.ParchmentDim);
+        DiabloUIFactory.SetLayout(diffBadgeText.gameObject, prefH: 44f, flexW: 1f);
+        diffToggleBtn = HudChrome.Chip(footerRow.transform, "DifficultyToggle", Loc.Display(RunProfile.Kindled), false, () =>
         {
             if (!RunProfile.DifficultyUnlocked) return;
             DiabloAudio.PlayUIClick();
             RunProfile.Difficulty = RunProfile.Difficulty == RunProfile.Kindled ? RunProfile.Normal : RunProfile.Kindled;
             RefreshContinueAndDiff();
-        }, 38f, 220f);
-
+        });
         // coop-session S1: host or join before choosing (the panel keeps this overlay open).
-        var coopBtn = DiabloUIFactory.MakeButton(footerRow.transform, "CoopButton", Loc.T("menu.coop"), 15, false, null, () =>
+        FooterButton(footerRow.transform, "CoopButton", Loc.T("menu.coop"), MenuButtonKind.Plain, () =>
         {
             DiabloAudio.PlayUIClick();
             JoinPanel.Open();
         });
-        DiabloUIFactory.SetLayout(coopBtn.gameObject, prefH: 38f, prefW: 130f);
-
         // sloplike-dedicated-server S2: one click into the always-on server (no code, no address).
-        var serverBtn = DiabloUIFactory.MakeButton(footerRow.transform, "JoinServerButton", Loc.T("menu.joinserver"), 15, false, null, () =>
+        FooterButton(footerRow.transform, "JoinServerButton", Loc.T("menu.joinserver"), MenuButtonKind.Plain, () =>
         {
             DiabloAudio.PlayUIClick();
             JoinPanel.JoinServer();
             JoinPanel.Open();
         });
-        DiabloUIFactory.SetLayout(serverBtn.gameObject, prefH: 38f, prefW: 150f);
-
-        var settingsBtn = DiabloUIFactory.MakeButton(footerRow.transform, "SettingsButton", Loc.T("menu.settings"), 15, false, null, () =>
+        FooterButton(footerRow.transform, "SettingsButton", Loc.T("menu.settings"), MenuButtonKind.Plain, () =>
         {
             DiabloAudio.PlayUIClick();
             ShowSettings(true);
         });
-        DiabloUIFactory.SetLayout(settingsBtn.gameObject, prefH: 38f, prefW: 150f);
+        FooterButton(footerRow.transform, "QuitButton", Loc.T("menu.quit"), MenuButtonKind.Dim, QuitGame);
 
-        var quitBtn = DiabloUIFactory.MakeButton(footerRow.transform, "QuitButton", Loc.T("menu.quit"), 15, false, DiabloPalette.ParchmentDim, QuitGame);
-        DiabloUIFactory.SetLayout(quitBtn.gameObject, prefH: 38f, prefW: 120f);
+        settingsModal = MenuSettingsPanel.Build(canvasGo.transform, "StartupSettingsPanel", settingsRefreshes, () => ShowSettings(false)).Root;
 
-        // Startup Settings Overlay Modal
-        settingsModal = DiabloUIFactory.MakePanel(canvasGo.transform, "StartupSettingsPanel", new Vector2(560f, 590f), Vector2.zero);
-        var sv = settingsModal.AddComponent<VerticalLayoutGroup>();
-        sv.padding = new RectOffset(22, 22, 18, 20);
-        sv.spacing = 8f;
-        sv.childControlWidth = true;
-        sv.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(settingsModal.transform, Loc.T("menu.settings.title"), DiabloMenuArt.MenuArtSprite("SettingsCog"), () => ShowSettings(false));
-        DiabloUIFactory.BuildSettingsWidgets(settingsModal.transform, settingsRefreshes, onBack: () => ShowSettings(false));
-        settingsModal.SetActive(false);
-
-        // Confirm before a new hero replaces a saved or current one.
-        confirmModal = DiabloUIFactory.MakePanel(canvasGo.transform, "NewHeroConfirmPanel", new Vector2(600f, 290f), Vector2.zero);
-        var cv = confirmModal.AddComponent<VerticalLayoutGroup>();
-        cv.padding = new RectOffset(24, 24, 18, 20);
-        cv.spacing = 12f;
-        cv.childControlWidth = true;
-        cv.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(confirmModal.transform, Loc.T("menu.newhero.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), CancelNew);
-        confirmBody = DiabloUIFactory.MakeText(confirmModal.transform, "ConfirmBody", "", 17, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(confirmBody.gameObject, prefH: 112f, flexW: 1f);
-        var crow = DiabloUIFactory.MakeHorizontalRow(confirmModal.transform, "ConfirmButtons", 14f, 46f);
-        var goBtn = DiabloUIFactory.MakeButton(crow.transform, "ConfirmNewButton", Loc.T("menu.newhero.begin"), 17, true, DiabloPalette.GoldBright, ConfirmNew);
-        DiabloUIFactory.SetLayout(goBtn.gameObject, prefH: 44f, flexW: 1f);
-        confirmGoLabel = goBtn.GetComponentInChildren<Text>();
-        var backBtn = DiabloUIFactory.MakeButton(crow.transform, "CancelNewButton", Loc.T("menu.back"), 17, false, null, CancelNew);
-        DiabloUIFactory.SetLayout(backBtn.gameObject, prefH: 44f, flexW: 1f);
-        confirmModal.SetActive(false);
+        BuildConfirm(canvasGo.transform);
         Account = AccountPanel.Build(canvasGo.transform);
         BuildHeroChoice(canvasGo.transform);
         BuildCustomize(canvasGo.transform);
+        Select(SelectedClass);
         RefreshContinueAndDiff();
         canvas.enabled = false;
+    }
+
+    static void FooterButton(Transform row, string name, string label, MenuButtonKind kind, UnityEngine.Events.UnityAction onClick)
+    {
+        var b = HudChrome.MenuButton(row, name, label, kind, onClick, 15);
+        var t = b.transform.Find("Label").GetComponent<Text>();
+        DiabloUIFactory.SetLayout(b.gameObject, prefH: 44f, prefW: t.preferredWidth + 36f);
+    }
+
+    /// <summary>"Neu starten?" warning (640×340, blood ring): lead line, what gets replaced, back / start.</summary>
+    void BuildConfirm(Transform canvasRoot)
+    {
+        var panel = HudChrome.MenuPanel(canvasRoot, "NewHeroConfirmPanel", new Vector2(640f, 340f), warning: true);
+        confirmModal = panel.gameObject;
+        HudChrome.Column(confirmModal, 0, 0, 0, 0, 0f);
+        HudChrome.MenuHeader(panel, Loc.T("menu.newhero.title"), null, crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
+        var body = new GameObject("ConfirmBodyBox", typeof(RectTransform));
+        body.transform.SetParent(panel, false);
+        DiabloUIFactory.SetLayout(body, prefH: 340f - 64f - 77f, flexW: 1f);
+        HudChrome.Column(body, 24, 24, 20, 12, 10f);
+        confirmLead = HudChrome.Body(body.transform, "ConfirmLead", "", 19, DiabloPalette.Parchment);
+        DiabloUIFactory.SetLayout(confirmLead.gameObject, prefH: 30f, flexW: 1f);
+        confirmBody = HudChrome.Body(body.transform, "ConfirmBody", "", 16, DiabloPalette.ParchmentDim, TextAnchor.UpperLeft);
+        DiabloUIFactory.SetLayout(confirmBody.gameObject, prefH: 64f, flexW: 1f);
+        HudChrome.Line(panel, "FooterLine", null, 0f);
+        var row = HudChrome.Row(panel, "ConfirmButtons", 76f, 12f);
+        row.padding = new RectOffset(24, 24, 0, 0);
+        row.childAlignment = TextAnchor.MiddleRight;
+        var back = HudChrome.MenuButton(row.transform, "CancelNewButton", Loc.T("menu.back"), MenuButtonKind.Plain, CancelNew, 16, 48f);
+        DiabloUIFactory.SetLayout(back.gameObject, prefH: 48f, prefW: 130f);
+        var go = HudChrome.MenuButton(row.transform, "ConfirmNewButton", Loc.T("menu.newhero.begin"), MenuButtonKind.Primary, ConfirmNew, 16, 48f);
+        DiabloUIFactory.SetLayout(go.gameObject, prefH: 48f, prefW: 280f);
+        confirmGoLabel = go.transform.Find("Label").GetComponent<Text>();
+        confirmModal.SetActive(false);
     }
 
     // ------------------------------------------------ accounts S3: cloud hero
@@ -735,7 +803,8 @@ public sealed class ClassSelectUI : MonoBehaviour
     void OnCloudConflict(SaveGame cloud, SaveGame local)
     {
         if (this == null || heroChoiceModal == null) return;
-        heroChoiceBody.text = HeroChoiceText(cloud, local);
+        cloudCard?.Fill(cloud);
+        localCard?.Fill(local);
         heroChoiceModal.SetActive(true);
     }
 
@@ -748,99 +817,182 @@ public sealed class ClassSelectUI : MonoBehaviour
                Loc.T("menu.herochoice.ask");
     }
 
-    /// <summary>Creation step size: the full-body preview needs the height.</summary>
+    /// <summary>Creation step size (artboard "Figur erstellen"): 400 px preview pane, choices right.</summary>
     public static readonly Vector2 CustomizePanelSize = new Vector2(1100f, 820f);
-    public const float CustomizePreviewHeight = 600f;
-    public const float CustomizePreviewWidth = 440f;
+    public const float CustomizePreviewHeight = 640f;
+    public const float CustomizePreviewWidth = 360f;
+    const float CustomizeBodyHeight = 820f - 64f - 77f;
 
-    void BuildCustomize(Transform canvas)
+    void BuildCustomize(Transform canvasRoot)
     {
-        customizeModal = DiabloUIFactory.MakePanel(canvas, "HeroCustomizePanel", CustomizePanelSize, Vector2.zero);
-        var v = customizeModal.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(24, 24, 18, 20);
-        v.spacing = 10f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(customizeModal.transform, Loc.T("menu.create.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"), CancelCustomize);
-        customizeClassLabel = DiabloUIFactory.MakeText(customizeModal.transform, "CustomizeClass", "", 16, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(customizeClassLabel.gameObject, prefH: 24f, flexW: 1f);
+        var panel = HudChrome.MenuPanel(canvasRoot, "HeroCustomizePanel", CustomizePanelSize);
+        customizeModal = panel.gameObject;
+        HudChrome.Column(customizeModal, 0, 0, 0, 0, 0f);
+        HudChrome.MenuHeader(panel, Loc.T("menu.create.title"), CancelCustomize, crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
 
-        // Body: full-body preview on the left, the choices on the right.
-        var body = new GameObject("CustomizeBody", typeof(RectTransform));
-        body.transform.SetParent(customizeModal.transform, false);
-        DiabloUIFactory.SetLayout(body, prefH: CustomizePreviewHeight, flexW: 1f);
-        var bh = body.AddComponent<HorizontalLayoutGroup>();
-        bh.spacing = 24f;
-        bh.childControlWidth = true;
-        bh.childControlHeight = true;
-        bh.childForceExpandWidth = false;
-        bh.childForceExpandHeight = true;
-        previewView = HeroPreviewView.BuildInto(body.transform, CustomizePreviewHeight, CustomizePreviewWidth);
+        var body = HudChrome.Row(panel, "CustomizeBody", CustomizeBodyHeight, 0f);
+        body.childAlignment = TextAnchor.UpperLeft;
+        body.childForceExpandHeight = true;
 
+        // Preview pane (400 px, darker, bronze line on the right).
+        var pane = HudChrome.Img(body.transform, "PreviewPane", null, DiabloPalette.MenuPreview);
+        DiabloUIFactory.SetLayout(pane.gameObject, prefH: CustomizeBodyHeight, prefW: 400f);
+        HudChrome.Column(pane.gameObject, 20, 20, 20, 20, 10f);
+        var paneLine = HudChrome.Img(pane.transform, "PaneLine", null, DiabloPalette.PanelEdge);
+        paneLine.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        paneLine.rectTransform.anchorMin = new Vector2(1f, 0f);
+        paneLine.rectTransform.anchorMax = Vector2.one;
+        paneLine.rectTransform.pivot = new Vector2(1f, 0.5f);
+        paneLine.rectTransform.sizeDelta = new Vector2(1f, 0f);
+        previewView = HeroPreviewView.BuildInto(pane.transform, CustomizePreviewHeight, CustomizePreviewWidth);
+
+        // Choices.
         var col = new GameObject("CustomizeChoices", typeof(RectTransform));
         col.transform.SetParent(body.transform, false);
-        DiabloUIFactory.SetLayout(col, flexW: 1f);
-        var cv = col.AddComponent<VerticalLayoutGroup>();
-        cv.spacing = 14f;
-        cv.padding = new RectOffset(0, 0, 60, 0);
-        cv.childControlWidth = true;
-        cv.childControlHeight = false;
+        DiabloUIFactory.SetLayout(col, prefH: CustomizeBodyHeight, flexW: 1f);
+        HudChrome.Column(col, 28, 28, 22, 12, 18f);
 
-        genderValue = CycleRow(col.transform, "GenderRow", "menu.create.gender", CycleGender);
-        hairValue = CycleRow(col.transform, "HairRow", "menu.create.hair", CycleHair);
-        hairColorValue = CycleRow(col.transform, "HairColorRow", "menu.create.haircolor", CycleHairColor);
-        buildValue = CycleRow(col.transform, "BuildRow", "menu.create.build", CycleBuild);
+        var classRow = HudChrome.Row(col.transform, "CustomizeClassRow", 30f, 10f);
+        var classLbl = HudChrome.Body(classRow.transform, "ClassLabel", Loc.T("menu.create.classlabel"), 15, DiabloPalette.ParchmentDim);
+        DiabloUIFactory.SetLayout(classLbl.gameObject, prefH: 30f, prefW: classLbl.preferredWidth + 2f);
+        customizeClassLabel = HudChrome.Display(classRow.transform, "CustomizeClass", "", 22, DiabloPalette.TrimGold);
+        DiabloUIFactory.SetLayout(customizeClassLabel.gameObject, prefH: 30f, flexW: 1f);
 
-        var nameLabel = DiabloUIFactory.MakeText(col.transform, "HeroNameLabel", Loc.T("menu.create.name"), 15, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(nameLabel.gameObject, prefH: 22f, flexW: 1f);
-        var nameRow = DiabloUIFactory.MakeHorizontalRow(col.transform, "HeroNameRow", 10f, 46f);
-        heroNameField = AccountPanel.Field(nameRow.transform, "HeroNameField", "", 16);
+        genderChips = ChipGroup(col.transform, "GenderRow", "menu.create.gender", 3,
+            i => Loc.T(i == (int)HeroGender.Female ? "menu.create.gender.female" : i == (int)HeroGender.Male ? "menu.create.gender.male" : "menu.create.gender.nonbinary"),
+            SetGender);
+        hairChips = ChipGroup(col.transform, "HairRow", "menu.create.hair", HeroAppearance.HairStyleCount, i => Loc.T($"menu.create.hair.{i}"), SetHair);
+        buildChips = ChipGroup(col.transform, "BuildRow", "menu.create.build", HeroAppearance.BuildCount, i => Loc.T($"menu.create.build.{i}"), SetBuild);
+
+        // Hair colour: ten swatches, the chosen one named in the label.
+        hairColorValue = HudChrome.Hint(col.transform, "HairColorLabel", "", 14, 20f);
+        var swatches = HudChrome.Row(col.transform, "HairColorRow", 50f, 8f);
+        swatches.padding = new RectOffset(3, 3, 0, 0);
+        colorChips = new Button[HeroAppearance.HairColorCount];
+        for (int i = 0; i < colorChips.Length; i++)
+        {
+            int idx = i;
+            var sw = HudChrome.Img(swatches.transform, "HairColor" + i, HudChrome.Circle(), HeroAppearance.HairColor(i));
+            sw.raycastTarget = true;
+            DiabloUIFactory.SetLayout(sw.gameObject, prefH: 44f, prefW: 44f);
+            var ring = sw.gameObject.AddComponent<Outline>();
+            ring.effectDistance = new Vector2(1f, -1f);
+            var b = sw.gameObject.AddComponent<Button>();
+            b.targetGraphic = sw;
+            b.onClick.AddListener(() => SetHairColor(idx));
+            colorChips[i] = b;
+        }
+
+        HudChrome.Hint(col.transform, "HeroNameLabel", Loc.T("menu.create.name").ToUpperInvariant(), 14, 20f);
+        var nameRow = HudChrome.Row(col.transform, "HeroNameRow", 48f, 10f);
+        heroNameField = HudChrome.MenuField(nameRow.transform, "HeroNameField", "", 16);
         heroNameField.onValueChanged.AddListener(raw => SetDraftName(raw));
-        DiabloUIFactory.SetLayout(heroNameField.gameObject, prefH: 44f, flexW: 1f);
-        var diceBtn = DiabloUIFactory.MakeButton(nameRow.transform, "RerollNameButton", Loc.T("menu.create.random"), 15, false, null, RerollDraftName);
-        DiabloUIFactory.SetLayout(diceBtn.gameObject, prefH: 44f, prefW: 120f);
+        DiabloUIFactory.SetLayout(heroNameField.gameObject, prefH: 48f, flexW: 1f);
+        var diceBtn = HudChrome.MenuButton(nameRow.transform, "RerollNameButton", Loc.T("menu.create.random"), MenuButtonKind.Plain, RerollDraftName, 15, 48f);
+        DiabloUIFactory.SetLayout(diceBtn.gameObject, prefH: 48f, prefW: 130f);
+        customizeHint = HudChrome.Hint(col.transform, "CustomizeHint", Loc.T("menu.create.name.rule"), 14, 20f);
 
-        customizeHint = DiabloUIFactory.MakeText(col.transform, "CustomizeHint", "", 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(customizeHint.gameObject, prefH: 22f, flexW: 1f);
-
-        var row = DiabloUIFactory.MakeHorizontalRow(customizeModal.transform, "CustomizeButtons", 14f, 46f);
-        customizeStartBtn = DiabloUIFactory.MakeButton(row.transform, "StartCustomizedButton", "", 17, true, DiabloPalette.GoldBright, StartCustomizedHero);
-        DiabloUIFactory.SetLayout(customizeStartBtn.gameObject, prefH: 44f, flexW: 1f);
-        customizeStartLabel = customizeStartBtn.GetComponentInChildren<Text>();
-        var backBtn = DiabloUIFactory.MakeButton(row.transform, "CancelCustomizeButton", Loc.T("menu.back"), 17, false, null, CancelCustomize);
-        DiabloUIFactory.SetLayout(backBtn.gameObject, prefH: 44f, flexW: 1f);
+        HudChrome.Line(panel, "FooterLine", null, 0f);
+        var row = HudChrome.Row(panel, "CustomizeButtons", 76f, 12f);
+        row.padding = new RectOffset(24, 24, 0, 0);
+        row.childAlignment = TextAnchor.MiddleRight;
+        var backBtn = HudChrome.MenuButton(row.transform, "CancelCustomizeButton", Loc.T("menu.back"), MenuButtonKind.Plain, CancelCustomize, 16, 48f);
+        DiabloUIFactory.SetLayout(backBtn.gameObject, prefH: 48f, prefW: 130f);
+        customizeStartBtn = HudChrome.MenuButton(row.transform, "StartCustomizedButton", "", MenuButtonKind.Primary, StartCustomizedHero, 16, 48f);
+        DiabloUIFactory.SetLayout(customizeStartBtn.gameObject, prefH: 48f, prefW: 300f);
+        customizeStartLabel = customizeStartBtn.transform.Find("Label").GetComponent<Text>();
         customizeModal.SetActive(false);
     }
 
-    Text CycleRow(Transform parent, string rowName, string labelKey, UnityEngine.Events.UnityAction onCycle)
+    /// <summary>Uppercase group label plus one chip per option (44 px, gold when chosen).</summary>
+    Button[] ChipGroup(Transform parent, string rowName, string labelKey, int count, System.Func<int, string> label, System.Action<int> pick)
     {
-        var row = DiabloUIFactory.MakeHorizontalRow(parent, rowName, 10f, 42f);
-        var label = DiabloUIFactory.MakeText(row.transform, "Label", Loc.T(labelKey), 15, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(label.gameObject, prefH: 38f, prefW: 150f);
-        var value = DiabloUIFactory.MakeText(row.transform, "Value", "", 16, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(value.gameObject, prefH: 38f, flexW: 1f);
-        var btn = DiabloUIFactory.MakeSmallButton(row.transform, "›", onCycle, 38f, 52f);
-        DiabloUIFactory.SetLayout(btn.gameObject, prefH: 38f, prefW: 52f);
-        return value;
+        HudChrome.Hint(parent, rowName + "Label", Loc.T(labelKey).ToUpperInvariant(), 14, 20f);
+        var row = HudChrome.Row(parent, rowName, 44f, 8f);
+        var chips = new Button[count];
+        for (int i = 0; i < count; i++)
+        {
+            int idx = i;
+            chips[i] = HudChrome.Chip(row.transform, "Option" + i, label(i), false, () => { DiabloAudio.PlayUIClick(); pick(idx); });
+        }
+        return chips;
     }
 
-    void BuildHeroChoice(Transform canvas)
+    /// <summary>"Welche Figur?" (860×460): two comparison cards, each keeps its hero.</summary>
+    void BuildHeroChoice(Transform canvasRoot)
     {
-        heroChoiceModal = DiabloUIFactory.MakePanel(canvas, "HeroChoicePanel", new Vector2(640f, 320f), Vector2.zero);
-        var v = heroChoiceModal.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(24, 24, 18, 20);
-        v.spacing = 12f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-        DiabloUIFactory.MakeHeader(heroChoiceModal.transform, Loc.T("menu.herochoice.title"), DiabloMenuArt.MenuArtSprite("CrestSloplike"));
-        heroChoiceBody = DiabloUIFactory.MakeText(heroChoiceModal.transform, "HeroChoiceBody", "", 17, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
-        DiabloUIFactory.SetLayout(heroChoiceBody.gameObject, prefH: 120f, flexW: 1f);
-        var row = DiabloUIFactory.MakeHorizontalRow(heroChoiceModal.transform, "HeroChoiceButtons", 14f, 46f);
-        var cloudBtn = DiabloUIFactory.MakeButton(row.transform, "KeepCloudHeroButton", Loc.T("menu.herochoice.cloud"), 17, true, DiabloPalette.GoldBright, () => ChooseHero(true));
-        DiabloUIFactory.SetLayout(cloudBtn.gameObject, prefH: 44f, flexW: 1f);
-        var localBtn = DiabloUIFactory.MakeButton(row.transform, "KeepLocalHeroButton", Loc.T("menu.herochoice.local"), 17, false, null, () => ChooseHero(false));
-        DiabloUIFactory.SetLayout(localBtn.gameObject, prefH: 44f, flexW: 1f);
+        var panel = HudChrome.MenuPanel(canvasRoot, "HeroChoicePanel", new Vector2(860f, 460f));
+        heroChoiceModal = panel.gameObject;
+        HudChrome.Column(heroChoiceModal, 0, 0, 0, 0, 0f);
+        HudChrome.MenuHeader(panel, Loc.T("menu.herochoice.title"), null, crest: DiabloMenuArt.MenuArtSprite("CrestSloplike"));
+        var body = new GameObject("HeroChoiceBox", typeof(RectTransform));
+        body.transform.SetParent(panel, false);
+        DiabloUIFactory.SetLayout(body, prefH: 460f - 64f, flexW: 1f);
+        HudChrome.Column(body, 24, 24, 20, 20, 16f);
+        heroChoiceBody = HudChrome.Hint(body.transform, "HeroChoiceBody", Loc.T("menu.herochoice.hint"), 16, 46f);
+        var cards = HudChrome.Row(body.transform, "HeroChoiceButtons", 270f, 16f, expand: true);
+        cards.childForceExpandHeight = true;
+        cloudCard = HeroChoiceCard(cards.transform, "KeepCloudHeroButton", Loc.T("menu.herochoice.cloud"), () => ChooseHero(true));
+        localCard = HeroChoiceCard(cards.transform, "KeepLocalHeroButton", Loc.T("menu.herochoice.local"), () => ChooseHero(false));
         heroChoiceModal.SetActive(false);
+    }
+
+    /// <summary>Comparison card: source label, portrait, class name, level and gold, "keep" call to action.</summary>
+    HeroChoiceView HeroChoiceCard(Transform parent, string name, string source, UnityEngine.Events.UnityAction onClick)
+    {
+        var card = HudChrome.MenuButton(parent, name, "", MenuButtonKind.Plain, onClick);
+        card.GetComponent<Image>().color = DiabloPalette.MenuInset;
+        DiabloUIFactory.SetLayout(card.gameObject, prefH: 270f, flexW: 1f);
+        var v = new HeroChoiceView();
+        var src = HudChrome.Body(card.transform, "Source", source.ToUpperInvariant(), 13, DiabloPalette.ParchmentDim, bold: true);
+        HudChrome.TopLeft(src.rectTransform, 16f, 16f, 340f, 20f);
+        var frame = HudChrome.Img(card.transform, "PortraitFrame", null, DiabloPalette.MenuChip);
+        HudChrome.TopLeft(frame.rectTransform, 16f, 50f, 60f, 60f);
+        v.frame = frame.gameObject.AddComponent<Outline>();
+        v.frame.effectDistance = new Vector2(2f, -2f);
+        v.portrait = HudChrome.Img(frame.transform, "Portrait", DiabloMenuArt.ClassPortrait(ClassCatalog.HeroId), Color.white);
+        v.portrait.preserveAspect = true;
+        HudChrome.Stretch(v.portrait.rectTransform, 3f);
+        v.cls = HudChrome.Display(card.transform, "ClassName", "", 20, DiabloPalette.TrimGold);
+        HudChrome.TopLeft(v.cls.rectTransform, 90f, 54f, 280f, 28f);
+        v.stats = HudChrome.Body(card.transform, "Stats", "", 15, DiabloPalette.Parchment);
+        HudChrome.TopLeft(v.stats.rectTransform, 90f, 82f, 280f, 24f);
+        var cta = HudChrome.Img(card.transform, "Keep", null, DiabloPalette.MenuGoldButton);
+        var o = cta.gameObject.AddComponent<Outline>();
+        o.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        o.effectDistance = new Vector2(1f, -1f);
+        cta.rectTransform.anchorMin = new Vector2(0f, 0f);
+        cta.rectTransform.anchorMax = new Vector2(1f, 0f);
+        cta.rectTransform.pivot = new Vector2(0.5f, 0f);
+        cta.rectTransform.sizeDelta = new Vector2(-32f, 44f);
+        cta.rectTransform.anchoredPosition = new Vector2(0f, 16f);
+        var ct = HudChrome.Body(cta.transform, "Label", Loc.T("menu.herochoice.keep"), 15, DiabloPalette.GoldCoin, TextAnchor.MiddleCenter, bold: true);
+        HudChrome.Stretch(ct.rectTransform, 0f);
+        return v;
+    }
+
+    sealed class HeroChoiceView
+    {
+        public Outline frame;
+        public Image portrait;
+        public Text cls;
+        public Text stats;
+
+        public void Fill(SaveGame s)
+        {
+            if (s == null)
+            {
+                cls.text = Loc.T("menu.herochoice.unreadable");
+                stats.text = "";
+                return;
+            }
+            var def = ClassCatalog.Get(s.classId);
+            var accent = DiabloPalette.ClassAccent(def.id);
+            cls.text = def.displayName;
+            cls.color = accent;
+            frame.effectColor = accent;
+            stats.text = Loc.F("menu.herochoice.stats", s.level, s.gold);
+        }
     }
 
     async void ChooseHero(bool keepCloud)
@@ -858,161 +1010,142 @@ public sealed class ClassSelectUI : MonoBehaviour
         if (accountLabel != null) accountLabel.text = AccountLabel(PlayerAccount.DisplayName);
     }
 
+    /// <summary>
+    /// Class card (artboard "Start & Klassenwahl"): figure area with role badge,
+    /// class name in the class colour, role line, blurb and three combat skills.
+    /// A click selects the class; the red button below starts it. With the single
+    /// hero (single-hero P1) one card spans the row, so the figure sits left.
+    /// </summary>
     void BuildClassCard(Transform parent, ClassDefinition cls)
     {
-        var card = new GameObject($"Card_{cls.id}", typeof(RectTransform));
-        card.transform.SetParent(parent, false);
-        var img = card.AddComponent<Image>();
-        img.sprite = DiabloMenuArt.PanelBackground();
-        img.type = Image.Type.Sliced;
-
-        var btn = card.AddComponent<Button>();
-        var cols = btn.colors;
-        cols.normalColor = Color.white;
-        cols.highlightedColor = new Color(1.16f, 1.10f, 1.04f, 1f);
-        cols.pressedColor = new Color(0.86f, 0.82f, 0.78f, 1f);
-        btn.colors = cols;
+        var accent = DiabloPalette.ClassAccent(cls.id);
         string id = cls.id;
-        btn.onClick.AddListener(() => RequestNew(id));
+        var cardBtn = HudChrome.MenuButton(parent, $"Card_{cls.id}", "", MenuButtonKind.Plain, () => { DiabloAudio.PlayUIClick(); Select(id); });
+        var card = cardBtn.gameObject;
+        card.GetComponent<Image>().color = DiabloPalette.MenuPanel;
+        var ring = card.AddComponent<Outline>();
+        ring.effectDistance = new Vector2(3f, -3f);
+        cardRings.Add(new KeyValuePair<string, Outline>(cls.id, ring));
 
-        var v = card.AddComponent<VerticalLayoutGroup>();
-        v.padding = new RectOffset(18, 18, 14, 14);
-        v.spacing = 6f;
-        v.childControlWidth = true;
-        v.childControlHeight = false;
-
-        // Top section: Portrait box + Class Title & Identity
-        var topRow = DiabloUIFactory.MakeHorizontalRow(card.transform, "ClassTopRow", 14f, CardFigureHeight + 4f);
-        topRow.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+        // Figure area (left): glow in the class colour, 3D figure, role badge.
+        var figArea = HudChrome.Img(card.transform, "FigureArea", null, DiabloPalette.MenuPreview);
+        figArea.rectTransform.anchorMin = Vector2.zero;
+        figArea.rectTransform.anchorMax = new Vector2(0f, 1f);
+        figArea.rectTransform.pivot = new Vector2(0f, 0.5f);
+        figArea.rectTransform.sizeDelta = new Vector2(CardFigureWidth, 0f);
+        var glow = HudChrome.Img(figArea.transform, "Glow", HudChrome.Circle(), new Color(accent.r, accent.g, accent.b, 0.22f));
+        HudChrome.Stretch(glow.rectTransform, 30f);
+        var edge = HudChrome.Img(figArea.transform, "Edge", null, DiabloPalette.PanelEdge);
+        edge.rectTransform.anchorMin = new Vector2(1f, 0f);
+        edge.rectTransform.anchorMax = Vector2.one;
+        edge.rectTransform.pivot = new Vector2(1f, 0.5f);
+        edge.rectTransform.sizeDelta = new Vector2(1f, 0f);
 
         var frame = new GameObject("PortraitFrame", typeof(RectTransform));
-        frame.transform.SetParent(topRow.transform, false);
-        DiabloUIFactory.SetLayout(frame, prefH: CardFigureHeight, prefW: CardFigureWidth);
-        var fImg = frame.AddComponent<Image>();
-        fImg.sprite = DiabloMenuArt.SlotBackground(cls.role == ClassDefinition.PartyRole.Healer ? ItemRarity.Unique
-            : cls.role == ClassDefinition.PartyRole.Dps ? ItemRarity.Magic : ItemRarity.Rare);
-        fImg.type = Image.Type.Sliced;
-        fImg.raycastTarget = false;
-
-        var portSprite = DiabloMenuArt.ClassPortrait(cls.id);
+        frame.transform.SetParent(figArea.transform, false);
+        HudChrome.Stretch((RectTransform)frame.transform, 16f);
         Image portraitImg = null;
+        var portSprite = DiabloMenuArt.ClassPortrait(cls.id);
         if (portSprite != null)
         {
-            var pGo = new GameObject("Portrait", typeof(RectTransform));
-            pGo.transform.SetParent(frame.transform, false);
-            var pImg = pGo.AddComponent<Image>();
-            pImg.sprite = portSprite;
-            pImg.preserveAspect = true;
-            pImg.raycastTarget = false;
-            portraitImg = pImg;
-            var pr = pGo.GetComponent<RectTransform>();
-            pr.anchorMin = Vector2.zero;
-            pr.anchorMax = Vector2.one;
-            pr.offsetMin = new Vector2(8f, 8f);
-            pr.offsetMax = new Vector2(-8f, -8f);
+            portraitImg = HudChrome.Img(frame.transform, "Portrait", portSprite, Color.white);
+            portraitImg.preserveAspect = true;
+            HudChrome.Stretch(portraitImg.rectTransform, 8f);
         }
         // Full-body 3D figure over the bust art (the art stays as fallback without a hero rig).
         var figureGo = new GameObject("Figure", typeof(RectTransform));
         figureGo.transform.SetParent(frame.transform, false);
-        var fr = figureGo.GetComponent<RectTransform>();
-        fr.anchorMin = Vector2.zero;
-        fr.anchorMax = Vector2.one;
-        fr.offsetMin = new Vector2(6f, 6f);
-        fr.offsetMax = new Vector2(-6f, -6f);
+        var fr = (RectTransform)figureGo.transform;
+        HudChrome.Stretch(fr, 0f);
         cardFigures.Add(new KeyValuePair<string, HeroPreviewView>(cls.id, HeroPreviewView.AttachTo(fr, portraitImg, turntable: false)));
 
-        var headCol = new GameObject("ClassTitleCol", typeof(RectTransform));
-        headCol.transform.SetParent(topRow.transform, false);
-        DiabloUIFactory.SetLayout(headCol, prefH: CardFigureHeight, flexW: 1f);
-        var hv = headCol.AddComponent<VerticalLayoutGroup>();
-        hv.spacing = 4f;
-        hv.childAlignment = TextAnchor.MiddleLeft;
-        hv.childControlWidth = true;
-        hv.childControlHeight = false;
+        var badge = HudChrome.Img(figArea.transform, "RoleBadge", HudChrome.Pill(), new Color(0.043f, 0.035f, 0.063f, 0.8f));
+        badge.type = Image.Type.Sliced;
+        badge.pixelsPerUnitMultiplier = 4.8f; // 13 px radius
+        var bo = badge.gameObject.AddComponent<Outline>();
+        bo.effectColor = accent;
+        bo.effectDistance = new Vector2(1f, -1f);
+        var bt = HudChrome.Body(badge.transform, "Text", CardBadge(cls), 13, accent, TextAnchor.MiddleCenter, bold: true);
+        bt.horizontalOverflow = HorizontalWrapMode.Overflow;
+        HudChrome.Stretch(bt.rectTransform, 0f);
+        HudChrome.TopLeft(badge.rectTransform, 12f, 12f, bt.preferredWidth + 22f, 26f);
 
-        var nameLbl = DiabloUIFactory.MakeText(headCol.transform, "ClassName", cls.displayName, 26, DiabloPalette.ClassAccent(cls.id));
-        nameLbl.fontStyle = FontStyle.Bold;
-        DiabloUIFactory.SetLayout(nameLbl.gameObject, prefH: 32f, flexW: 1f);
+        // Info column (right of the figure).
+        var info = new GameObject("Info", typeof(RectTransform));
+        info.transform.SetParent(card.transform, false);
+        var ir = (RectTransform)info.transform;
+        ir.anchorMin = Vector2.zero;
+        ir.anchorMax = Vector2.one;
+        ir.offsetMin = new Vector2(CardFigureWidth, 0f);
+        ir.offsetMax = Vector2.zero;
+        HudChrome.Column(info, 32, 32, 28, 26, 10f);
 
-        string subtitle = CardSubtitle(cls);
-        var subLbl = DiabloUIFactory.MakeText(headCol.transform, "ClassRole", subtitle, 14, DiabloPalette.TrimGold);
-        DiabloUIFactory.SetLayout(subLbl.gameObject, prefH: 20f, flexW: 1f);
+        var nameLbl = HudChrome.Display(info.transform, "ClassName", cls.displayName, 34, accent);
+        DiabloUIFactory.SetLayout(nameLbl.gameObject, prefH: 44f, flexW: 1f);
+        HudChrome.Hint(info.transform, "ClassRole", CardSubtitle(cls), 17, 24f);
+        var blurb = HudChrome.Body(info.transform, "ClassBlurb", cls.blurb, 19, DiabloPalette.Parchment, TextAnchor.UpperLeft);
+        blurb.lineSpacing = 1.1f;
+        DiabloUIFactory.SetLayout(blurb.gameObject, prefH: 84f, flexW: 1f);
+        HudChrome.Hint(info.transform, "ClassTag", CardStatTag(cls), 15, 22f);
+        HudChrome.Spacer(info.transform, 0f, 1f);
 
-        string statTag = CardStatTag(cls);
-        var statLbl = DiabloUIFactory.MakeText(headCol.transform, "ClassTag", statTag, 13, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(statLbl.gameObject, prefH: 20f, flexW: 1f);
-
-        // Lore blurb
-        var blurbLbl = DiabloUIFactory.MakeText(card.transform, "ClassBlurb", cls.blurb, 15, DiabloPalette.Parchment);
-        DiabloUIFactory.SetLayout(blurbLbl.gameObject, prefH: 52f, flexW: 1f);
-
-        DiabloUIFactory.MakeDivider(card.transform, 5f);
-
-        // Skill Icon Rows
-        var skillsHdr = DiabloUIFactory.MakeText(card.transform, "SkillsHeader", Loc.T("menu.class.skills"), 13, DiabloPalette.ParchmentDim);
-        DiabloUIFactory.SetLayout(skillsLblHeight(skillsHdr.gameObject), prefH: 18f, flexW: 1f);
-
-        foreach (var (slotIndex, boundSkill) in HeroLoadout.Default().Bound()) // single-hero: start skills
+        HudChrome.Hint(info.transform, "SkillsHeader", Loc.T("menu.class.skills"), 13, 18f);
+        var skills = HudChrome.Row(info.transform, "Skills", 92f, 16f);
+        skills.childAlignment = TextAnchor.UpperLeft;
+        int shown = 0;
+        foreach (var (_, sk) in HeroLoadout.Default().Bound()) // single-hero: start skills
         {
-            var sk = boundSkill;
-            var key = HeroLoadout.KeyLabel(slotIndex);
-            var row = DiabloUIFactory.MakeHorizontalRow(card.transform, $"SkillRow_{sk}", 10f, 30f);
-            row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
-
-            var slot = new GameObject("IconSlot", typeof(RectTransform));
-            slot.transform.SetParent(row.transform, false);
-            DiabloUIFactory.SetLayout(slot, prefH: 30f, prefW: 30f);
-            var sImg = slot.AddComponent<Image>();
-            sImg.sprite = DiabloMenuArt.SlotBackground(null, 64);
-            sImg.type = Image.Type.Sliced;
-            sImg.raycastTarget = false;
-
-            var skSprite = DiabloMenuArt.SkillIcon(sk);
-            if (skSprite != null)
+            if (shown++ >= CardSkillCount) break;
+            var tile = new GameObject($"Skill_{sk}", typeof(RectTransform));
+            tile.transform.SetParent(skills.transform, false);
+            DiabloUIFactory.SetLayout(tile, prefH: 92f, prefW: 112f);
+            var slot = HudChrome.Img(tile.transform, "IconSlot", null, DiabloPalette.MenuChip);
+            HudChrome.Anchor(slot.rectTransform, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(60f, 60f));
+            var so = slot.gameObject.AddComponent<Outline>();
+            so.effectColor = shown == 1 ? accent : DiabloPalette.PanelEdge;
+            so.effectDistance = new Vector2(1f, -1f);
+            var icon = DiabloMenuArt.SkillIcon(sk);
+            if (icon != null)
             {
-                var iGo = new GameObject("Icon", typeof(RectTransform));
-                iGo.transform.SetParent(slot.transform, false);
-                var iImg = iGo.AddComponent<Image>();
-                iImg.sprite = skSprite;
-                iImg.preserveAspect = true;
-                iImg.raycastTarget = false;
-                var ir = iGo.GetComponent<RectTransform>();
-                ir.anchorMin = Vector2.zero;
-                ir.anchorMax = Vector2.one;
-                ir.offsetMin = new Vector2(4f, 4f);
-                ir.offsetMax = new Vector2(-4f, -4f);
+                var ii = HudChrome.Img(slot.transform, "Icon", icon, Color.white);
+                ii.preserveAspect = true;
+                HudChrome.Stretch(ii.rectTransform, 6f);
             }
-
-            var sText = DiabloUIFactory.MakeText(row.transform, "SkillDesc",
-                $"<color={DiabloPalette.ToHex(DiabloPalette.TrimGold)}>[{key}]</color> {DiabloSkills.SkillName(sk)}", 15, DiabloPalette.Parchment);
-            DiabloUIFactory.SetLayout(sText.gameObject, prefH: 28f, flexW: 1f);
+            var sn = HudChrome.Body(tile.transform, "SkillName", DiabloSkills.SkillName(sk), 14, DiabloPalette.MenuSkillText, TextAnchor.UpperCenter);
+            HudChrome.Anchor(sn.rectTransform, new Vector2(0.5f, 0f), Vector2.zero, new Vector2(112f, 28f));
         }
-
-        // Flexible spacer before CTA banner
-        var spacer = new GameObject("Spacer", typeof(RectTransform));
-        spacer.transform.SetParent(card.transform, false);
-        DiabloUIFactory.SetLayout(spacer, prefH: 4f, flexH: 1f);
-
-        var ctaGo = new GameObject("PlayCallout", typeof(RectTransform));
-        ctaGo.transform.SetParent(card.transform, false);
-        DiabloUIFactory.SetLayout(ctaGo, prefH: 36f, flexW: 1f);
-        var ctaImg = ctaGo.AddComponent<Image>();
-        ctaImg.sprite = DiabloMenuArt.ButtonBackground(true);
-        ctaImg.type = Image.Type.Sliced;
-        ctaImg.raycastTarget = false;
-        var ctaText = DiabloUIFactory.MakeText(ctaGo.transform, "CalloutText", Loc.F("menu.class.cta", cls.displayName.ToUpperInvariant()), 15, DiabloPalette.GoldBright, TextAnchor.MiddleCenter);
-        ctaText.fontStyle = FontStyle.Bold;
-        Stretch(ctaText.rectTransform);
     }
 
-    static GameObject skillsLblHeight(GameObject go) => go;
+    /// <summary>Skills shown per class card (artboard: three).</summary>
+    public const int CardSkillCount = 3;
 
-    /// <summary>Class card figure frame: tall enough for the whole standing hero.</summary>
-    public const float CardFigureWidth = 150f;
-    public const float CardFigureHeight = 220f;
-    public const float CardsRowHeight = 700f;
+    /// <summary>Class card figure area: tall enough for the whole standing hero.</summary>
+    public const float CardFigureWidth = 380f;
+    public const float CardFigureHeight = CardsRowHeight;
 
     readonly List<KeyValuePair<string, HeroPreviewView>> cardFigures = new List<KeyValuePair<string, HeroPreviewView>>();
+    readonly List<KeyValuePair<string, Outline>> cardRings = new List<KeyValuePair<string, Outline>>();
+
+    /// <summary>Class the red start button begins (card click selects). Test seam.</summary>
+    public string SelectedClass { get; private set; } = ClassCatalog.All[0].id;
+
+    /// <summary>Select a class card: gold ring, preview column and start label follow.</summary>
+    public void Select(string classId)
+    {
+        SelectedClass = ClassCatalog.Get(classId).id;
+        var cls = ClassCatalog.Get(SelectedClass);
+        foreach (var kv in cardRings)
+        {
+            bool on = kv.Key == SelectedClass;
+            kv.Value.effectColor = on ? new Color(0.95f, 0.69f, 0.20f, 0.55f) : DiabloPalette.Abyss;
+            kv.Value.effectDistance = on ? new Vector2(3f, -3f) : new Vector2(1f, -1f);
+            var edge = kv.Value.GetComponents<Outline>()[0];
+            if (edge != kv.Value) edge.effectColor = on ? DiabloPalette.TrimGold : DiabloPalette.PanelEdge;
+        }
+        if (startLabel != null) startLabel.text = Loc.F("menu.class.cta", cls.displayName.ToUpperInvariant());
+        if (showcaseName != null) { showcaseName.text = cls.displayName; showcaseName.color = DiabloPalette.ClassAccent(cls.id); }
+        if (showcaseView != null && showcaseView.IsLive && Application.isPlaying) showcaseView.Show(cls, CardProfile(cls));
+    }
 
     /// <summary>Live card figures by class (test seam).</summary>
     public HeroPreviewView CardFigure(string classId)
@@ -1039,16 +1172,42 @@ public sealed class ClassSelectUI : MonoBehaviour
             if (show && Application.isPlaying) kv.Value.Show(ClassCatalog.Get(kv.Key), CardProfile(ClassCatalog.Get(kv.Key)));
             else kv.Value.Hide();
         }
+        if (showcaseView != null)
+        {
+            var cls = ClassCatalog.Get(SelectedClass);
+            if (show && Application.isPlaying) showcaseView.Show(cls, CardProfile(cls));
+            else showcaseView.Hide();
+        }
+    }
+
+    /// <summary>Main screen (card column and preview column) on or off; modals hide it.</summary>
+    void SetMainVisible(bool visible)
+    {
+        if (mainContent != null) mainContent.SetActive(visible);
+        if (showcase != null) showcase.SetActive(visible);
     }
 
     /// <summary>Card role line, driven by the party role so new classes never inherit another's title.</summary>
     public static string CardSubtitle(ClassDefinition cls)
     {
+        if (cls.id == ClassCatalog.HeroId) return Loc.T("menu.class.role.hero");
         switch (cls.role)
         {
             case ClassDefinition.PartyRole.Healer: return Loc.T("menu.class.role.healer");
             case ClassDefinition.PartyRole.Dps: return Loc.T("menu.class.role.dps");
             default: return Loc.T("menu.class.role.tank");
+        }
+    }
+
+    /// <summary>Short role badge on the card figure ("FLEXIBEL", "SCHILD" …).</summary>
+    public static string CardBadge(ClassDefinition cls)
+    {
+        if (cls.id == ClassCatalog.HeroId) return Loc.T("menu.class.badge.hero");
+        switch (cls.role)
+        {
+            case ClassDefinition.PartyRole.Healer: return Loc.T("menu.class.badge.healer");
+            case ClassDefinition.PartyRole.Dps: return Loc.T("menu.class.badge.dps");
+            default: return Loc.T("menu.class.badge.tank");
         }
     }
 

@@ -19,6 +19,7 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
     const string StatBreakdownFlag = "-stat-breakdown-shots";
     /// <summary>Character select only: cards, creation preview per class/gender/hair, new hero via reload.</summary>
     const string CharSelectFlag = "-charselect-shots";
+    const string MenuFlag = "-menu-shots";
     const string AbilityVfxFlag = "-ability-vfx-shots";
     /// <summary>Act bosses: spawn intro before/after the transform plus every form (boss-redesign K5/K6).</summary>
     const string BossFormFlag = "-boss-form-shots";
@@ -85,6 +86,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             hero.SetMoveInput(Vector3.zero);
             DiabloClickController.ExternalDrive = false;
             Log($"DONE {index} locomotion shots");
+            Quit(0);
+            yield break;
+        }
+
+        if (HasArg(MenuFlag))
+        {
+            yield return MenuPanelShots();
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} menu shots");
             Quit(0);
             yield break;
         }

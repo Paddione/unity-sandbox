@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// procedural disc. Everything is raycast-free unless a caller opts in, so HUD
 /// chrome never swallows world clicks.
 /// </summary>
-public static class HudChrome
+public static partial class HudChrome
 {
     public const float GoldTopHeight = 2f;
 

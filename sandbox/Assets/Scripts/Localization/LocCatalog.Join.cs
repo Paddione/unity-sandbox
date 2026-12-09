@@ -27,5 +27,11 @@ public static partial class LocCatalog
         E("join.status.connecting", "Verbinde mit {0}:{1} …", "Connecting to {0}:{1}…"),
         E("join.hint", "Auf einem Port leiten, IP:Port beitreten oder einen Relay-Code nutzen", "Host on a port, join ip:port — or use a relay code"),
         E("join.codelabel", "Relay-Beitrittscode", "Relay join code"),
+        E("join.server.title", "SLOPLIKE-SERVER", "SLOPLIKE SERVER"),
+        E("join.server.hint", "Ein Klick, kein Code, keine Adresse.", "One click, no code, no address."),
+        E("join.direct.title", "DIREKT", "DIRECT"),
+        E("join.direct.hint", "Auf einem Port leiten oder IP:Port beitreten", "Host on a port or join ip:port"),
+        E("join.relay.title", "RELAY", "RELAY"),
+        E("join.code.placeholder", "z. B. 4FQ9ZK", "e.g. 4FQ9ZK"),
     };
 }

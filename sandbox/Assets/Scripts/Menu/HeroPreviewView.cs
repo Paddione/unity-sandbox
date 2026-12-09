@@ -92,7 +92,7 @@ public sealed class HeroPreviewView : MonoBehaviour
         v.childForceExpandWidth = true;
         v.childForceExpandHeight = false;
         var label = DiabloUIFactory.MakeText(box.transform, "PreviewLabel",
-            Loc.T("menu.create.preview"), 14, DiabloPalette.ParchmentDim, TextAnchor.MiddleCenter);
+            Loc.T("menu.create.preview"), 15, DiabloPalette.ParchmentDim, TextAnchor.MiddleLeft, shadow: false, font: DiabloUIFactory.DisplayFont);
         DiabloUIFactory.SetLayout(label.gameObject, prefH: 20f, flexW: 1f);
         var frame = new GameObject("PreviewFrame", typeof(RectTransform));
         frame.transform.SetParent(box.transform, false);
