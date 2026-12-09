@@ -7,7 +7,7 @@ public class OssuaryConfigTests
     [Test]
     public void Boss_TunedForLevelSix()
     {
-        Assert.AreEqual(150, BossController.BossMaxHP);
+        Assert.AreEqual(260, BossController.BossMaxHP);
         Assert.AreEqual("Hollow Abbot", BossController.BossName);
         Assert.AreEqual(120, DiabloProgression.XpFor(LootTier.Boss));
     }

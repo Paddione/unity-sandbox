@@ -14,8 +14,8 @@ public static class BalanceTable
         switch (zone)
         {
             case ActProgress.Kiln: return 1.25f;
-            case ActProgress.Barrens: return 1.75f;
-            case ActProgress.Crucible: return 2.25f;
+            case ActProgress.Barrens: return 2.5f;
+            case ActProgress.Crucible: return 3f;
             default: return 1f; // Lantern Hold/Fen, Ossuary, unknown
         }
     }

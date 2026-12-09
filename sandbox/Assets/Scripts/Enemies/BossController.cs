@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 /// <summary>
-/// The Hollow Abbot (S5 boss, ~150 HP for a level 5–8 hero with S4 points).
+/// The Hollow Abbot (S5 boss, ~260 HP for a level 5–8 hero with S4 points).
 /// Phase 1: melee combo (reuse <see cref="EnemyAttack"/>) + ground-circle
 /// telegraph slam. Phase 2 (at/below 50 % HP): summons 3 husks once and
 /// adds a projectile fan to the slam. Death is owned by
@@ -17,7 +17,7 @@ using Unity.Netcode;
 public sealed class BossController : NetworkBehaviour
 {
     public const string BossName = "Hollow Abbot";
-    public const int BossMaxHP = 150;
+    public const int BossMaxHP = 260; // sloplike-balance-progression: was 150, fell in 4-5 s
     public const float PhaseTwoFraction = 0.5f;
     public const float SlamRadius = 3f;
     public const float SlamWindup = 0.8f;

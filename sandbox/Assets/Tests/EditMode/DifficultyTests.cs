@@ -32,7 +32,7 @@ public class DifficultyTests
     {
         var k = DifficultyProfile.Kindled;
         Assert.AreEqual(9, k.ScaleHP(5));
-        Assert.AreEqual(270, k.ScaleHP(BossController.BossMaxHP));
+        Assert.AreEqual(468, k.ScaleHP(BossController.BossMaxHP));
         Assert.AreEqual(2, k.ScaleDamage(1));
         Assert.AreEqual(4, k.ScaleDamage(2));
         Assert.AreEqual(5, k.ScaleDamage(3));

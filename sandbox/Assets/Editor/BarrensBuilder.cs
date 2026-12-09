@@ -115,8 +115,8 @@ public static class BarrensBuilder
     static readonly Vector3 MoortorReturnPos = BarrensLayout.BarrensOffset + new Vector3(-4f, 1f, -18f);
     static readonly Vector3 MoortorReturnArrival = BarrensLayout.BarrensOffset + new Vector3(4f, 1f, -13.5f);
     /// <summary>sloplike-balance-progression: Shardback hits (was 1/2; the Barrens were the easiest zone).</summary>
-    public const int ShardbackDamage = 3;
-    public const int ShardbackEliteDamage = 4;
+    public const int ShardbackDamage = 6;
+    public const int ShardbackEliteDamage = 7;
     static readonly Vector3 ThewesPos = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, -19f);
 
     /// <summary>
