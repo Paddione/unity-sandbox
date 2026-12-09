@@ -113,7 +113,7 @@ public sealed class DiabloWaypointUI : MonoBehaviour
     {
         var canvasGo = new GameObject("WaypointCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 12);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         HudChrome.Scrim(canvasGo.transform);
 
         var panel = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(600f, 740f), Vector2.zero,

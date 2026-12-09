@@ -169,7 +169,7 @@ public sealed class DiabloVendorUI : MonoBehaviour
     void SetNotice(string text)
     {
         Notice = text ?? "";
-        if (noticeText != null) noticeText.text = Notice;
+        ShowNotice();
     }
 
     /// <summary>S5: sell by instance ID (visible Sell action routes here).</summary>
@@ -374,7 +374,15 @@ public sealed class DiabloVendorUI : MonoBehaviour
         RebuildVendor();
         RebuildBag();
         RefreshBuyButton();
-        if (noticeText != null) noticeText.text = Notice;
+        ShowNotice();
+    }
+
+    /// <summary>Status row only while there is something to say.</summary>
+    void ShowNotice()
+    {
+        if (noticeText == null) return;
+        noticeText.text = Notice;
+        noticeText.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(Notice));
     }
 
     void RefreshBuyButton()
@@ -461,7 +469,7 @@ public sealed class DiabloVendorUI : MonoBehaviour
         var canvasGo = new GameObject("VendorCanvas");
         canvasGo.SetActive(false);
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         HudChrome.Scrim(canvasGo.transform);
 
         float left = -(PanelW + Gap + BagW) * 0.5f;

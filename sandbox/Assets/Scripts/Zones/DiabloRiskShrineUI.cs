@@ -86,7 +86,7 @@ public sealed class DiabloRiskShrineUI : MonoBehaviour
         UnityEngine.Events.UnityAction onPick)
     {
         var card = HudChrome.Inset(deals, name);
-        DiabloUIFactory.SetLayout(card.gameObject, flexW: 1f, flexH: 1f);
+        DiabloUIFactory.SetLayout(card.gameObject, prefW: 10f, flexW: 1f, flexH: 1f); // equal widths from flex alone
         HudChrome.Column(card.gameObject, 20, 20, 20, 20, 12f);
         var t = HudChrome.Display(card.transform, "Title", title, 19, accent);
         DiabloUIFactory.SetLayout(t.gameObject, prefH: 28f, flexW: 1f);
@@ -101,7 +101,7 @@ public sealed class DiabloRiskShrineUI : MonoBehaviour
     {
         var canvasGo = new GameObject("RiskShrineCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 12);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         canvas.enabled = false;
         HudChrome.Scrim(canvasGo.transform);
         var p = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(800f, 580f), Vector2.zero,

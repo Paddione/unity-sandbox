@@ -163,7 +163,11 @@ public sealed class DiabloSmithUI : MonoBehaviour
             if (l != null) l.text = Loc.F("smith.btn.reforge.cost", mat, gold);
             reforgeButton.interactable = item != null && selectedAffix >= 0 && !string.IsNullOrEmpty(selectedReplacement);
         }
-        if (messageText != null) messageText.text = LastMessage;
+        if (messageText != null)
+        {
+            messageText.text = LastMessage;
+            messageText.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(LastMessage));
+        }
     }
 
     void Say(string msg) { LastMessage = msg; }
@@ -226,7 +230,7 @@ public sealed class DiabloSmithUI : MonoBehaviour
         building = true;
         var canvasGo = new GameObject("SmithCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         canvas.enabled = IsOpen; // the full-screen scrim must never linger while closed
         HudChrome.Scrim(canvasGo.transform);
 

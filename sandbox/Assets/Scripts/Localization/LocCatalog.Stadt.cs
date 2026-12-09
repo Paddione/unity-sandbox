@@ -8,6 +8,7 @@ public static partial class LocCatalog
         E("town.filter.armor", "Rüstung", "Armor"),
         E("town.filter.consumables", "Verbrauch", "Consumables"),
         E("town.key.close", "schließt", "closes"),
+        E("town.close.plain", "Schließen", "Close"),
         E("town.key.closesave", "schließt und speichert", "closes and saves"),
 
         E("vendor.buy.pick", "Gegenstand wählen", "Pick an item"),

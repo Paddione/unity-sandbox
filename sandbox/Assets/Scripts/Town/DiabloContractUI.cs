@@ -158,6 +158,7 @@ public sealed class DiabloContractUI : MonoBehaviour
         for (int i = 0; i < offers.Length; i++)
         {
             int index = i;
+            if (has && offers[i].id == ContractProgress.ActiveOffer.id) continue; // already on top
             Card(offerList, "Offer_" + i, offers[i], ActProgress.ZoneName(offers[i].zone), DiabloPalette.MenuInsetEdge,
                 Loc.T("contract.btn.accept"), MenuButtonKind.Gold, () => AcceptOffer(index), !has);
         }
@@ -202,7 +203,7 @@ public sealed class DiabloContractUI : MonoBehaviour
     {
         var canvasGo = new GameObject("ContractCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         canvas.enabled = false;
         HudChrome.Scrim(canvasGo.transform);
         var p = HudChrome.TownPanel(canvasGo.transform, "Panel", new Vector2(900f, 760f), Vector2.zero,
@@ -223,7 +224,7 @@ public sealed class DiabloContractUI : MonoBehaviour
         HudChrome.Spacer(p, 0f, 1f);
         noticeText = HudChrome.StatusRow(p, "Notice", DiabloPalette.TrimGold, 48f, 15);
         HudChrome.PinBottom(HudChrome.KeyFooter(p, "Footer", ("Esc", Loc.T("town.key.close"))), 44f);
-        HudChrome.FooterClose(p, Loc.T("town.close"), () => SetOpen(false));
+        HudChrome.FooterClose(p, Loc.T("town.close.plain"), () => SetOpen(false));
     }
 }
 

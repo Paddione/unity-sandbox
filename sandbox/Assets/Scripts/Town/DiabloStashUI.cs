@@ -153,7 +153,7 @@ public sealed class DiabloStashUI : MonoBehaviour
     {
         var canvasGo = new GameObject("StashCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 11);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 23); // above the minimap (22), below pause (24)
         canvas.enabled = IsOpen; // the full-screen scrim must never linger while closed
         HudChrome.Scrim(canvasGo.transform);
 
