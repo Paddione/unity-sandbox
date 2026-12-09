@@ -152,7 +152,7 @@ public static class ActFourBuilder
         var boss = SpawnBossBody(LeviathanModel, "Skeletons/Characters/Skeleton_Warrior.fbx", JensenBossController.BossName,
             ActFourZone.JensenPos, JensenBossController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = boss.AddComponent<EnemyAttack>();
-        attack.damage = 8; // sloplike-balance-progression: was 3, the Crucible finale barely hurt
+        attack.damage = BalanceTable.JensenMelee;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         boss.AddComponent<JensenBossController>();
         // sloplike-hero-boss-redesign D8/D18: Huang appears in person, says 4a and becomes

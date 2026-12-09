@@ -130,6 +130,11 @@ public class DiabloD2FeelTests
             var tier = husk.GetComponent<EnemyHealth>().tier;
             bool boss = tier == LootTier.Boss || tier == LootTier.ActBoss;
             int expectedDamage = tier == LootTier.Normal ? 1 : (boss ? 3 : 2);
+            // sloplike-balance-progression: tuned Barrens and late-boss melee (BalanceTable).
+            if (husk.name.StartsWith(BarrensLayout.ShardbackPrefix)) expectedDamage = BalanceTable.ShardbackDamage;
+            else if (husk.name.StartsWith(BarrensLayout.ElitePrefix)) expectedDamage = BalanceTable.ShardbackEliteDamage;
+            else if (husk.name == GlasswrightController.BossName || husk.name == StoryIds.Thewes) expectedDamage = BalanceTable.LateBossMelee;
+            else if (husk.name == JensenBossController.BossName) expectedDamage = BalanceTable.JensenMelee;
             Assert.AreEqual(expectedDamage, atk.damage,
                 $"Husk '{husk.name}' damage must follow its tier.");
         }

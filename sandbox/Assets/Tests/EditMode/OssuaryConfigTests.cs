@@ -21,10 +21,11 @@ public class OssuaryConfigTests
         var boss = go.AddComponent<BossController>();
         int before = BossController.PhaseTwoEntries;
         // Above half the Update gate stays shut; at exactly half it opens.
-        health.TakeDamage(74); // 76/150
+        int half = BossController.BossMaxHP / 2;
+        health.TakeDamage(BossController.BossMaxHP - half - 1); // half + 1 left
         Assert.Greater(health.HPFraction(), BossController.PhaseTwoFraction);
         Assert.AreEqual(before, BossController.PhaseTwoEntries);
-        health.TakeDamage(1); // 75/150 = 50 %
+        health.TakeDamage(1); // exactly half = 50 %
         Assert.LessOrEqual(health.HPFraction(), BossController.PhaseTwoFraction);
         boss.EnterPhaseTwo();
         Assert.AreEqual(before + 1, BossController.PhaseTwoEntries);
@@ -36,7 +37,7 @@ public class OssuaryConfigTests
         {
             if (!h.name.StartsWith("Husk_Summon_")) continue;
             summons++;
-            var mat = h.GetComponent<Renderer>().sharedMaterial;
+            var mat = h.GetComponentInChildren<Renderer>().sharedMaterial;
             Assert.AreEqual("Universal Render Pipeline/Lit", mat.shader.name, h.name);
             // Left in place like before: destroying them here broke every later
             // scene-config test in the run (all Sandbox.Runtime components missing on

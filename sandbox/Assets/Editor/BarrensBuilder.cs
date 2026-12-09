@@ -115,11 +115,11 @@ public static class BarrensBuilder
     static readonly Vector3 MoortorReturnPos = BarrensLayout.BarrensOffset + new Vector3(-4f, 1f, -18f);
     static readonly Vector3 MoortorReturnArrival = BarrensLayout.BarrensOffset + new Vector3(4f, 1f, -13.5f);
     /// <summary>sloplike-balance-progression: Shardback hits (was 1/2; the Barrens were the easiest zone).</summary>
-    /// <summary>sloplike-balance-progression: was 14/30, a level-7 hero cut them down in one swing.</summary>
-    public const int ShardbackHP = 28;
-    public const int ShardbackEliteHP = 50;
-    public const int ShardbackDamage = 4;
-    public const int ShardbackEliteDamage = 6;
+    // sloplike-balance-progression: Shardback numbers live in BalanceTable.
+    const int ShardbackHP = BalanceTable.ShardbackHP;
+    const int ShardbackEliteHP = BalanceTable.ShardbackEliteHP;
+    const int ShardbackDamage = BalanceTable.ShardbackDamage;
+    const int ShardbackEliteDamage = BalanceTable.ShardbackEliteDamage;
     static readonly Vector3 ThewesPos = BarrensLayout.BarrensOffset + new Vector3(0f, 0.05f, -19f);
 
     /// <summary>
@@ -143,7 +143,7 @@ public static class BarrensBuilder
         var thewes = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", StoryIds.Thewes,
             ThewesPos, GlasswrightController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = thewes.AddComponent<EnemyAttack>();
-        attack.damage = 5; // sloplike-balance-progression: was 3, late bosses barely hurt
+        attack.damage = BalanceTable.LateBossMelee;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude (rams, barks 3e/3f).
         thewes.AddComponent<MaudeBossController>();
@@ -215,7 +215,7 @@ public static class BarrensBuilder
         var boss = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", GlasswrightController.BossName,
             BarrensLayout.GlasswrightPos, GlasswrightController.MaxHP, LootTier.Boss, 2.2f, parent);
         var attack = boss.AddComponent<EnemyAttack>();
-        attack.damage = 5; // sloplike-balance-progression: was 3, late bosses barely hurt
+        attack.damage = BalanceTable.LateBossMelee;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         // sloplike-boss-fixes F3: RAM Altman fights (rams), the Glasswright brain only books the kill.
         boss.AddComponent<GlasswrightController>().altmanFight = true;
