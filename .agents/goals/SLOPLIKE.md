@@ -10,6 +10,10 @@ Historie der konsolidierten Goals liegt in Git. Ein Abruf erfolgt per
 `git log --oneline -- .agents/goals/<slug>` und `git show <sha>^:.agents/goals/<slug>/PROGRESS.md`.
 Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
 
+## Boss-Intros (2026-12-10)
+
+Abt, Musk, Altman, Amodei und Jensen erscheinen in zwei auf ihre sichtbare Form abgestimmten Einstellungen. Kamera und HUD kehren danach zum Spieler zurück. Der Server hält Angriffe und Schaden bis zur letzten Wiedergabebestätigung der verbundenen Spieler an. Bildvergleich und Schadensproben aus beiden Abschlussreihenfolgen liegen unter `docs/sloplike/boss-intros/`. Unity-Verify: 878/878 EditMode, 521/521 PlayMode.
+
 ## Aktive Goals
 
 Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom Repo-Root zeigt dieser Befehl ihre Pfade und Fortschrittsangaben:
