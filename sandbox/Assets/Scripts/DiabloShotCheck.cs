@@ -72,6 +72,14 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
         var camFwd = Quaternion.Euler(0f, baseYaw, 0f) * Vector3.forward;
         var camRight = Quaternion.Euler(0f, baseYaw, 0f) * Vector3.right;
 
+        if (HasArg("-boss-intro-shots"))
+        {
+            yield return BossIntroShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Quit(index == CutsceneDirector.BossIntros.Length * 3 ? 0 : 2);
+            yield break;
+        }
+
         if (HasArg(EquipmentFlag))
         {
             yield return EquipmentShots(hero, -camFwd);

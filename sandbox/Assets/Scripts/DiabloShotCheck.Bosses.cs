@@ -9,6 +9,42 @@ using UnityEngine;
 /// </summary>
 public sealed partial class DiabloShotCheck
 {
+    IEnumerator BossIntroShots(DiabloClickController hero)
+    {
+        keepAlive = hero.GetComponent<PlayerHealth>();
+        foreach (var intro in CutsceneDirector.BossIntros)
+        {
+            foreach (var boss in ActBossGate.Bosses)
+            {
+                if (boss.introId != intro.id) continue;
+                var quests = new System.Collections.Generic.List<string>();
+                foreach (string quest in ActBossGate.RequiredQuests(boss.act))
+                    quests.Add(quest + ":" + StoryStatus.Done + ":");
+                RunProfile.Story.Merge(string.Join(";", quests));
+                RunProfile.Story.TakeChanges();
+                ActBossGate.Tick(Time.unscaledTime);
+            }
+            if (!ActBossGate.IsGated(intro.id))
+                CutsceneDirector.TryStartBossIntro(intro.id, Time.unscaledTime);
+            if (CutsceneDirector.ActiveId != intro.id)
+            {
+                Log("FAIL intro did not start: " + intro.id);
+                yield break;
+            }
+            yield return Wait(1.3f);
+            yield return Shot(intro.id + "_opening");
+            yield return Wait(intro.duration * 0.53f);
+            if (CutsceneDirector.ActiveId != intro.id) yield break;
+            yield return Shot(intro.id + "_action");
+            float deadline = Time.unscaledTime + intro.duration;
+            while (CutsceneDirector.Active && Time.unscaledTime < deadline) yield return null;
+            if (CutsceneDirector.Active) yield break;
+            yield return Wait(0.2f);
+            yield return Shot(intro.id + "_return");
+        }
+        keepAlive = null;
+    }
+
     IEnumerator BossFormShots(DiabloClickController hero)
     {
         keepAlive = hero.GetComponent<PlayerHealth>();
