@@ -12,11 +12,20 @@ public sealed partial class DiabloShotCheck
     IEnumerator BossIntroShots(DiabloClickController hero)
     {
         keepAlive = hero.GetComponent<PlayerHealth>();
+        var network = Unity.Netcode.NetworkManager.Singleton;
+        bool pair = HasArg("-boss-intro-pair");
+        if (pair && network.IsServer)
+        {
+            float until = Time.unscaledTime + 60f;
+            while (network.ConnectedClientsIds.Count < 2 && Time.unscaledTime < until) yield return null;
+            if (network.ConnectedClientsIds.Count < 2) yield break;
+            yield return Wait(2f);
+        }
         foreach (var intro in CutsceneDirector.BossIntros)
         {
             foreach (var boss in ActBossGate.Bosses)
             {
-                if (boss.introId != intro.id) continue;
+                if ((pair && !network.IsServer) || boss.introId != intro.id) continue;
                 var quests = new System.Collections.Generic.List<string>();
                 foreach (string quest in ActBossGate.RequiredQuests(boss.act))
                     quests.Add(quest + ":" + StoryStatus.Done + ":");
@@ -24,8 +33,10 @@ public sealed partial class DiabloShotCheck
                 RunProfile.Story.TakeChanges();
                 ActBossGate.Tick(Time.unscaledTime);
             }
-            if (!ActBossGate.IsGated(intro.id))
+            if ((!pair || network.IsServer) && !ActBossGate.IsGated(intro.id))
                 CutsceneDirector.TryStartBossIntro(intro.id, Time.unscaledTime);
+            float startDeadline = Time.unscaledTime + (pair ? 60f : 5f);
+            while (CutsceneDirector.ActiveId != intro.id && Time.unscaledTime < startDeadline) yield return null;
             if (CutsceneDirector.ActiveId != intro.id)
             {
                 Log("FAIL intro did not start: " + intro.id);
@@ -39,6 +50,13 @@ public sealed partial class DiabloShotCheck
             float deadline = Time.unscaledTime + intro.duration;
             while (CutsceneDirector.Active && Time.unscaledTime < deadline) yield return null;
             if (CutsceneDirector.Active) yield break;
+            if (pair)
+            {
+                Log($"local finish {intro.id} groupHeld={DiabloNetworkPlayer.GroupIntroHeld}");
+                while (DiabloNetworkPlayer.GroupIntroHeld && Time.unscaledTime < deadline) yield return null;
+                if (DiabloNetworkPlayer.GroupIntroHeld) yield break;
+                Log($"combat released {intro.id}");
+            }
             yield return Wait(0.2f);
             yield return Shot(intro.id + "_return");
         }
