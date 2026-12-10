@@ -47,20 +47,37 @@ public sealed partial class DiabloShotCheck
             yield return Wait(intro.duration * 0.53f);
             if (CutsceneDirector.ActiveId != intro.id) yield break;
             yield return Shot(intro.id + "_action");
+            EnemyHealth health = null;
+            if (pair && network.IsServer)
+            {
+                health = GameObject.Find(intro.anchorName)?.GetComponent<EnemyHealth>();
+                if (!health || !CheckIntroDamage(health, locked: true)) yield break;
+            }
             float deadline = Time.unscaledTime + intro.duration;
             while (CutsceneDirector.Active && Time.unscaledTime < deadline) yield return null;
             if (CutsceneDirector.Active) yield break;
             if (pair)
             {
                 Log($"local finish {intro.id} groupHeld={DiabloNetworkPlayer.GroupIntroHeld}");
+                if (health && DiabloNetworkPlayer.GroupIntroHeld && !CheckIntroDamage(health, locked: true)) yield break;
                 while (DiabloNetworkPlayer.GroupIntroHeld && Time.unscaledTime < deadline) yield return null;
                 if (DiabloNetworkPlayer.GroupIntroHeld) yield break;
+                if (health && !CheckIntroDamage(health, locked: false)) yield break;
                 Log($"combat released {intro.id}");
             }
             yield return Wait(0.2f);
             yield return Shot(intro.id + "_return");
         }
         keepAlive = null;
+    }
+
+    static bool CheckIntroDamage(EnemyHealth health, bool locked)
+    {
+        int before = health.CurrentHP;
+        health.TakeDamage(1);
+        bool passed = health.CurrentHP == before - (locked ? 0 : 1);
+        Log($"damage probe {health.name}: locked={locked}, HP={before}->{health.CurrentHP}, passed={passed}");
+        return passed;
     }
 
     IEnumerator BossFormShots(DiabloClickController hero)
