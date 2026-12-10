@@ -49,6 +49,8 @@ public static class IntroText
         return Loc.T(key);
     }
 
+    public static string Speaker(int beatIndex) => Get($"intro.beat{beatIndex + 1}.title");
+
     public static bool HasKey(string key) { Ensure(); return key != null && index.ContainsKey(key); }
     public static int Count { get { Ensure(); return index.Count; } }
 }

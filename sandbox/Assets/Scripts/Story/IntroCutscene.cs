@@ -23,7 +23,7 @@ public static class IntroCutscene
     public static int Starts, Skips, Completes;
     public static int BeatIndex { get; private set; }
 
-    public static string BannerText => Active ? IntroText.Get($"intro.beat{BeatIndex + 1}.title") : "";
+    public static string BannerText => Active ? IntroText.Speaker(BeatIndex) : "";
     public static string CurrentLine => Active && BeatIndex >= 0 && BeatIndex < Beats.Length ? IntroText.Get(Beats[BeatIndex]) : "";
 
     public static void ResetRun()
