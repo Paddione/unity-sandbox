@@ -393,7 +393,7 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
         yield return Wait(0.6f); // let the first cast's telegraph bloom
         Debug.Log($"[ShotCheck] {shot}: {id0} cast={CutsceneDirector.CurrentAbilityKey} banner={CutsceneDirector.BannerText}");
         yield return Shot(shot);
-        CutsceneDirector.Skip();
+        yield return new WaitWhile(() => CutsceneDirector.Active);
         yield return Wait(0.3f);
     }
 

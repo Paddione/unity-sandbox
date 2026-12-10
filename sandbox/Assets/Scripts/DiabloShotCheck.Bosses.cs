@@ -108,7 +108,7 @@ public sealed partial class DiabloShotCheck
         yield return Wait(0.5f);
         Debug.Log($"[ShotCheck] boss-form {id}: after transform form={forms.Current} transforms={BossForms.Transforms}");
         yield return Shot(id + "_intro_monster");
-        CutsceneDirector.Skip();
+        yield return new WaitWhile(() => CutsceneDirector.Active);
         yield return Wait(0.3f);
         foreach (var b in boss.GetComponents<MonoBehaviour>())
             if (!(b is BossForms) && !(b is Unity.Netcode.NetworkObject) && !(b is EnemyHealth)) b.enabled = false;

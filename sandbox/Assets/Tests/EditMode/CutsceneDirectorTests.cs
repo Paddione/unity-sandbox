@@ -59,7 +59,6 @@ public class CutsceneDirectorTests
         Assert.AreEqual(timeline.duration, end.time, 0.05);
     }
 
-    [TestCase("skip")]
     [TestCase("reset")]
     [TestCase("end")]
     public void IntroExit_RestoresCameraAndPreviouslyDisabledMovement(string exit)
@@ -79,8 +78,7 @@ public class CutsceneDirectorTests
             Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 0));
             CutsceneDirector.Tick(2);
             Assert.AreNotEqual(position, cam.transform.position);
-            if (exit == "skip") CutsceneDirector.Skip();
-            else if (exit == "reset") CutsceneDirector.ResetRun();
+            if (exit == "reset") CutsceneDirector.ResetRun();
             else CutsceneDirector.Tick(10);
             Assert.AreEqual(position, cam.transform.position);
             Assert.AreEqual(rotation, cam.transform.rotation);
@@ -120,7 +118,7 @@ public class CutsceneDirectorTests
             var shot2 = cam.transform.position;
             Assert.Greater(Vector3.Distance(shot1, shot2), 0.5f);
 
-            Assert.IsTrue(CutsceneDirector.Skip());
+            CutsceneDirector.Tick(9f);
             Assert.IsFalse(CutsceneDirector.Active);
             Assert.AreEqual(new Vector3(2, 7, -8), cam.transform.position);
 
@@ -129,7 +127,7 @@ public class CutsceneDirectorTests
             StoryVoice.played = 0;
             Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 0f));
             Assert.AreEqual(0, StoryVoice.played);
-            Assert.IsTrue(CutsceneDirector.Skip());
+            CutsceneDirector.Tick(9f);
 
             Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<TimelineAsset>("Assets/Editor/Trailers/MenuCapture.playable"));
             Assert.IsTrue(System.IO.File.Exists(System.IO.Path.Combine(Application.dataPath, "Editor/Trailers/Ossuary.webm")));
@@ -217,18 +215,21 @@ public class CutsceneDirectorTests
     }
 
     [Test]
-    public void Skip_EndsIntroAndRestoresControl()
+    public void SoloIntro_RejectsSkipAndRestoresControlAfterFinalShot()
     {
         SpawnBoss(BossController.BossName, new Vector3(10f, 0f, 0f));
         hero.transform.position = new Vector3(5f, 0f, 0f);
         var tpc = hero.AddComponent<ThirdPersonController>();
         Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 10f));
         Assert.IsFalse(tpc.enabled, "movement frozen during the intro");
-        Assert.IsTrue(CutsceneDirector.Skip());
+        Assert.IsFalse(CutsceneDirector.Skip());
+        Assert.IsTrue(CutsceneDirector.HoldBosses);
+        Assert.IsFalse(tpc.enabled);
+        CutsceneDirector.Tick(19f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.IsFalse(CutsceneDirector.HoldBosses);
         Assert.IsTrue(tpc.enabled);
-        Assert.AreEqual(1, CutsceneDirector.Skips);
+        Assert.AreEqual(0, CutsceneDirector.Skips);
         Assert.IsFalse(CutsceneDirector.Skip(), "idle skip is a no-op");
     }
 

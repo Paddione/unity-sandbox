@@ -411,7 +411,7 @@ public static class CutsceneDirector
             introForms.TransformToMonster();
             introForms = null;
         }
-        bool skip = !groupPlayback && SkipPressed();
+        bool skip = phaseTwoMode && SkipPressed();
         if (skip || now - t0 >= duration)
         {
             if (groupPlayback) DiabloNetworkPlayer.WatchedGroupIntro();
@@ -544,8 +544,7 @@ public static class CutsceneDirector
     /// <summary>Skip the running sequence (headless-callable). False when idle.</summary>
     public static bool Skip()
     {
-        if (!Active || groupPlayback) return false;
-        if (SpawnMode) ActBossGate.MarkWatched(ActiveId);
+        if (!Active || OwnsCamera) return false;
         if (dialogUi != null) dialogUi.SetOpen(false);
         End(true);
         return true;

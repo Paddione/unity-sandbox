@@ -170,8 +170,8 @@ public class ActBossGateTests
             Assert.IsTrue(boss.activeSelf);
             Assert.AreNotEqual("intro.musk", CutsceneDirector.ActiveId);
             Assert.IsFalse(RunProfile.Story.Flags.Contains(ActBossGate.SpawnFlag(1)));
-            CutsceneDirector.Skip();
-            ActBossGate.Tick(2f);
+            CutsceneDirector.Tick(9f);
+            ActBossGate.Tick(9f);
             Assert.AreEqual("intro.musk", CutsceneDirector.ActiveId, "plays once the other sequence ended");
         }
         finally { Object.DestroyImmediate(abbot); }

@@ -151,7 +151,7 @@ public class VfxSpawnTests
         yield return null; // StoryDirector may arm the Abbot intro cutscene when hero is within 12 m
         if (CutsceneDirector.Active)
         {
-            CutsceneDirector.Skip(); // the intro holds the boss (HoldBosses); this test covers combat VFX
+            CutsceneDirector.Tick(Time.unscaledTime + 9f); // advance past the final shot before checking combat VFX
             yield return null; // next frame BossController arms the slam telegraph unblocked
         }
         Assert.Greater(PresentationVfx.BossTelegraphs, 0, "Slam windup must show a ground ring.");
