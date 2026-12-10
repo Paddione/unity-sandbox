@@ -13,7 +13,7 @@ public static partial class LocCatalog
         E("story.log.obj.count", "○  {0}   <color={1}><b>{2} / {3}</b></color>", "○  {0}   <color={1}><b>{2} / {3}</b></color>"),
         E("char.skill.empowered.tag", "  <color={0}>{1}</color>", "  <color={0}>{1}</color>"),
         E("story.log.done", "Erledigt", "Done"),
-        E("h13.choice.shatter.desc", "Die Brainrot-Terminals gehen aus. Mit dieser Wahl öffnet sich Jensens Siliziumschmelze.", "The Brainrot terminals go dark. This choice opens Jensen's Silicon Foundry."),
+        E("h13.choice.shatter.desc", "Die Hirntoast-Terminals gehen aus. Mit dieser Wahl öffnet sich Jensens Siliziumschmelze.", "The Brainrot terminals go dark. This choice opens Jensen's Silicon Foundry."),
         E("h13.choice.hold.desc", "Die Feeds laufen weiter. Mit dieser Wahl öffnet sich Jensens Siliziumschmelze.", "The feeds keep running. This choice opens Jensen's Silicon Foundry."),
         E("h13.choice.final", "Die Entscheidung ist endgültig und gilt für die ganze Gruppe.", "The decision is final and applies to the whole group."),
         E("char.section.attr", "ATTRIBUTE", "ATTRIBUTES"),

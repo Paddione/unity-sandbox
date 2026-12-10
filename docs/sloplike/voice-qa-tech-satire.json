@@ -34,10 +34,10 @@
  {
   "key": "dlg.h5.talk.ilsabe.2",
   "speaker": "ilsabe",
-  "cer": 0.152,
-  "text": "Klar habe ich die siebenundvierzig Brainrot-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
-  "spoken": "Klar habe ich die siebenundvierzig Brain-Rott-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
-  "heard": "Klar habe ich die 47 Brainrot-Terminals finanziert. Das nennt sich Produktmarktfit, die Leute wollen nonstop-tuten-Fante, Musk braucht Nutzerzahlen für die Bewertung und ich nehme 20% Gebühr."
+  "cer": 0.156,
+  "text": "Klar habe ich die siebenundvierzig Hirntoast-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
+  "spoken": "Klar habe ich die siebenundvierzig Hirntoast-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
+  "heard": "Klar habe ich die 47 Hirntoost-Terminals finanziert. Das nennt sich Produktmarktfit, die Leute wollen Non-Stop-Tutenfante, Musk braucht Nutzerzahlen für die Bewertung und ich nehme 20% Gebühr."
  },
  {
   "key": "dlg.h15.offer.1",
@@ -72,20 +72,20 @@
   "heard": "Vier Gold pro Fake-Account im Winter, sechs im Frühjahr, dynamische Knappheitsmonetarisierung vom Feinsten hier 120 Gold."
  },
  {
+  "key": "dlg.h5.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.112,
+  "text": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Hirntoast-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
+  "spoken": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Hirntoast-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
+  "heard": "Engagement-Wachstumspartnerschaft, so nennt unser geschätzter Venture-Broker Mark das, Millionen in unsere 47 Hirntoos-Terminus gepumpt, damit der ganze Block beim Glotzen bleibt."
+ },
+ {
   "key": "dlg.h10.done.1",
   "speaker": "narrator",
   "cer": 0.096,
   "text": "Linus hält den Dummy-Wafer vor den Monitor. Statt epischer Prophezeiung erscheint nur ein trockenes Pop-up: „Zugriff verzögert — bitte erst vierzig Seiten Sicherheitsbedenken plus zweihundert Seiten Anhang abnicken.“",
   "spoken": "Linus hält den Dummy-Wafer vor den Monitor. Statt epischer Prophezeiung erscheint nur ein trockenes Pop-up: „Zugriff verzögert — bitte erst vierzig Seiten Sicherheitsbedenken plus zweihundert Seiten Anhang abnicken.“",
   "heard": "Linus hält den Dummywarfer vor den Monitor, statt epischer Prophezeiung erscheint nur ein trockenes Pop-up. Zugriff verzögert, bitte erst 40 Seiten Sicherheitsbedenken plus 200 Seiten Anhang abnicken."
- },
- {
-  "key": "dlg.h5.offer.2",
-  "speaker": "ottilie",
-  "cer": 0.091,
-  "text": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Brainrot-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
-  "spoken": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Brain-Rott-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
-  "heard": "Engagement-Wachstumspartnerschaft so nennt unser geschätzter Venture-Broker Mark das Millionen in unsere 47 Brain-Rot-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt."
  },
  {
   "key": "bark.glasswright.phase2",
@@ -126,14 +126,6 @@
   "text": "Aufgeblähte Billig-Zellen mit Klebeband und einem Aufkleber „Revolutionäre KI-Batterie“. Achtzig Gold — und kauft niemals Revision eins.",
   "spoken": "Aufgeblähte Billig-Zellen mit Klebeband und einem Aufkleber „Revolutionäre Ka-I-Batterie“. Achtzig Gold — und kauft niemals Revision eins.",
   "heard": "Aufgeblähte Billigzellen mit Klebeband und einem Aufkleber revolutionäre KI-Batterie, 80 Gold und kauft niemals Revision 1."
- },
- {
-  "key": "dlg.h5.offer.1",
-  "speaker": "narrator",
-  "cer": 0.059,
-  "text": "Linus steht unter dem dröhnenden Brainrot-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-C-Beute“.",
-  "spoken": "Linus steht unter dem dröhnenden Brain-Rott-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-Ssi-Beute“.",
-  "heard": "Linus steht unter dem dröhnenden Brain Rod Terminal über Marks Stand, auf dem Tresen liegt Musks Finanzlock direkt neben einem Schild exklusive Serious C-Beute."
  },
  {
   "key": "dlg.n3.hint.1",
@@ -192,12 +184,12 @@
   "heard": "Sagt Linus, ich bin dabei. Noch einmal lasse ich mir kein neues Akronym verkaufen, weder E-Ei noch S-Ei."
  },
  {
-  "key": "dlg.idle.ottilie.1.1",
-  "speaker": "ottilie",
+  "key": "dlg.h5.offer.1",
+  "speaker": "narrator",
   "cer": 0.039,
-  "text": "Noch siebenundvierzig Brainrot-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
-  "spoken": "Noch siebenundvierzig Brain-Rott-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
-  "heard": "Noch siebenundvierzig Brain Road Terminals online, und wenn noch eins per Zwangsupdate meine Einstellungen zerschiessst, wir brechen keinen Userspace, niemals!"
+  "text": "Linus steht unter dem dröhnenden Hirntoast-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-C-Beute“.",
+  "spoken": "Linus steht unter dem dröhnenden Hirntoast-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-Ssi-Beute“.",
+  "heard": "Linus steht unter dem dröhnenden Hirntoos-Terminal über Marks Stand. Auf dem Tresen liegt Musks Finanzlock direkt neben einem Schild exklusive Series C-Beute."
  },
  {
   "key": "dlg.h16.offer.1",
@@ -264,14 +256,6 @@
   "heard": "Ehrlich gesagt, ich habe die Arme mal für Musks gefuckte Roboterfaltet-T-Shirts-Keynote gebaut, damals steuerte noch ein Praktikant hinter dem Vorhang. Dann schraubten sie wieder Haken dran gegen neugierige Reporter."
  },
  {
-  "key": "dlg.n15.done.2",
-  "speaker": "ilsabe",
-  "cer": 0.033,
-  "text": "Wenn der Brainrot-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
-  "spoken": "Wenn der Brain-Rott-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
-  "heard": "Wenn der Brain-Rod-Feed kostenlos ist, seid ihr das Geschäftsmodell alte Silicon Valley-Weisheit."
- },
- {
   "key": "dlg.h9.talk.merle.3",
   "speaker": "merle",
   "cer": 0.032,
@@ -302,14 +286,6 @@
   "text": "Tatsächlich, die originale Rolle — nicht mal von Altman umgelabelt.",
   "spoken": "Tatsächlich, die originale Rolle — nicht mal von Altman umgelabelt.",
   "heard": "Tatsächlich die originale Rolle, nicht mal von Altmann umgelabelt."
- },
- {
-  "key": "dlg.h5.done.4",
-  "speaker": "ottilie",
-  "cer": 0.031,
-  "text": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Brainrot-Pro“-Abo.",
-  "spoken": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Brain-Rott-Pro“-Abo.",
-  "heard": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug, und fünf Sekunden später verkauft Mark ihnen ein kostenpflichtiges Brain Rod Pro Abo."
  },
  {
   "key": "dlg.h15.talk.ottilie.3",
@@ -408,14 +384,6 @@
   "heard": "Draussen liegen noch vier von Musks gefuckten Demogreifern herum, wenn Maude die findet, schreibt sie glatt noch zwanzig Seiten extra über Roboter gefahren."
  },
  {
-  "key": "dlg.h5.done.6",
-  "speaker": "ottilie",
-  "cer": 0.025,
-  "text": "Fragt mich bloß nicht, wie viel Strom diese blöden Brainrot-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
-  "spoken": "Fragt mich bloß nicht, wie viel Strom diese blöden Brain-Rott-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
-  "heard": "Frag mich bloss nicht, wie viel Strom diese blöden Brainrod-Terminals schlucken, sonst ärgere ich mich heute noch zu Tode."
- },
- {
   "key": "dlg.h16.done.1",
   "speaker": "jorin",
   "cer": 0.025,
@@ -462,6 +430,14 @@
   "text": "Während alle vor Kaffeemöwe Krawallina und Turnschuhtiger Schlappo hängen, scalpt Marc die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als „aktiven KI-Nutzer“ ab!",
   "spoken": "Während alle vor Kaffeemöwe Krawallina und Turnschuhtiger Schlappo hängen, scalpt Marc die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als „aktiven Ka-I-Nutzer“ ab!",
   "heard": "Während alle vor Kaffeemöwe, Krawalliner und Turnschuttiger Schlappo hängen, scalpt Mark die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als aktiven KI-Nutzer ab."
+ },
+ {
+  "key": "dlg.n15.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.022,
+  "text": "Wenn der Hirntoast-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
+  "spoken": "Wenn der Hirntoast-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
+  "heard": "Wenn der Hirn-Toast-Feed kostenlos ist, seid ihr das Geschäftsmodell alte Silicon Valley-Weisheit."
  },
  {
   "key": "dlg.h1.offer.4",
@@ -512,6 +488,14 @@
   "heard": "Da steht es schwarz auf Plastik, Greg, Abteilung Strategische Lehrpaletten, nur für Pressefotos."
  },
  {
+  "key": "dlg.h5.done.4",
+  "speaker": "ottilie",
+  "cer": 0.021,
+  "text": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Hirntoast-Pro“-Abo.",
+  "spoken": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Hirntoast-Pro“-Abo.",
+  "heard": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist.  Ich erkläre ihnen den ganzen Betrug, und fünf Sekunden später verkauft Mark ihnen ein kostenpflichtiges Hirntoast pro Abo."
+ },
+ {
   "key": "dlg.n4.hint.1",
   "speaker": "merle",
   "cer": 0.021,
@@ -547,9 +531,9 @@
   "key": "dlg.h5.done.2",
   "speaker": "narrator",
   "cer": 0.019,
-  "text": "Linus greift wortlos hinter das Brainrot-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
-  "spoken": "Linus greift wortlos hinter das Brain-Rott-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
-  "heard": "Linus greift wortlos hinter das Brainrod Terminal über Marks Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt."
+  "text": "Linus greift wortlos hinter das Hirntoast-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
+  "spoken": "Linus greift wortlos hinter das Hirntoast-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
+  "heard": "Linus greift wortlos hinter das Hirntos-Terminal über Marks Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt."
  },
  {
   "key": "dlg.h17.offer.2",
@@ -608,6 +592,14 @@
   "heard": "Erst verkaufen Sie Klickarbeit als E-Ei und fünf Minuten nachdem es auffliegt erfinden Sie S-Ei und bitten alle ganz höflich, bitte bis nach dem Börsengang langsamer zu machen."
  },
  {
+  "key": "dlg.h5.done.6",
+  "speaker": "ottilie",
+  "cer": 0.017,
+  "text": "Fragt mich bloß nicht, wie viel Strom diese blöden Hirntoast-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
+  "spoken": "Fragt mich bloß nicht, wie viel Strom diese blöden Hirntoast-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
+  "heard": "Fragt mich bloss nicht, wie viel Strom diese blöden Hirntost-Terminals schlucken, sonst ärgere ich mich heute noch zu Tode."
+ },
+ {
   "key": "dlg.h1.done.2",
   "speaker": "narrator",
   "cer": 0.017,
@@ -656,14 +648,6 @@
   "heard": "Ihr dürft es ruhig Linus erzählen, aber erst wenn ich weit genug wegstehe, sonst kriege ich wieder eine Datenschutzpredigt."
  },
  {
-  "key": "dlg.n15.offer.2",
-  "speaker": "ilsabe",
-  "cer": 0.016,
-  "text": "Darauf stehen meine Gebühren pro Brainrot-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
-  "spoken": "Darauf stehen meine Gebühren pro Brain-Rott-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
-  "heard": "Darauf stehen meine Gebühren pro Brainrod Terminal, holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet."
- },
- {
   "key": "dlg.h10.offer.2",
   "speaker": "ottilie",
   "cer": 0.016,
@@ -686,14 +670,6 @@
   "text": "Du schon wieder. Mit derselben 5070 Ti. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.",
   "spoken": "Du schon wieder. Mit derselben fünfzig-siebzig Tai. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.",
   "heard": "Du schon wieder, mit derselben fünfzig siebzig Thai, weisst du, was die in meinem Lager wert wäre? Nichts, aber für alle anderen wird sie teurer."
- },
- {
-  "key": "dlg.h1.offer.1",
-  "speaker": "ottilie",
-  "cer": 0.014,
-  "text": "Siebenundvierzig Brainrot-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
-  "spoken": "Siebenundvierzig Brain-Rott-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
-  "heard": "Siebenundvierzig Brainrod Terminals plärren hier noch, gestern waren es achtundvierzig, eins ist endlich an einem Speicherleck verreckt und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt."
  },
  {
   "key": "dlg.h5.talk.ilsabe.4",
@@ -728,6 +704,14 @@
   "heard": "Besorgt mir heimlich zwei Stück, Ilja muss davon nichts wissen, wer als erster sieht, wann die nächste Hypewelle rollt, hebt rechtzeitig die Preise an."
  },
  {
+  "key": "dlg.idle.ottilie.1.1",
+  "speaker": "ottilie",
+  "cer": 0.013,
+  "text": "Noch siebenundvierzig Hirntoast-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
+  "spoken": "Noch siebenundvierzig Hirntoast-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
+  "heard": "Noch siebenundvierzig Hirn-Toast-Terminals online und wenn noch eins per Zwangsupdate meine Einstellungen zerschiessst, wir brechen keinen Userspace. Niemals!"
+ },
+ {
   "key": "dlg.h7.hint.1",
   "speaker": "merle",
   "cer": 0.013,
@@ -755,9 +739,9 @@
   "key": "dlg.h9.talk.ottilie.8",
   "speaker": "ottilie",
   "cer": 0.013,
-  "text": "Ein Governance-Vertrag pro Brainrot-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
-  "spoken": "Ein Governance-Vertrag pro Brain-Rott-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
-  "heard": "Ein Governance-Vertrag pro Brain-Rot Terminal, am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen."
+  "text": "Ein Governance-Vertrag pro Hirntoast-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
+  "spoken": "Ein Governance-Vertrag pro Hirntoast-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
+  "heard": "Ein Governance-Vertrag pro Hirntost-Terminal. Am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen."
  },
  {
   "key": "dlg.h14.offer.1",
@@ -1400,6 +1384,14 @@
   "heard": "Und dann kommt wieder zu mir, wir lesen zusammen die letzte Signatur aus und räumen den Weg frei bis zu dem Kerl in der viel zu engen Lederjacke hinter dem Tor."
  },
  {
+  "key": "dlg.h1.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.005,
+  "text": "Siebenundvierzig Hirntoast-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
+  "spoken": "Siebenundvierzig Hirntoast-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
+  "heard": "Siebenundvierzig Hirntoast-Terminals plärren hier noch, gestern waren es achtundvierzig, eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt."
+ },
+ {
   "key": "dlg.h3.talk.jorin.2",
   "speaker": "jorin",
   "cer": 0.005,
@@ -1502,6 +1494,14 @@
   "text": "Kommt heil zurück — und lasst euch bloß kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus.",
   "spoken": "Kommt heil zurück — und lasst euch bloß kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus.",
   "heard": "Kommt heil zurück und lasst euch bloss kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus."
+ },
+ {
+  "key": "dlg.n15.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Darauf stehen meine Gebühren pro Hirntoast-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
+  "spoken": "Darauf stehen meine Gebühren pro Hirntoast-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
+  "heard": "Darauf stehen meine Gebühren pro Hirntoast-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet."
  },
  {
   "key": "dlg.h1.done.5",

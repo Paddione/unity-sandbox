@@ -12,7 +12,7 @@ umgestellt. Änderungen an Namen erst hier, dann im Code.
 ## Prämisse in drei Sätzen
 
 Musk, Altman, Amodei und Huang haben mit Geld und Einfluss aus dem KI-Rennen
-je einen Konzern-Sektor errichtet und halten die Massen über Brainrot-Terminals
+je einen Konzern-Sektor errichtet und halten die Massen über Hirntoast-Terminals
 ruhig. Ein ganz normaler Junge oder ein normales Mädchen sieht als Einzige(r)
 die Wahrheit und schwört, zum Release eine 5070 Ti für 700 Euro zu kaufen und
 der Welt die Wahrheit über KI und Superintelligenz zu zeigen. Die Jagd nach
@@ -46,8 +46,8 @@ Die Spieler entdecken sie in zwei Wendungen, je eine pro Wendepunkt.
 3. **SI steht für Still Indians.** (Pointe Akt IV.) Jensen zuckt mit den
    Schultern: Er verkauft nur das Silizium — und die Brüder sind einfach preiswert.
 
-Damit kippt die Ausgangsfrage. Die Signalwacht dachte, Brainrot halte sie ruhig.
-In Wahrheit hält Brainrot sie nur davon ab, hinter das Terminal zu sehen.
+Damit kippt die Ausgangsfrage. Die Signalwacht dachte, Hirntoast halte sie ruhig.
+In Wahrheit hält Hirntoast sie nur davon ab, hinter das Terminal zu sehen.
 
 ## Satire-Leitplanke (D2, verbindlich)
 
@@ -76,8 +76,8 @@ In Wahrheit hält Brainrot sie nur davon ab, hinter das Terminal zu sehen.
 - Zahlen in vertonten Zeilen ausgeschrieben (Ausnahme: GPU-Modellnamen wie
   „5070 Ti“); UI-Zahlen mit deutschem Dezimalkomma („1,5 s“), Prozent mit
   Leerzeichen („25 %“).
-- Englisch folgt sinngetreu; „Actually Indians“, „Brainrot“ und „SI“ stehen in
-  beiden Sprachen gleich.
+- Englisch folgt sinngetreu; „Actually Indians“ und „SI“ stehen in beiden
+  Sprachen gleich; „Brainrot“ heißt deutsch „Hirntoast“.
 
 ## Die Gruppe
 
@@ -94,13 +94,13 @@ Cholerischer Open-Source-Veteran. Hasst Closed-Source-KI-Slop, Cloud-Zwang,
 gefakte Benchmarks und Jensen („schuldet ihm noch einen ganz bestimmten Finger“).
 Feiert den Helden als einzigen vernünftigen Menschen weit und breit, weil er
 lokal auf einer 5070 Ti für siebenhundert Euro rechnet. Zieht am Ende von Akt I
-persönlich das Netzkabel am Brainrot-Terminal über Marcs Stand.
+persönlich das Netzkabel am Hirntoast-Terminal über Marcs Stand.
 
 ### Marc „100x“ (`ilsabe`) – VC-Broker (Signalwacht)
 
 Schamloser Techno-Optimist, Podcast-Bro und GPU-Scalper. Verkauft Ausrüstung als
 „Series-B-Allokation“, malt Wachstumskurven mit Edding über den Seitenrand und
-hat Musks siebenundvierzig Brainrot-Terminals wegen „Engagement-Metriken“
+hat Musks siebenundvierzig Hirntoast-Terminals wegen „Engagement-Metriken“
 mitfinanziert. Plant nach dem Platzen von AI und SI bereits seinen Pivot zum
 „Chef-Berater für ethische Superintelligenz-Governance“.
 
@@ -171,7 +171,7 @@ Interne Bezeichner bleiben englisch. Diese Tabelle regelt Anzeigenamen (DE / EN)
 | Jensen's Crucible | Jensens Siliziumschmelze | Jensen's Silicon Foundry |
 | Waypoint | Uplink-Knoten | Uplink Node |
 | Risk Shrine | Overclock-Terminal | Overclock Terminal |
-| Brainrot-Terminal | Terminal mit Italian-Brainrot-Endlosschleife | Brainrot terminal |
+| Brainrot-Terminal | Hirntoast-Terminal (Italian-Brainrot-Endlosschleife) | Brainrot terminal |
 
 ### Reiche und Barone
 
@@ -214,7 +214,7 @@ Prompt-Deck (`Prompt Deck`), Stim-Flask (`Stim Flask`), Energy-Shot (`Energy Sho
 
 ## Akt I – „Musks Gigafabrik“
 
-Ausgangslage: Siebenundvierzig Brainrot-Terminals dudeln in der Signalwacht,
+Ausgangslage: Siebenundvierzig Hirntoast-Terminals dudeln in der Signalwacht,
 während Musks „vollautonomer“ FSD-Frachter im Schrottsektor gegen eine Kiste
 gefahren ist.
 
@@ -226,7 +226,7 @@ gefahren ist.
 | H2 | Wer spielt deinen Account, Bro? | Linus | Kaltarchiv betreten, Farm-Bots zerlegen (4), Geister-Piloten ausloggen. | Login-Log beweist Musks geboosteten Ladder-Rang und Gigafabrik-Chaos. |
 | H3 | Spaltmaße und Wärmebild | Linus | Mit Steve an der Lötstation sprechen, Gigafabrik betreten. | Steve warnt vor explodierenden Akkus, Demo-Lanzern und Musks Mecha-Bot. |
 | H4 | Ping vom Mars | Linus | Musk in der Gigafabrik bezwingen. Finanz-Log sichern. | Musk flieht auf X („Mars-Ping“); Finanz-Log entlarvt VC-Broker Marc. |
-| H5 | Siebenundvierzig Brainrot-Feeds | Linus | Mit Marc am Stand sprechen. | Marc rechtfertigt den Hype („Alle Cookies akzeptiert“); Linus zieht den Stecker. |
+| H5 | Siebenundvierzig Hirntoast-Feeds | Linus | Mit Marc am Stand sprechen. | Marc rechtfertigt den Hype („Alle Cookies akzeptiert“); Linus zieht den Stecker. |
 | H14 | Autopilot-Revision zwei | Linus | Zwei Telemetrie-Fetzen am zweiten Frachter sichern, Schrottbrecher ausschalten. | Autopilot schaltet sich eine Millisekunde vor jedem Crash ab. |
 | H15 | Das gelöschte Benchmark-Board | Linus | Drei Benchmark-Scherben im Kaltarchiv bergen, mit Linus sprechen. | Mit Diagnose-LED lesbar: Testaufgaben lagen im Trainingsdatensatz. |
 | H16 | Steves zensierter Teardown | Steve | Steves Teardown-Bericht in der Gigafabrik sichern, zwei Lanzer ausschalten. | Vierzehn Chargen umgelabelter Toaster-Chips als „Supercomputer“. |
@@ -273,7 +273,7 @@ spricht je eine Zeile (2a/2b/2c) und verschwindet danach. Kein Kampf.
 | N12 | Gregs Firmen-Rollkoffer | 150 Gold | Ilya behält Gregs Rolle als Mahnmal (eigene H9-Zeile). |
 | N13 | Das fünfte Dashboard-Auge | 200 Gold | Marc überwacht jeden Klick; Linus hängt Sniffer dran (eigene H9-Zeile). |
 | N14 | Gregs Mitarbeiter-Wafer | 100 Gold | Greg wusste, dass die Racks leer waren (eigene H18-Zeile). |
-| N15 | Marcs Brainrot-Tarifliste | 150 Gold | Governance-Vertrag nennt Marcs Terminal-Gebühr (eigene H9-Zeile). |
+| N15 | Marcs Hirntoast-Tarifliste | 150 Gold | Governance-Vertrag nennt Marcs Terminal-Gebühr (eigene H9-Zeile). |
 
 ## Akt III – „Maudes Warnschild“
 

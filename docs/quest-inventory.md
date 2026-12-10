@@ -54,7 +54,7 @@ Hauptquest · Questgeber Ottilie · Annahme automatisch
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über ActOneComplete
 
-### H5 · Siebenundvierzig Brainrot-Feeds
+### H5 · Siebenundvierzig Hirntoast-Feeds
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
@@ -301,7 +301,7 @@ Nebenquest · Questgeber Merle · Annahme bei Merle
   - Gregs Dummy-Wafer an den Rack-Pylonen bergen
 - Abschluss: Abgabe bei Merle
 
-### N15 · Marcs Brainrot-Tarifliste
+### N15 · Marcs Hirntoast-Tarifliste
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 

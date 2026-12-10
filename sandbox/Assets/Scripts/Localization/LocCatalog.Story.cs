@@ -81,8 +81,8 @@ public static partial class LocCatalog
         E("quest.h4.title", "Ping vom Mars", "Ping from Mars"),
         E("quest.h4.summary", "Musk wartet am Ende seiner Gigafabrik, spottet über deine 5070 Ti und prahlt mit seinem geboosteten Rang. Hol ihn aus seinem Edelstahl-Keil und sichere das Finanz-Log.", "Musk waits at the end of his Gigafactory, mocking your 5070 Ti and bragging about his boosted rank. Pull him out of his stainless wedge and secure the finance log."),
         E("quest.h4.obj.kilnmother", "Musk in seiner Gigafabrik bezwingen", "Defeat Musk in his Gigafactory"),
-        E("quest.h5.title", "Siebenundvierzig Brainrot-Feeds", "Forty-seven Brainrot feeds"),
-        E("quest.h5.summary", "Im Finanz-Log steht, wer die siebenundvierzig Brainrot-Terminals finanziert und Grafikkarten weggescalpt hat: VC-Broker Marc. Stell ihn zur Rede, bevor Linus den Stecker zieht.", "The finance log exposes who funded all forty-seven Brainrot terminals and scalped the GPUs: VC broker Marc. Confront him before Linus pulls the plug."),
+        E("quest.h5.title", "Siebenundvierzig Hirntoast-Feeds", "Forty-seven Brainrot feeds"),
+        E("quest.h5.summary", "Im Finanz-Log steht, wer die siebenundvierzig Hirntoast-Terminals finanziert und Grafikkarten weggescalpt hat: VC-Broker Marc. Stell ihn zur Rede, bevor Linus den Stecker zieht.", "The finance log exposes who funded all forty-seven Brainrot terminals and scalped the GPUs: VC broker Marc. Confront him before Linus pulls the plug."),
         E("quest.h5.obj.ilsabe", "Mit Marc \"100x\" an seinem Stand sprechen", "Talk to Marc \"100x\" at his booth"),
 
         // ---- Akt I Nebenaufgaben ----
@@ -144,8 +144,8 @@ public static partial class LocCatalog
         E("quest.n14.title", "Gregs Mitarbeiter-Wafer", "Greg's employee wafer"),
         E("quest.n14.summary", "Zwischen Altmans Keynote-Attrappen liegt ein gelaserter Dummy-Wafer mit Gregs Kennung — Beweis, ob er wusste, dass die Racks leer sind.", "Among Altman's keynote props lies a laser-etched dummy wafer with Greg's ID — proof of whether he knew the racks were empty."),
         E("quest.n14.obj.scherbe", "Gregs Dummy-Wafer an den Rack-Pylonen bergen", "Recover Greg's dummy wafer at the Rack Pylons"),
-        E("quest.n15.title", "Marcs Brainrot-Tarifliste", "Marc's Brainrot rate card"),
-        E("quest.n15.summary", "Ein verwehter Governance-Vertrag im Speicherpark nennt Marcs interne Gebühren pro Brainrot-Terminal.", "A stray governance contract in the Memory Park lists Marc's internal fees per Brainrot terminal."),
+        E("quest.n15.title", "Marcs Hirntoast-Tarifliste", "Marc's Brainrot rate card"),
+        E("quest.n15.summary", "Ein verwehter Governance-Vertrag im Speicherpark nennt Marcs interne Gebühren pro Hirntoast-Terminal.", "A stray governance contract in the Memory Park lists Marc's internal fees per Brainrot terminal."),
         E("quest.n15.obj.seite", "Den Governance-Vertrag in Altmans Speicherpark bergen", "Recover the governance contract in Altman's Memory Park"),
 
         // ---- Akt III Finale ----
@@ -170,7 +170,7 @@ public static partial class LocCatalog
         E("quest.h13.title", "Stecker ziehen oder laufen lassen", "Pull the plug or keep running"),
         E("h13.choice.shatter", "Stecker ziehen", "Pull the plug"),
         E("h13.choice.hold", "Laufen lassen", "Keep running"),
-        E("quest.h13.summary", "In die Signalwacht zurückkehren. Entscheiden: die Brainrot-Terminals abschalten oder weiterlaufen lassen — und dahinter herausfinden, was an Jensens SI wirklich dran ist.", "Return to Signal Hold. Decide: unplug the Brainrot terminals or keep them running — and head through the gate to find out what Jensen's SI is really about."),
+        E("quest.h13.summary", "In die Signalwacht zurückkehren. Entscheiden: die Hirntoast-Terminals abschalten oder weiterlaufen lassen — und dahinter herausfinden, was an Jensens SI wirklich dran ist.", "Return to Signal Hold. Decide: unplug the Brainrot terminals or keep them running — and head through the gate to find out what Jensen's SI is really about."),
         E("quest.h13.obj.heimkehr", "In die Signalwacht zurückkehren und entscheiden", "Return to Signal Hold and decide"),
 
         // ---- Akt II Hauptaufgaben (Sloplike: Altman kauft jede Karte) ----

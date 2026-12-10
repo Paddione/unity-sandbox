@@ -14,7 +14,7 @@ public static partial class LocCatalog
         E("intro.beat1.title", "DIE VIER OVERLORDS", "THE FOUR OVERLORDS"),
         E("intro.beat1.line", "Vier Overlords sichern sich mit KI-Geld je ein Reich. Sie nennen Klickarbeit Intelligenz und verkaufen sie als Wunder.", "Four overlords claim one realm each with AI money. They call click-work intelligence and sell it as a miracle."),
         E("intro.beat2.title", "DIE BILDSCHIRME", "THE SCREENS"),
-        E("intro.beat2.line", "Die Massen hängen an Bildschirmen voller Italian Brainrot und singen mit: Tröte, Tasse, Turnschuh.", "The masses hang on screens full of Italian Brainrot and sing along: trumpet, cup, sneaker."),
+        E("intro.beat2.line", "Die Massen hängen an Bildschirmen voller italienischem Hirntoast und singen mit: Tröte, Tasse, Turnschuh.", "The masses hang on screens full of Italian Brainrot and sing along: trumpet, cup, sneaker."),
         E("intro.beat3.title", "DIE KLICKER", "THE CLICKERS"),
         E("intro.beat3.line", "Hinter den Bildschirmen sitzen ganz normale Leute und klicken. Sie sind müde, sie sind freundlich, und sie bekommen zu wenig Geld.", "Behind the screens sit perfectly ordinary people, clicking. They are tired, they are kind, and they are paid too little."),
         E("intro.beat4.title", "DIE WAHRHEIT", "THE TRUTH"),
