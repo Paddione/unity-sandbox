@@ -10,6 +10,10 @@ Historie der konsolidierten Goals liegt in Git. Ein Abruf erfolgt per
 `git log --oneline -- .agents/goals/<slug>` und `git show <sha>^:.agents/goals/<slug>/PROGRESS.md`.
 Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
 
+## Kampagnenstart am Lieferwagen (2026-12-10)
+
+Die Werbetafel verspricht eine 5070 Ti für 700 €. Der Lieferwagen darunter ist leer. Die überspringbare Eröffnung führt vom Preis zum Wrack und zur beleuchteten Fahrertür. Linus erklärt über Funk, weshalb er den Fahrtenschreiber braucht. In der Spielwelt steht der Lieferwagen am H1-Fundort. Neue Figuren sehen die Szene einmal, beim Fortsetzen bleibt sie aus. Bild, deutsche Stimmen und englische Untertitel sind in Commit 97b5889 enthalten, die Sprecherzuordnung in 267d666. Nachweis für das abgeschlossene Goal `sloplike-campaign-opening`: 878 EditMode-, 521 PlayMode- und 90 Python-Tests bestanden.
+
 ## Boss-Intros (2026-12-10)
 
 Abt, Musk, Altman, Amodei und Jensen erscheinen in zwei auf ihre sichtbare Form abgestimmten Einstellungen. Kamera und HUD kehren danach zum Spieler zurück. Der Server hält Angriffe und Schaden bis zur letzten Wiedergabebestätigung der verbundenen Spieler an. Bildvergleich und Schadensproben aus beiden Abschlussreihenfolgen liegen unter `docs/sloplike/boss-intros/`. Unity-Verify: 878/878 EditMode, 521/521 PlayMode.
