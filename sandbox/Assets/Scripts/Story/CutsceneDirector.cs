@@ -352,6 +352,7 @@ public static class CutsceneDirector
                 camPos = cam.transform.position;
                 camRot = cam.transform.rotation;
                 savedOrtho = cam.orthographicSize;
+                ClearBossSightline(anchor.transform);
                 actorRenderers = anchor.GetComponentsInChildren<Renderer>(true);
                 FrameActor(anchor.transform, false, 0f);
                 if (!SpawnMode && sequenceId == "intro.abbot" && Application.isPlaying && !Application.isBatchMode)
@@ -567,8 +568,48 @@ public static class CutsceneDirector
         dialogUi = null;
     }
 
+    static readonly List<Renderer> hiddenCast = new List<Renderer>();
+    static readonly List<Canvas> hiddenHud = new List<Canvas>();
+
+    static void ClearBossSightline(Transform boss)
+    {
+        foreach (var enemy in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+        {
+            if (enemy.transform == boss || (enemy.transform.position - boss.position).sqrMagnitude > 900f) continue;
+            foreach (var renderer in enemy.GetComponentsInChildren<Renderer>(true))
+                HideFromIntro(renderer, boss);
+        }
+        foreach (var label in Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None))
+            HideFromIntro(label.GetComponent<Renderer>(), boss);
+        foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (!canvas.enabled) continue;
+            switch (canvas.name)
+            {
+                case "SkillBarCanvas": case "LifeGlobeCanvas": case "TargetBarCanvas":
+                case "MinimapCanvas": case "PartyFramesCanvas": case "StoryCanvas":
+                    hiddenHud.Add(canvas);
+                    canvas.enabled = false;
+                    break;
+            }
+        }
+    }
+
+    static void HideFromIntro(Renderer renderer, Transform boss)
+    {
+        if (!renderer || renderer.forceRenderingOff || renderer.transform.IsChildOf(boss)) return;
+        renderer.forceRenderingOff = true;
+        hiddenCast.Add(renderer);
+    }
+
     static void RestoreControl()
     {
+        foreach (var renderer in hiddenCast)
+            if (renderer) renderer.forceRenderingOff = false;
+        hiddenCast.Clear();
+        foreach (var canvas in hiddenHud)
+            if (canvas) canvas.enabled = true;
+        hiddenHud.Clear();
         if (introVoice && StoryVoice.lastKey == BossIntroTimeline.VoiceKey) StoryVoice.Stop();
         introVoice = false;
         if (timeline) timeline.Release();
@@ -630,7 +671,12 @@ public static class CutsceneDirector
         var rt = bannerText.rectTransform;
         // Inside the bottom bar: the camera centres the boss, a mid-screen banner would cover it.
         rt.anchorMin = new Vector2(0f, 0f); rt.anchorMax = new Vector2(1f, 0.13f);
-        rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        rt.offsetMin = new Vector2(16f, 4f); rt.offsetMax = new Vector2(-16f, -4f);
+        bannerText.resizeTextForBestFit = true;
+        bannerText.resizeTextMinSize = 10;
+        bannerText.resizeTextMaxSize = 34;
+        bannerText.horizontalOverflow = HorizontalWrapMode.Wrap;
+        bannerText.verticalOverflow = VerticalWrapMode.Truncate;
         bannerText.enabled = false;
     }
 
