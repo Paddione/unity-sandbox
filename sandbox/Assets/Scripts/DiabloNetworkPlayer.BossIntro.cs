@@ -82,6 +82,7 @@ public sealed partial class DiabloNetworkPlayer
     {
         if (ticket == Vector2Int.zero || ticket != encounter || ticket != bossIntro.Value) return;
         receipt = ticket;
+        Debug.Log($"[BossIntro] {CutsceneDirector.BossIntros[ticket.y - 1].id} watched by {OwnerClientId} (encounter {ticket.x}).");
         PollGroupIntro();
     }
 }
