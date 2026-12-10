@@ -1,0 +1,62 @@
+Verzögerter Prozess: client
+[ShotCheck] damage probe Hollow Abbot: locked=True, HP=260->260, passed=True
+[BossIntro] intro.abbot watched by 0 (encounter 1).
+[ShotCheck] damage probe Hollow Abbot: locked=True, HP=260->260, passed=True
+[BossIntro] intro.abbot watched by 1 (encounter 1).
+[ShotCheck] damage probe Hollow Abbot: locked=False, HP=260->259, passed=True
+[ShotCheck] combat released intro.abbot
+[ShotCheck] damage probe Musk: locked=True, HP=560->560, passed=True
+[BossIntro] intro.musk watched by 0 (encounter 2).
+[ShotCheck] damage probe Musk: locked=True, HP=560->560, passed=True
+[BossIntro] intro.musk watched by 1 (encounter 2).
+[ShotCheck] damage probe Musk: locked=False, HP=560->559, passed=True
+[ShotCheck] combat released intro.musk
+[ShotCheck] damage probe The Glasswright: locked=True, HP=420->420, passed=True
+[BossIntro] intro.glasswright watched by 0 (encounter 3).
+[ShotCheck] damage probe The Glasswright: locked=True, HP=420->420, passed=True
+[BossIntro] intro.glasswright watched by 1 (encounter 3).
+[ShotCheck] damage probe The Glasswright: locked=False, HP=420->419, passed=True
+[ShotCheck] combat released intro.glasswright
+[ShotCheck] damage probe Thewes: locked=True, HP=420->420, passed=True
+[BossIntro] intro.thewes watched by 0 (encounter 4).
+[ShotCheck] damage probe Thewes: locked=True, HP=420->420, passed=True
+[BossIntro] intro.thewes watched by 1 (encounter 4).
+[ShotCheck] damage probe Thewes: locked=False, HP=420->419, passed=True
+[ShotCheck] combat released intro.thewes
+[ShotCheck] damage probe Jensen: locked=True, HP=600->600, passed=True
+[BossIntro] intro.jensen watched by 0 (encounter 5).
+[ShotCheck] damage probe Jensen: locked=True, HP=600->600, passed=True
+[BossIntro] intro.jensen watched by 1 (encounter 5).
+[ShotCheck] damage probe Jensen: locked=False, HP=600->599, passed=True
+[ShotCheck] combat released intro.jensen
+
+Verzögerter Prozess: host
+[ShotCheck] damage probe Hollow Abbot: locked=True, HP=260->260, passed=True
+[BossIntro] intro.abbot watched by 1 (encounter 1).
+[BossIntro] intro.abbot watched by 0 (encounter 1).
+[ShotCheck] damage probe Hollow Abbot: locked=False, HP=260->259, passed=True
+[ShotCheck] combat released intro.abbot
+[ShotCheck] damage probe Musk: locked=True, HP=560->560, passed=True
+[BossIntro] intro.musk watched by 0 (encounter 2).
+[ShotCheck] damage probe Musk: locked=True, HP=560->560, passed=True
+[BossIntro] intro.musk watched by 1 (encounter 2).
+[ShotCheck] damage probe Musk: locked=False, HP=560->559, passed=True
+[ShotCheck] combat released intro.musk
+[ShotCheck] damage probe The Glasswright: locked=True, HP=420->420, passed=True
+[BossIntro] intro.glasswright watched by 0 (encounter 3).
+[ShotCheck] damage probe The Glasswright: locked=True, HP=420->420, passed=True
+[BossIntro] intro.glasswright watched by 1 (encounter 3).
+[ShotCheck] damage probe The Glasswright: locked=False, HP=420->419, passed=True
+[ShotCheck] combat released intro.glasswright
+[ShotCheck] damage probe Thewes: locked=True, HP=420->420, passed=True
+[BossIntro] intro.thewes watched by 0 (encounter 4).
+[ShotCheck] damage probe Thewes: locked=True, HP=420->420, passed=True
+[BossIntro] intro.thewes watched by 1 (encounter 4).
+[ShotCheck] damage probe Thewes: locked=False, HP=420->419, passed=True
+[ShotCheck] combat released intro.thewes
+[ShotCheck] damage probe Jensen: locked=True, HP=600->600, passed=True
+[BossIntro] intro.jensen watched by 0 (encounter 5).
+[ShotCheck] damage probe Jensen: locked=True, HP=600->600, passed=True
+[BossIntro] intro.jensen watched by 1 (encounter 5).
+[ShotCheck] damage probe Jensen: locked=False, HP=600->599, passed=True
+[ShotCheck] combat released intro.jensen
