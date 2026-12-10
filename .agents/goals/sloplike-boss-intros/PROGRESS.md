@@ -1,6 +1,6 @@
 # Progress: sloplike-boss-intros
 
-Prozent: 33 %
+Prozent: 67 %
 
 ## Erledigt
 - 2026-12-10: Lokalen Start- und Freigabepfad in CutsceneDirector untersucht.
@@ -10,8 +10,10 @@ Prozent: 33 %
 
 - 2026-12-10: Kriterium 2 — zwei eigenständige Host-/Client-Paare, fünf Intros pro Paar. Beim Abt bestätigten im ersten Lauf Host und dann Client, im zweiten Client und dann Host. Pro Lauf fünf erfolgreiche Schadensproben nach Freigabe und unveränderte HP während der Sperre. Beleg: `docs/sloplike/boss-intros/koop.log.txt`.
 
+- 2026-12-10: Kriterium 1 — 15 Aufnahmen im Linux-Player aus DiabloZone auf 960 × 540, Auftritt, Aktionsaufnahme und Rückkehr für Abt, Musk, Altman, Amodei und Jensen. Visuell geprüft nach der Korrektur verdeckender Gegner, HUD und Untertitel. Beleg: `docs/sloplike/boss-intros/boss-intros.webp`.
+
 ## Nächste Schritte
-- Alle fünf Intros im neuen Player visuell prüfen und die Kampffreigabe in beiden Koop-Reihenfolgen belegen.
+- Unity-Verify und Repo-Prüfungen abschließen.
 
 ## Offene Punkte
-- Visuelle und Netzwerk-Nachweise stehen aus.
+- Ergebnis des erneuten vollständigen Unity-Testlaufs steht aus.
