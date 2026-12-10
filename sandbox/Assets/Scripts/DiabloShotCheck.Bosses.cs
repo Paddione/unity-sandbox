@@ -39,7 +39,7 @@ public sealed partial class DiabloShotCheck
             while (CutsceneDirector.ActiveId != intro.id && Time.unscaledTime < startDeadline) yield return null;
             if (CutsceneDirector.ActiveId != intro.id)
             {
-                Log("FAIL intro did not start: " + intro.id);
+                Debug.Log("[ShotCheck] FAIL intro did not start: " + intro.id);
                 yield break;
             }
             yield return Wait(1.3f);
@@ -58,12 +58,12 @@ public sealed partial class DiabloShotCheck
             if (CutsceneDirector.Active) yield break;
             if (pair)
             {
-                Log($"local finish {intro.id} groupHeld={DiabloNetworkPlayer.GroupIntroHeld}");
+                Debug.Log($"[ShotCheck] local finish {intro.id} groupHeld={DiabloNetworkPlayer.GroupIntroHeld}");
                 if (health && DiabloNetworkPlayer.GroupIntroHeld && !CheckIntroDamage(health, locked: true)) yield break;
                 while (DiabloNetworkPlayer.GroupIntroHeld && Time.unscaledTime < deadline) yield return null;
                 if (DiabloNetworkPlayer.GroupIntroHeld) yield break;
                 if (health && !CheckIntroDamage(health, locked: false)) yield break;
-                Log($"combat released {intro.id}");
+                Debug.Log($"[ShotCheck] combat released {intro.id}");
             }
             yield return Wait(0.2f);
             yield return Shot(intro.id + "_return");
@@ -76,7 +76,7 @@ public sealed partial class DiabloShotCheck
         int before = health.CurrentHP;
         health.TakeDamage(1);
         bool passed = health.CurrentHP == before - (locked ? 0 : 1);
-        Log($"damage probe {health.name}: locked={locked}, HP={before}->{health.CurrentHP}, passed={passed}");
+        Debug.Log($"[ShotCheck] damage probe {health.name}: locked={locked}, HP={before}->{health.CurrentHP}, passed={passed}");
         return passed;
     }
 
