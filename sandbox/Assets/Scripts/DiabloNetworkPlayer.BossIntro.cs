@@ -80,7 +80,7 @@ public sealed partial class DiabloNetworkPlayer
     [ServerRpc]
     void WatchedIntroServerRpc(Vector2Int ticket)
     {
-        if (ticket == Vector2Int.zero || ticket != encounter || ticket != bossIntro.Value) return;
+        if (ticket == Vector2Int.zero || ticket != encounter || ticket != bossIntro.Value || receipt == ticket) return;
         receipt = ticket;
         Debug.Log($"[BossIntro] {CutsceneDirector.BossIntros[ticket.y - 1].id} watched by {OwnerClientId} (encounter {ticket.x}).");
         PollGroupIntro();
