@@ -1,6 +1,6 @@
 # Progress: sloplike-boss-intros
 
-Prozent: 67 %
+Prozent: 100 %
 
 ## Erledigt
 - 2026-12-10: Lokalen Start- und Freigabepfad in CutsceneDirector untersucht.
@@ -12,8 +12,10 @@ Prozent: 67 %
 
 - 2026-12-10: Kriterium 1 — 15 Aufnahmen im Linux-Player aus DiabloZone auf 960 × 540, Auftritt, Aktionsaufnahme und Rückkehr für Abt, Musk, Altman, Amodei und Jensen. Visuell geprüft nach der Korrektur verdeckender Gegner, HUD und Untertitel. Beleg: `docs/sloplike/boss-intros/boss-intros.webp`.
 
+- 2026-12-10: Kriterium 3 — Unity-Verify gegen `dc79bbf`: pass, 878/878 EditMode und 521/521 PlayMode, Beleg in `docs/test-runs.jsonl`. Unity meldete nach Schreiben des erfolgreichen PlayMode-Ergebnisses beim Beenden SIGFPE. KayKitAssets.Verify erfolgreich, 89 Python-Tests und check-meta grün.
+
 ## Nächste Schritte
-- Unity-Verify und Repo-Prüfungen abschließen.
+- Keine.
 
 ## Offene Punkte
-- Ergebnis des erneuten vollständigen Unity-Testlaufs steht aus.
+- Keine.
