@@ -248,6 +248,7 @@ public static class ActBossGate
         foreach (var kv in anchors)
             if (kv.Value != null && !kv.Value.activeSelf) kv.Value.SetActive(true);
         DiabloNetworkPlayer.ResetGroupIntro();
+        CutsceneDirector.ResetRun();
         anchors.Clear();
         pendingIntro.Clear();
         woken.Clear();
