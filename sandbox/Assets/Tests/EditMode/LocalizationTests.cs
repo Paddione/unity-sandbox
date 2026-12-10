@@ -112,7 +112,7 @@ public class LocalizationTests
         Loc.Language = Loc.German;
         Assert.AreEqual("Schlacke-Mech", Loc.Display("Ash Elite"));
         Assert.AreEqual("Rack-Pylon", Loc.Display("Glass Pillar_2"));
-        Assert.AreEqual("Der Hohle Admin", Loc.Display("Hollow Abbot"));
+        Assert.AreEqual("Der Geister-Pilot", Loc.Display("Hollow Abbot"));
         Assert.AreEqual("Signalwacht", Loc.Display("Lantern Hold"));
         // sloplike-boss-fixes F5: renamed story bosses keep their internal scene names.
         Assert.AreEqual("RAM Altman", Loc.Display("The Glasswright"));

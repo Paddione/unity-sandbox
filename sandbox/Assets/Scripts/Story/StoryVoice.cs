@@ -21,7 +21,7 @@ public static class StoryVoice
 
     /// <summary>The clip for a catalog line key, or null when none is rendered.</summary>
     public static AudioClip Clip(string key) =>
-        string.IsNullOrEmpty(key) ? null : Res.Get<AudioClip>(ResourceFolder + key);
+        !string.IsNullOrEmpty(key) && Res.TryGet<AudioClip>(ResourceFolder + key, out var clip) ? clip : null;
 
     /// <summary>Whether voice playback applies at all (German, not muted, not batchmode).</summary>
     public static bool Active

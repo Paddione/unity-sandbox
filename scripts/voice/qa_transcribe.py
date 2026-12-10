@@ -65,8 +65,10 @@ def main() -> int:
                                    condition_on_previous_text=False, no_speech_threshold=0.95,
                                    log_prob_threshold=None)
         heard = " ".join(s.text for s in segs).strip()
-        rows.append({"key": e["key"], "speaker": e["speaker"], "cer": round(cer(e["text"], heard), 3),
-                     "text": e["text"], "heard": heard})
+        # Whisper may write either the catalog form ("5070 Ti", "KI") or the spoken respelling; score the closer one.
+        score = min(cer(e["text"], heard), cer(vl.tts_text(e["text"]), heard))
+        rows.append({"key": e["key"], "speaker": e["speaker"], "cer": round(score, 3),
+                     "text": e["text"], "spoken": vl.tts_text(e["text"]), "heard": heard})
         print(f"{rows[-1]['cer']:.2f} {e['key']}", flush=True)
     rows.sort(key=lambda r: -r["cer"])
     bad = [r for r in rows if r["cer"] > args.max_cer]

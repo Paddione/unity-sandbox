@@ -5,7 +5,7 @@ public static partial class LocCatalog
     {
         E("session.kindled", "ÜBERTAKTET FREIGESCHALTET: härtere Gegner, besserer Loot (Einstellungen → Schwierigkeit).", "OVERCLOCKED UNLOCKED: Harder foes & better loot (Settings -> Difficulty)."),
         E("session.abbot.title", "KALTARCHIV OFFLINE", "COLD ARCHIVE OFFLINE"),
-        E("session.abbot.sub", "Der Hohle Admin kippt aus dem Rack. In seinem Log stehen Accounts aus der Signalwacht, die noch online sind.", "The way to Musk's Gigafactory is open. Press on, or regroup in Signal Hold."),
+        E("session.abbot.sub", "Der Geister-Pilot kippt vom Gaming-Stuhl. Im Login-Log steht schwarz auf weiß, dass Musk seinen Ladder-Account boosten lässt.", "The Ghost Pilot tips out of his gaming chair. The login log proves Musk had his ladder account boosted."),
         E("session.actone.title", "AKT I ABGESCHLOSSEN", "ACT I COMPLETE"),
         E("session.actone.sub", "Zum ersten Mal seit Jahren steht Musks Taktlinie still. Dahinter liegt Altmans Speicherpark offen.", "Musk's line goes quiet. Altman's Memory Park lies open beyond the Gigafactory."),
         E("session.barrens.title", "SPEICHERPARK GECLEART", "MEMORY PARK CLEARED"),

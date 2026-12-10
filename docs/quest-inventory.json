@@ -6,7 +6,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der letzte Chip-Frachter",
+      "title": "Der leere FSD-Frachter",
       "prereq": null,
       "prereqStatus": null,
       "gate": "None",
@@ -20,7 +20,7 @@
           "type": "Collect",
           "target": "Fuhrbrief",
           "count": 1,
-          "label": "Das Frachtmanifest am Chip-Frachter im Schrottsektor sichern"
+          "label": "Das FSD-Crash-Log am Wrack im Schrottsektor sichern"
         },
         {
           "type": "Kill",
@@ -35,7 +35,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Das Kaltarchiv",
+      "title": "Wer spielt deinen Account, Bro?",
       "prereq": "H1",
       "prereqStatus": "Done",
       "gate": "None",
@@ -55,13 +55,13 @@
           "type": "Kill",
           "target": "BoneWarden",
           "count": 4,
-          "label": "Archiv-Bots zerlegen"
+          "label": "Farm-Bots zerlegen"
         },
         {
           "type": "Kill",
           "target": "Abbot",
           "count": 1,
-          "label": "Den Hohlen Admin abschalten"
+          "label": "Den Geister-Piloten ausloggen"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Lies die Logs",
+      "title": "Spaltmaße und Wärmebild",
       "prereq": "H2",
       "prereqStatus": "Done",
       "gate": "None",
@@ -84,7 +84,7 @@
           "type": "Talk",
           "target": "Jorin",
           "count": 1,
-          "label": "Mit Jorin \\"
+          "label": "Mit Steve \\"
         },
         {
           "type": "Enter",
@@ -99,7 +99,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der Mann am Band",
+      "title": "Ping vom Mars",
       "prereq": "H3",
       "prereqStatus": "Done",
       "gate": "None",
@@ -122,7 +122,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Siebenundvierzig Feeds",
+      "title": "Siebenundvierzig Brainrot-Feeds",
       "prereq": "H4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -136,7 +136,7 @@
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsa \\"
+          "label": "Mit Marc \\"
         }
       ]
     },
@@ -145,7 +145,7 @@
       "act": 1,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsas Schattenbuch",
+      "title": "Marcs geheimes Pitch-Deck",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -159,7 +159,7 @@
           "type": "Collect",
           "target": "Lieferbuch",
           "count": 1,
-          "label": "Ilsas Schattenbuch im Schrottsektor bergen"
+          "label": "Marcs Series-B-Pitch-Deck im Schrottsektor bergen"
         }
       ]
     },
@@ -168,7 +168,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Die stillen Accounts",
+      "title": "Die unbezahlten Maintainer",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -182,7 +182,7 @@
           "type": "Collect",
           "target": "Grabtafel",
           "count": 3,
-          "label": "Rack-Tags im Kaltarchiv auslesen"
+          "label": "Git-Commit-Tags im Kaltarchiv auslesen"
         }
       ]
     },
@@ -191,7 +191,7 @@
       "act": 1,
       "main": false,
       "giver": "Jorin",
-      "title": "Jorins Lanzenköpfe",
+      "title": "Bühnen-Demo-Rückruf",
       "prereq": null,
       "prereqStatus": null,
       "gate": "KilnOpen",
@@ -214,7 +214,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Leerer Transporter",
+      "title": "Sieben Billionen, null Karten",
       "prereq": null,
       "prereqStatus": null,
       "gate": "ActOneComplete",
@@ -237,7 +237,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Prompt-Scherben",
+      "title": "Menschliche Latenz",
       "prereq": "H6",
       "prereqStatus": "Done",
       "gate": "None",
@@ -260,7 +260,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "RAM",
+      "title": "RAM Altman",
       "prereq": "H7",
       "prereqStatus": "Done",
       "gate": "None",
@@ -283,7 +283,7 @@
       "act": 2,
       "main": true,
       "giver": "Ottilie",
-      "title": "Wessen Signal",
+      "title": "Actually Indians",
       "prereq": "H8",
       "prereqStatus": "Done",
       "gate": "None",
@@ -297,13 +297,13 @@
           "type": "Talk",
           "target": "Merle",
           "count": 1,
-          "label": "Mit Merle \\"
+          "label": "Mit Ilya \\"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Otti \\"
+          "label": "Mit Linus \\"
         }
       ]
     },
@@ -312,7 +312,7 @@
       "act": 2,
       "main": false,
       "giver": "Merle",
-      "title": "Tamm",
+      "title": "Präsident Greg",
       "prereq": "H6",
       "prereqStatus": "Active",
       "gate": "None",
@@ -335,7 +335,7 @@
       "act": 2,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Was die Seher sahen",
+      "title": "Echtzeit-Hype-Tracker",
       "prereq": "H5",
       "prereqStatus": "Done",
       "gate": "ActOneComplete",
@@ -358,7 +358,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der zweite Frachter",
+      "title": "Autopilot-Revision zwei",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -372,7 +372,7 @@
           "type": "Collect",
           "target": "Fuhrfetzen",
           "count": 2,
-          "label": "Manifest-Fetzen am zweiten Frachter im Schrottsektor sichern"
+          "label": "Telemetrie-Fetzen am zweiten Frachter im Schrottsektor sichern"
         },
         {
           "type": "Kill",
@@ -387,7 +387,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Das siebte Rack-Tag",
+      "title": "Das gelöschte Benchmark-Board",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -401,13 +401,13 @@
           "type": "Collect",
           "target": "Tafelbruch",
           "count": 3,
-          "label": "Tag-Fragmente im Kaltarchiv bergen"
+          "label": "Benchmark-Scherben im Kaltarchiv bergen"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Otti \\"
+          "label": "Mit Linus \\"
         }
       ]
     },
@@ -416,7 +416,7 @@
       "act": 1,
       "main": true,
       "giver": "Jorin",
-      "title": "Jorins Stückliste",
+      "title": "Steves zensierter Teardown",
       "prereq": "H3",
       "prereqStatus": "Active",
       "gate": "KilnOpen",
@@ -430,7 +430,7 @@
           "type": "Collect",
           "target": "Fuhrliste",
           "count": 1,
-          "label": "Die Versandliste in Musks Gigafabrik sichern"
+          "label": "Steves Teardown-Bericht in Musks Gigafabrik sichern"
         },
         {
           "type": "Kill",
@@ -445,7 +445,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Die zweite Signatur",
+      "title": "Das Seed-Round-Term-Sheet",
       "prereq": "H4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -459,13 +459,13 @@
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsa \\"
+          "label": "Mit Marc \\"
         },
         {
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Otti \\"
+          "label": "Mit Linus \\"
         }
       ]
     },
@@ -474,7 +474,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Drehers Plombe",
+      "title": "Das gekaufte Prüfsiegel",
       "prereq": "H1",
       "prereqStatus": "Active",
       "gate": "None",
@@ -488,7 +488,7 @@
           "type": "Collect",
           "target": "Siegelband",
           "count": 1,
-          "label": "Die Compliance-Plombe am zweiten Frachter bergen"
+          "label": "Das Gefälligkeits-Prüfsiegel am zweiten Frachter bergen"
         }
       ]
     },
@@ -497,7 +497,7 @@
       "act": 1,
       "main": false,
       "giver": "Ottilie",
-      "title": "Die Status-LED",
+      "title": "Die ewige Diagnose-LED",
       "prereq": "H2",
       "prereqStatus": "Active",
       "gate": "None",
@@ -511,7 +511,7 @@
           "type": "Collect",
           "target": "Grablicht",
           "count": 1,
-          "label": "Die Status-LED im Kaltarchiv bergen"
+          "label": "Die Diagnose-LED im Kaltarchiv bergen"
         }
       ]
     },
@@ -520,7 +520,7 @@
       "act": 1,
       "main": false,
       "giver": "Jorin",
-      "title": "Überhitzte Knechte",
+      "title": "Spontane thermische Demontage",
       "prereq": null,
       "prereqStatus": null,
       "gate": "KilnOpen",
@@ -543,7 +543,7 @@
       "act": 1,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsas Preisliste",
+      "title": "Marcs Scalper-Tabelle",
       "prereq": "H3",
       "prereqStatus": "Active",
       "gate": "KilnOpen",
@@ -557,7 +557,7 @@
           "type": "Collect",
           "target": "Russseite",
           "count": 1,
-          "label": "Die lose Bestellseite in Musks Gigafabrik bergen"
+          "label": "Marcs Scalper-Tabelle in Musks Gigafabrik bergen"
         }
       ]
     },
@@ -566,7 +566,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Was im Feed steckt",
+      "title": "Tippfehler im Datenstrom",
       "prereq": "H7",
       "prereqStatus": "Active",
       "gate": "None",
@@ -586,7 +586,7 @@
           "type": "Talk",
           "target": "Merle",
           "count": 1,
-          "label": "Mit Merle sprechen"
+          "label": "Mit Ilya \\"
         }
       ]
     },
@@ -595,7 +595,7 @@
       "act": 2,
       "main": true,
       "giver": "Merle",
-      "title": "Wafer-Ordnung",
+      "title": "Keynote-Attrappen",
       "prereq": "H8",
       "prereqStatus": "Done",
       "gate": "None",
@@ -609,7 +609,7 @@
           "type": "Collect",
           "target": "Glasscherbe",
           "count": 3,
-          "label": "Wafer-Scherben an den Rack-Pylonen bergen"
+          "label": "Dummy-Wafer an den Rack-Pylonen bergen"
         }
       ]
     },
@@ -618,7 +618,7 @@
       "act": 2,
       "main": false,
       "giver": "Merle",
-      "title": "Tamms Felge",
+      "title": "Gregs Firmen-Rollkoffer",
       "prereq": "N4",
       "prereqStatus": "Done",
       "gate": "None",
@@ -632,13 +632,13 @@
           "type": "Collect",
           "target": "Speichenrad",
           "count": 1,
-          "label": "Die Transporter-Felge in Altmans Speicherpark bergen"
+          "label": "Gregs Rollkoffer in Altmans Speicherpark bergen"
         },
         {
           "type": "Talk",
           "target": "Merle",
           "count": 1,
-          "label": "Zu Merle bringen"
+          "label": "Zu Ilya \\"
         }
       ]
     },
@@ -647,7 +647,7 @@
       "act": 2,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Die fünfte Optik",
+      "title": "Das fünfte Dashboard-Auge",
       "prereq": "N5",
       "prereqStatus": "Done",
       "gate": "None",
@@ -670,7 +670,7 @@
       "act": 2,
       "main": false,
       "giver": "Merle",
-      "title": "Tamms Wafer",
+      "title": "Gregs Mitarbeiter-Wafer",
       "prereq": "H18",
       "prereqStatus": "Active",
       "gate": "None",
@@ -684,7 +684,7 @@
           "type": "Collect",
           "target": "Glasscherbe",
           "count": 1,
-          "label": "Tamms Wafer-Scherbe an den Rack-Pylonen bergen"
+          "label": "Gregs Dummy-Wafer an den Rack-Pylonen bergen"
         }
       ]
     },
@@ -693,7 +693,7 @@
       "act": 2,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Das nächste Kontingent",
+      "title": "Marcs Brainrot-Tarifliste",
       "prereq": "N5",
       "prereqStatus": "Done",
       "gate": "None",
@@ -707,7 +707,7 @@
           "type": "Collect",
           "target": "Spendenseite",
           "count": 1,
-          "label": "Den Kontingent-Beleg in Altmans Speicherpark bergen"
+          "label": "Den Governance-Vertrag in Altmans Speicherpark bergen"
         }
       ]
     },
@@ -716,7 +716,7 @@
       "act": 3,
       "main": true,
       "giver": "Ottilie",
-      "title": "Letzte Schicht in der Signalwacht",
+      "title": "Die letzte Standup-Runde",
       "prereq": "H9",
       "prereqStatus": "Done",
       "gate": "None",
@@ -730,25 +730,25 @@
           "type": "Talk",
           "target": "Ottilie",
           "count": 1,
-          "label": "Mit Otti sprechen"
+          "label": "Mit Linus \\"
         },
         {
           "type": "Talk",
           "target": "Merle",
           "count": 1,
-          "label": "Mit Merle sprechen"
+          "label": "Mit Ilya \\"
         },
         {
           "type": "Talk",
           "target": "Ilsabe",
           "count": 1,
-          "label": "Mit Ilsa sprechen"
+          "label": "Mit Marc \\"
         },
         {
           "type": "Talk",
           "target": "Jorin",
           "count": 1,
-          "label": "Mit Jorin sprechen"
+          "label": "Mit Steve \\"
         }
       ]
     },
@@ -757,7 +757,7 @@
       "act": 3,
       "main": false,
       "giver": "Jorin",
-      "title": "Jorins Schrottpresse",
+      "title": "Steves finale Schrottpresse",
       "prereq": "H10",
       "prereqStatus": "Active",
       "gate": "None",
@@ -771,7 +771,7 @@
           "type": "Collect",
           "target": "Lanzenspitze",
           "count": 4,
-          "label": "Lanzenköpfe in der Werkstatt abgeben"
+          "label": "Demo-Greifer an Steves Lötstation abgeben"
         }
       ]
     },
@@ -780,7 +780,7 @@
       "act": 3,
       "main": false,
       "giver": "Ilsabe",
-      "title": "Ilsas letztes Angebot",
+      "title": "Marcs Ethik-Beratervertrag",
       "prereq": "H10",
       "prereqStatus": "Active",
       "gate": "None",
@@ -794,7 +794,7 @@
           "type": "Collect",
           "target": "Spendenseite",
           "count": 1,
-          "label": "Den letzten Kontingent-Beleg zu Ilsa bringen"
+          "label": "Den letzten Governance-Vertrag zu Marc bringen"
         }
       ]
     },
@@ -803,7 +803,7 @@
       "act": 3,
       "main": true,
       "giver": "Merle",
-      "title": "Signalspuren am Sektortor",
+      "title": "Die vierzigseitige Warnung",
       "prereq": "H10",
       "prereqStatus": "Done",
       "gate": "None",
@@ -817,7 +817,7 @@
           "type": "Collect",
           "target": "Glutspur",
           "count": 3,
-          "label": "Drei Signalspuren am Sektortor auslesen"
+          "label": "Drei Safety-Fußnoten am Sektortor einsammeln"
         }
       ]
     },

@@ -255,7 +255,7 @@ public class DiabloMenuPlayTests
         Assert.AreEqual(hp, bar.ShownBoss, "a boss within range gets the wide bar");
         var label = bar.transform.Find("TargetBarCanvas/BossPanel/BossName")?.GetComponent<Text>();
         Assert.IsNotNull(label);
-        Assert.AreEqual("DER HOHLE ADMIN", label.text);
+        Assert.AreEqual("DER GEISTER-PILOT", label.text);
 
         bossGo.transform.position = new Vector3(0f, 0f, 80f);
         yield return new WaitForSecondsRealtime(0.6f);

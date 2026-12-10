@@ -18,7 +18,7 @@ public static partial class LocCatalog
         E("smith.detail.bound", "{0}: Stat {1} ist gelockt.", "{0}: slot {1} is locked."),
         E("smith.detail.pickaffix", "{0}: Wähle den Stat zum Umbauen.", "{0}: pick the stat to reroll."),
         E("smith.btn.reforge", "Umbauen (3 Material + 50 Gold)", "Mod (3 material + 50 gold)"),
-        E("smith.title", "Jorin \"Solder\" Hagedorns Werkstatt", "Signal Hold Workbench"),
+        E("smith.title", "Steves Lötstation & Prüfbank", "Steve's Teardown Bench"),
         E("smith.col.bag", "Tasche (Klick wählt, zeigt Ausbeute)", "Bag (click selects, shows salvage)"),
         E("smith.col.affix", "Stat (Klick wählt)", "Stat (click selects)"),
         E("smith.col.replacement", "Ersatz und Spanne", "Replacement + range"),

@@ -28,20 +28,24 @@ public class SpracheTests
     [Test]
     public void Ottilie_OhneIronie_EsWerdenMehr()
     {
-        Assert.AreEqual("Derselbe Schrottbrecher? Nein. Ein anderer. Es werden mehr.", T("dlg.h14.offer.3"));
+        Assert.AreEqual(
+            "Derselbe Schrottbrecher wie vorhin? Nein, ein neuer — die Dinger vermehren sich schneller als ungefragte KI-Buttons in jeder Software.",
+            T("dlg.h14.offer.3"));
     }
 
     [Test]
     public void Jorin_KurzOhneKontraktion()
     {
-        Assert.AreEqual("Otti schickt euch. Das dachte ich mir.", T("dlg.h3.talk.jorin.1"));
+        Assert.AreEqual(
+            "Linus schickt euch. Klar — immer wenn irgendwo ein Stromstecker schmilzt oder die Spaltmaße Finger einklemmen, steht ihr bei mir.",
+            T("dlg.h3.talk.jorin.1"));
     }
 
     [Test]
     public void Rechtschreibung_SeheMitE_DaraufNiemand()
     {
-        StringAssert.Contains("Ich sehe es euch an.", T("dlg.h4.done.2"));
-        StringAssert.Contains("darauf", T("dlg.n4.offer.1"));
+        StringAssert.Contains("Ich sehe es euch an", T("dlg.h4.done.2"));
+        StringAssert.Contains("Mitgründer Greg", T("dlg.n4.offer.1"));
         StringAssert.Contains("niemand", T("dlg.n13.offer.1"));
         StringAssert.Contains("nicht lesbar", T("dlg.h15.talk.ottilie.2"));
     }
@@ -58,26 +62,28 @@ public class SpracheTests
     [Test]
     public void N8_OttilieFuerchtetKonkret()
     {
-        Assert.AreEqual("Hundert Gold. Ich fürchte, ich weiß schon, wessen Signatur darauf steht.", T("dlg.n8.offer.2"));
+        Assert.AreEqual("Hundert Gold. Und ich wette, ich kenne den Stempel schon, bevor ihr zurück seid.", T("dlg.n8.offer.2"));
     }
 
     [Test]
     public void H10_SatzstellungEntzerrt()
     {
-        StringAssert.Contains("Morgen rollt der Konvoi zum Sektortor. Vorher will ich jede Stimme gehört haben", T("dlg.h10.offer.1"));
+        StringAssert.Contains("Musk schmollt auf X, Altman wurde mit Actually Indians erwischt", T("dlg.h10.offer.1"));
     }
 
     [Test]
     public void H11_ZusammenfassungGlatt()
     {
-        Assert.AreEqual("Drei Signalspuren am Sektortor. Mit Ilsas letztem Kontingent-Beleg ausgelesen führen sie zu Maudes Warnschild.", T("quest.h11.summary"));
+        Assert.AreEqual(
+            "Drei Safety-Fußnoten am Sektortor. Jede bittet höflich darum, bis nach dem Börsengang langsamer zu machen — und führt direkt zu Maudes Warnschild.",
+            T("quest.h11.summary"));
     }
 
     [Test]
     public void Glossar_BegriffeBleiben()
     {
-        Assert.AreEqual("Der Hohle Admin", T("npc.abbot.name"));
-        Assert.AreEqual("Signalspur", T("story.item.glutspur"));
+        Assert.AreEqual("Der Geister-Pilot", T("npc.abbot.name"));
+        Assert.AreEqual("Safety-Fußnote", T("story.item.glutspur"));
         StringAssert.Contains("Gigafabrik", T("dlg.h3.hint.1"));
         StringAssert.Contains("Terminal", T("dlg.h5.done.2"));
         foreach (var key in AllSpokenKeys())
@@ -100,7 +106,7 @@ public class SpracheTests
         // Regel 5: Figuren duzen die Gruppe ("ihr/euch"); kein "Ihnen" in Zeilen.
         StringAssert.Contains("euch", T("dlg.h3.talk.jorin.1"));
         StringAssert.Contains("euch", T("dlg.h4.done.2"));
-        StringAssert.Contains("Ihr", T("dlg.h5.offer.5"));
+        StringAssert.Contains("ihr", T("dlg.h5.offer.5"));
         foreach (var key in AllSpokenKeys())
             StringAssert.DoesNotContain("Ihnen", T(key), key);
     }

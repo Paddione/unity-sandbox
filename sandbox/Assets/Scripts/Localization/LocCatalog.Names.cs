@@ -78,7 +78,7 @@ public static partial class LocCatalog
         E("name.enemy.fenbrute", "Schrottbrecher", "Scrap Crusher"),
         E("name.enemy.ashelite", "Schlacke-Mech", "Slag Mech"),
         E("name.enemy.bonewarden", "Archiv-Bot", "Archive Bot"),
-        E("name.enemy.abbot", "Der Hohle Admin", "The Hollow Admin"),
+        E("name.enemy.abbot", "Der Geister-Pilot", "The Ghost Pilot"),
         E("name.enemy.thrall", "Akkuknecht", "Battery Thrall"),
         E("name.enemy.leaper", "Sprung-Servo", "Hop Servo"),
         E("name.enemy.mender", "Flickerin", "Patcher"),

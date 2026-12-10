@@ -53,7 +53,7 @@ public static partial class LocCatalog
         E("inv.nobonus.cap", "Keine Boni", "No bonuses"),
         E("inv.potion", "Energy-Shot", "Energy Shot"),
         E("inv.stats.speed", "Tempo {0:0.##}   •   Erfahrung {1:0.#} %   •   ", "Speed {0:0.##}   •   XP Gain {1:0.#}%   •   "),
-        E("inv.bag.empty", "Die Tasche ist leer. Schalte Gegner aus oder schau bei Ilsa in der Signalwacht vorbei.", "Your bag is empty. Take out foes or browse the Broker in Signal Hold."),
+        E("inv.bag.empty", "Die Tasche ist leer. Schalte Gegner aus oder schau bei Marc in der Signalwacht vorbei.", "Your bag is empty. Take out foes or browse Marc's VC booth in Signal Hold."),
         E("inv.nobonus", "keine Boni", "no bonuses"),
         E("inv.notice.classlock", "{0} ist nur für {1}. Verkaufe oder wirf es weg.", "{0} is for {1} only — sell or discard it instead."),
         E("inv.stats.line1", "• Schaden: <b>{0:0.#}</b>  (Feuer +{1:0.#})   •   Krit: <b>{2:0.#} %</b>\\n", "• Damage: <b>{0:0.#}</b>  (Fire +{1:0.#})   •   Crit: <b>{2:0.#}%</b>\\n"),

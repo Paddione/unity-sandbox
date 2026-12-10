@@ -91,9 +91,11 @@ def design_refs(voices: dict, force: bool, device: str, dtype, torch_mod) -> Non
         v = voices[vid]
         torch_mod.manual_seed(v.get("seed", 0))
         t = time.time()
-        wavs, sr = model.generate_voice_design(text=v["ref_text"], instruct=v["instruct"], language="German")
+        # Spoken form (pronounce map) for both audio and ref.txt, so the clone prompt's transcript matches the audio.
+        spoken = vl.tts_text(v["ref_text"])
+        wavs, sr = model.generate_voice_design(text=spoken, instruct=v["instruct"], language="German")
         write_ogg(REF_DIR / vid / "ref.ogg", polish(wavs[0]), sr)
-        (REF_DIR / vid / "ref.txt").write_text(v["ref_text"] + "\n", encoding="utf-8")
+        (REF_DIR / vid / "ref.txt").write_text(spoken + "\n", encoding="utf-8")
         print(f"[design] {vid} {len(wavs[0]) / sr:.1f}s in {time.time() - t:.0f}s", flush=True)
     del model
 

@@ -63,3 +63,11 @@ def test_qa_cer_fails_a_line_without_reference_text():
     assert qa.cer("", "") == 1.0
     assert qa.cer("", "irgendwas") == 1.0
     assert qa.cer("Hallo Welt", "hallo welt") == 0.0
+
+
+def test_tts_text_respells_gpu_model_and_acronyms():
+    # The previous render read "5070 Ti" as "50-70 Tee"; the pronounce map fixes the spoken form only.
+    spoken = vl.tts_text("Eine 5070 Ti, KI-Chips und RAM Altman auf X.")
+    assert spoken == "Eine fünfzig-siebzig Tai, Ka-I-Chips und Ramm Altman auf Iks."
+    assert vl.tts_text("VRAM-Vogt") == "Vau-Ramm-Vogt"
+    assert vl.tts_text("Feel the AGI") == "Feel the Eh-Dschi-Ai"

@@ -1,0 +1,2066 @@
+[
+ {
+  "key": "dlg.h15.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.184,
+  "text": "„Ergebnis unter Laborbedingungen: neunundneunzig Prozent.“ Und die Fußnote darunter ist schwarz übermalt, nicht lesbar.",
+  "spoken": "„Ergebnis unter Laborbedingungen: neunundneunzig Prozent.“ Und die Fußnote darunter ist schwarz übermalt, nicht lesbar.",
+  "heard": "Ergebnis unter Laborbedingungen 99 % und die Fussnote darunter ist schwarz übermalt, nicht lesbar."
+ },
+ {
+  "key": "dlg.n1.done.3",
+  "speaker": "ilsabe",
+  "cer": 0.182,
+  "text": "Hundertfünfzig Gold. Und das Gespräch hier war offiziell unter Vertraulichkeit.",
+  "spoken": "Hundertfünfzig Gold. Und das Gespräch hier war offiziell unter Vertraulichkeit.",
+  "heard": "150 Gold, und das Gespräch hier war offiziell unter Vertraulichkeit."
+ },
+ {
+  "key": "dlg.n11.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.173,
+  "text": "Eine lose Scalper-Tabelle in Musks Gigafabrik — riecht nach kaltem Hafer-Matcha und dreihundert Prozent Aufschlag.",
+  "spoken": "Eine lose Scalper-Tabelle in Musks Gigafabrik — riecht nach kaltem Hafer-Matcha und dreihundert Prozent Aufschlag.",
+  "heard": "Eine lose Scalper-Tabelle in Musks Gigafabrik riecht nach kaltem Hafer-Matcha und 300 % Aufschlag."
+ },
+ {
+  "key": "dlg.n11.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.158,
+  "text": "Hundertzwanzig Gold für das Original — erkennbar an dem kleinen Raketen-Symbol neben jeder Gebühr.",
+  "spoken": "Hundertzwanzig Gold für das Original — erkennbar an dem kleinen Raketen-Symbol neben jeder Gebühr.",
+  "heard": "120 Gold für das Original, erkennbar an dem kleinen Raketensymbol neben jeder Gebühr."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.152,
+  "text": "Klar habe ich die siebenundvierzig Brainrot-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
+  "spoken": "Klar habe ich die siebenundvierzig Brain-Rott-Terminals finanziert! Das nennt sich Produkt-Markt-Fit: Die Leute wollen non-stop Tutenfante, Musk braucht Nutzerzahlen für die Bewertung, und ich nehme zwanzig Prozent Gebühr.",
+  "heard": "Klar habe ich die 47 Brainrot-Terminals finanziert. Das nennt sich Produktmarktfit, die Leute wollen nonstop-tuten-Fante, Musk braucht Nutzerzahlen für die Bewertung und ich nehme 20% Gebühr."
+ },
+ {
+  "key": "dlg.h15.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.139,
+  "text": "Im Kaltarchiv hängen sechs glänzende Benchmark-Tafeln an der Wand — überall „neunundneunzig Prozent, besser als jeder Mensch“. Die siebte liegt zertrümmert am Boden.",
+  "spoken": "Im Kaltarchiv hängen sechs glänzende Benchmark-Tafeln an der Wand — überall „neunundneunzig Prozent, besser als jeder Mensch“. Die siebte liegt zertrümmert am Boden.",
+  "heard": "Im Kaltarchiv hängen sechs glänzende Benchmarktafeln an der Wand, überall 99 % besser als jeder Mensch. Die siebte liegt zertrümmert am Boden."
+ },
+ {
+  "key": "dlg.n1.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.132,
+  "text": "Bringt es mir ungelesen zurück — Folie bleibt zu! Hundertfünfzig Gold plus eine extra Taschen-Erweiterung für eure Loyalität.",
+  "spoken": "Bringt es mir ungelesen zurück — Folie bleibt zu! Hundertfünfzig Gold plus eine extra Taschen-Erweiterung für eure Loyalität.",
+  "heard": "Bringt es mir ungelesen zurück, Folie bleibt zu, 150 Gold plus eine Extra-Taschen-Erweiterung für eure Loyalität."
+ },
+ {
+  "key": "dlg.n5.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.116,
+  "text": "Gestochen scharf! Drei Doomscroller am Sektortor, steigendes Engagement — da kann ich morgen glatt dreißig Prozent Dynamik-Zuschlag verlangen.",
+  "spoken": "Gestochen scharf! Drei Doomscroller am Sektortor, steigendes Engagement — da kann ich morgen glatt dreißig Prozent Dynamik-Zuschlag verlangen.",
+  "heard": "Gestochen scharf, drei Doomscroller am Sektortor, steigendes Engagement, da kann ich morgen glatt 30 % Dynamikzuschlag verlangen."
+ },
+ {
+  "key": "dlg.n11.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.116,
+  "text": "Vier Gold pro Fake-Account im Winter, sechs im Frühjahr — dynamische Knappheits-Monetarisierung vom Feinsten! Hier, hundertzwanzig Gold.",
+  "spoken": "Vier Gold pro Fake-Account im Winter, sechs im Frühjahr — dynamische Knappheits-Monetarisierung vom Feinsten! Hier, hundertzwanzig Gold.",
+  "heard": "Vier Gold pro Fake-Account im Winter, sechs im Frühjahr, dynamische Knappheitsmonetarisierung vom Feinsten hier 120 Gold."
+ },
+ {
+  "key": "dlg.h10.done.1",
+  "speaker": "narrator",
+  "cer": 0.096,
+  "text": "Linus hält den Dummy-Wafer vor den Monitor. Statt epischer Prophezeiung erscheint nur ein trockenes Pop-up: „Zugriff verzögert — bitte erst vierzig Seiten Sicherheitsbedenken plus zweihundert Seiten Anhang abnicken.“",
+  "spoken": "Linus hält den Dummy-Wafer vor den Monitor. Statt epischer Prophezeiung erscheint nur ein trockenes Pop-up: „Zugriff verzögert — bitte erst vierzig Seiten Sicherheitsbedenken plus zweihundert Seiten Anhang abnicken.“",
+  "heard": "Linus hält den Dummywarfer vor den Monitor, statt epischer Prophezeiung erscheint nur ein trockenes Pop-up. Zugriff verzögert, bitte erst 40 Seiten Sicherheitsbedenken plus 200 Seiten Anhang abnicken."
+ },
+ {
+  "key": "dlg.h5.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.091,
+  "text": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Brainrot-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
+  "spoken": "„Engagement-Wachstumspartnerschaft“. So nennt unser geschätzter Venture-Broker Marc das. Millionen in unsere siebenundvierzig Brain-Rott-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt.",
+  "heard": "Engagement-Wachstumspartnerschaft so nennt unser geschätzter Venture-Broker Mark das Millionen in unsere 47 Brain-Rot-Terminals gepumpt, damit der ganze Block beim Glotzen bleibt."
+ },
+ {
+  "key": "bark.glasswright.phase2",
+  "speaker": "glasswright",
+  "cer": 0.077,
+  "text": "Zeit für Phase zwei der Skalierung! Mehr Racks, mehr Kapital, null Produkt — und deine 5070 Ti nehme ich mir als Nächstes!",
+  "spoken": "Zeit für Phase zwei der Skalierung! Mehr Racks, mehr Kapital, null Produkt — und deine fünfzig-siebzig Tai nehme ich mir als Nächstes!",
+  "heard": "Zeit für Phase zwei der Skalierung, mehr Rax, mehr Kapital, Nullprodukt und eine 50-70-Thai nehme ich mir als nächstes."
+ },
+ {
+  "key": "dlg.h3.offer.7",
+  "speaker": "ottilie",
+  "cer": 0.074,
+  "text": "Sprecht mit Steve an der Lötstation, bevor ihr in Musks Gigafabrik marschiert. Der war dort Prüfingenieur, bis er ein fünfundvierzigminütiges Zerlegevideo über brennende Stecker hochgeladen hat.",
+  "spoken": "Sprecht mit Steve an der Lötstation, bevor ihr in Musks Gigafabrik marschiert. Der war dort Prüfingenieur, bis er ein fünfundvierzigminütiges Zerlegevideo über brennende Stecker hochgeladen hat.",
+  "heard": "Sprecht mit Steve an der Lötstation, bevor ihr in Musks Gigafabrik marschiert.  Der war dort Prüfingenieur, bis er ein 45-minütiges Zerlegevideo über brennende Stecker hochgeladen hat."
+ },
+ {
+  "key": "dlg.h1.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.071,
+  "text": "Und ihr seid wirklich die Einzigen, die zum Release eine 5070 Ti für siebenhundert Euro gekauft haben, statt auf Musks „autonome KI-Lieferung nächste Woche“ zu warten? Endlich jemand mit funktionierendem Frontallappen.",
+  "spoken": "Und ihr seid wirklich die Einzigen, die zum Release eine fünfzig-siebzig Tai für siebenhundert Euro gekauft haben, statt auf Musks „autonome Ka-I-Lieferung nächste Woche“ zu warten? Endlich jemand mit funktionierendem Frontallappen.",
+  "heard": "Und ihr seid wirklich die einzigen, die zum Release eine 50-70-Tai für 700 Euro gekauft haben, statt auf Musks autonome KI-Lieferung nächste Woche zu warten? Endlich jemand mit funktionierendem Frontallappen."
+ },
+ {
+  "key": "dlg.h5.offer.6",
+  "speaker": "ottilie",
+  "cer": 0.067,
+  "text": "Geht rüber und stellt ihn zur Rede. Wenn ich mit ihm spreche, hält er mir wieder einen Podcast-Vortrag über „Techno-Optimismus“ und ich schmeiße meinen Monitor nach ihm.",
+  "spoken": "Geht rüber und stellt ihn zur Rede. Wenn ich mit ihm spreche, hält er mir wieder einen Podcast-Vortrag über „Techno-Optimismus“ und ich schmeiße meinen Monitor nach ihm.",
+  "heard": "und stellt ihn zur Rede. Wenn ich mit ihm spreche, hält er mir wieder einen Podcastvortrag über Techno-Optimismus und ich schmeisse meinen Monitor nach ihm."
+ },
+ {
+  "key": "dlg.n10.done.2",
+  "speaker": "jorin",
+  "cer": 0.062,
+  "text": "Aufgeblähte Billig-Zellen mit Klebeband und einem Aufkleber „Revolutionäre KI-Batterie“. Achtzig Gold — und kauft niemals Revision eins.",
+  "spoken": "Aufgeblähte Billig-Zellen mit Klebeband und einem Aufkleber „Revolutionäre Ka-I-Batterie“. Achtzig Gold — und kauft niemals Revision eins.",
+  "heard": "Aufgeblähte Billigzellen mit Klebeband und einem Aufkleber revolutionäre KI-Batterie, 80 Gold und kauft niemals Revision 1."
+ },
+ {
+  "key": "dlg.h5.offer.1",
+  "speaker": "narrator",
+  "cer": 0.059,
+  "text": "Linus steht unter dem dröhnenden Brainrot-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-C-Beute“.",
+  "spoken": "Linus steht unter dem dröhnenden Brain-Rott-Terminal über Marcs Stand. Auf dem Tresen liegt Musks Finanz-Log direkt neben einem Schild „Exklusive Series-Ssi-Beute“.",
+  "heard": "Linus steht unter dem dröhnenden Brain Rod Terminal über Marks Stand, auf dem Tresen liegt Musks Finanzlock direkt neben einem Schild exklusive Serious C-Beute."
+ },
+ {
+  "key": "dlg.n3.hint.1",
+  "speaker": "jorin",
+  "cer": 0.053,
+  "text": "Sechs Hydraulik-Lanzer in Musks Gigafabrik. Die stürmen nur stur geradeaus — Kurvenfahren kostet angeblich achttausend Dollar Aufpreis. Einfach ausweichen.",
+  "spoken": "Sechs Hydraulik-Lanzer in Musks Gigafabrik. Die stürmen nur stur geradeaus — Kurvenfahren kostet angeblich achttausend Dollar Aufpreis. Einfach ausweichen.",
+  "heard": "Sechs Hydraulik-Lanzer in Musks Giga-Fabrik. Die stürmen nur stur geradeaus, Kurvenfahren kostet angeblich 8.000 Dollar Aufpreis. Einfach ausweichen."
+ },
+ {
+  "key": "dlg.h3.offer.1",
+  "speaker": "narrator",
+  "cer": 0.052,
+  "text": "Linus klebt mit der Nase am Login-Log und lacht so trocken, dass zwei Lüfter in der Signalwacht vor Schreck hochdrehen.",
+  "spoken": "Linus klebt mit der Nase am Login-Log und lacht so trocken, dass zwei Lüfter in der Signalwacht vor Schreck hochdrehen.",
+  "heard": "Linus klebt mit der Nase am Lock in Lock und lacht so trocken, dass zwei Lüfter in der Signalwacht vor Schreck hochdrehen."
+ },
+ {
+  "key": "dlg.h2.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.046,
+  "text": "Marschiert da runter, räumt die Farm-Bots weg und schnappt euch das Login-Log. Und wenn der Geister-Pilot euch wieder erklärt, er sei nur „zum Testen“ eingeloggt …",
+  "spoken": "Marschiert da runter, räumt die Farm-Bots weg und schnappt euch das Login-Log. Und wenn der Geister-Pilot euch wieder erklärt, er sei nur „zum Testen“ eingeloggt …",
+  "heard": "Marschiert darunter, räumt die Farmbots weg und schnappt euch das Lock in Lock, und wenn der Geisterpilot euch wieder erklärt, er sei nur zum Testen eingeloggt."
+ },
+ {
+  "key": "dlg.n11.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.046,
+  "text": "Zeigt her. Wunderschön — Musks Signatur, und direkt darunter meine lupenreine Scalper-Marge.",
+  "spoken": "Zeigt her. Wunderschön — Musks Signatur, und direkt darunter meine lupenreine Scalper-Marge.",
+  "heard": "Zeigt her, wunderschön, Musks Signatur und direkt darunter meine lupenreine Scalper-Marsch."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.043,
+  "text": "Opt-Ins Stempel ist echt, Marcs Gier auch — die perfekte Symbiose aus Bürokratie und heißer Luft.",
+  "spoken": "Opt-Ins Stempel ist echt, Marcs Gier auch — die perfekte Symbiose aus Bürokratie und heißer Luft.",
+  "heard": "Opt-ins Stempel ist echt, Marx-Gier auch, die perfekte Symbiose aus Bürokratie und heisser Luft."
+ },
+ {
+  "key": "dlg.h19.hint.1",
+  "speaker": "merle",
+  "cer": 0.042,
+  "text": "An den Rack-Pylonen liegen drei zerbrochene Dummy-Wafer aus Altmans Fotoshootings. Sammelt alle drei ein, dann setzen wir die Lager-Nummer zusammen.",
+  "spoken": "An den Rack-Pylonen liegen drei zerbrochene Dummy-Wafer aus Altmans Fotoshootings. Sammelt alle drei ein, dann setzen wir die Lager-Nummer zusammen.",
+  "heard": "An den Ragpilonen liegen drei zerbrochene Dummywarfer aus Altmanns-Fotoshootings.  Sammelt alle drei ein, dann setzen wir die Lagernummer zusammen."
+ },
+ {
+  "key": "dlg.h10.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.041,
+  "text": "Sagt Linus, ich bin dabei. Noch einmal lasse ich mir kein neues Akronym verkaufen — weder AI noch SI.",
+  "spoken": "Sagt Linus, ich bin dabei. Noch einmal lasse ich mir kein neues Akronym verkaufen — weder Eh-Ai noch Ess-Ai.",
+  "heard": "Sagt Linus, ich bin dabei. Noch einmal lasse ich mir kein neues Akronym verkaufen, weder E-Ei noch S-Ei."
+ },
+ {
+  "key": "dlg.idle.ottilie.1.1",
+  "speaker": "ottilie",
+  "cer": 0.039,
+  "text": "Noch siebenundvierzig Brainrot-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
+  "spoken": "Noch siebenundvierzig Brain-Rott-Terminals online — und wenn noch eins per Zwangs-Update meine Einstellungen zerschießt: Wir brechen keinen Userspace! Niemals!",
+  "heard": "Noch siebenundvierzig Brain Road Terminals online, und wenn noch eins per Zwangsupdate meine Einstellungen zerschiessst, wir brechen keinen Userspace, niemals!"
+ },
+ {
+  "key": "dlg.h16.offer.1",
+  "speaker": "jorin",
+  "cer": 0.036,
+  "text": "In Musks Gigafabrik liegt noch mein unveröffentlichter Teardown-Bericht auf einem Werksterminal — damals haben sie mir kurz vor dem Hochladen die Zutrittskarte gesperrt.",
+  "spoken": "In Musks Gigafabrik liegt noch mein unveröffentlichter Teardown-Bericht auf einem Werksterminal — damals haben sie mir kurz vor dem Hochladen die Zutrittskarte gesperrt.",
+  "heard": "In Musks Gigafabrik liegt noch mein unveröffentlichter Tierdaumbericht auf einem Werksterminal, damals haben sie mir kurz vor dem Hochladen die Zutrittskarte gesperrt."
+ },
+ {
+  "key": "dlg.h16.hint.1",
+  "speaker": "jorin",
+  "cer": 0.036,
+  "text": "Mein Teardown-Bericht liegt in Musks Gigafabrik, bewacht von zwei Hydraulik-Lanzern mit miserabler Kabelverlegung.",
+  "spoken": "Mein Teardown-Bericht liegt in Musks Gigafabrik, bewacht von zwei Hydraulik-Lanzern mit miserabler Kabelverlegung.",
+  "heard": "Mein Tierdorbericht liegt in Musks Gigafabrik, bewacht von zwei Hydrauliklanzern mit miserabler Kabelverlegung."
+ },
+ {
+  "key": "bark.lancer.fall",
+  "speaker": "narrator",
+  "cer": 0.036,
+  "text": "Noch ein gefakter Bühnen-Demo-Arm für Steves Schrottpresse.",
+  "spoken": "Noch ein gefakter Bühnen-Demo-Arm für Steves Schrottpresse.",
+  "heard": "Noch ein gefuckter Bühnen-Demoarm für Steves Schrottpresse."
+ },
+ {
+  "key": "musk.line.1e",
+  "speaker": "musk",
+  "cer": 0.036,
+  "text": "Wie schmeckt dir Mecha-Hitler?",
+  "spoken": "Wie schmeckt dir Mecha-Hitler?",
+  "heard": "Wie schmeckt dir Mecha Hitler?"
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.5",
+  "speaker": "narrator",
+  "cer": 0.035,
+  "text": "Plötzlich blinkt draußen am Sektortor ein lila Warnschild mit einer kleinen Schnecke. Eine traurige Stimme ruft durch ein Megafon, man möge bitte langsamer machen — vor dem Börsengang gebe es noch vierzig Seiten Sicherheitsbedenken.",
+  "spoken": "Plötzlich blinkt draußen am Sektortor ein lila Warnschild mit einer kleinen Schnecke. Eine traurige Stimme ruft durch ein Megafon, man möge bitte langsamer machen — vor dem Börsengang gebe es noch vierzig Seiten Sicherheitsbedenken.",
+  "heard": "Plötzlich blinkt draussen am Sektortor ein lila Warnschild mit einer kleinen Schnecke. Eine traurige Stimme ruft durch ein Megafon, man möge bitte langsamer machen. Vor dem Börsengang gebe es noch 40 Seiten Sicherheitsbedenken."
+ },
+ {
+  "key": "musk.line.1d",
+  "speaker": "musk",
+  "cer": 0.034,
+  "text": "Eine 5070 Ti? Da läuft ja nicht mal Qwen 27B in 4-Bit-Quantisierung mit brauchbarem Kontext.",
+  "spoken": "Eine fünfzig-siebzig Tai? Da läuft ja nicht mal Kwen siebenundzwanzig-Bi in Vier-Bit-Quantisierung mit brauchbarem Kontext.",
+  "heard": "Eine Fünfzig-siebzig-Tai? Da läuft ja nicht mal Quen-siebenundzwanzig-Bi in Vier-Bit-Quantisierung mit brauchbarem Kontext!"
+ },
+ {
+  "key": "dlg.h3.talk.jorin.5",
+  "speaker": "jorin",
+  "cer": 0.033,
+  "text": "Und Musk selbst wartet am Ende der Linie — macht sich über eure 5070 Ti lustig, faselt was von Vier-Bit-Quantisierung und packt seinen entgleisten Mecha-Bot aus. Einfach draufhauen, die Karosserie fällt von allein ab.",
+  "spoken": "Und Musk selbst wartet am Ende der Linie — macht sich über eure fünfzig-siebzig Tai lustig, faselt was von Vier-Bit-Quantisierung und packt seinen entgleisten Mecha-Bot aus. Einfach draufhauen, die Karosserie fällt von allein ab.",
+  "heard": "Und Musk selbst wartet am Ende der Linie, macht sich über eure 50-70-Teil lustig, faselt was von 4-Bit-Quantisierung und packt seinen entgleisten Mecherboot aus. Einfach draufhauen, die Karosserie fällt von allein ab."
+ },
+ {
+  "key": "dlg.n3.done.2",
+  "speaker": "jorin",
+  "cer": 0.033,
+  "text": "Ehrlich gesagt: Ich habe die Arme mal für Musks gefakte „Roboter faltet T-Shirts“-Keynote gebaut — damals steuerte noch ein Praktikant hinter dem Vorhang. Dann schraubten sie Widerhaken dran, gegen neugierige Reporter.",
+  "spoken": "Ehrlich gesagt: Ich habe die Arme mal für Musks gefakte „Roboter faltet T-Shirts“-Keynote gebaut — damals steuerte noch ein Praktikant hinter dem Vorhang. Dann schraubten sie Widerhaken dran, gegen neugierige Reporter.",
+  "heard": "Ehrlich gesagt, ich habe die Arme mal für Musks gefuckte Roboterfaltet-T-Shirts-Keynote gebaut, damals steuerte noch ein Praktikant hinter dem Vorhang. Dann schraubten sie wieder Haken dran gegen neugierige Reporter."
+ },
+ {
+  "key": "dlg.n15.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.033,
+  "text": "Wenn der Brainrot-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
+  "spoken": "Wenn der Brain-Rott-Feed kostenlos ist, seid ihr das Geschäftsmodell — alte Silicon-Valley-Weisheit.",
+  "heard": "Wenn der Brain-Rod-Feed kostenlos ist, seid ihr das Geschäftsmodell alte Silicon Valley-Weisheit."
+ },
+ {
+  "key": "dlg.h9.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.032,
+  "text": "Zweitausend völlig normale, kompetente Leute in Bangalore tippen jede Antwort von Hand — schneller als alle meine Modelle, billiger als seine Stromrechnung — und ich habe jahrelang im Kreis gestanden und „Feel the AGI“ gechantet?!",
+  "spoken": "Zweitausend völlig normale, kompetente Leute in Bangalore tippen jede Antwort von Hand — schneller als alle meine Modelle, billiger als seine Stromrechnung — und ich habe jahrelang im Kreis gestanden und „Feel the Eh-Dschi-Ai“ gechantet?!",
+  "heard": "Zweitausend völlig normale, kompetente Leute in Bangalore tippen jede Antwort von Hand, schneller als alle meine Modelle, billiger als seine Stromrechnung, und ich habe jahrelang im Kreis gestanden und Feel the Achi-Eye gechantet."
+ },
+ {
+  "key": "dlg.h18.talk.merle.3",
+  "speaker": "merle",
+  "cer": 0.032,
+  "text": "Kein Transformer-Modell der Welt macht Tippfehler und trinkt Tee.",
+  "spoken": "Kein Transformer-Modell der Welt macht Tippfehler und trinkt Tee.",
+  "heard": "Kein Transformer-Modell der Welt macht Tippfehler und Trinktee."
+ },
+ {
+  "key": "dlg.h10.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.032,
+  "text": "Kurze Standup-Runde bei Ilya, Marc und Steve, dann wieder zu mir. Länger als fünf Minuten darf ein Standup sowieso nicht dauern.",
+  "spoken": "Kurze Ständ-app-Runde bei Ilya, Marc und Steve, dann wieder zu mir. Länger als fünf Minuten darf ein Ständ-app sowieso nicht dauern.",
+  "heard": "Kurze Stand-App-Runde bei Ilja, Mark und Steve, dann wieder zu mir. Länger als fünf Minuten darf ein Stand-App sowieso nicht dauern."
+ },
+ {
+  "key": "dlg.n12.done.1",
+  "speaker": "merle",
+  "cer": 0.031,
+  "text": "Tatsächlich, die originale Rolle — nicht mal von Altman umgelabelt.",
+  "spoken": "Tatsächlich, die originale Rolle — nicht mal von Altman umgelabelt.",
+  "heard": "Tatsächlich die originale Rolle, nicht mal von Altmann umgelabelt."
+ },
+ {
+  "key": "dlg.h5.done.4",
+  "speaker": "ottilie",
+  "cer": 0.031,
+  "text": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Brainrot-Pro“-Abo.",
+  "spoken": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug — und fünf Sekunden später verkauft Marc ihnen ein kostenpflichtiges „Brain-Rott-Pro“-Abo.",
+  "heard": "Morgen früh stehen alle vor meiner Tür und jammern, weil der Feed weg ist. Ich erkläre ihnen den ganzen Betrug, und fünf Sekunden später verkauft Mark ihnen ein kostenpflichtiges Brain Rod Pro Abo."
+ },
+ {
+  "key": "dlg.h15.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.031,
+  "text": "Im Kaltarchiv blinkt noch eine uralte grüne Diagnose-LED mit UV-Prüflicht. Holt mir die — dann sehen wir, was unter der Zensur steht.",
+  "spoken": "Im Kaltarchiv blinkt noch eine uralte grüne Diagnose-El-E-De mit U-Vau-Prüflicht. Holt mir die — dann sehen wir, was unter der Zensur steht.",
+  "heard": "Im Kaltarchiv blinkt noch eine uralte grüne Diagnose LED mit U-Wau-Prüflicht.  Holt mir die, dann sehen wir, was unter der Zensur steht."
+ },
+ {
+  "key": "dlg.n8.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.031,
+  "text": "Am zweiten gecrashten FSD-Frachter hing ein rotes Prüfsiegel — jemand hat es hastig abgerissen und in den Dreck geworfen. Sucht es mir.",
+  "spoken": "Am zweiten gecrashten Eff-Ess-De-Frachter hing ein rotes Prüfsiegel — jemand hat es hastig abgerissen und in den Dreck geworfen. Sucht es mir.",
+  "heard": "Am zweiten gekraschten F-S-Defrachter hing ein rotes Prüfsiegel. Jemand hat es hastig abgerissen und in den Dreck geworfen. Sucht es mir!"
+ },
+ {
+  "key": "dlg.n4.done.1",
+  "speaker": "narrator",
+  "cer": 0.03,
+  "text": "Ilya klappt das Firmen-Lanyard zusammen, reißt den „Mitgründer“-Aufkleber ab und wirft es in eine Kiste mit der Aufschrift „Frühere Irrtümer“.",
+  "spoken": "Ilya klappt das Firmen-Lanyard zusammen, reißt den „Mitgründer“-Aufkleber ab und wirft es in eine Kiste mit der Aufschrift „Frühere Irrtümer“.",
+  "heard": "Ilya klappt das Firmen Lenya zusammen, reisst den Mitgründeraufkleber ab und wirft es in eine Kiste mit der Aufschrift Frühere Irrtümer."
+ },
+ {
+  "key": "dlg.n1.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.029,
+  "text": "Mein Series-B-Pitch-Deck liegt eingeschweißt bei der alten Kiste im Schrottsektor. Nicht reingucken — Geheimhaltungsvereinbarung gilt ab jetzt!",
+  "spoken": "Mein Series-Bi-Pitch-Deck liegt eingeschweißt bei der alten Kiste im Schrottsektor. Nicht reingucken — Geheimhaltungsvereinbarung gilt ab jetzt!",
+  "heard": "Mein Serious-by-Pitch-Deck liegt eingeschweisst bei der alten Kiste im Schrottsektor.  Nicht reingucken, Geheimhaltungsvereinbarung gilt ab jetzt."
+ },
+ {
+  "key": "dlg.h14.done.1",
+  "speaker": "ottilie",
+  "cer": 0.029,
+  "text": "Zeigt her. Zwei angekohlte Log-Fetzen.",
+  "spoken": "Zeigt her. Zwei angekohlte Log-Fetzen.",
+  "heard": "Zeigt her, zwei angekohlte Lokfetzen."
+ },
+ {
+  "key": "dlg.h1.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.028,
+  "text": "Schrottsektor, bei der alten Kiste. Schrottbrecher abstellen, Crash-Log rausziehen — so schwer kann das nicht sein.",
+  "spoken": "Schrottsektor, bei der alten Kiste. Schrottbrecher abstellen, Crash-Log rausziehen — so schwer kann das nicht sein.",
+  "heard": "Schrottsektor bei der alten Kiste, Schrottbrecher abstellen, Crashlock rausziehen, so schwer kann das nicht sein."
+ },
+ {
+  "key": "dlg.h6.offer.5",
+  "speaker": "merle",
+  "cer": 0.028,
+  "text": "Mein alter Mitgründer Greg ist drüben geblieben. Wenn ihr jemanden „Feel the AGI“ singen hört, während eine Palette vorbeifährt — das ist er.",
+  "spoken": "Mein alter Mitgründer Greg ist drüben geblieben. Wenn ihr jemanden „Feel the Eh-Dschi-Ai“ singen hört, während eine Palette vorbeifährt — das ist er.",
+  "heard": "Mein alter Mitgründer Greg ist drüben geblieben. Wenn ihr jemanden Feel the Edeschi-Ei singen hört, während eine Palette vorbeifährt, das ist er."
+ },
+ {
+  "key": "dlg.h10.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.028,
+  "text": "Danach holt euch das letzte Update von Marc und Steve. Wenn selbst unser VC-Bro vor einem Börsengang zittert, wird es draußen richtig absurd.",
+  "spoken": "Danach holt euch das letzte Update von Marc und Steve. Wenn selbst unser Wie-Sie-Bro vor einem Börsengang zittert, wird es draußen richtig absurd.",
+  "heard": "Danach holt euch das letzte Update von Mark und Steve, wenn selbst unser Visibro vor einem Börsengang zittert, wird es draussen richtig absurd."
+ },
+ {
+  "key": "dlg.h14.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.027,
+  "text": "Zwei Telemetrie-Fetzen am zweiten FSD-Frachter im Schrottsektor. Erst den Schrottbrecher abstellen, dann einsammeln.",
+  "spoken": "Zwei Telemetrie-Fetzen am zweiten Eff-Ess-De-Frachter im Schrottsektor. Erst den Schrottbrecher abstellen, dann einsammeln.",
+  "heard": "Zwei Telemetriefetzen am zweiten F-Äste-Frachter im Schrottsektor. Erst den Schrottbrecher abstellen, dann einsammeln."
+ },
+ {
+  "key": "bark.scherben.find",
+  "speaker": "narrator",
+  "cer": 0.027,
+  "text": "Drei Keynote-Attrappen aus Altmans Fotoshooting — zusammengelegt ergeben sie eine lupenreine Lager-Inventarnummer.",
+  "spoken": "Drei Keynote-Attrappen aus Altmans Fotoshooting — zusammengelegt ergeben sie eine lupenreine Lager-Inventarnummer.",
+  "heard": "Drei Keynote-Attrappen aus Altmanns Fotoshooting, zusammengelegt ergeben sie eine lupenreine Lager-Inventor-Nummer."
+ },
+ {
+  "key": "dlg.h2.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.026,
+  "text": "Hinter dem Sektortor liegt das Kaltarchiv. Offiziell heißt das Ding „KI-Trainingskeller“ — in Wahrheit hockt da Musks geheimer Geister-Pilot und grindet im Schichtdienst seinen Hardcore-Charakter hoch.",
+  "spoken": "Hinter dem Sektortor liegt das Kaltarchiv. Offiziell heißt das Ding „Ka-I-Trainingskeller“ — in Wahrheit hockt da Musks geheimer Geister-Pilot und grindet im Schichtdienst seinen Hardcore-Charakter hoch.",
+  "heard": "Hinter dem Sektortor liegt das Kaltarchiv. Offiziell heisst das Ding KI-Trainingskeller. In Wahrheit hockt der Mus geheimer Geisterpilot und grindet im Schichtdienst seinen Hardcore-Charakter hoch."
+ },
+ {
+  "key": "dlg.n6.offer.1",
+  "speaker": "jorin",
+  "cer": 0.026,
+  "text": "Draußen liegen noch vier von Musks gefakten Demo-Greifern herum — wenn Maude die findet, schreibt sie glatt noch zwanzig Seiten extra über Roboter-Gefahren.",
+  "spoken": "Draußen liegen noch vier von Musks gefakten Demo-Greifern herum — wenn Maude die findet, schreibt sie glatt noch zwanzig Seiten extra über Roboter-Gefahren.",
+  "heard": "Draussen liegen noch vier von Musks gefuckten Demogreifern herum, wenn Maude die findet, schreibt sie glatt noch zwanzig Seiten extra über Roboter gefahren."
+ },
+ {
+  "key": "dlg.h5.done.6",
+  "speaker": "ottilie",
+  "cer": 0.025,
+  "text": "Fragt mich bloß nicht, wie viel Strom diese blöden Brainrot-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
+  "spoken": "Fragt mich bloß nicht, wie viel Strom diese blöden Brain-Rott-Terminals schlucken — sonst ärgere ich mich heute noch zu Tode.",
+  "heard": "Frag mich bloss nicht, wie viel Strom diese blöden Brainrod-Terminals schlucken, sonst ärgere ich mich heute noch zu Tode."
+ },
+ {
+  "key": "dlg.h16.done.1",
+  "speaker": "jorin",
+  "cer": 0.025,
+  "text": "Her damit. Perfekt — meine Messreihen, inklusive Musks roter Randnotiz „Streich die Temperaturachse, sieht auf X schlechter aus“.",
+  "spoken": "Her damit. Perfekt — meine Messreihen, inklusive Musks roter Randnotiz „Streich die Temperaturachse, sieht auf Iks schlechter aus“.",
+  "heard": "Heer damit, perfekt, meine Messreihen inklusive Musks roter Randnotiz streicht die Temperaturachse, sieht auf x schlechter aus."
+ },
+ {
+  "key": "dlg.h5.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.024,
+  "text": "Genau dieselbe Edding-Wachstumskurve wie in seinem Pitch-Deck, oder? Und ihr habt mir nichts davon erzählt — fantastisches Teamwork.",
+  "spoken": "Genau dieselbe Edding-Wachstumskurve wie in seinem Pitch-Deck, oder? Und ihr habt mir nichts davon erzählt — fantastisches Teamwork.",
+  "heard": "Genau dieselbe Edding-Wachstumskurve wie in seinem Pitch Deck, oder? Und ihr habt mir nichts davon erzählt. Phantastisches Teamwork!"
+ },
+ {
+  "key": "dlg.n4.offer.2",
+  "speaker": "merle",
+  "cer": 0.024,
+  "text": "Jetzt patrouilliert er als VRAM-Vogt durch Altmans Speicherpark und nickt bei jeder Keynote, noch bevor sie angefangen hat.",
+  "spoken": "Jetzt patrouilliert er als Vau-Ramm-Vogt durch Altmans Speicherpark und nickt bei jeder Keynote, noch bevor sie angefangen hat.",
+  "heard": "Jetzt patrouilliert er als Wau-Ramm Vogt durch Altmanns Speicherpark und nickt bei jeder Keynote, noch bevor sie angefangen hat."
+ },
+ {
+  "key": "bark.abbot.phase2",
+  "speaker": "abbot",
+  "cer": 0.024,
+  "text": "Nicht jetzt! Ich muss bis Mitternacht noch zwanzig Paragon-Stufen für den Chef grinden, sonst streicht er mir den blauen Haken!",
+  "spoken": "Nicht jetzt! Ich muss bis Mitternacht noch zwanzig Paragon-Stufen für den Chef grinden, sonst streicht er mir den blauen Haken!",
+  "heard": "Nicht jetzt! Ich muss bis Mitternacht noch zwanzig Paragonstufen für den Chef greiten, sonst streicht er mir den blauen Haken!"
+ },
+ {
+  "key": "dlg.h2.done.1",
+  "speaker": "ottilie",
+  "cer": 0.023,
+  "text": "Ihr riecht nach warmem Energydrink und übertakteten Gaming-Mäusen. Geister-Pilot ausgeloggt?",
+  "spoken": "Ihr riecht nach warmem Energydrink und übertakteten Gaming-Mäusen. Geister-Pilot ausgeloggt?",
+  "heard": "Ihr riecht nach warmem Energydrink und übertakteten Gamingmäusen, Geisterpilot ausgelockt,"
+ },
+ {
+  "key": "dlg.h5.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.023,
+  "text": "Während alle vor Kaffeemöwe Krawallina und Turnschuhtiger Schlappo hängen, scalpt Marc die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als „aktiven KI-Nutzer“ ab!",
+  "spoken": "Während alle vor Kaffeemöwe Krawallina und Turnschuhtiger Schlappo hängen, scalpt Marc die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als „aktiven Ka-I-Nutzer“ ab!",
+  "heard": "Während alle vor Kaffeemöwe, Krawalliner und Turnschuttiger Schlappo hängen, scalpt Mark die Grafikkarten weg und rechnet jeden einzelnen Zuschauer bei Musk als aktiven KI-Nutzer ab."
+ },
+ {
+  "key": "dlg.h1.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.022,
+  "text": "Prügelt den Bot weg und reißt das FSD-Crash-Log aus dem Wrack. Ich wette meinen Kernel, dass da kein einziger versprochener KI-Chip drin liegt.",
+  "spoken": "Prügelt den Bot weg und reißt das Eff-Ess-De-Crash-Log aus dem Wrack. Ich wette meinen Kernel, dass da kein einziger versprochener Ka-I-Chip drin liegt.",
+  "heard": "Prügelt den Bott weg und reisst das FSD-Crash-Lock aus dem Wrack. Ich wette meinen Kernel, dass da kein einziger versprochener KI-Chip drin liegt."
+ },
+ {
+  "key": "dlg.h4.done.1",
+  "speaker": "ottilie",
+  "cer": 0.022,
+  "text": "Das ist sein Finanz-Log? Klebt nach Energydrinks und besteht zur Hälfte aus ausgedruckten Memes.",
+  "spoken": "Das ist sein Finanz-Log? Klebt nach Energydrinks und besteht zur Hälfte aus ausgedruckten Memes.",
+  "heard": "Das ist sein Finanzlock, klebt nach Energydrinks und besteht zur Hälfte aus ausgedruckten Memes."
+ },
+ {
+  "key": "dlg.h6.offer.3",
+  "speaker": "merle",
+  "cer": 0.022,
+  "text": "Und das alles mit einer einzigen 5070 Ti für siebenhundert Euro? Großartig. Genau vor Leuten wie euch hat Altman panische Angst.",
+  "spoken": "Und das alles mit einer einzigen fünfzig-siebzig Tai für siebenhundert Euro? Großartig. Genau vor Leuten wie euch hat Altman panische Angst.",
+  "heard": "Und das alles mit einer einzigen fünfzig-siebzig-Thai für siebenhundert Euro? Grossartig! Genau vor Leuten wie euch hat Altmann panische Angst."
+ },
+ {
+  "key": "dlg.h14.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.022,
+  "text": "Zwei Fetzen vom Telemetrie-Log kleben noch an der verbeulten Edelstahl-Tür. Bringt mir beide.",
+  "spoken": "Zwei Fetzen vom Telemetrie-Log kleben noch an der verbeulten Edelstahl-Tür. Bringt mir beide.",
+  "heard": "Zwei Fetzen vom Telemetrilok kleben noch an der verbeulten Edelstahltür. Bringt mir beide!"
+ },
+ {
+  "key": "dlg.n14.offer.1",
+  "speaker": "merle",
+  "cer": 0.022,
+  "text": "Zwischen Altmans Keynote-Attrappen liegt ein gelaserter Dummy-Wafer mit Gregs Mitarbeiter-Nummer.",
+  "spoken": "Zwischen Altmans Keynote-Attrappen liegt ein gelaserter Dummy-Wafer mit Gregs Mitarbeiter-Nummer.",
+  "heard": "Zwischen Altmanns Keynote-Attrappen liegt ein gelaserter Dummy-Waffer mit Gregs Mitarbeiternummer."
+ },
+ {
+  "key": "dlg.n14.done.1",
+  "speaker": "merle",
+  "cer": 0.022,
+  "text": "Da steht es schwarz auf Plastik: „Greg — Abteilung Strategische Leerpaletten, nur für Pressefotos“.",
+  "spoken": "Da steht es schwarz auf Plastik: „Greg — Abteilung Strategische Leerpaletten, nur für Pressefotos“.",
+  "heard": "Da steht es schwarz auf Plastik, Greg, Abteilung Strategische Lehrpaletten, nur für Pressefotos."
+ },
+ {
+  "key": "dlg.n4.hint.1",
+  "speaker": "merle",
+  "cer": 0.021,
+  "text": "Sucht nach einem VRAM-Vogt im Speicherpark — das goldene Firmen-Lanyard glänzt schon von weitem.",
+  "spoken": "Sucht nach einem Vau-Ramm-Vogt im Speicherpark — das goldene Firmen-Lanyard glänzt schon von weitem.",
+  "heard": "Sucht nach einem Wauramm-Vogt im Speicherpark, das goldene Firmenlanyard glänzt schon von weitem."
+ },
+ {
+  "key": "dlg.n11.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.021,
+  "text": "Darauf stehen meine Aufschläge pro Grafikkarte und gekauftem blauen Haken. Ich brauche die Zahlen für meinen nächsten Podcast über „Preiselastizität“.",
+  "spoken": "Darauf stehen meine Aufschläge pro Grafikkarte und gekauftem blauen Haken. Ich brauche die Zahlen für meinen nächsten Podcast über „Preiselastizität“.",
+  "heard": "Darauf stehen meine Aufschläge pro Grafikkarte und gekauft im blauen Haken.  Ich brauche die Zahlen für meinen nächsten Podcast über Preislastizität."
+ },
+ {
+  "key": "dlg.h3.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.02,
+  "text": "Das ist reines Gold! Der Geister-Pilot hat nicht nur Musks Sloplike-Charakter gelevelt — hier stehen auch die internen Chatlogs aus der Gigafabrik drin.",
+  "spoken": "Das ist reines Gold! Der Geister-Pilot hat nicht nur Musks Sloplike-Charakter gelevelt — hier stehen auch die internen Chatlogs aus der Gigafabrik drin.",
+  "heard": "Das ist reines Gold. Der Geisterpilot hat nicht nur Musks Slop-like-Charakter gelevelt, hier stehen auch die internen Chatlocks aus der Gigafabrik drin."
+ },
+ {
+  "key": "dlg.n14.hint.1",
+  "speaker": "merle",
+  "cer": 0.02,
+  "text": "Bei den Rack-Pylonen mitten im Speicherpark — sucht nach dem einzigen Dummy-Wafer mit sauberer Gravur.",
+  "spoken": "Bei den Rack-Pylonen mitten im Speicherpark — sucht nach dem einzigen Dummy-Wafer mit sauberer Gravur.",
+  "heard": "Bei den Rackpylonen mitten im Speicherpark sucht nach dem einzigen Dummywarfer mit sauberer Gravur."
+ },
+ {
+  "key": "dlg.h5.done.2",
+  "speaker": "narrator",
+  "cer": 0.019,
+  "text": "Linus greift wortlos hinter das Brainrot-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
+  "spoken": "Linus greift wortlos hinter das Brain-Rott-Terminal über Marcs Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt.",
+  "heard": "Linus greift wortlos hinter das Brainrod Terminal über Marks Stand und rupft das Stromkabel aus der Wand. Der Elefant mit der Trompete stirbt mitten im Tröt."
+ },
+ {
+  "key": "dlg.h17.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.019,
+  "text": "Geht rüber zu Marc und fragt ihn, wie Prüfer Opt-Ins Stempel auf jedes seiner dubiosen Term-Sheets gekommen ist.",
+  "spoken": "Geht rüber zu Marc und fragt ihn, wie Prüfer Opt-Ins Stempel auf jedes seiner dubiosen Term-Sheets gekommen ist.",
+  "heard": "Geht rüber zu Mark und fragt ihn, wie Prüfer Opt-Ins-Stempel auf jedes seiner dubiosen Termsheets gekommen ist."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.4",
+  "speaker": "ilsabe",
+  "cer": 0.019,
+  "text": "Ihr lehnt kostenlose Fantasie-Tokens ab? Typische Kleinanleger-Mentalität. Petzt ruhig bei Linus — nächste Woche benenne ich den Stand einfach um und mache weiter.",
+  "spoken": "Ihr lehnt kostenlose Fantasie-Tokens ab? Typische Kleinanleger-Mentalität. Petzt ruhig bei Linus — nächste Woche benenne ich den Stand einfach um und mache weiter.",
+  "heard": "Ihr lehnt kostenlose Phantasietokens ab? Typische Kleinanleger-Mentalität, petzt ruhig bei Linus, nächste Woche benenne ich den Stand einfach um und mache weiter."
+ },
+ {
+  "key": "bark.h7.done",
+  "speaker": "narrator",
+  "cer": 0.019,
+  "text": "In der letzten Prompt-Optik blinkt die Signalwacht — und mitten im angeblichen KI-Datenstrom tippt jemand „Gern geschehn“ und korrigiert es zwei Sekunden später.",
+  "spoken": "In der letzten Prompt-Optik blinkt die Signalwacht — und mitten im angeblichen Ka-I-Datenstrom tippt jemand „Gern geschehn“ und korrigiert es zwei Sekunden später.",
+  "heard": "In der letzten Promptoptik blinkt die Signalwacht und mitten im angeblichen KI-Datenstrom tippt jemand Gerngeschehen und korrigiert es zwei Sekunden später."
+ },
+ {
+  "key": "dlg.h4.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.018,
+  "text": "Musks Gigafabrik läuft noch. Holt ihn aus seinem Edelstahl-Keil, bevor er das nächste Fantasie-Produkt vorverkauft.",
+  "spoken": "Musks Gigafabrik läuft noch. Holt ihn aus seinem Edelstahl-Keil, bevor er das nächste Fantasie-Produkt vorverkauft.",
+  "heard": "Musks Gigafabrik läuft noch, holt ihn aus seinem Edelstahlkeil, bevor er das nächste Phantasie-Produkt vorverkauft."
+ },
+ {
+  "key": "dlg.n2.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.018,
+  "text": "Lest drei von den Tags aus. Ich will sehen, welche vergessene Bibliothek diesmal verhindert, dass die Welt brennt.",
+  "spoken": "Lest drei von den Tags aus. Ich will sehen, welche vergessene Bibliothek diesmal verhindert, dass die Welt brennt.",
+  "heard": "Lässt drei von den tags aus. Ich will sehen, welche vergessene Bibliothek diesmal verhindert, dass die Welt brennt."
+ },
+ {
+  "key": "dlg.n9.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.018,
+  "text": "Im Kaltarchiv blinkt seit zwölf Jahren eine einsame grüne Diagnose-LED — nie ein Update bekommen, nie eins gebraucht.",
+  "spoken": "Im Kaltarchiv blinkt seit zwölf Jahren eine einsame grüne Diagnose-El-E-De — nie ein Update bekommen, nie eins gebraucht.",
+  "heard": "Im Kaltarchiv blinkt seit zwölf Jahren eine einsame grüne Diagnose LED, nie ein Update bekommen, nie eins gebraucht."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.018,
+  "text": "Erst verkaufen sie Klickarbeit als AI, und fünf Minuten nachdem es auffliegt, erfinden sie „SI“ und bitten alle ganz höflich, bitte bis nach dem Börsengang langsamer zu machen.",
+  "spoken": "Erst verkaufen sie Klickarbeit als Eh-Ai, und fünf Minuten nachdem es auffliegt, erfinden sie „Ess-Ai“ und bitten alle ganz höflich, bitte bis nach dem Börsengang langsamer zu machen.",
+  "heard": "Erst verkaufen Sie Klickarbeit als E-Ei und fünf Minuten nachdem es auffliegt erfinden Sie S-Ei und bitten alle ganz höflich, bitte bis nach dem Börsengang langsamer zu machen."
+ },
+ {
+  "key": "dlg.h1.done.2",
+  "speaker": "narrator",
+  "cer": 0.017,
+  "text": "Linus klappt das FSD-Crash-Log auf, scrollt drei Sekunden und bekommt sofort dieses berühmte Mailinglisten-Zucken im Augenlid.",
+  "spoken": "Linus klappt das Eff-Ess-De-Crash-Log auf, scrollt drei Sekunden und bekommt sofort dieses berühmte Mailinglisten-Zucken im Augenlid.",
+  "heard": "Linus klappt das FSD-Crash-Lock auf, scrollt drei Sekunden und bekommt sofort dieses berühmte Mailing-Listen-Zucken im Augenlid."
+ },
+ {
+  "key": "dlg.h18.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.017,
+  "text": "Legt die Optiken her. Moment — ich sehe die komplette Signalwacht live von außen, alle siebenundvierzig Terminals am Netz.",
+  "spoken": "Legt die Optiken her. Moment — ich sehe die komplette Signalwacht live von außen, alle siebenundvierzig Terminals am Netz.",
+  "heard": "leg die Optiken her. Moment, ich sehe die komplette Signalwacht live von aussen, alle siebenundvierzig Terminals am Netz."
+ },
+ {
+  "key": "dlg.h1.done.4",
+  "speaker": "ottilie",
+  "cer": 0.016,
+  "text": "Kein einziger Chip an Bord, aber schaut mal auf Seite zwei: eine bezahlte Rechnung für „Hardcore-Ladder-Boosting rund um die Uhr“.",
+  "spoken": "Kein einziger Chip an Bord, aber schaut mal auf Seite zwei: eine bezahlte Rechnung für „Hardcore-Ladder-Boosting rund um die Uhr“.",
+  "heard": "Kein einziger Chip an Bord, aber schaut mal auf Seite zwei, eine bezahlte Rechnung für Hardcore-Leaderboosting rund um die Uhr."
+ },
+ {
+  "key": "dlg.h3.offer.8",
+  "speaker": "ottilie",
+  "cer": 0.016,
+  "text": "Und die zwölf Jahre alte Diagnose-LED, die ihr gerettet habt? Keine Cloud, kein Account, kein Abo — genau so muss Hardware gebaut sein.",
+  "spoken": "Und die zwölf Jahre alte Diagnose-El-E-De, die ihr gerettet habt? Keine Cloud, kein Account, kein Abo — genau so muss Hardware gebaut sein.",
+  "heard": "Und die zwölf Jahre alte Diagnose LED, die ihr gerettet habt? Keine Cloud, kein Account, kein Abo, genau so muss Hardware gebaut sein."
+ },
+ {
+  "key": "dlg.n8.done.1",
+  "speaker": "ottilie",
+  "cer": 0.016,
+  "text": "Prüfer Opt-In, offiziell abgestempelt: „Autonom bestanden — bei Windstille, ohne Fußgänger und mit Fernsteuerung aus dem Nebenraum.“",
+  "spoken": "Prüfer Opt-In, offiziell abgestempelt: „Autonom bestanden — bei Windstille, ohne Fußgänger und mit Fernsteuerung aus dem Nebenraum.“",
+  "heard": "Prüfer opt in offiziell abgestempelt, autonom bestanden, bei Windstille, ohne Fussgänger und mit Fernsteuerung aus dem Nebenraum."
+ },
+ {
+  "key": "dlg.n13.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.016,
+  "text": "Ihr dürft es ruhig Linus erzählen — aber erst, wenn ich weit genug weg stehe, sonst kriege ich wieder eine Datenschutz-Predigt.",
+  "spoken": "Ihr dürft es ruhig Linus erzählen — aber erst, wenn ich weit genug weg stehe, sonst kriege ich wieder eine Datenschutz-Predigt.",
+  "heard": "Ihr dürft es ruhig Linus erzählen, aber erst wenn ich weit genug wegstehe, sonst kriege ich wieder eine Datenschutzpredigt."
+ },
+ {
+  "key": "dlg.n15.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.016,
+  "text": "Darauf stehen meine Gebühren pro Brainrot-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
+  "spoken": "Darauf stehen meine Gebühren pro Brain-Rott-Terminal. Holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet.",
+  "heard": "Darauf stehen meine Gebühren pro Brainrod Terminal, holt das Blatt, bevor ein Journalist oder das Finanzamt es zuerst findet."
+ },
+ {
+  "key": "dlg.h10.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.016,
+  "text": "Sprecht erst mit Ilya — er hat früher mit Maude im selben Büro gesessen und kennt jeden ihrer Sicherheits-Tricks vor dem Börsengang.",
+  "spoken": "Sprecht erst mit Ilya — er hat früher mit Maude im selben Büro gesessen und kennt jeden ihrer Sicherheits-Tricks vor dem Börsengang.",
+  "heard": "Sprecht erst mit Ilja, er hat früher mit Maude im selben Büro gesessen und kennt jeden ihrer Sicherheitstricks vor dem Börsengang."
+ },
+ {
+  "key": "dlg.n13.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.015,
+  "text": "Bringt das gute Stück zu mir, nicht zu Altman. Mit fünf Optiken habe ich endlich ein Echtzeit-Dashboard, das Investoren zum Weinen bringt.",
+  "spoken": "Bringt das gute Stück zu mir, nicht zu Altman. Mit fünf Optiken habe ich endlich ein Echtzeit-Dashboard, das Investoren zum Weinen bringt.",
+  "heard": "Bring das gute Stück zu mir, nicht zu Altmann, mit fünf Optiken habe ich endlich ein Echtzeitdashboard, das Investoren zum Weinen bringt."
+ },
+ {
+  "key": "boss.altman.spawn",
+  "speaker": "altman",
+  "cer": 0.015,
+  "text": "Du schon wieder. Mit derselben 5070 Ti. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.",
+  "spoken": "Du schon wieder. Mit derselben fünfzig-siebzig Tai. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.",
+  "heard": "Du schon wieder, mit derselben fünfzig siebzig Thai, weisst du, was die in meinem Lager wert wäre? Nichts, aber für alle anderen wird sie teurer."
+ },
+ {
+  "key": "dlg.h1.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.014,
+  "text": "Siebenundvierzig Brainrot-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
+  "spoken": "Siebenundvierzig Brain-Rott-Terminals plärren hier noch. Gestern waren es achtundvierzig — eins ist endlich an einem Speicherleck verreckt, und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt.",
+  "heard": "Siebenundvierzig Brainrod Terminals plärren hier noch, gestern waren es achtundvierzig, eins ist endlich an einem Speicherleck verreckt und der halbe Block droht schon mit Kündigung, weil Tutenfante Brüllo hängt."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.4",
+  "speaker": "ilsabe",
+  "cer": 0.014,
+  "text": "Ohne mein Kapital hätte hier niemand auch nur ein mittelmäßiges Schwert! Es ist Zeit zu bauen — also: Wollt ihr jetzt Premium-Ausrüstung mit Frühbucher-Aufschlag kaufen, oder schreibt ihr einen bösen Forenbeitrag?",
+  "spoken": "Ohne mein Kapital hätte hier niemand auch nur ein mittelmäßiges Schwert! Es ist Zeit zu bauen — also: Wollt ihr jetzt Premium-Ausrüstung mit Frühbucher-Aufschlag kaufen, oder schreibt ihr einen bösen Forenbeitrag?",
+  "heard": "Ohne mein Kapital hätte hier niemand auch nur ein mittelmässiges Schwert. Es ist Zeit zu bauen, also wollt ihr jetzt Premiumausrüstung mit Frühbuchaufschlag kaufen oder schreibt ihr einen bösen Forenbeitrag?"
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.1",
+  "speaker": "narrator",
+  "cer": 0.014,
+  "text": "Linus liest eure Mitschrift von Altmans Beichte zweimal, kippt fast vom Bürostuhl und klatscht so laut in die Hände, dass zwei Terminals neu booten.",
+  "spoken": "Linus liest eure Mitschrift von Altmans Beichte zweimal, kippt fast vom Bürostuhl und klatscht so laut in die Hände, dass zwei Terminals neu booten.",
+  "heard": "Linus liest eure Mitschrift von Altmanns Beichte zweimal, kippt fast vom Bürostuhl und klatscht so laut in die Hände, dass zwei Terminals neu boten."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.7",
+  "speaker": "ottilie",
+  "cer": 0.014,
+  "text": "Mit seinen fünf Optiken überwacht Marc inzwischen jeden Klick in der Signalwacht — immerhin habe ich heimlich einen Paket-Sniffer drangehängt.",
+  "spoken": "Mit seinen fünf Optiken überwacht Marc inzwischen jeden Klick in der Signalwacht — immerhin habe ich heimlich einen Paket-Sniffer drangehängt.",
+  "heard": "Mit seinen fünf Optiken überwacht Mark inzwischen jeden Klick in der Signalwacht, immerhin habe ich heimlich einen Paketsniffer drangehängt."
+ },
+ {
+  "key": "dlg.n5.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.014,
+  "text": "Besorgt mir heimlich zwei Stück! Ilya muss davon nichts wissen — wer als Erster sieht, wann die nächste Hype-Welle rollt, hebt rechtzeitig die Preise an.",
+  "spoken": "Besorgt mir heimlich zwei Stück! Ilya muss davon nichts wissen — wer als Erster sieht, wann die nächste Hype-Welle rollt, hebt rechtzeitig die Preise an.",
+  "heard": "Besorgt mir heimlich zwei Stück, Ilja muss davon nichts wissen, wer als erster sieht, wann die nächste Hypewelle rollt, hebt rechtzeitig die Preise an."
+ },
+ {
+  "key": "dlg.h7.hint.1",
+  "speaker": "merle",
+  "cer": 0.013,
+  "text": "Die Prompt-Seher schnüffeln mit ihren Optiken am Live-Datenstrom. Nehmt drei von ihnen auseinander — irgendetwas an Altmans angeblicher Intelligenz stinkt gewaltig.",
+  "spoken": "Die Prompt-Seher schnüffeln mit ihren Optiken am Live-Datenstrom. Nehmt drei von ihnen auseinander — irgendetwas an Altmans angeblicher Intelligenz stinkt gewaltig.",
+  "heard": "Die Promptseher schnüffeln mit ihren Optiken am Live-Datenstrom.  Nehmt drei von ihnen auseinander, irgendetwas an Altmanns angeblicher Intelligenz stinkt gewaltig."
+ },
+ {
+  "key": "dlg.h8.hint.1",
+  "speaker": "merle",
+  "cer": 0.013,
+  "text": "RAM Altman hockt mitten zwischen seinen gestapelten Speicherracks. Er wird euch sofort eure Grafikkarte abschwatzen wollen — nicht zuhören, einfach draufhauen.",
+  "spoken": "Ramm Altman hockt mitten zwischen seinen gestapelten Speicherracks. Er wird euch sofort eure Grafikkarte abschwatzen wollen — nicht zuhören, einfach draufhauen.",
+  "heard": "Ram Altmann hockt mitten zwischen seinen gestapelten Speicherracks. Er wird euch sofort eure Grafikkarte abschwatzen wollen, nicht zuhören, einfach draufhauen."
+ },
+ {
+  "key": "dlg.h9.talk.merle.4",
+  "speaker": "merle",
+  "cer": 0.013,
+  "text": "Und Greg hat für diese Luftnummer monatelang originalverpackte Paletten bewacht! Gut, dass ihr ihm den Dienstausweis abgenommen habt — endlich ist der Spuk vorbei.",
+  "spoken": "Und Greg hat für diese Luftnummer monatelang originalverpackte Paletten bewacht! Gut, dass ihr ihm den Dienstausweis abgenommen habt — endlich ist der Spuk vorbei.",
+  "heard": "Und Greg hat für diese Luftnummer monatelang original verpackte Paletten bewacht.  Gut, dass ihr ihm den Dienstausweis abgenommen habt, endlich ist der Spuk vorbei."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.8",
+  "speaker": "ottilie",
+  "cer": 0.013,
+  "text": "Ein Governance-Vertrag pro Brainrot-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
+  "spoken": "Ein Governance-Vertrag pro Brain-Rott-Terminal — am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen.",
+  "heard": "Ein Governance-Vertrag pro Brain-Rot Terminal, am Ende zahlen immer die Kunden und die Leute an den Tastaturen, niemals die Jungs mit den sieben Billionen."
+ },
+ {
+  "key": "dlg.h14.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.013,
+  "text": "Noch ein „unzerstörbarer“ FSD-Frachter hat im Schrottsektor einen Laternenpfahl umarmt. Angeblich Revision zwei — und sein Prüfsiegel ist sauber abgekratzt.",
+  "spoken": "Noch ein „unzerstörbarer“ Eff-Ess-De-Frachter hat im Schrottsektor einen Laternenpfahl umarmt. Angeblich Revision zwei — und sein Prüfsiegel ist sauber abgekratzt.",
+  "heard": "Noch ein unzerstörbarer FSD-Frachter hat im Schrotzsektor einen Laternenpfahl umarmt, angeblich Revision zwei und sein Prüfsiegel ist sauber abgekratzt."
+ },
+ {
+  "key": "bark.abbot.death",
+  "speaker": "abbot",
+  "cer": 0.013,
+  "text": "Lies das Login-Log… der Typ weiß nicht mal, auf welcher Taste der Heiltrank liegt…",
+  "spoken": "Lies das Login-Log… der Typ weiß nicht mal, auf welcher Taste der Heiltrank liegt…",
+  "heard": "Liess das Login-Log, der Typ weiss nicht mal, auf welcher Taste der Heiltrank liegt."
+ },
+ {
+  "key": "bark.thrall.fall",
+  "speaker": "narrator",
+  "cer": 0.013,
+  "text": "Wieder nur aufgeblähte Billig-Akkus mit Klebeband — laut Produktseite ein Feature.",
+  "spoken": "Wieder nur aufgeblähte Billig-Akkus mit Klebeband — laut Produktseite ein Feature.",
+  "heard": "Wieder nur aufgeblähte Billig-Akkus mit Klebeband, laut Produktseite ein Feature."
+ },
+ {
+  "key": "dlg.h5.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.012,
+  "text": "Marc steht an seinem Stand und pitcht wahrscheinlich gerade einem Streuner ein KI-Abo.",
+  "spoken": "Marc steht an seinem Stand und pitcht wahrscheinlich gerade einem Streuner ein Ka-I-Abo.",
+  "heard": "Mark steht an seinem Stand und pitcht wahrscheinlich gerade einem Streuner ein KI-Abo."
+ },
+ {
+  "key": "dlg.n2.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.012,
+  "text": "Im Kaltarchiv hängen noch alte Git-Commit-Tags an den Servern — von den drei unbezahlten Open-Source-Maintainern, deren Code das ganze Billionen-KI-Imperium am Laufen hält.",
+  "spoken": "Im Kaltarchiv hängen noch alte Git-Commit-Tags an den Servern — von den drei unbezahlten Open-Source-Maintainern, deren Code das ganze Billionen-Ka-I-Imperium am Laufen hält.",
+  "heard": "Im Kaltarchiv hängen noch alte Gitcomit-Tags an den Servern von den drei unbezahlten Open-Source-Maintainern, deren Code das ganze Billionen-KI-Imperium am Laufen hält."
+ },
+ {
+  "key": "dlg.n13.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.012,
+  "text": "Im Süden bei den Rack-Pylonen, gleich hinter Altmans endloser Grafikkarten-Lagerhalle.",
+  "spoken": "Im Süden bei den Rack-Pylonen, gleich hinter Altmans endloser Grafikkarten-Lagerhalle.",
+  "heard": "Im Süden bei den Rackpylonen, gleich hinter Altmanns endloser Grafikkartenlagerhalle."
+ },
+ {
+  "key": "dlg.h10.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.012,
+  "text": "Schluss mit Pause! Musk schmollt auf X, Altman wurde mit Actually Indians erwischt — und prompt blockiert draußen am Sektortor Maude mit einem Schnecken-Schild, einem vierzigseitigen Safety-PDF und der Behauptung, ab heute gehe es um „Superintelligenz“.",
+  "spoken": "Schluss mit Pause! Musk schmollt auf Iks, Altman wurde mit Actually Indians erwischt — und prompt blockiert draußen am Sektortor Maude mit einem Schnecken-Schild, einem vierzigseitigen Safety-Pe-De-Eff und der Behauptung, ab heute gehe es um „Superintelligenz“.",
+  "heard": "Schluss mit Pause, Musk schmollt auf X, Altmann wurde mit Actually Indians erwischt und prompt blockiert draussen am Sektortor Maud mit einem Schneckenschild, einem vierzigseitigen Safety-PDF und der Behauptung, ab heute gehe es um Superintelligenz."
+ },
+ {
+  "key": "dlg.n7.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.012,
+  "text": "An den Mauern der Signalwacht — sucht nach dem letzten verwehten Governance-Vertrag.",
+  "spoken": "An den Mauern der Signalwacht — sucht nach dem letzten verwehten Governance-Vertrag.",
+  "heard": "An den Mauern der Signalwacht sucht nach dem letzten verwehten Governance-Vertrag."
+ },
+ {
+  "key": "dlg.n7.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.012,
+  "text": "Ich habe mich selbst als „Chef-Berater für ethische Superintelligenz-Governance“ eingetragen — wenn AI und SI platzen, verdient man am meisten an den Untersuchungsausschüssen!",
+  "spoken": "Ich habe mich selbst als „Chef-Berater für ethische Superintelligenz-Governance“ eingetragen — wenn Eh-Ai und Ess-Ai platzen, verdient man am meisten an den Untersuchungsausschüssen!",
+  "heard": "Ich habe mich selbst als Chefberater für ethische Superintelligenzgovernance eingetragen, wenn EI und SI platzen, verdient man am meisten an den Untersuchungsausschüssen."
+ },
+ {
+  "key": "bark.sehglas.find",
+  "speaker": "narrator",
+  "cer": 0.012,
+  "text": "Zwei Prompt-Optiken gesichert — und der Datenstrom macht verdächtig oft Mittagspause.",
+  "spoken": "Zwei Prompt-Optiken gesichert — und der Datenstrom macht verdächtig oft Mittagspause.",
+  "heard": "Zwei Promptoptiken gesichert und der Datenstrom macht verdächtig oft Mittagspause."
+ },
+ {
+  "key": "dlg.h6.offer.2",
+  "speaker": "merle",
+  "cer": 0.011,
+  "text": "Ilya. Ehemaliger Chef-Wissenschaftler drüben in Altmans Speicherpark — bis zur kleinen Meinungsverschiedenheit im Vorstand. Wart ihr das, die gerade Musks Gigafabrik zerlegt haben?",
+  "spoken": "Ilya. Ehemaliger Chef-Wissenschaftler drüben in Altmans Speicherpark — bis zur kleinen Meinungsverschiedenheit im Vorstand. Wart ihr das, die gerade Musks Gigafabrik zerlegt haben?",
+  "heard": "Ilya, ehemaliger Chefwissenschaftler drüben in Altmanns Speicherpark, bis zur kleinen Meinungsverschiedenheit im Vorstand. Wart ihr das, die gerade Musks Gigafabrik zerlegt haben?"
+ },
+ {
+  "key": "dlg.n2.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Drei Git-Commit-Tags an den Racks im Kaltarchiv. Mehr brauche ich heute nicht für meinen Blutdruck.",
+  "spoken": "Drei Git-Commit-Tags an den Racks im Kaltarchiv. Mehr brauche ich heute nicht für meinen Blutdruck.",
+  "heard": "Drei Gitkommittags an den Racks im Kaltarchiv, mehr brauche ich heute nicht für meinen Blutdruck."
+ },
+ {
+  "key": "dlg.h15.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Drei Benchmark-Scherben müssen es sein. Sammelt alle drei ein, bevor Musks PR-Bots drüberfegen.",
+  "spoken": "Drei Benchmark-Scherben müssen es sein. Sammelt alle drei ein, bevor Musks Pe-Er-Bots drüberfegen.",
+  "heard": "Drei Benchmark-Scherben müssen es sein, sammelt alle drei ein, bevor Musks PR-Boots drüberfegen."
+ },
+ {
+  "key": "dlg.n9.done.1",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Noch tadellos in Schuss. Nicht mal ein proprietärer Ladeanschluss — mir kommen fast die Tränen.",
+  "spoken": "Noch tadellos in Schuss. Nicht mal ein proprietärer Ladeanschluss — mir kommen fast die Tränen.",
+  "heard": "Noch tadellos in Schuss, nicht mal ein proprietärer Ladeanschluss mir kommen fast die Tränen."
+ },
+ {
+  "key": "dlg.n10.offer.1",
+  "speaker": "jorin",
+  "cer": 0.011,
+  "text": "Die Akkuknechte in Musks Gigafabrik — habt ihr gesehen, wie deren Gehäuse vor Überhitzung glühen?",
+  "spoken": "Die Akkuknechte in Musks Gigafabrik — habt ihr gesehen, wie deren Gehäuse vor Überhitzung glühen?",
+  "heard": "Die Akkuknechte in Musks Gigafabrik, habt ihr gesehen, wie deren Gehäuse vor Überhitzung glühen?"
+ },
+ {
+  "key": "dlg.n15.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.011,
+  "text": "Verträge bleiben immer am Maschendraht hängen — schaut bei der Ruine im Westen des Speicherparks.",
+  "spoken": "Verträge bleiben immer am Maschendraht hängen — schaut bei der Ruine im Westen des Speicherparks.",
+  "heard": "Verträge bleiben immer am Maschendraht hängen, schaut bei der Ruine im Westen des Speicherparks."
+ },
+ {
+  "key": "dlg.h10.talk.jorin.1",
+  "speaker": "jorin",
+  "cer": 0.011,
+  "text": "Ihr räumt Maudes Schnecken-Barrikade weg. Sehr gut — endlich mal wieder Bewegung in den Benchmarks.",
+  "spoken": "Ihr räumt Maudes Schnecken-Barrikade weg. Sehr gut — endlich mal wieder Bewegung in den Benchmarks.",
+  "heard": "Ihr räumt Maudes Schneckenbarrikade weg, sehr gut, endlich mal wieder Bewegung in den Benchmarks."
+ },
+ {
+  "key": "dlg.n7.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.011,
+  "text": "Ein allerletzter Governance-Vertrag weht noch irgendwo an den Mauern der Signalwacht herum.",
+  "spoken": "Ein allerletzter Governance-Vertrag weht noch irgendwo an den Mauern der Signalwacht herum.",
+  "heard": "Ein allerletzter Governance Vertrag weht noch irgendwo an den Mauern der Signalwacht herum."
+ },
+ {
+  "key": "bark.maude.3f",
+  "speaker": "maude",
+  "cer": 0.011,
+  "text": "Lasst die Superintelligenz das in Ruhe herausfinden. Langsam. Gründlich. Nach dem Börsengang.",
+  "spoken": "Lasst die Superintelligenz das in Ruhe herausfinden. Langsam. Gründlich. Nach dem Börsengang.",
+  "heard": "Lass die Superintelligenz das in Ruhe herausfinden, langsam, gründlich, nach dem Börsengang."
+ },
+ {
+  "key": "dlg.h1.done.1",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Her damit. Mal sehen, welche revolutionäre Ingenieurskunst diesmal gegen eine Holzkiste verloren hat.",
+  "spoken": "Her damit. Mal sehen, welche revolutionäre Ingenieurskunst diesmal gegen eine Holzkiste verloren hat.",
+  "heard": "Heer damit. Mal sehen, welche revolutionäre Ingenieurskunst diesmal gegen eine Holzkiste verloren hat."
+ },
+ {
+  "key": "dlg.h2.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Hinter dem Sektortor ins Kaltarchiv. Vier Farm-Bots zerlegen und den Geister-Piloten aus dem Stuhl kicken.",
+  "spoken": "Hinter dem Sektortor ins Kaltarchiv. Vier Farm-Bots zerlegen und den Geister-Piloten aus dem Stuhl kicken.",
+  "heard": "Hinter dem Sektortor ins Kaltarchiv vier Farmboots zerlegen und den Geisterpiloten aus dem Stuhl kicken."
+ },
+ {
+  "key": "dlg.h3.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Fast tut er mir leid. Aber nur fast — wer Boost-Accounts verkauft, landet bei mir ohnehin auf der Sperrliste.",
+  "spoken": "Fast tut er mir leid. Aber nur fast — wer Boost-Accounts verkauft, landet bei mir ohnehin auf der Sperrliste.",
+  "heard": "Fast tut er mir leid, aber nur fast, wer Boost-Accounts verkauft, landet bei mir ohnehin auf der Sperrliste."
+ },
+ {
+  "key": "dlg.h9.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.01,
+  "text": "Ihr habt RAM Altman wirklich umgehauen — und sein großes Geheimnis direkt aus ihm herausgeprügelt?",
+  "spoken": "Ihr habt Ramm Altman wirklich umgehauen — und sein großes Geheimnis direkt aus ihm herausgeprügelt?",
+  "heard": "Ihr habt Ram Altman wirklich umgehauen und sein grosses Geheimnis direkt aus ihm herausgeprügelt?"
+ },
+ {
+  "key": "dlg.h9.talk.merle.7",
+  "speaker": "merle",
+  "cer": 0.01,
+  "text": "Gregs Rolle ist übrigens das Einzige im ganzen Speicherpark, das nie ein Quartalsziel verfehlt hat.",
+  "spoken": "Gregs Rolle ist übrigens das Einzige im ganzen Speicherpark, das nie ein Quartalsziel verfehlt hat.",
+  "heard": "Greggs Rolle ist übrigens das einzige im ganzen Speicherpark, das nie ein Quartalsziel verfehlt hat."
+ },
+ {
+  "key": "dlg.h15.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.01,
+  "text": "Legt die Scherben zusammen. Und schneidet euch nicht — das ist billiges Plexiglas aus einer Pressekonferenz.",
+  "spoken": "Legt die Scherben zusammen. Und schneidet euch nicht — das ist billiges Plexiglas aus einer Pressekonferenz.",
+  "heard": "Legt die Scherben zusammen und schneidet euch nicht, das ist billiges Plexiglas aus einer Pressekonferenz."
+ },
+ {
+  "key": "dlg.n11.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.01,
+  "text": "Ihr geht in Musks Gigafabrik? Genial — fischt mir dort bitte meine lose Scalper-Tabelle aus der Versandhalle.",
+  "spoken": "Ihr geht in Musks Gigafabrik? Genial — fischt mir dort bitte meine lose Scalper-Tabelle aus der Versandhalle.",
+  "heard": "Ihr geht in Musks Gigafabrik? Genial! Fischt mir dort bitte meine lose Scalper-Tabelle aus der Versandhalle."
+ },
+ {
+  "key": "dlg.n14.done.2",
+  "speaker": "merle",
+  "cer": 0.01,
+  "text": "Er hat es komplett gewusst — und ist trotzdem wegen des kostenlosen Matcha-Automaten geblieben. Wahnsinn.",
+  "spoken": "Er hat es komplett gewusst — und ist trotzdem wegen des kostenlosen Matcha-Automaten geblieben. Wahnsinn.",
+  "heard": "Er hat es komplett gewusst und ist trotzdem wegen des kostenlosen Matcha-Automaten geblieben. Wahnsinn!"
+ },
+ {
+  "key": "dlg.n6.done.3",
+  "speaker": "jorin",
+  "cer": 0.01,
+  "text": "Der nächste Umbau geht aufs Haus — plus extra Taschenplatz für euren Durchmarsch durchs Sektortor.",
+  "spoken": "Der nächste Umbau geht aufs Haus — plus extra Taschenplatz für euren Durchmarsch durchs Sektortor.",
+  "heard": "Der nächste Umbau geht aufs Haus plus extra Taschenplatz für euren Durchmarsch durchs Sektortor."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.009,
+  "text": "Oh, stark! Ihr habt das Finanz-Log gelesen — endlich mal Leute mit echter Due Diligence. Dann sparen wir uns das Intro-Deck.",
+  "spoken": "Oh, stark! Ihr habt das Finanz-Log gelesen — endlich mal Leute mit echter Due Diligence. Dann sparen wir uns das Intro-Deck.",
+  "heard": "Oh, stark! Ihr habt das Finanzlog gelesen, endlich mal Leute mit echter Due Diligence. Dann sparen wir uns das Intro-Deck."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Respekt an die Crew in Bangalore — schneller als jedes Rechenzentrum und definitiv unterbezahlt. Die haben Altman gerade ein Ticket geschrieben: „Bitte keine Fragen mehr nach dem Sinn des Lebens. Und wir wollen eine Gehaltserhöhung.“",
+  "spoken": "Respekt an die Crew in Bangalore — schneller als jedes Rechenzentrum und definitiv unterbezahlt. Die haben Altman gerade ein Ticket geschrieben: „Bitte keine Fragen mehr nach dem Sinn des Lebens. Und wir wollen eine Gehaltserhöhung.“",
+  "heard": "Respekt an die Crew in Bangalore, schneller als jedes Rechenzentrum und definitiv unterbezahlt.  Die haben Altmann gerade ein Ticket geschrieben, bitte keine Fragen mehr nach dem Sinn des Lebens, und wir wollen eine Gehaltserhöhung."
+ },
+ {
+  "key": "dlg.n3.done.3",
+  "speaker": "jorin",
+  "cer": 0.009,
+  "text": "Nehmt das Material, und die nächste Modifikation geht aufs Haus — ordentlich verlötet, null geschmolzene Stecker.",
+  "spoken": "Nehmt das Material, und die nächste Modifikation geht aufs Haus — ordentlich verlötet, null geschmolzene Stecker.",
+  "heard": "Nehmt das Material und die nächste Modifikation geht aufs Haus ordentlich verlötet null geschmolzene Stecker."
+ },
+ {
+  "key": "dlg.n4.done.3",
+  "speaker": "merle",
+  "cer": 0.009,
+  "text": "Hier, zweihundertfünfzig Gold und mehr Platz in der Tasche — danke, dass ihr ihn aus dem Keynote-Koma geholt habt.",
+  "spoken": "Hier, zweihundertfünfzig Gold und mehr Platz in der Tasche — danke, dass ihr ihn aus dem Keynote-Koma geholt habt.",
+  "heard": "Hier zweihundertfünfzig Gold und mehr Platz in der Tasche, danke, dass ihr ihn aus dem Keynote-Koma geholt habt."
+ },
+ {
+  "key": "dlg.n5.hint.1",
+  "speaker": "ilsabe",
+  "cer": 0.009,
+  "text": "Vier Prompt-Seher im Speicherpark, zwei heile Optiken. Dafür liegt hier ein richtig edles Visier für euch bereit.",
+  "spoken": "Vier Prompt-Seher im Speicherpark, zwei heile Optiken. Dafür liegt hier ein richtig edles Visier für euch bereit.",
+  "heard": "Vier prompt Seher im Speicherpark zwei heile Optiken. Dafür liegt hier ein richtig edles Visier für euch bereit."
+ },
+ {
+  "key": "dlg.n8.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Das rote Prüfsiegel liegt beim zweiten Frachter im Schrottsektor — leuchtet greller als ein Pflicht-Cookie-Banner.",
+  "spoken": "Das rote Prüfsiegel liegt beim zweiten Frachter im Schrottsektor — leuchtet greller als ein Pflicht-Cookie-Banner.",
+  "heard": "Das rote Prüfsiegel liegt beim zweiten Frachter im Schrottsektor, leuchtet greller als ein Pflicht-Cookie-Banner."
+ },
+ {
+  "key": "dlg.n9.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Bringt sie mir. Sechzig Gold und mehr Taschenplatz — ich will dieses Museumsexemplar funktionierender Technik retten.",
+  "spoken": "Bringt sie mir. Sechzig Gold und mehr Taschenplatz — ich will dieses Museumsexemplar funktionierender Technik retten.",
+  "heard": "Bringt sie mir! Sechzig Gold und mehr Taschenplatz! Ich will dieses Museumsexemplar funktionierender Technik retten!"
+ },
+ {
+  "key": "dlg.n9.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "An den Racks im Kaltarchiv — sucht nach dem einzigen grünen Licht, das nicht versucht, euch ein Abo zu verkaufen.",
+  "spoken": "An den Racks im Kaltarchiv — sucht nach dem einzigen grünen Licht, das nicht versucht, euch ein Abo zu verkaufen.",
+  "heard": "An den Racks im Kaltarchiv sucht nach dem einzigen grünen Licht, das nicht versucht, euch ein Abo zu verkaufen."
+ },
+ {
+  "key": "dlg.n9.done.3",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Sechzig Gold. Die LED stelle ich mir auf den Schreibtisch — als Mahnmal, wie Technik vor der KI-Blase funktioniert hat.",
+  "spoken": "Sechzig Gold. Die El-E-De stelle ich mir auf den Schreibtisch — als Mahnmal, wie Technik vor der Ka-I-Blase funktioniert hat.",
+  "heard": "Sechzig Gold. Die LED stelle ich mir auf den Schreibtisch als Mahnmal, wie Technik vor der KI-Blase funktioniert hat."
+ },
+ {
+  "key": "dlg.h16.offer.4",
+  "speaker": "jorin",
+  "cer": 0.009,
+  "text": "Zwei Hydraulik-Lanzer stehen vor dem Terminal. Nehmt sie gleich mit auseinander — kostenlose Langzeit-Belastungsprobe.",
+  "spoken": "Zwei Hydraulik-Lanzer stehen vor dem Terminal. Nehmt sie gleich mit auseinander — kostenlose Langzeit-Belastungsprobe.",
+  "heard": "Zwei Hydrauliklanzer stehen vor dem Terminal. Nehmt sie gleich mit auseinander, kostenlose Langzeitbelastungsprobe."
+ },
+ {
+  "key": "dlg.h17.offer.1",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Zwei Typen haben diesen ganzen Zirkus zusammengehalten: Musk hat die Show gemacht, Marc hat die Schecks geschrieben.",
+  "spoken": "Zwei Typen haben diesen ganzen Zirkus zusammengehalten: Musk hat die Show gemacht, Marc hat die Schecks geschrieben.",
+  "heard": "Zwei Typen haben diesen ganzen Zirkus zusammengehalten. Musk hat die Show gemacht, Mark hat die Schecks geschrieben."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Talk is cheap. Zeigt mir den Code. Ich glaube keinem Podcast, keinem Stempel und keinem Manifest — nur dem Commit-Log.",
+  "spoken": "Talk is cheap. Zeigt mir den Code. Ich glaube keinem Podcast, keinem Stempel und keinem Manifest — nur dem Commit-Log.",
+  "heard": "Talk is cheap, zeigt mir den Code. Ich glaube keinem Podcast, keinem Stempel und keinem Manifest, nur dem Commitlog."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Treten wir einen Schritt zurück — gleich gönne ich mir das Vergnügen, sein Lieblings-Terminal vom Netz zu nehmen.",
+  "spoken": "Treten wir einen Schritt zurück — gleich gönne ich mir das Vergnügen, sein Lieblings-Terminal vom Netz zu nehmen.",
+  "heard": "Treten wir einen Schritt zurück, gleich gönne ich mir das Vergnügen, sein Lieblingsterminal vom Netz zu nehmen."
+ },
+ {
+  "key": "dlg.n10.hint.1",
+  "speaker": "jorin",
+  "cer": 0.009,
+  "text": "Vier Akkuknechte in der Gigafabrik. Wenn sie kippen, gehen die Zellen sofort hoch — Sicherheitsabstand einhalten.",
+  "spoken": "Vier Akkuknechte in der Gigafabrik. Wenn sie kippen, gehen die Zellen sofort hoch — Sicherheitsabstand einhalten.",
+  "heard": "Vier Akkuknechte in der Gigafabrik, wenn sie kippen, gehen die Zellen sofort hoch, Sicherheitsabstand einhalten."
+ },
+ {
+  "key": "dlg.n12.offer.1",
+  "speaker": "merle",
+  "cer": 0.009,
+  "text": "Gregs alter Firmen-Rollkoffer liegt immer noch ausgeschlachtet zwischen leeren GPU-Kartons im Speicherpark herum.",
+  "spoken": "Gregs alter Firmen-Rollkoffer liegt immer noch ausgeschlachtet zwischen leeren Ge-Pe-U-Kartons im Speicherpark herum.",
+  "heard": "Greggs alter Firmenrollkoffer liegt immer noch ausgeschlachtet zwischen leeren GPU-Kartons im Speicherpark herum."
+ },
+ {
+  "key": "dlg.n12.offer.2",
+  "speaker": "merle",
+  "cer": 0.009,
+  "text": "Holt mir wenigstens die robuste Rolle davon — das Einzige an diesem ganzen Laden, das wirklich etwas getragen hat.",
+  "spoken": "Holt mir wenigstens die robuste Rolle davon — das Einzige an diesem ganzen Laden, das wirklich etwas getragen hat.",
+  "heard": "Holt mir wenigstens die robuste Rolle davon, das einzige an diesem ganzen Laden, das wirklich etwas getragen hat."
+ },
+ {
+  "key": "dlg.n12.done.2",
+  "speaker": "merle",
+  "cer": 0.009,
+  "text": "Die stelle ich mir neben den Dummy-Wafer ins Regal, damit ich nie wieder auf „Exponentielles Wachstum“ reinfalle.",
+  "spoken": "Die stelle ich mir neben den Dummy-Wafer ins Regal, damit ich nie wieder auf „Exponentielles Wachstum“ reinfalle.",
+  "heard": "Die stelle ich mir neben den Dummywarfer ins Regal, damit ich nie wieder auf exponentielles Wachstum reinfalle."
+ },
+ {
+  "key": "dlg.h10.done.2",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Alle vier sind sich zum ersten Mal einig — ganz ohne Ethik-Beirat und ohne Risikopapier: Wir räumen das Sektortor.",
+  "spoken": "Alle vier sind sich zum ersten Mal einig — ganz ohne Ethik-Beirat und ohne Risikopapier: Wir räumen das Sektortor.",
+  "heard": "Alle vier sind sich zum ersten Mal einig, ganz ohne Ethikbeirat und ohne Risikopapier, wir räumen das Sektortor."
+ },
+ {
+  "key": "dlg.h10.done.6",
+  "speaker": "ilsabe",
+  "cer": 0.009,
+  "text": "Mein schöner Ethik-Beratervertrag ist vom Tisch — schade, damit hätten wir die nächste Förderrunde locker verdoppelt.",
+  "spoken": "Mein schöner Ethik-Beratervertrag ist vom Tisch — schade, damit hätten wir die nächste Förderrunde locker verdoppelt.",
+  "heard": "Mein schöner Ethik-Beratervertrag ist vom Tisch, schade, damit hätten wir die nächste Förderrunde locker verdoppelt."
+ },
+ {
+  "key": "bark.altman.2a",
+  "speaker": "altman",
+  "cer": 0.009,
+  "text": "Eine 5070 Ti. Am Release-Tag. Für dich. Weißt du, wie viel Superintelligenz man damit hätte simulieren können? Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen. Nur zum Haben. Und dann kostet die nächste das Dreifache.",
+  "spoken": "Eine fünfzig-siebzig Tai. Am Release-Tag. Für dich. Weißt du, wie viel Superintelligenz man damit hätte simulieren können? Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen. Nur zum Haben. Und dann kostet die nächste das Dreifache.",
+  "heard": "Eine Fünfzig-siebzig-Thai am Releasetag. Für dich. Weisst du, wie viel Superintelligenz man damit hätte simulieren können? Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen, nur zum Haben, und dann kostet die nächste das Dreifache."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.1",
+  "speaker": "jorin",
+  "cer": 0.008,
+  "text": "Linus schickt euch. Klar — immer wenn irgendwo ein Stromstecker schmilzt oder die Spaltmaße Finger einklemmen, steht ihr bei mir.",
+  "spoken": "Linus schickt euch. Klar — immer wenn irgendwo ein Stromstecker schmilzt oder die Spaltmaße Finger einklemmen, steht ihr bei mir.",
+  "heard": "Linus schickt euch, klar, immer wenn irgendwo ein Stromstecker schmilzt oder die Spaltmasse Finger einklemmen, steht ihr bei mir."
+ },
+ {
+  "key": "dlg.h9.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.008,
+  "text": "Lasst mich das noch einmal langsam wiederholen: AI stand niemals für Artificial Intelligence — sondern für Actually Indians?",
+  "spoken": "Lasst mich das noch einmal langsam wiederholen: Eh-Ai stand niemals für Artificial Intelligence — sondern für Actually Indians?",
+  "heard": "Lasst mich das noch einmal langsam wiederholen, AI stand niemals für Artificial Intelligence, sondern für Actually Indians?"
+ },
+ {
+  "key": "dlg.n5.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.008,
+  "text": "Nehmt das Visier. Der Vorbesitzer hat versehentlich in die ungeschönte Bilanz geschaut und gekündigt — absolutes Schnäppchen.",
+  "spoken": "Nehmt das Visier. Der Vorbesitzer hat versehentlich in die ungeschönte Bilanz geschaut und gekündigt — absolutes Schnäppchen.",
+  "heard": "Nehmt das Visier, der Vorbesitzer hat versehentlich in die ungeschönte Bilanz geschaut und gekündigt, absolutes Schnäppchen."
+ },
+ {
+  "key": "dlg.h14.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.008,
+  "text": "Derselbe Schrottbrecher wie vorhin? Nein, ein neuer — die Dinger vermehren sich schneller als ungefragte KI-Buttons in jeder Software.",
+  "spoken": "Derselbe Schrottbrecher wie vorhin? Nein, ein neuer — die Dinger vermehren sich schneller als ungefragte Ka-I-Buttons in jeder Software.",
+  "heard": "Derselbe Schrottbrecher wie vorhin? Nein, ein neuer, die Dinger vermehren sich schneller als ungefragte KI-Buttons in jeder Software."
+ },
+ {
+  "key": "dlg.h18.hint.1",
+  "speaker": "merle",
+  "cer": 0.008,
+  "text": "Schnappt euch zwei Prompt-Optiken von den Prompt-Sehern im Speicherpark und bringt sie mir — ich will die echte Latenz sehen.",
+  "spoken": "Schnappt euch zwei Prompt-Optiken von den Prompt-Sehern im Speicherpark und bringt sie mir — ich will die echte Latenz sehen.",
+  "heard": "Schnappt euch zwei Promptoptiken von den Promptsehern im Speicherpark und bringt sie mir, ich will die echte Latenz sehen."
+ },
+ {
+  "key": "dlg.n13.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.008,
+  "text": "Vier Prompt-Optiken sind schon im Umlauf — aber die fünfte liegt tief im Speicherpark, wo sich niemand ohne Spesenkonto hintraut.",
+  "spoken": "Vier Prompt-Optiken sind schon im Umlauf — aber die fünfte liegt tief im Speicherpark, wo sich niemand ohne Spesenkonto hintraut.",
+  "heard": "Vier Promptoptiken sind schon im Umlauf, aber die fünfte liegt tief im Speicherpark, wo sich niemand ohne Spesenkonto hintraut."
+ },
+ {
+  "key": "dlg.n7.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.008,
+  "text": "Bringt mir das Papier — zweihundert Gold! Und ich zeige euch dafür mein brillantestes Pivot-Konzept für die Zeit nach der KI-Blase.",
+  "spoken": "Bringt mir das Papier — zweihundert Gold! Und ich zeige euch dafür mein brillantestes Pivot-Konzept für die Zeit nach der Ka-I-Blase.",
+  "heard": "Bringt mir das Papier zweihundert Gold. Und ich zeige euch dafür mein brillantestes Pivotkonzept für die Zeit nach der KI-Blase."
+ },
+ {
+  "key": "bark.altman.2c",
+  "speaker": "altman",
+  "cer": 0.008,
+  "text": "Sinnlos. Völlig sinnlos. Ein Junge, eine Karte, ein Traum. Ich hab sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt.",
+  "spoken": "Sinnlos. Völlig sinnlos. Ein Junge, eine Karte, ein Traum. Ich hab sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt.",
+  "heard": "Sinnlos, völlig sinnlos, ein Junge, eine Karte, ein Traum, ich habe sieben Billionen, eine Lagerhalle und keinen Plan. Rate mal, wer gewinnt."
+ },
+ {
+  "key": "dlg.h1.done.3",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Zwölf „Supercomputer-Module“ laut Pressemitteilung — und im Laderaum lagen nur Luftpolsterfolie und ein Zettel „Kommt im nächsten Quartal“, sagt ihr?",
+  "spoken": "Zwölf „Supercomputer-Module“ laut Pressemitteilung — und im Laderaum lagen nur Luftpolsterfolie und ein Zettel „Kommt im nächsten Quartal“, sagt ihr?",
+  "heard": "Zwölf Supercomputermodule laut Pressemitteilung und im Laderaum lagen nur Luftpolsterfolie und ein Zettel kommt im nächsten Quartal, sagt ihr."
+ },
+ {
+  "key": "dlg.h2.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Damit niemand die IP-Adresse sieht, hat der Kerl seine alten Farm-Bots auf Vollalarm gestellt. Jeder, der anklopft, kassiert sofort einen Schattenbann.",
+  "spoken": "Damit niemand die I-Pe-Adresse sieht, hat der Kerl seine alten Farm-Bots auf Vollalarm gestellt. Jeder, der anklopft, kassiert sofort einen Schattenbann.",
+  "heard": "Damit niemand die IP-Adresse sieht, hat der Kerl seine alten Farm-Bots auf Vollalarm gestellt. Jeder, der anklopft, kassiert sofort einen Schattenband."
+ },
+ {
+  "key": "dlg.h5.done.1",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Null Reue, hundert Prozent Podcast-Vokabular. Wenn man so einen Typen ins All schießt, pitcht er den Aliens noch ein Abonnement für Sauerstoff.",
+  "spoken": "Null Reue, hundert Prozent Podcast-Vokabular. Wenn man so einen Typen ins All schießt, pitcht er den Aliens noch ein Abonnement für Sauerstoff.",
+  "heard": "Nullreue, hundert Prozent Podcast-Vokabular. Wenn man so einen Typen ins All schiesst, pitcht er den Aliens noch ein Abonnement für Sauerstoff."
+ },
+ {
+  "key": "dlg.h6.offer.6",
+  "speaker": "merle",
+  "cer": 0.007,
+  "text": "Geht rein und nehmt ihm seinen Speicherpark auseinander. Ich bleibe hier — noch einen Pitch über „Skalierung“ überlebt mein Verstand nicht.",
+  "spoken": "Geht rein und nehmt ihm seinen Speicherpark auseinander. Ich bleibe hier — noch einen Pitch über „Skalierung“ überlebt mein Verstand nicht.",
+  "heard": "geht rein und nehmt ihm seinen Speicherpark auseinander. Ich bleibe hier, noch einen Pitch über Skalierung überlebt mein Verstand nicht."
+ },
+ {
+  "key": "dlg.h6.hint.1",
+  "speaker": "merle",
+  "cer": 0.007,
+  "text": "Hinter Musks Gigafabrik durch die südliche Schleuse in Altmans Speicherpark. Folgt einfach dem Geruch von sieben Billionen verbranntem Risikokapital.",
+  "spoken": "Hinter Musks Gigafabrik durch die südliche Schleuse in Altmans Speicherpark. Folgt einfach dem Geruch von sieben Billionen verbranntem Risikokapital.",
+  "heard": "Hinter Musks Gigafabrik durch die südliche Schleuse in Altmanns Speicherpark folgt einfach dem Geruch von sieben Billionen verbranntem Risikokapital."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Und Marc sammelt schon fleißig Prompt-Optiken, weil er gerade überlegt, wie man „Actually Indians“ als exklusives Premium-Abo weiterverkauft.",
+  "spoken": "Und Marc sammelt schon fleißig Prompt-Optiken, weil er gerade überlegt, wie man „Actually Indians“ als exklusives Premium-Abo weiterverkauft.",
+  "heard": "Und Mark sammelt schon fleissig Prompt-Optiken, weil er gerade überlegt, wie man Actually Indians als exklusives Premium-Abo weiterverkauft."
+ },
+ {
+  "key": "dlg.n1.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.007,
+  "text": "Ihr lauft sowieso in den Schrottsektor? Stark — ich habe eine hochkritische Outsourcing-Mission für echte Macher. Natürlich großzügig vergütet.",
+  "spoken": "Ihr lauft sowieso in den Schrottsektor? Stark — ich habe eine hochkritische Outsourcing-Mission für echte Macher. Natürlich großzügig vergütet.",
+  "heard": "Ihr lauft sowieso in den Schrottsektor? Stark, ich habe eine hochkritische Outsourcing-Mission für echte Macher, natürlich grosszügig vergütet."
+ },
+ {
+  "key": "dlg.n1.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.007,
+  "text": "Danke. Die Folie ist aufgerissen. Großartig — niemand liest eine Datenschutzerklärung, aber fremde Investoren-Folien werden natürlich studiert.",
+  "spoken": "Danke. Die Folie ist aufgerissen. Großartig — niemand liest eine Datenschutzerklärung, aber fremde Investoren-Folien werden natürlich studiert.",
+  "heard": "Danke, die Folie ist aufgerissen. Grossartig, niemand liest eine Datenschutzerklärung, aber fremde Investorenfolien werden natürlich studiert."
+ },
+ {
+  "key": "dlg.n2.done.3",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Und genau solche Leute halten den Laden zusammen, während die Barone sich als Genies feiern. Nehmt diesen Helm — der ist wenigstens sauber dokumentiert.",
+  "spoken": "Und genau solche Leute halten den Laden zusammen, während die Barone sich als Genies feiern. Nehmt diesen Helm — der ist wenigstens sauber dokumentiert.",
+  "heard": "Und genau solche Leute halten den Laden zusammen, während die Barone sich als Genies feiern.  Nehmt diesen Helm, der ist wenigstens sauber dokumentiert."
+ },
+ {
+  "key": "dlg.n4.offer.3",
+  "speaker": "merle",
+  "cer": 0.007,
+  "text": "Mit Vernunft kommt man nicht mehr durch — schaltet seinen Firmen-Modus ab und bringt mir das Lanyard zurück, bevor er noch eine sieben-Billionen-Folie abnickt.",
+  "spoken": "Mit Vernunft kommt man nicht mehr durch — schaltet seinen Firmen-Modus ab und bringt mir das Lanyard zurück, bevor er noch eine sieben-Billionen-Folie abnickt.",
+  "heard": "Mit Vernunft kommt man nicht mehr durch, schaltet seinen Firmenmodus ab und bringt mir das Lanyard zurück, bevor er noch eine Sieben-Billionen-Folie abnickt."
+ },
+ {
+  "key": "dlg.h14.done.2",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "„Autopilot genau eine Millisekunde vor dem Aufprall deaktiviert, Haftung beim Fahrer.“ Der Rest fehlt ohne das Prüfsiegel — typische Rechtsabteilung.",
+  "spoken": "„Autopilot genau eine Millisekunde vor dem Aufprall deaktiviert, Haftung beim Fahrer.“ Der Rest fehlt ohne das Prüfsiegel — typische Rechtsabteilung.",
+  "heard": "Autopilot genau eine Millisekunde vor dem Aufprall deaktiviert, Haftung beim Fahrer, der Rest fehlt ohne das Prüfsiegel, typische Rechtsabteilung."
+ },
+ {
+  "key": "dlg.h14.done.3",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Zusammen mit dem Gefälligkeits-Siegel von Prüfer Opt-In ist es komplett: „Null Unfälle im Autopilot-Modus“ — weil er sich kurz vor jedem Baum selbst abschaltet!",
+  "spoken": "Zusammen mit dem Gefälligkeits-Siegel von Prüfer Opt-In ist es komplett: „Null Unfälle im Autopilot-Modus“ — weil er sich kurz vor jedem Baum selbst abschaltet!",
+  "heard": "Zusammen mit dem Gefälligkeitssiegel von Prüfer Opt-in ist es komplett, null Unfälle im Autopilot-Modus, weil er sich kurz vor jedem Baum selbst abschaltet."
+ },
+ {
+  "key": "dlg.h16.done.3",
+  "speaker": "jorin",
+  "cer": 0.007,
+  "text": "Die Lanzenköpfe wandern direkt in meine Schrottpresse — und danach lade ich den ganzen Bericht als dreistündiges Video mit Kapitelmarken hoch.",
+  "spoken": "Die Lanzenköpfe wandern direkt in meine Schrottpresse — und danach lade ich den ganzen Bericht als dreistündiges Video mit Kapitelmarken hoch.",
+  "heard": "Die Lanzenköpfe wandern direkt in meine Schrottpresse, und danach lade ich den ganzen Bericht als dreistündiges Video mit Kapitelmarken hoch."
+ },
+ {
+  "key": "dlg.h18.talk.merle.4",
+  "speaker": "merle",
+  "cer": 0.007,
+  "text": "Und auf Gregs Dummy-Wafer steht wörtlich „Nur für Investoren-Fotos, kein echtes Silizium“. Er wusste die ganze Zeit, dass die Racks leer sind.",
+  "spoken": "Und auf Gregs Dummy-Wafer steht wörtlich „Nur für Investoren-Fotos, kein echtes Silizium“. Er wusste die ganze Zeit, dass die Racks leer sind.",
+  "heard": "Und auf Gregs Dummywarfer steht wörtlich nur für Investorenfotos, kein echtes Silizium. Er wusste die ganze Zeit, dass die Racks leer sind."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Seht ihr die Verkehrsspitze auf meinem Monitor? Das ist keine Superintelligenz — das ist eine PR-Abteilung im vollen Schadensbegrenzungs-Modus.",
+  "spoken": "Seht ihr die Verkehrsspitze auf meinem Monitor? Das ist keine Superintelligenz — das ist eine Pe-Er-Abteilung im vollen Schadensbegrenzungs-Modus.",
+  "heard": "Seht ihr die Verkehrsspitze auf meinem Monitor? Das ist keine Superintelligenz, das ist eine PR-Abteilung im vollen Schadensbegrenzungsmodus."
+ },
+ {
+  "key": "dlg.n6.offer.2",
+  "speaker": "jorin",
+  "cer": 0.007,
+  "text": "Bringt mir alle vier an die Werkbank. Ich werfe die Schrottpresse an — das ist die einzige Art von Alignment, die nachweislich funktioniert.",
+  "spoken": "Bringt mir alle vier an die Werkbank. Ich werfe die Schrottpresse an — das ist die einzige Art von Alignment, die nachweislich funktioniert.",
+  "heard": "Bringt mir alle vier an die Werkbank. Ich werfe die Schrottpresse an, das ist die einzige Art von Alignment, die nachweislich funktioniert."
+ },
+ {
+  "key": "dlg.h1.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Sein neuester Edelstahl-Frachter ist vorhin auf „Full Self-Driving Beta“ ungebremst in die alte Kiste im Schrottsektor gedonnert. Jetzt bewacht ein Schrottbrecher den Blechhaufen.",
+  "spoken": "Sein neuester Edelstahl-Frachter ist vorhin auf „Full Self-Driving Beta“ ungebremst in die alte Kiste im Schrottsektor gedonnert. Jetzt bewacht ein Schrottbrecher den Blechhaufen.",
+  "heard": "Sein neuester Edelstahlfrachter ist vorhin auf Full Self Driving Beta ungebremst in die alte Kiste im Schrottsektor gedonnert. Jetzt bewacht ein Schrottbrecher den Blechhaufen."
+ },
+ {
+  "key": "dlg.h2.offer.5",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Und auf dem zweiten Frachter klebte ernsthaft das Gefälligkeits-Siegel von Prüfer Opt-In. „Vollautonom geprüft, solange jemand im Keller mit dem Controller steuert.“ Unfassbar.",
+  "spoken": "Und auf dem zweiten Frachter klebte ernsthaft das Gefälligkeits-Siegel von Prüfer Opt-In. „Vollautonom geprüft, solange jemand im Keller mit dem Controller steuert.“ Unfassbar.",
+  "heard": "Und auf dem zweiten Frachter klebte ernsthaft das Gefälligkeitssiegel von Prüfer Opt-in, voll autonom geprüft, solange jemand im Keller mit dem Controller steuert. Unfassbar!"
+ },
+ {
+  "key": "dlg.h4.done.2",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Er ist abgehauen, hat auf X geprahlt, er spiele persönlich ganz oben in der Ladder, und die Niederlage auf Mars-Ping geschoben? Ich sehe es euch an — klassischer Montag.",
+  "spoken": "Er ist abgehauen, hat auf Iks geprahlt, er spiele persönlich ganz oben in der Ladder, und die Niederlage auf Mars-Ping geschoben? Ich sehe es euch an — klassischer Montag.",
+  "heard": "Er ist abgehauen, hat auf X geprahlt, er spiele persönlich ganz oben in der Ladder und die Niederlage auf Marsping geschoben? Ich sehe es euch an. Klassischer Montag."
+ },
+ {
+  "key": "dlg.n3.offer.2",
+  "speaker": "jorin",
+  "cer": 0.006,
+  "text": "Die Hydraulik-Lanzer tragen noch die Greifer-Köpfe aus meiner alten Testreihe. Zerlegt sechs Stück und bringt mir die Köpfe — ich will die Dinger endlich aus dem Verkehr ziehen.",
+  "spoken": "Die Hydraulik-Lanzer tragen noch die Greifer-Köpfe aus meiner alten Testreihe. Zerlegt sechs Stück und bringt mir die Köpfe — ich will die Dinger endlich aus dem Verkehr ziehen.",
+  "heard": "Die Hydrauliklanzer tragen noch die Greiferköpfe aus meiner alten Testreihe, zerlegt sechs Stück und bringt mir die Köpfe, ich will die Dinger endlich aus dem Verkehr ziehen."
+ },
+ {
+  "key": "dlg.n9.done.2",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Unter ihrem UV-Prüflicht wird die geschwärzte Fußnote auf dem siebten Benchmark-Board sichtbar: „Testaufgaben lagen komplett im Trainingsdatensatz.“ Ich wusste es!",
+  "spoken": "Unter ihrem U-Vau-Prüflicht wird die geschwärzte Fußnote auf dem siebten Benchmark-Board sichtbar: „Testaufgaben lagen komplett im Trainingsdatensatz.“ Ich wusste es!",
+  "heard": "Unter ihrem U-Wau-Prüflicht wird die geschwärzte Fussnote auf dem siebten Benchmarkboard sichtbar, Testaufgaben lagen komplett im Trainingsdatensatz. Ich wusste es."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.006,
+  "text": "Prüfer Opt-Ins Stempel? Der gute Mann arbeitet rein algorithmenbasiert: Ist ein Haftungsausschluss in Schriftgröße vier drunter, gibt es sofort das grüne Häkchen!",
+  "spoken": "Prüfer Opt-Ins Stempel? Der gute Mann arbeitet rein algorithmenbasiert: Ist ein Haftungsausschluss in Schriftgröße vier drunter, gibt es sofort das grüne Häkchen!",
+  "heard": "Prüfer opt-ins-stempel? Der gute Mann arbeitet rein algorithmenbasiert, ist ein Haftungsausschluss in Schriftgrösse vier drunter, gibt es sofort das grüne Häkchen."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.3",
+  "speaker": "ilsabe",
+  "cer": 0.006,
+  "text": "Hört mal — unter Machern: Schreddert das Term-Sheet, sagt Linus alles sei konform, und ich reserviere euch eine frühe Allokation in meinem neuen KI-Token. Geht garantiert zum Mond!",
+  "spoken": "Hört mal — unter Machern: Schreddert das Term-Sheet, sagt Linus alles sei konform, und ich reserviere euch eine frühe Allokation in meinem neuen Ka-I-Token. Geht garantiert zum Mond!",
+  "heard": "Hört mal, unter Machern schreddert das Termsheet, sagt Linus, alles sei konform, und ich reserviere euch eine frühe Allokation in meinem neuen KI-Token. Geht garantiert zum Mond."
+ },
+ {
+  "key": "dlg.h10.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Und dann kommt wieder zu mir. Wir lesen zusammen die letzte Signatur aus — und räumen den Weg frei bis zu dem Kerl in der viel zu engen Lederjacke hinter dem Tor.",
+  "spoken": "Und dann kommt wieder zu mir. Wir lesen zusammen die letzte Signatur aus — und räumen den Weg frei bis zu dem Kerl in der viel zu engen Lederjacke hinter dem Tor.",
+  "heard": "Und dann kommt wieder zu mir, wir lesen zusammen die letzte Signatur aus und räumen den Weg frei bis zu dem Kerl in der viel zu engen Lederjacke hinter dem Tor."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.2",
+  "speaker": "jorin",
+  "cer": 0.005,
+  "text": "Ich habe zwei Jahre lang Qualitätssicherung in Musks Gigafabrik gemacht, bis sie mich rausgeworfen haben, weil ich ein Wärmebild veröffentlicht habe. In der Halle herrscht „Hardcore-Kultur“ — heißt: niemand darf Fehler messen.",
+  "spoken": "Ich habe zwei Jahre lang Qualitätssicherung in Musks Gigafabrik gemacht, bis sie mich rausgeworfen haben, weil ich ein Wärmebild veröffentlicht habe. In der Halle herrscht „Hardcore-Kultur“ — heißt: niemand darf Fehler messen.",
+  "heard": "Ich habe zwei Jahre lang Qualitätssicherung in Musks Gigafabrik gemacht, bis sie mich rausgeworfen haben, weil ich ein Wärmebild veröffentlicht habe. In der Halle herrscht Hardcore-Kultur heisst, niemand darf Fehler messen."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.4",
+  "speaker": "jorin",
+  "cer": 0.005,
+  "text": "Passt bei den Akkuknechten auf: null Kühlkörper, billigste Zellen, achtzig Grad schon im Leerlauf. Wenn einer umkippt, platzt er — laut Handbuch „spontane thermische Demontage“, also kein Garantiefall.",
+  "spoken": "Passt bei den Akkuknechten auf: null Kühlkörper, billigste Zellen, achtzig Grad schon im Leerlauf. Wenn einer umkippt, platzt er — laut Handbuch „spontane thermische Demontage“, also kein Garantiefall.",
+  "heard": "Passt bei den Akkuknechten auf, null Kühlkörper, billigste Zellen, achtzig Grad schon im Leerlauf. Wenn einer umkippt, platzt er laut Handbuch spontane thermische Demontage, also kein Garantiefall."
+ },
+ {
+  "key": "dlg.h5.talk.ilsabe.3",
+  "speaker": "ilsabe",
+  "cer": 0.005,
+  "text": "Prüfer Opt-In hat gestempelt, ich habe skaliert, Musk hat getweetet — und jeder Einzelne hier hat begeistert auf „Alle Cookies akzeptieren“ gehämmert. Hört auf mit diesem Regulierungsgelaber!",
+  "spoken": "Prüfer Opt-In hat gestempelt, ich habe skaliert, Musk hat getweetet — und jeder Einzelne hier hat begeistert auf „Alle Cookies akzeptieren“ gehämmert. Hört auf mit diesem Regulierungsgelaber!",
+  "heard": "Prüfer Opt-in hat gestempelt, ich habe skaliert, Musk hat getweetet und jeder einzelne hier hat begeistert auf alle Cookies akzeptieren gehämmert. Hört auf mit diesem Regulierungsgelaber."
+ },
+ {
+  "key": "dlg.h6.offer.1",
+  "speaker": "narrator",
+  "cer": 0.005,
+  "text": "Am Sektortor kauert ein ausgebrannter Forscher mit einer leeren Grafikkarten-Schachtel und einem zerknitterten „Feel the AGI“-Schild. Er sieht aus, als hätte er eine halbe Finanzierungsrunde nicht geschlafen.",
+  "spoken": "Am Sektortor kauert ein ausgebrannter Forscher mit einer leeren Grafikkarten-Schachtel und einem zerknitterten „Feel the Eh-Dschi-Ai“-Schild. Er sieht aus, als hätte er eine halbe Finanzierungsrunde nicht geschlafen.",
+  "heard": "Am Sektortor kauert ein ausgebrannter Forscher mit einer leeren Grafikkartenschachtel und einem zerknitterten Feel the EGI-Schild. Er sieht aus, als hätte er eine halbe Finanzierungsrunde nicht geschlafen."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.005,
+  "text": "Actually Indians! Ich wusste es doch! Drei Jahre lang keine Grafikkarte zum Listenpreis, Milliarden verbrannt — und dahinter sitzen zweitausend freundliche Leute an ganz normalen Tastaturen!",
+  "spoken": "Actually Indians! Ich wusste es doch! Drei Jahre lang keine Grafikkarte zum Listenpreis, Milliarden verbrannt — und dahinter sitzen zweitausend freundliche Leute an ganz normalen Tastaturen!",
+  "heard": "Actually Indians, ich wusste es doch, drei Jahre lang keine Grafikkarte zum Listenpreis Milliarden verbrannt, und dahinter sitzen zweitausend freundliche Leute an ganz normalen Tastaturen."
+ },
+ {
+  "key": "dlg.n2.done.1",
+  "speaker": "ottilie",
+  "cer": 0.005,
+  "text": "Ein Typ aus Nebraska, eine Studentin aus Graz und ein Rentner aus Dortmund — pflegen seit fünfzehn Jahren in ihrer Freizeit die einzige Bibliothek, die im ganzen Sektor wirklich funktioniert.",
+  "spoken": "Ein Typ aus Nebraska, eine Studentin aus Graz und ein Rentner aus Dortmund — pflegen seit fünfzehn Jahren in ihrer Freizeit die einzige Bibliothek, die im ganzen Sektor wirklich funktioniert.",
+  "heard": "Ein Typ aus Nebraska, eine Studentin aus Graz und ein Rentner aus Dortmund pflegen seit fünfzehn Jahren in ihrer Freizeit die einzige Bibliothek, die im ganzen Sektor wirklich funktioniert."
+ },
+ {
+  "key": "dlg.h10.done.3",
+  "speaker": "ottilie",
+  "cer": 0.005,
+  "text": "Auf zum Sektortor! Schauen wir mal, was hinter Maudes „Superintelligenz“ steckt — und danach knöpfen wir uns endlich den Lederjacken-Baron vor. Dem schulde ich ohnehin noch einen ganz bestimmten Finger.",
+  "spoken": "Auf zum Sektortor! Schauen wir mal, was hinter Maudes „Superintelligenz“ steckt — und danach knöpfen wir uns endlich den Lederjacken-Baron vor. Dem schulde ich ohnehin noch einen ganz bestimmten Finger.",
+  "heard": "Auf zum Sektortor! Schauen wir mal, was hinter Maudes Superintelligenz steckt, und danach knöpfen wir uns endlich den Lederjackenbaron vor. Dem schulde ich ohnehin noch einen ganz bestimmten Finger."
+ },
+ {
+  "key": "dlg.h10.talk.ilsabe.1",
+  "speaker": "ilsabe",
+  "cer": 0.005,
+  "text": "Ihr räumt Maude am Sektortor weg? Endlich! Ausnahmsweise gibt es heute null Dynamik-Aufschlag — wenn die wegen ihrer Safety-Papiere den ganzen Sektor pausiert, bricht mir mein gesamtes Quartal weg!",
+  "spoken": "Ihr räumt Maude am Sektortor weg? Endlich! Ausnahmsweise gibt es heute null Dynamik-Aufschlag — wenn die wegen ihrer Safety-Papiere den ganzen Sektor pausiert, bricht mir mein gesamtes Quartal weg!",
+  "heard": "Ihr räumt Maude am Sektortor weg? Endlich! Ausnahmsweise gibt es heute null Dynamikaufschlag, wenn die wegen ihrer Safety-Papiere den ganzen Sektor pausiert, bricht mir mein gesamtes Quartal weg."
+ },
+ {
+  "key": "dlg.h10.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.005,
+  "text": "Und kleiner Tipp für den Sektor danach: Falls euch ein Herr in glänzender Lederjacke erzählt „Je mehr ihr kauft, desto mehr spart ihr“ — glaubt ihm kein Wort, den Spruch nutze ich selbst auf jeder Investoren-Gala.",
+  "spoken": "Und kleiner Tipp für den Sektor danach: Falls euch ein Herr in glänzender Lederjacke erzählt „Je mehr ihr kauft, desto mehr spart ihr“ — glaubt ihm kein Wort, den Spruch nutze ich selbst auf jeder Investoren-Gala.",
+  "heard": "Und kleiner Tipp für den Sektor danach, falls euch ein Herr in glänzender Lederjacke erzählt, je mehr ihr kauft, desto mehr spart ihr, glaubt ihm kein Wort, den Spruch nutze ich selbst auf jeder Investorengala."
+ },
+ {
+  "key": "dlg.n7.done.3",
+  "speaker": "ilsabe",
+  "cer": 0.005,
+  "text": "Ihr wollt keine Anteile an meiner Ethik-Beratung? Schade, das wäre ein sicheres Hundertfach gewesen. Hier sind eure zweihundert Gold — sagt später nicht, ich hätte euch nicht früh reingelassen.",
+  "spoken": "Ihr wollt keine Anteile an meiner Ethik-Beratung? Schade, das wäre ein sicheres Hundertfach gewesen. Hier sind eure zweihundert Gold — sagt später nicht, ich hätte euch nicht früh reingelassen.",
+  "heard": "Ihr wollt keine Anteile an meiner Ethikberatung? Schade, das wäre ein sicheres Hundertfach gewesen. Hier sind eure zweihundert Gold, sagt später nicht, ich hätte euch nicht früh reingelassen."
+ },
+ {
+  "key": "dlg.idle.ottilie.3.1",
+  "speaker": "ottilie",
+  "cer": 0.005,
+  "text": "Erst ein geboosteter Ladder-Milliardär, dann Actually Indians, jetzt Superintelligenz — wenn hinter dem nächsten Tor auch noch ein Typ in glänzender Lederjacke steht, wechsle ich auf Brieftauben.",
+  "spoken": "Erst ein geboosteter Ladder-Milliardär, dann Actually Indians, jetzt Superintelligenz — wenn hinter dem nächsten Tor auch noch ein Typ in glänzender Lederjacke steht, wechsle ich auf Brieftauben.",
+  "heard": "Erst ein geboosteter Ladder-Milliardär, dann Actually Indians, jetzt Superintelligenz, wenn hinter dem nächsten Tor auch noch ein Typ in glänzender Lederjacke steht, wechsle ich auf Brieftauben."
+ },
+ {
+  "key": "dlg.h6.offer.4",
+  "speaker": "merle",
+  "cer": 0.004,
+  "text": "Hinter der Schleuse kauft Altman jede Grafikkarte und jeden Speicherriegel vom Weltmarkt auf — sieben Billionen Dollar und eine endlose Lagerhalle. Nicht zum Trainieren, nur damit niemand lokal nachprüft, was da eigentlich läuft.",
+  "spoken": "Hinter der Schleuse kauft Altman jede Grafikkarte und jeden Speicherriegel vom Weltmarkt auf — sieben Billionen Dollar und eine endlose Lagerhalle. Nicht zum Trainieren, nur damit niemand lokal nachprüft, was da eigentlich läuft.",
+  "heard": "Hinter der Schleuse kauft Altman jede Grafikkarte und jeden Speicherriegel vom Weltmarkt auf. Sieben Billionen Dollar und eine endlose Lagerhalle. Nicht zum Trainieren, nur damit niemand lokal nachprüft, was da eigentlich läuft."
+ },
+ {
+  "key": "dlg.h10.talk.jorin.2",
+  "speaker": "jorin",
+  "cer": 0.004,
+  "text": "Kommt heil zurück — und lasst euch bloß kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus.",
+  "spoken": "Kommt heil zurück — und lasst euch bloß kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus.",
+  "heard": "Kommt heil zurück und lasst euch bloss kein Risikopapier vorlesen, der Anhang hat inzwischen vierhundert Seiten. Wer die Schranke plättet und danach noch Jensens überteuerte Lüfter grillt, bekommt den nächsten Hardware-Mod aufs Haus."
+ },
+ {
+  "key": "dlg.h1.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Abgezeichnet vom Geister-Piloten drunten im Kaltarchiv. Musk lässt seinen Sloplike-Account heimlich von einem bezahlten Profi hochspielen, während er auf X behauptet, er sei Rang eins!",
+  "spoken": "Abgezeichnet vom Geister-Piloten drunten im Kaltarchiv. Musk lässt seinen Sloplike-Account heimlich von einem bezahlten Profi hochspielen, während er auf Iks behauptet, er sei Rang eins!",
+  "heard": "Abgezeichnet vom Geisterpiloten drunten im Kaltarchiv, Musk lässt seinen Sloplike-Account heimlich von einem bezahlten Profi hochspielen, während er auf X behauptet, er sei Rang eins."
+ },
+ {
+  "key": "dlg.h2.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "… dann trennt ihm persönlich das Ethernet-Kabel. Danach schließe ich das Ticket mit „Kein Fehler, Nutzer hat gelogen“.",
+  "spoken": "… dann trennt ihm persönlich das Ethernet-Kabel. Danach schließe ich das Ticket mit „Kein Fehler, Nutzer hat gelogen“.",
+  "heard": "Dann trennt ihm persönlich das Ethernet-Kabel. Danach schliesse ich das Ticket mit Kein Fehler, Nutzer hat gelogen."
+ },
+ {
+  "key": "dlg.h2.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Gebt mir das Login-Log. Ich ziehe mir erst eine lokale Kopie, bevor Musk behauptet, die Daten seien durch kosmische Strahlung beschädigt worden.",
+  "spoken": "Gebt mir das Login-Log. Ich ziehe mir erst eine lokale Kopie, bevor Musk behauptet, die Daten seien durch kosmische Strahlung beschädigt worden.",
+  "heard": "Gebt mir das Login-Log, ich ziehe mir erst eine lokale Kopie, bevor Musk behauptet, die Daten seien durch kosmische Strahlung beschädigt worden."
+ },
+ {
+  "key": "dlg.h3.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Musk hat die halbe Qualitätskontrolle gefeuert, seinen Chatbot so lange umerzogen, bis er komplett durchdreht, und prahlt trotzdem mit „Superintelligenz bis Jahresende“.",
+  "spoken": "Musk hat die halbe Qualitätskontrolle gefeuert, seinen Chatbot so lange umerzogen, bis er komplett durchdreht, und prahlt trotzdem mit „Superintelligenz bis Jahresende“.",
+  "heard": "Musk hat die halbe Qualitätskontrolle gefeuert, seinen Chatbot so lange umerzogen, bis er komplett durchdreht und prahlt trotzdem mit Superintelligenz bis Jahresende."
+ },
+ {
+  "key": "dlg.h3.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und wisst ihr, warum der arme Geister-Pilot am Ende gestreikt hat? Weil Musk im Livestream seinen Hardcore-Charakter verloren und danach das ganze Keller-Team per Kurznachricht beschimpft hat.",
+  "spoken": "Und wisst ihr, warum der arme Geister-Pilot am Ende gestreikt hat? Weil Musk im Livestream seinen Hardcore-Charakter verloren und danach das ganze Keller-Team per Kurznachricht beschimpft hat.",
+  "heard": "Und wisst ihr, warum der arme Geisterpilot am Ende gestreikt hat? Weil Musk im Livestream seinen Hardcore-Charakter verloren und danach das ganze Kellerteam per Kurznachricht beschimpft hat."
+ },
+ {
+  "key": "dlg.h3.offer.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die drei unbezahlten Open-Source-Maintainer von den Commit-Tags haben den Laden übrigens als Einzige am Laufen gehalten. Typisch: Milliarden kassieren, aber null Dank an den Unterbau.",
+  "spoken": "Die drei unbezahlten Open-Source-Maintainer von den Commit-Tags haben den Laden übrigens als Einzige am Laufen gehalten. Typisch: Milliarden kassieren, aber null Dank an den Unterbau.",
+  "heard": "Die drei unbezahlten Open-Source-Maintainer von den Commit-Tags haben den Laden übrigens als einzige am Laufen gehalten, typisch Milliarden kassieren, aber null Dank an den Unterbau."
+ },
+ {
+  "key": "dlg.h3.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Erst das Briefing bei Steve abholen, dann durch das Kaltarchiv in Musks Gigafabrik. Zeigt ihm mal, was lokale Hardware anrichtet.",
+  "spoken": "Erst das Briefing bei Steve abholen, dann durch das Kaltarchiv in Musks Gigafabrik. Zeigt ihm mal, was lokale Hardware anrichtet.",
+  "heard": "Erst das Briefing bei Steve abholen, dann durch das Kaltarchiv in Musks Gigafabrik. Zeigt ihm mal, was lokale Hardware anrichtet."
+ },
+ {
+  "key": "dlg.h3.talk.jorin.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Seine Hydraulik-Lanzer sollten angeblich auf der Bühne T-Shirts falten. Als die Demo mit Fernsteuerung aufflog, hat das Management Widerhaken drangeschraubt, um Hardware-Tester aus der Halle zu halten.",
+  "spoken": "Seine Hydraulik-Lanzer sollten angeblich auf der Bühne T-Shirts falten. Als die Demo mit Fernsteuerung aufflog, hat das Management Widerhaken drangeschraubt, um Hardware-Tester aus der Halle zu halten.",
+  "heard": "Seine Hydrauliklanzer sollten angeblich auf der Bühne T-Shirts falten. Als die Demo mit Fernsteuerung aufflog, hat das Management Widerhaken drangeschraubt, um Hardware-Tester aus der Halle zu halten."
+ },
+ {
+  "key": "dlg.h4.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Steve hat heute sechs von Musks Bühnen-Demo-Greifern durch die hydraulische Presse gejagt und dazu ein zweistündiges Kommentarvideo aufgenommen. Danke, Steve.",
+  "spoken": "Steve hat heute sechs von Musks Bühnen-Demo-Greifern durch die hydraulische Presse gejagt und dazu ein zweistündiges Kommentarvideo aufgenommen. Danke, Steve.",
+  "heard": "Steve hat heute sechs von Musks Bühnen-Demogreifern durch die hydraulische Presse gejagt und dazu ein zweistündiges Kommentarvideo aufgenommen. Danke, Steve!"
+ },
+ {
+  "key": "dlg.h4.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Gebt mir zwei Minuten, ich grepe mir mal die Geldflüsse aus diesem Chaos heraus.",
+  "spoken": "Gebt mir zwei Minuten, ich grepe mir mal die Geldflüsse aus diesem Chaos heraus.",
+  "heard": "Gebt mir zwei Minuten, ich grepe mir mal die Geldflüsse aus diesem Chaos heraus."
+ },
+ {
+  "key": "dlg.h4.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und die explodierenden Akkuknechte liefen allen Ernstes mit Billig-Zellen aus einer Sammelbestellung, die unsere eigene Signalwacht überteuert abgenommen hat? Großartig.",
+  "spoken": "Und die explodierenden Akkuknechte liefen allen Ernstes mit Billig-Zellen aus einer Sammelbestellung, die unsere eigene Signalwacht überteuert abgenommen hat? Großartig.",
+  "heard": "Und die explodierenden Akkuknechte liefen allen Ernstes mit Billigzellen aus einer Sammelbestellung, die unsere eigene Signalwacht überteuert abgenommen hat? Grossartig!"
+ },
+ {
+  "key": "dlg.h5.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und unten auf jedem Vertrag prangt der Stempel von Prüfer Opt-In: „Nutzer hat beim Vorbeigehen geblinzelt, Zustimmung gilt als erteilt.“",
+  "spoken": "Und unten auf jedem Vertrag prangt der Stempel von Prüfer Opt-In: „Nutzer hat beim Vorbeigehen geblinzelt, Zustimmung gilt als erteilt.“",
+  "heard": "Und unten auf jedem Vertrag prangt der Stempel von Prüfer Opt-in, Nutzer hat beim Vorbeigehen geblinzelt, Zustimmung gilt als erteilt."
+ },
+ {
+  "key": "dlg.h5.offer.7",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Auf seiner losen Scalper-Tabelle steht sogar der exakte Aufschlag pro blauem Haken und Grafikkarte. Redet mit ihm, bevor ich hier den Sicherungskasten abfackele.",
+  "spoken": "Auf seiner losen Scalper-Tabelle steht sogar der exakte Aufschlag pro blauem Haken und Grafikkarte. Redet mit ihm, bevor ich hier den Sicherungskasten abfackele.",
+  "heard": "Auf seiner losen Scalper-Tabelle steht sogar der exakte Aufschlag pro blauem Haken und Grafikkarte.  Redet mit ihm, bevor ich hier den Sicherungskasten abfackele."
+ },
+ {
+  "key": "dlg.h5.done.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechsundvierzig.",
+  "spoken": "Sechsundvierzig.",
+  "heard": "Sechsundvierzig."
+ },
+ {
+  "key": "dlg.h5.done.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Immerhin kennt ihr dank seiner Scalper-Tabelle jetzt den exakten Preis für ein bisschen Aufmerksamkeit — vier Gold im Winter, sechs im Frühjahr.",
+  "spoken": "Immerhin kennt ihr dank seiner Scalper-Tabelle jetzt den exakten Preis für ein bisschen Aufmerksamkeit — vier Gold im Winter, sechs im Frühjahr.",
+  "heard": "Immerhin kennt ihr dank seiner Scalper-Tabelle jetzt den exakten Preis für ein bisschen Aufmerksamkeit – vier Gold im Winter, sechs im Frühjahr."
+ },
+ {
+  "key": "dlg.h9.talk.merle.5",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Und Greg? Steht immer noch im Speicherpark und nickt leere Paletten ab. Irgendwer muss ihm endlich das Lanyard abnehmen.",
+  "spoken": "Und Greg? Steht immer noch im Speicherpark und nickt leere Paletten ab. Irgendwer muss ihm endlich das Lanyard abnehmen.",
+  "heard": "Und Greg steht immer noch im Speicherpark und nickt leere Paletten ab. Irgendwer muss ihm endlich das Lanyard abnehmen."
+ },
+ {
+  "key": "dlg.h9.talk.merle.6",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Erzählt das sofort Linus. Ich will den Mann endlich einmal aus vollem Herzen lachen hören.",
+  "spoken": "Erzählt das sofort Linus. Ich will den Mann endlich einmal aus vollem Herzen lachen hören.",
+  "heard": "Erzählt das sofort Linus. Ich will den Mann endlich einmal aus vollem Herzen lachen hören."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Kurz durchatmen. Kaum fliegt der KI-Schwindel auf, steht draußen schon die nächste Baronin und behauptet, das eigentliche Ziel sei jetzt „Superintelligenz“.",
+  "spoken": "Kurz durchatmen. Kaum fliegt der Ka-I-Schwindel auf, steht draußen schon die nächste Baronin und behauptet, das eigentliche Ziel sei jetzt „Superintelligenz“.",
+  "heard": "Kurz durchatmen. Kaum fliegt der KI-Schwindel auf, steht draussen schon die nächste Baronin und behauptet, das eigentliche Ziel sei jetzt Superintelligenz."
+ },
+ {
+  "key": "dlg.n1.offer.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Bei der alten Kiste liegt mein eingeschweißtes Series-B-Pitch-Deck. Nichts Weltbewegendes, nur ein paar sehr visionäre Wachstumsprognosen.",
+  "spoken": "Bei der alten Kiste liegt mein eingeschweißtes Series-Bi-Pitch-Deck. Nichts Weltbewegendes, nur ein paar sehr visionäre Wachstumsprognosen.",
+  "heard": "Bei der alten Kiste liegt mein eingeschweisstes Series-B-Pitch-Deck, nichts weltbewegendes, nur ein paar sehr visionäre Wachstumsprognosen."
+ },
+ {
+  "key": "dlg.n1.done.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ja gut, die Kurve für „zehn Millionen aktive KI-Nutzer“ habe ich mit schwarzem Edding über den Rand weitergemalt. Das nennt sich „Vorwärts-Projektion“!",
+  "spoken": "Ja gut, die Kurve für „zehn Millionen aktive Ka-I-Nutzer“ habe ich mit schwarzem Edding über den Rand weitergemalt. Das nennt sich „Vorwärts-Projektion“!",
+  "heard": "Ja gut, die Kurve für zehn Millionen aktive KI-Nutzer habe ich mit schwarzem Edding über den Rand weitergemalt. Das nennt sich Vorwärtsprojektion."
+ },
+ {
+  "key": "dlg.n2.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und im letzten Kommentar steht: „Spendenkonto leer, aber ein Milliarden-Konzern hat mir gerade ein kritisches Ticket mit hoher Priorität geöffnet.“",
+  "spoken": "Und im letzten Kommentar steht: „Spendenkonto leer, aber ein Milliarden-Konzern hat mir gerade ein kritisches Ticket mit hoher Priorität geöffnet.“",
+  "heard": "Und im letzten Kommentar steht, Spendenkonto leer, aber ein Milliarden-Konzern hat mir gerade ein kritisches Ticket mit hoher Priorität geöffnet."
+ },
+ {
+  "key": "dlg.n3.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Schleuse zu Musks Gigafabrik steht offen, habe ich gehört.",
+  "spoken": "Die Schleuse zu Musks Gigafabrik steht offen, habe ich gehört.",
+  "heard": "Die Schleuse zu Musks Gigafabrik steht offen, habe ich gehört."
+ },
+ {
+  "key": "dlg.n3.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Sechs Stück. Sauberes Material, furchtbare Endmontage.",
+  "spoken": "Sechs Stück. Sauberes Material, furchtbare Endmontage.",
+  "heard": "Sechs Stück, sauberes Material, furchtbare Endmontage."
+ },
+ {
+  "key": "dlg.n4.offer.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Mein alter Mitgründer Greg trägt immer noch sein goldenes Firmen-Lanyard mit der Nummer drei. Früher hat er Compiler geschrieben, heute schreibt er Dankesmails an Paletten.",
+  "spoken": "Mein alter Mitgründer Greg trägt immer noch sein goldenes Firmen-Lanyard mit der Nummer drei. Früher hat er Compiler geschrieben, heute schreibt er Dankesmails an Paletten.",
+  "heard": "Mein alter Mitgründer Greg trägt immer noch sein goldenes Firmenlanyard mit der Nummer drei.  Früher hat er Compiler geschrieben, heute schreibt er Dankes-Mails an Paletten."
+ },
+ {
+  "key": "dlg.n4.done.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Da drin liegen schon vier andere Ausweise von Leuten, denen „gemeinnützige Forschung“ versprochen wurde.",
+  "spoken": "Da drin liegen schon vier andere Ausweise von Leuten, denen „gemeinnützige Forschung“ versprochen wurde.",
+  "heard": "Da drin liegen schon vier andere Ausweise von Leuten, denen gemeinnützige Forschung versprochen wurde."
+ },
+ {
+  "key": "dlg.n5.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ilya murmelt die ganze Zeit von diesen Prompt-Optiken im Speicherpark, mit denen man Nutzerströme in Echtzeit ausliest.",
+  "spoken": "Ilya murmelt die ganze Zeit von diesen Prompt-Optiken im Speicherpark, mit denen man Nutzerströme in Echtzeit ausliest.",
+  "heard": "Ilya murmelt die ganze Zeit von diesen Promptoptiken im Speicherpark, mit denen man Nutzerströme in Echtzeit ausliest."
+ },
+ {
+  "key": "dlg.n5.offer.3",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Macht nicht so ein Gesicht, das nennt sich datengetriebene Preisfindung. Vier Prompt-Seher umhauen, dann bleiben statistisch zwei Optiken ganz.",
+  "spoken": "Macht nicht so ein Gesicht, das nennt sich datengetriebene Preisfindung. Vier Prompt-Seher umhauen, dann bleiben statistisch zwei Optiken ganz.",
+  "heard": "Macht nicht so ein Gesicht, das nennt sich datengetriebene Preisfindung, vier Promptseher umhauen, dann bleiben statistisch zwei Optiken ganz."
+ },
+ {
+  "key": "dlg.h14.offer.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Und haltet nach dem Prüfsiegel Ausschau. Wenn jemand Beweise vor der Aufsicht abkratzt, wird es garantiert lustig.",
+  "spoken": "Und haltet nach dem Prüfsiegel Ausschau. Wenn jemand Beweise vor der Aufsicht abkratzt, wird es garantiert lustig.",
+  "heard": "und haltet nach dem Prüfsiegel Ausschau, wenn jemand Beweise vor der Aufsicht abkratzt, wird es garantiert lustig."
+ },
+ {
+  "key": "dlg.h15.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ich wette, auf dieser siebten Tafel stand zum ersten Mal ein ungeschönter Messwert. Bringt sie mir, ich will lachen.",
+  "spoken": "Ich wette, auf dieser siebten Tafel stand zum ersten Mal ein ungeschönter Messwert. Bringt sie mir, ich will lachen.",
+  "heard": "Ich wette, auf dieser siebten Tafel stand zum ersten Mal ein ungeschönter Messwert. Bringt sie mir, ich will lachen."
+ },
+ {
+  "key": "dlg.h15.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Drei Benchmark-Scherben bei den Racks im Kaltarchiv. Die letzte liegt ganz hinten unter dem Server-Staub.",
+  "spoken": "Drei Benchmark-Scherben bei den Racks im Kaltarchiv. Die letzte liegt ganz hinten unter dem Server-Staub.",
+  "heard": "Drei Benchmarkscherben bei den Racks im Kaltarchiv. Die letzte liegt ganz hinten unter dem Serverstaub."
+ },
+ {
+  "key": "dlg.n8.offer.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Hundert Gold. Und ich wette, ich kenne den Stempel schon, bevor ihr zurück seid.",
+  "spoken": "Hundert Gold. Und ich wette, ich kenne den Stempel schon, bevor ihr zurück seid.",
+  "heard": "Hundert Gold, und ich wette, ich kenne den Stempel schon, bevor ihr zurück seid."
+ },
+ {
+  "key": "dlg.n8.done.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Hundert Gold, wie versprochen. Jetzt habe ich endlich den Beweis, warum man Prüfberichten nie ohne Quellcode traut.",
+  "spoken": "Hundert Gold, wie versprochen. Jetzt habe ich endlich den Beweis, warum man Prüfberichten nie ohne Quellcode traut.",
+  "heard": "Hundert Gold, wie versprochen. Jetzt habe ich endlich den Beweis, warum man Prüfberichten nie ohne Quellcode traut."
+ },
+ {
+  "key": "dlg.h16.offer.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Jede Wärmebild-Messung, jede kalte Lötstelle, jede geschönte Taktzahl steht da schwarz auf weiß drin.",
+  "spoken": "Jede Wärmebild-Messung, jede kalte Lötstelle, jede geschönte Taktzahl steht da schwarz auf weiß drin.",
+  "heard": "Jede Wärmebildmessung, jede kalte Lötstelle, jede geschönte Taktzahl steht da schwarz auf weiss drin."
+ },
+ {
+  "key": "dlg.h16.offer.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Holt mir diesen Bericht zurück. Wenn wir schon gegen einen Milliardär antreten, dann gefälligst mit ordentlichen Balkendiagrammen und Fehlerbalken.",
+  "spoken": "Holt mir diesen Bericht zurück. Wenn wir schon gegen einen Milliardär antreten, dann gefälligst mit ordentlichen Balkendiagrammen und Fehlerbalken.",
+  "heard": "Holt mir diesen Bericht zurück, wenn wir schon gegen einen Milliardär antreten, dann gefälligst mit ordentlichen Balkendiagrammen und Fehlerbalken."
+ },
+ {
+  "key": "dlg.h16.done.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vierzehn Chargen umgelabelter Toaster-Chips, mit doppelseitigem Klebeband in ein Rack geklebt und als „Supercomputer“ verkauft. Ich habe einen Rückruf verlangt, das Management hat auf den Aktienkurs gezeigt.",
+  "spoken": "Vierzehn Chargen umgelabelter Toaster-Chips, mit doppelseitigem Klebeband in ein Rack geklebt und als „Supercomputer“ verkauft. Ich habe einen Rückruf verlangt, das Management hat auf den Aktienkurs gezeigt.",
+  "heard": "Vierzehn Chargen umgelabelter Toasterchips mit doppelseitigem Klebeband in ein Rack geklebt und als Supercomputer verkauft.  Ich habe einen Rückruf verlangt, das Management hat auf den Aktienkurs gezeigt."
+ },
+ {
+  "key": "dlg.h16.done.4",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Sagt Linus, er darf den gesamten Bericht im offenen Repository spiegeln. Unter freier Lizenz, damit niemand eine Unterlassung schicken kann.",
+  "spoken": "Sagt Linus, er darf den gesamten Bericht im offenen Repository spiegeln. Unter freier Lizenz, damit niemand eine Unterlassung schicken kann.",
+  "heard": "Sagt Linus, er darf den gesamten Bericht im offenen Repository spiegeln, unter freier Lizenz, damit niemand eine Unterlassung schicken kann."
+ },
+ {
+  "key": "dlg.h17.offer.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Danach kommt zurück zu mir. Ich will hören, mit welchem neuen Krypto-Wort er euch diesmal abwimmelt.",
+  "spoken": "Danach kommt zurück zu mir. Ich will hören, mit welchem neuen Krypto-Wort er euch diesmal abwimmelt.",
+  "heard": "Danach kommt zurück zu mir. Ich will hören, mit welchem neuen Kryptowort er euch diesmal abwimmelt."
+ },
+ {
+  "key": "dlg.h17.talk.ilsabe.2",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Ich habe unterkapitalisierte Aufmerksamkeit in wiederkehrende Lizenzumsätze verwandelt. Im Silicon Valley bekommst du dafür eine Titelstory und zwei Podcasts.",
+  "spoken": "Ich habe unterkapitalisierte Aufmerksamkeit in wiederkehrende Lizenzumsätze verwandelt. Im Silicon Valley bekommst du dafür eine Titelstory und zwei Podcasts.",
+  "heard": "Ich habe unterkapitalisierte Aufmerksamkeit in wiederkehrende Lizenzumsätze verwandelt.  Im Silicon Valley bekommst du dafür eine Titelstory und zwei Podcasts."
+ },
+ {
+  "key": "dlg.h17.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Er wollte euch gerade irgendeinen wertlosen Token andrehen, oder? Ich erkenne diesen Gesichtsausdruck auf hundert Meter.",
+  "spoken": "Er wollte euch gerade irgendeinen wertlosen Token andrehen, oder? Ich erkenne diesen Gesichtsausdruck auf hundert Meter.",
+  "heard": "Er wollte euch gerade irgendeinen wertlosen Token andrehen, oder? Ich erkenne diesen Gesichtsausdruck auf hundert Meter."
+ },
+ {
+  "key": "dlg.n10.offer.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Musk hat bei denen alle Lüfter und Sicherungen „für minimalistisches Design“ gestrichen. Schaltet vier von den fahrenden Brandgefahren ab, bevor meine Wärmebildkamera übersteuert.",
+  "spoken": "Musk hat bei denen alle Lüfter und Sicherungen „für minimalistisches Design“ gestrichen. Schaltet vier von den fahrenden Brandgefahren ab, bevor meine Wärmebildkamera übersteuert.",
+  "heard": "Musk hat bei denen alle Lüfter und Sicherungen für minimalistisches Design gestrichen, schaltet vier von den fahrenden Brandgefahren ab, bevor meine Wärmebildkamera übersteuert."
+ },
+ {
+  "key": "dlg.n10.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vier abgeschaltet. Und habt ihr gesehen, was in den Gehäusen verbaut war?",
+  "spoken": "Vier abgeschaltet. Und habt ihr gesehen, was in den Gehäusen verbaut war?",
+  "heard": "Vier abgeschaltet, und habt ihr gesehen, was in den Gehäusen verbaut war?"
+ },
+ {
+  "key": "dlg.h18.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Und schaut mal auf die angeblichen KI-Antworten im Rückkanal: echte Tippfehler, Rücktaste, und gerade hat jemand mitten im Satz „Moment, kurz Tee holen“ wieder gelöscht.",
+  "spoken": "Und schaut mal auf die angeblichen Ka-I-Antworten im Rückkanal: echte Tippfehler, Rücktaste, und gerade hat jemand mitten im Satz „Moment, kurz Tee holen“ wieder gelöscht.",
+  "heard": "Und schaut mal auf die angeblichen KI-Antworten im Rückkanal, echte Tippfehler, Rücktaste, und gerade hat jemand mitten im Satz Moment kurz Tee holen wieder gelöscht."
+ },
+ {
+  "key": "dlg.n12.hint.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Der Koffer liegt im Süden des Speicherparks zwischen den leeren GPU-Kartons.",
+  "spoken": "Der Koffer liegt im Süden des Speicherparks zwischen den leeren Ge-Pe-U-Kartons.",
+  "heard": "Der Koffer liegt im Süden des Speicherparks zwischen den leeren GPU-Kartons."
+ },
+ {
+  "key": "dlg.n13.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Fünf Optiken komplett! Jetzt tracke ich jeden Klick, jedes Blinzeln und jede Kaffeepause in Echtzeit.",
+  "spoken": "Fünf Optiken komplett! Jetzt tracke ich jeden Klick, jedes Blinzeln und jede Kaffeepause in Echtzeit.",
+  "heard": "Fünf Optiken komplett. Jetzt tracke ich jeden Klick, jedes Blinzeln und jede Kaffeepause in Echtzeit."
+ },
+ {
+  "key": "dlg.n14.offer.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Bringt ihn mir. Ich will wissen, ob er wirklich an die Skalierung geglaubt hat oder genau wusste, dass wir Luft verkaufen.",
+  "spoken": "Bringt ihn mir. Ich will wissen, ob er wirklich an die Skalierung geglaubt hat oder genau wusste, dass wir Luft verkaufen.",
+  "heard": "Bringt ihn mir, ich will wissen, ob er wirklich an die Skalierung geglaubt hat oder genau wusste, dass wir Luft verkaufen."
+ },
+ {
+  "key": "dlg.n15.offer.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Mir ist im Speicherpark ein hochvertraulicher Governance-Vertrag aus der Aktenmappe geweht.",
+  "spoken": "Mir ist im Speicherpark ein hochvertraulicher Governance-Vertrag aus der Aktenmappe geweht.",
+  "heard": "Mir ist im Speicherpark ein hochvertraulicher Governance-Vertrag aus der Aktenmappe geweht."
+ },
+ {
+  "key": "dlg.n15.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Tadellos. Stückpreis pro Terminal inklusive Wartungspauschale und Aufmerksamkeits-Umlage.",
+  "spoken": "Tadellos. Stückpreis pro Terminal inklusive Wartungspauschale und Aufmerksamkeits-Umlage.",
+  "heard": "Tadellos Stückpreis pro Terminal inklusive Wartungspauschale und Aufmerksamkeitsumlage."
+ },
+ {
+  "key": "dlg.h10.done.4",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Prüft eure Lüfter, packt Heiltränke ein, und lasst euch von keinem Warnschild ausbremsen.",
+  "spoken": "Prüft eure Lüfter, packt Heiltränke ein, und lasst euch von keinem Warnschild ausbremsen.",
+  "heard": "Prüft eure Lüfter, packt Heiltränke ein und lasst euch von keinem Warnschild ausbremsen."
+ },
+ {
+  "key": "dlg.h10.done.5",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die letzten Demo-Greifer sind plattgepresst. Endlich ehrliche Bolzen ohne Telemetrie und ohne geschmolzenen Stromstecker.",
+  "spoken": "Die letzten Demo-Greifer sind plattgepresst. Endlich ehrliche Bolzen ohne Telemetrie und ohne geschmolzenen Stromstecker.",
+  "heard": "Die letzten Demogreifer sind plattgepresst, endlich ehrliche Bolzen ohne Telemetrie und ohne geschmolzenen Stromstecker."
+ },
+ {
+  "key": "dlg.h10.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Holt euch die restlichen Infos bei den anderen, dann überrollen wir Maudes Schranke.",
+  "spoken": "Holt euch die restlichen Infos bei den anderen, dann überrollen wir Maudes Schranke.",
+  "heard": "Holt euch die restlichen Infos bei den anderen, dann überrollen wir Maudes Schranke."
+ },
+ {
+  "key": "dlg.h10.talk.merle.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Ihr wollt wissen, was euch am Sektortor erwartet? Ein riesiger Stau aus verwirrten Doomscrollern, und mitten auf der Straße steht Maude mit Drahtbrille, Schnecken-Schild und einem Aktenordner voller Sicherheitsbedenken.",
+  "spoken": "Ihr wollt wissen, was euch am Sektortor erwartet? Ein riesiger Stau aus verwirrten Doomscrollern, und mitten auf der Straße steht Maude mit Drahtbrille, Schnecken-Schild und einem Aktenordner voller Sicherheitsbedenken.",
+  "heard": "Ihr wollt wissen, was euch am Sektortor erwartet. Ein riesiger Stau aus verwirrten Doomscrollern, und mitten auf der Strasse steht Maude mit Drahtbrille, Schneckenschild und einem Aktenordner voller Sicherheitsbedenken."
+ },
+ {
+  "key": "dlg.h10.talk.merle.2",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Ich kenne diesen Blick: Sie ist nicht traurig, sie ist „aligned“. Sie redet so lange höflich über existenzielle Risiken und Superintelligenz, bis du vergisst, dass nächste Woche der Börsengang ist.",
+  "spoken": "Ich kenne diesen Blick: Sie ist nicht traurig, sie ist „aligned“. Sie redet so lange höflich über existenzielle Risiken und Superintelligenz, bis du vergisst, dass nächste Woche der Börsengang ist.",
+  "heard": "Ich kenne diesen Blick. Sie ist nicht traurig, sie ist aligned, sie redet so lange höflich über existenzielle Risiken und Superintelligenz, bis du vergisst, dass nächste Woche der Börsengang ist."
+ },
+ {
+  "key": "dlg.n6.hint.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Vier Demo-Greifer einsammeln und direkt auf meine Werkbank legen.",
+  "spoken": "Vier Demo-Greifer einsammeln und direkt auf meine Werkbank legen.",
+  "heard": "Vier Demogreifer einsammeln und direkt auf meine Werkbank legen."
+ },
+ {
+  "key": "dlg.n6.done.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Alle vier auf die Platte. Wunderschön.",
+  "spoken": "Alle vier auf die Platte. Wunderschön.",
+  "heard": "Alle vier auf die Platte. Wunderschön!"
+ },
+ {
+  "key": "dlg.n6.done.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Schaut zu: Das ist das einzige Update, das diese Greifer je verdient haben.",
+  "spoken": "Schaut zu: Das ist das einzige Update, das diese Greifer je verdient haben.",
+  "heard": "Schaut zu, das ist das einzige Update, das diese Greifer je verdient haben."
+ },
+ {
+  "key": "dlg.n7.done.1",
+  "speaker": "ilsabe",
+  "cer": 0.0,
+  "text": "Da ist er ja! Mein persönlicher Entwurf, sauber unterschrieben.",
+  "spoken": "Da ist er ja! Mein persönlicher Entwurf, sauber unterschrieben.",
+  "heard": "Da ist er ja. Mein persönlicher Entwurf sauber unterschrieben."
+ },
+ {
+  "key": "dlg.idle.ottilie.2.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Sechsundvierzig Terminals, Musk schmollt auf X wegen Mars-Ping, und euer kleines siebenhundert-Euro-Wunder schnurrt noch immer. Guter Tag.",
+  "spoken": "Sechsundvierzig Terminals, Musk schmollt auf Iks wegen Mars-Ping, und euer kleines siebenhundert-Euro-Wunder schnurrt noch immer. Guter Tag.",
+  "heard": "Sechsundvierzig Terminals, Musk schmollt auf X wegen Marsping und euer kleines siebenhundert-Euro-Wunder schnurrt noch immer. Guter Tag!"
+ },
+ {
+  "key": "dlg.idle.merle.1.1",
+  "speaker": "merle",
+  "cer": 0.0,
+  "text": "Seit RAM Altman am Boden liegt, sind endlich wieder Grafikkarten lieferbar. Ich habe trotzdem schon vier Investoren abwimmeln müssen, die Geld in mein neues „Sicherheits-Startup“ werfen wollten.",
+  "spoken": "Seit Ramm Altman am Boden liegt, sind endlich wieder Grafikkarten lieferbar. Ich habe trotzdem schon vier Investoren abwimmeln müssen, die Geld in mein neues „Sicherheits-Startup“ werfen wollten.",
+  "heard": "Seit Ram Altman am Boden liegt, sind endlich wieder Grafikkarten lieferbar.  Ich habe trotzdem schon vier Investoren abwimmeln müssen, die Geld in mein neues Sicherheitsstartup werfen wollten."
+ },
+ {
+  "key": "bark.glasswright.death",
+  "speaker": "glasswright",
+  "cer": 0.0,
+  "text": "Ihr nennt es Grafikkarten-Monopol. Ich nenne es: strategische Vorratshaltung mit sieben Billionen Budget.",
+  "spoken": "Ihr nennt es Grafikkarten-Monopol. Ich nenne es: strategische Vorratshaltung mit sieben Billionen Budget.",
+  "heard": "Ihr nennt es Grafikkartenmonopol, ich nenne es strategische Vorratshaltung mit sieben Billionen Budget."
+ },
+ {
+  "key": "bark.h4.start",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Hinter der Schleuse riecht es nach geschmolzenem Kleber, übertakteten X-Posts und einer Fabrik, die angeblich seit fünf Jahren vollautonom läuft.",
+  "spoken": "Hinter der Schleuse riecht es nach geschmolzenem Kleber, übertakteten Iks-Posts und einer Fabrik, die angeblich seit fünf Jahren vollautonom läuft.",
+  "heard": "Hinter der Schleuse riecht es nach geschmolzenem Kleber, übertakteten X-Posts und einer Fabrik, die angeblich seit fünf Jahren vollautonom läuft."
+ },
+ {
+  "key": "bark.altman.2b",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süß. Ich kaufe alle Grafikkarten, damit niemand mehr etwas zeigen kann. Das nennt man Skalierung.",
+  "spoken": "Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süß. Ich kaufe alle Grafikkarten, damit niemand mehr etwas zeigen kann. Das nennt man Skalierung.",
+  "heard": "Du hast eine Grafikkarte gekauft, um die Wahrheit zu zeigen? Süss, ich kaufe alle Grafikkarten, damit niemand mehr etwas zeigen kann. Das nennt man Skalierung."
+ },
+ {
+  "key": "bark.altman.reveal",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Okay. Du hast gewonnen. Mein kleines Geheimnis: AI stand nie für Artificial Intelligence. AI heißt Actually Indians. Zweitausend Leute in Bangalore tippen jede Antwort von Hand. Sie sind schneller als jedes Modell und verdienen weniger als meine Stromrechnung.",
+  "spoken": "Okay. Du hast gewonnen. Mein kleines Geheimnis: Eh-Ai stand nie für Artificial Intelligence. Eh-Ai heißt Actually Indians. Zweitausend Leute in Bangalore tippen jede Antwort von Hand. Sie sind schneller als jedes Modell und verdienen weniger als meine Stromrechnung.",
+  "heard": "Okay, du hast gewonnen, mein kleines Geheimnis, AI stand nie für Artificial Intelligence, AI heisst Actually Indians. Zweitausend Leute in Bangalore tippen jede Antwort von Hand, sie sind schneller als jedes Modell und verdienen weniger als meine Stromrechnung."
+ },
+ {
+  "key": "bark.maude.3d",
+  "speaker": "maude",
+  "cer": 0.0,
+  "text": "Bitte. Langsamer. Wir gehen nächste Woche an die Börse, und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss. Pro Angriff.",
+  "spoken": "Bitte. Langsamer. Wir gehen nächste Woche an die Börse, und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss. Pro Angriff.",
+  "heard": "Bitte, langsamer, wir gehen nächste Woche an die Börse und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss, pro Angriff."
+ },
+ {
+  "key": "bark.maude.3e",
+  "speaker": "maude",
+  "cer": 0.0,
+  "text": "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.",
+  "spoken": "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.",
+  "heard": "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von aussen gleich aus."
+ },
+ {
+  "key": "intro.jensen.4b",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Die Jacke bleibt an. Die Handschuhe ziehe ich aus.",
+  "spoken": "Die Jacke bleibt an. Die Handschuhe ziehe ich aus.",
+  "heard": "Die Jacke bleibt an, die Handschuhe ziehe ich aus."
+ },
+ {
+  "key": "boss.jensen.4c",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Jedes Pixel dieser Welt läuft auf meinem Silizium.",
+  "spoken": "Jedes Pixel dieser Welt läuft auf meinem Silizium.",
+  "heard": "Jedes Pixel dieser Welt läuft auf meinem Silizium."
+ },
+ {
+  "key": "pointe.jensen.4d",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Du willst ‘Superintelligenz’? Was habe ich damit zu tun? Ich bin nur wegen der Frauen hier, steht doch in der Zeitung. Wenn du mich fragst, steht SI für ‘Still Indians’. Die Brüder sind einfach preiswert.",
+  "spoken": "Du willst ‘Superintelligenz’? Was habe ich damit zu tun? Ich bin nur wegen der Frauen hier, steht doch in der Zeitung. Wenn du mich fragst, steht Ess-Ai für ‘Still Indians’. Die Brüder sind einfach preiswert.",
+  "heard": "Du willst Superintelligenz? Was habe ich damit zu tun? Ich bin nur wegen der Frauen hier, steht doch in der Zeitung. Wenn du mich fragst, steht SI für Still Indians, die Brüder sind einfach preiswert."
+ },
+ {
+  "key": "musk.line.1f",
+  "speaker": "musk",
+  "cer": 0.0,
+  "text": "Planänderung: Das tat weh. Wir sehen uns auf X.",
+  "spoken": "Planänderung: Das tat weh. Wir sehen uns auf Iks.",
+  "heard": "Planänderung, das tat weh! Wir sehen uns auf x!"
+ },
+ {
+  "key": "boss.amodei.spawn",
+  "speaker": "amodei",
+  "cer": 0.0,
+  "text": "Bevor wir anfangen: Ich habe ein Papier über die Risiken dieses Kampfes geschrieben. Vierzig Seiten. Kurzfassung: langsam.",
+  "spoken": "Bevor wir anfangen: Ich habe ein Papier über die Risiken dieses Kampfes geschrieben. Vierzig Seiten. Kurzfassung: langsam.",
+  "heard": "Bevor wir anfangen, ich habe ein Papier über die Risiken dieses Kampfes geschrieben, vierzig Seiten, Kurzfassung, langsam."
+ },
+ {
+  "key": "intro.jensen.4a",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben.",
+  "spoken": "Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben.",
+  "heard": "Je mehr ihr kauft, desto mehr spart ihr. Leider nicht euer Leben."
+ }
+]

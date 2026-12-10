@@ -6,19 +6,19 @@ Bei den Aktbossen kommt die Freigabe durch `ActBossGate.RequiredQuests` hinzu. D
 
 ## Akt 1
 
-### H1 · Der letzte Chip-Frachter
+### H1 · Der leere FSD-Frachter
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: keine
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Das Frachtmanifest am Chip-Frachter im Schrottsektor sichern
+  - Das FSD-Crash-Log am Wrack im Schrottsektor sichern
   - Den Schrottbrecher am Frachter ausschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H2 · Das Kaltarchiv
+### H2 · Wer spielt deinen Account, Bro?
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
@@ -26,24 +26,24 @@ Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 - Questbelohnung: keine
 - Ziele und Schauplätze:
   - Das Kaltarchiv betreten
-  - Archiv-Bots zerlegen (×4)
-  - Den Hohlen Admin abschalten
+  - Farm-Bots zerlegen (×4)
+  - Den Geister-Piloten ausloggen
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H3 · Lies die Logs
+### H3 · Spaltmaße und Wärmebild
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Jorin \
+  - Mit Steve \
   - Musks Gigafabrik betreten
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ActOneComplete
 
-### H4 · Der Mann am Band
+### H4 · Ping vom Mars
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
@@ -54,37 +54,37 @@ Hauptquest · Questgeber Ottilie · Annahme automatisch
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über ActOneComplete
 
-### H5 · Siebenundvierzig Feeds
+### H5 · Siebenundvierzig Brainrot-Feeds
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H4 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Ilsa \
+  - Mit Marc \
 - Abschluss: Abgabe bei Ottilie
 
-### N1 · Ilsas Schattenbuch
+### N1 · Marcs geheimes Pitch-Deck
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Ilsas Schattenbuch im Schrottsektor bergen
+  - Marcs Series-B-Pitch-Deck im Schrottsektor bergen
 - Abschluss: Abgabe bei Ilsabe
 
-### N2 · Die stillen Accounts
+### N2 · Die unbezahlten Maintainer
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: RareHelm
 - Ziele und Schauplätze:
-  - Rack-Tags im Kaltarchiv auslesen (×3)
+  - Git-Commit-Tags im Kaltarchiv auslesen (×3)
 - Abschluss: Abgabe bei Ottilie
 
-### N3 · Jorins Lanzenköpfe
+### N3 · Bühnen-Demo-Rückruf
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
@@ -94,74 +94,74 @@ Nebenquest · Questgeber Jorin · Annahme bei Jorin
   - Hydraulik-Lanzer in Musks Gigafabrik ausschalten (×6)
 - Abschluss: Abgabe bei Jorin
 
-### H14 · Der zweite Frachter
+### H14 · Autopilot-Revision zwei
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Manifest-Fetzen am zweiten Frachter im Schrottsektor sichern (×2)
+  - Telemetrie-Fetzen am zweiten Frachter im Schrottsektor sichern (×2)
   - Den Schrottbrecher am zweiten Frachter ausschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen
 
-### H15 · Das siebte Rack-Tag
+### H15 · Das gelöschte Benchmark-Board
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Tag-Fragmente im Kaltarchiv bergen (×3)
-  - Mit Otti \
+  - Benchmark-Scherben im Kaltarchiv bergen (×3)
+  - Mit Linus \
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über KilnOpen
 
-### H16 · Jorins Stückliste
+### H16 · Steves zensierter Teardown
 
 Hauptquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Die Versandliste in Musks Gigafabrik sichern
+  - Steves Teardown-Bericht in Musks Gigafabrik sichern
   - Hydraulik-Lanzer in Musks Gigafabrik ausschalten (×2)
 - Abschluss: Abgabe bei Jorin
 - Nachträglicher Abschluss über ActOneComplete
 
-### H17 · Die zweite Signatur
+### H17 · Das Seed-Round-Term-Sheet
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H4 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Ilsa \
-  - Mit Otti \
+  - Mit Marc \
+  - Mit Linus \
 - Abschluss: automatisch nach den Zielen
 
-### N8 · Drehers Plombe
+### N8 · Das gekaufte Prüfsiegel
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H1 mindestens Active
 - Questbelohnung: 100 Gold
 - Ziele und Schauplätze:
-  - Die Compliance-Plombe am zweiten Frachter bergen
+  - Das Gefälligkeits-Prüfsiegel am zweiten Frachter bergen
 - Abschluss: Abgabe bei Ottilie
 
-### N9 · Die Status-LED
+### N9 · Die ewige Diagnose-LED
 
 Nebenquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H2 mindestens Active
 - Questbelohnung: 60 Gold
 - Ziele und Schauplätze:
-  - Die Status-LED im Kaltarchiv bergen
+  - Die Diagnose-LED im Kaltarchiv bergen
 - Abschluss: Abgabe bei Ottilie
 
-### N10 · Überhitzte Knechte
+### N10 · Spontane thermische Demontage
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
@@ -171,19 +171,19 @@ Nebenquest · Questgeber Jorin · Annahme bei Jorin
   - Akkuknechte in Musks Gigafabrik ausschalten (×4)
 - Abschluss: Abgabe bei Jorin
 
-### N11 · Ilsas Preisliste
+### N11 · Marcs Scalper-Tabelle
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H3 mindestens Active, KilnOpen
 - Questbelohnung: 120 Gold
 - Ziele und Schauplätze:
-  - Die lose Bestellseite in Musks Gigafabrik bergen
+  - Marcs Scalper-Tabelle in Musks Gigafabrik bergen
 - Abschluss: Abgabe bei Ilsabe
 
 ## Akt 2
 
-### H6 · Leerer Transporter
+### H6 · Sieben Billionen, null Karten
 
 Hauptquest · Questgeber Merle · Annahme bei Merle
 
@@ -194,7 +194,7 @@ Hauptquest · Questgeber Merle · Annahme bei Merle
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H7 · Prompt-Scherben
+### H7 · Menschliche Latenz
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
@@ -205,7 +205,7 @@ Hauptquest · Questgeber Merle · Annahme automatisch
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H8 · RAM
+### H8 · RAM Altman
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
@@ -216,18 +216,18 @@ Hauptquest · Questgeber Merle · Annahme automatisch
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H9 · Wessen Signal
+### H9 · Actually Indians
 
 Hauptquest · Questgeber Ottilie · Annahme automatisch
 
 - Voraussetzungen: H8 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Merle \
-  - Mit Otti \
+  - Mit Ilya \
+  - Mit Linus \
 - Abschluss: automatisch nach den Zielen
 
-### N4 · Tamm
+### N4 · Präsident Greg
 
 Nebenquest · Questgeber Merle · Annahme bei Merle
 
@@ -237,7 +237,7 @@ Nebenquest · Questgeber Merle · Annahme bei Merle
   - Einen VRAM-Vogt in Altmans Speicherpark bezwingen
 - Abschluss: Abgabe bei Merle
 
-### N5 · Was die Seher sahen
+### N5 · Echtzeit-Hype-Tracker
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
@@ -247,7 +247,7 @@ Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
   - Prompt-Seher in Altmans Speicherpark ausschalten (×4)
 - Abschluss: Abgabe bei Ilsabe
 
-### H18 · Was im Feed steckt
+### H18 · Tippfehler im Datenstrom
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
@@ -255,33 +255,33 @@ Hauptquest · Questgeber Merle · Annahme automatisch
 - Questbelohnung: keine
 - Ziele und Schauplätze:
   - Prompt-Optiken der Prompt-Seher bergen (×2)
-  - Mit Merle sprechen
+  - Mit Ilya \
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### H19 · Wafer-Ordnung
+### H19 · Keynote-Attrappen
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H8 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Wafer-Scherben an den Rack-Pylonen bergen (×3)
+  - Dummy-Wafer an den Rack-Pylonen bergen (×3)
 - Abschluss: automatisch nach den Zielen
 - Nachträglicher Abschluss über ZoneBossDefeated
 
-### N12 · Tamms Felge
+### N12 · Gregs Firmen-Rollkoffer
 
 Nebenquest · Questgeber Merle · Annahme bei Merle
 
 - Voraussetzungen: N4 mindestens Done
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Die Transporter-Felge in Altmans Speicherpark bergen
-  - Zu Merle bringen
+  - Gregs Rollkoffer in Altmans Speicherpark bergen
+  - Zu Ilya \
 - Abschluss: Abgabe bei Merle
 
-### N13 · Die fünfte Optik
+### N13 · Das fünfte Dashboard-Auge
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
@@ -291,69 +291,69 @@ Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
   - Die fünfte Prompt-Optik bergen
 - Abschluss: Abgabe bei Ilsabe
 
-### N14 · Tamms Wafer
+### N14 · Gregs Mitarbeiter-Wafer
 
 Nebenquest · Questgeber Merle · Annahme bei Merle
 
 - Voraussetzungen: H18 mindestens Active
 - Questbelohnung: 100 Gold
 - Ziele und Schauplätze:
-  - Tamms Wafer-Scherbe an den Rack-Pylonen bergen
+  - Gregs Dummy-Wafer an den Rack-Pylonen bergen
 - Abschluss: Abgabe bei Merle
 
-### N15 · Das nächste Kontingent
+### N15 · Marcs Brainrot-Tarifliste
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: N5 mindestens Done
 - Questbelohnung: 150 Gold
 - Ziele und Schauplätze:
-  - Den Kontingent-Beleg in Altmans Speicherpark bergen
+  - Den Governance-Vertrag in Altmans Speicherpark bergen
 - Abschluss: Abgabe bei Ilsabe
 
 ## Akt 3
 
-### H10 · Letzte Schicht in der Signalwacht
+### H10 · Die letzte Standup-Runde
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: H9 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Mit Otti sprechen
-  - Mit Merle sprechen
-  - Mit Ilsa sprechen
-  - Mit Jorin sprechen
+  - Mit Linus \
+  - Mit Ilya \
+  - Mit Marc \
+  - Mit Steve \
 - Abschluss: Abgabe bei Ottilie
 
-### N6 · Jorins Schrottpresse
+### N6 · Steves finale Schrottpresse
 
 Nebenquest · Questgeber Jorin · Annahme bei Jorin
 
 - Voraussetzungen: H10 mindestens Active
 - Questbelohnung: SmithKit
 - Ziele und Schauplätze:
-  - Lanzenköpfe in der Werkstatt abgeben (×4)
+  - Demo-Greifer an Steves Lötstation abgeben (×4)
 - Abschluss: Abgabe bei Jorin
 
-### N7 · Ilsas letztes Angebot
+### N7 · Marcs Ethik-Beratervertrag
 
 Nebenquest · Questgeber Ilsabe · Annahme bei Ilsabe
 
 - Voraussetzungen: H10 mindestens Active
 - Questbelohnung: 200 Gold
 - Ziele und Schauplätze:
-  - Den letzten Kontingent-Beleg zu Ilsa bringen
+  - Den letzten Governance-Vertrag zu Marc bringen
 - Abschluss: Abgabe bei Ilsabe
 
-### H11 · Signalspuren am Sektortor
+### H11 · Die vierzigseitige Warnung
 
 Hauptquest · Questgeber Merle · Annahme automatisch
 
 - Voraussetzungen: H10 mindestens Done
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Drei Signalspuren am Sektortor auslesen (×3)
+  - Drei Safety-Fußnoten am Sektortor einsammeln (×3)
 - Abschluss: automatisch nach den Zielen
 
 ### H12 · Die Safety-Warnerin

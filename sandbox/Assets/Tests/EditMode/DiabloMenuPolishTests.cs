@@ -298,7 +298,7 @@ public class DiabloMenuPolishTests
         Assert.AreEqual("Akkuknecht", DiabloTargetBar.DisplayName("Kiln Summon_1_2"));
         Assert.AreEqual("Akkuknecht", DiabloTargetBar.DisplayName("Cinder Thrall_12"));
         Assert.AreEqual("Doomscroller", DiabloTargetBar.DisplayName("Husk_3"));
-        Assert.AreEqual("Der Hohle Admin", DiabloTargetBar.DisplayName("Hollow Abbot"));
+        Assert.AreEqual("Der Geister-Pilot", DiabloTargetBar.DisplayName("Hollow Abbot"));
         Assert.AreEqual("Archiv-Admin", DiabloTargetBar.DisplayName("Bone Warden Elite"));
         Assert.AreEqual(DiabloPalette.GoldBright, DiabloTargetBar.TierColor(LootTier.ActBoss));
     }

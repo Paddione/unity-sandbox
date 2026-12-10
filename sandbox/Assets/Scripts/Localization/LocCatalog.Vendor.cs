@@ -11,7 +11,7 @@ public static partial class LocCatalog
         E("vendor.buy.offer", "Für {0} Gold kaufen", "Buy for {0}g"),
         E("vendor.notice.cannotbuy", "Gerade kann nichts gekauft werden.", "Cannot buy right now."),
         E("vendor.hint", "Gegenstand überfahren, um ihn mit deiner Ausrüstung zu vergleichen.", "Hover an item to compare stats against your equipped gear."),
-        E("vendor.title", "ILSA \"MARGIN\" KRUMM  •  BROKER", "SIGNAL HOLD BROKER"),
+        E("vendor.title", "MARC \"100X\"  •  VC-BROKER", "MARC \"100X\"  •  VC BROKER"),
         E("vendor.notice.needgold", "Dafür brauchst du {0} Gold.", "Need {0}g for that."),
         E("vendor.notice.nobag", "Keine Tasche.", "No bag."),
         E("vendor.notice.nostock", "Kein Bestand.", "No stock."),

@@ -1,59 +1,82 @@
 {
-  "note": "Synthetic voices for Sloplike story lines (sloplike-story-voice). No real person: each reference is designed by Qwen3-TTS-12Hz-1.7B-VoiceDesign from 'instruct', then every line is cloned from that reference with Qwen3-TTS-12Hz-1.7B-Base (GPU 0 via scripts/voice/render_voices.py). License: model outputs, generated locally.",
+  "note": "Synthetic parody voices for Sloplike story lines (sloplike-tech-satire-dialogues). No real person: each reference is designed by Qwen3-TTS-12Hz-1.7B-VoiceDesign from 'instruct', then every line is cloned from that reference with Qwen3-TTS-12Hz-1.7B-Base (GPU via scripts/voice/render_voices.py). License: model outputs, generated locally.",
   "design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
   "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
   "pronounce": {
     "Moortor": "Moor-Tor",
-    "Moortors": "Moor-Tors"
+    "Moortors": "Moor-Tors",
+    "5070 Ti": "fünfzig-siebzig Tai",
+    "Qwen": "Kwen",
+    "27B": "siebenundzwanzig-Bi",
+    "4-Bit": "Vier-Bit",
+    "KI": "Ka-I",
+    "AGI": "Eh-Dschi-Ai",
+    "AI": "Eh-Ai",
+    "SI": "Ess-Ai",
+    "FSD": "Eff-Ess-De",
+    "LED": "El-E-De",
+    "VRAM": "Vau-Ramm",
+    "RAM": "Ramm",
+    "GPU": "Ge-Pe-U",
+    "IP": "I-Pe",
+    "PR": "Pe-Er",
+    "UV": "U-Vau",
+    "PDF": "Pe-De-Eff",
+    "VC": "Wie-Sie",
+    "X": "Iks",
+    "Series-B": "Series-Bi",
+    "Series-C": "Series-Ssi",
+    "Brainrot": "Brain-Rott",
+    "Standup": "Ständ-app"
   },
   "voices": {
     "ottilie": {
-      "role": "Otti \"Ping\" Voss, Feed-Wächterin",
-      "instruct": "A woman around forty with a low, warm alto voice. Quiet and tired, speaks slowly and precisely like someone counting, restrained grief under a calm surface, devout from habit. Plain and unhurried, no theatrics.",
-      "ref_text": "Siebenundvierzig Laternen. Gestern achtundvierzig. Ich weiß, wessen Tür jetzt dunkel ist. Ich zähle sie jeden Abend, bevor es dunkel wird.",
-      "seed": 11
+      "role": "Linus \"RTFM\", Kernel-Grantler (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around fifty with a crisp, slightly gruff mid-low voice. Grumpy, impatient open-source engineer with dry northern-European sarcasm and sharp timing. Blunt, articulate, mildly exasperated, never dramatic or mournful.",
+      "ref_text": "Siebenundvierzig Brainrot-Terminals plärren hier noch. Endlich jemand mit funktionierendem Frontallappen, der lokal auf einer 5070 Ti rechnet.",
+      "seed": 41
     },
     "ilsabe": {
-      "role": "Ilsa \"Margin\" Krumm, Brokerin",
-      "instruct": "A woman around fifty with a bright, mid-pitched voice. Friendly, quick and articulate, a self-assured merchant who is never embarrassed. Smooth, slightly amused, dry irony, talks a little fast.",
-      "ref_text": "Ich verkaufe nichts, was nicht vorher jemand hergegeben hat. Das ist der ganze Handel. Und für Ungelesenes zahle ich gut, das wisst ihr doch.",
-      "seed": 12
+      "role": "Marc \"100x\", VC-Broker (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around forty with a bright, upbeat, slick mid-pitched voice. Fast, enthusiastic Silicon Valley podcast-bro and venture capitalist cadence, shameless sales grin in his voice, glib and amused. Never shouting.",
+      "ref_text": "Klar habe ich die siebenundvierzig Brainrot-Terminals finanziert! Das nennt sich Produkt-Markt-Fit, und ich nehme zwanzig Prozent Gebühr.",
+      "seed": 42
     },
     "jorin": {
-      "role": "Jorin \"Solder\" Hagedorn, Hardware-Modder",
-      "instruct": "A man around fifty-five with a deep, rough, gravelly bass voice. A laconic blacksmith who speaks in short, heavy sentences with pauses. Weary and guilty, low volume, never dramatic.",
-      "ref_text": "Jede dieser Spitzen hab ich gehärtet. Bringt sie mir. Ich will sie einschmelzen, bevor sie noch wen findet.",
-      "seed": 13
+      "role": "Steve \"Teardown\", Hardware-Prüfer (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around thirty-eight with a steady, dry, analytical mid-low baritone voice. Pedantic hardware reviewer reading thermal test results with deadpan exasperation, crisp diction and measured pace, never melodramatic.",
+      "ref_text": "Passt bei den Akkuknechten auf: null Kühlkörper, billigste Zellen, achtzig Grad schon im Leerlauf. Laut Handbuch kein Garantiefall.",
+      "seed": 43
     },
     "merle": {
-      "role": "Merle \"Proxy\" Sandkamp, GPU-Kurierin",
-      "instruct": "A woman around thirty with a husky, slightly hoarse voice. Flat and exhausted, a cart driver who has not slept for days. Blunt, plain words, little emotion on the surface.",
-      "ref_text": "In der Brache wächst einem das Glas auf der Brust, wenn man zu lange in eine Richtung schaut. Tamm hat immer nach Hause geschaut.",
-      "seed": 14
+      "role": "Ilya \"Scale\", Ex-Chef-Forscher (generische Parodiestimme, keine echte Person)",
+      "instruct": "A man around thirty-eight with a soft, earnest, slightly breathless mid-pitched voice. Thoughtful researcher who has seen too much hype, speaks with quiet pauses and bewildered deadpan irony. Never shouting.",
+      "ref_text": "Ich habe jahrelang im Kreis gestanden und Feel the AGI gechantet — und in den Kartons war gar nichts drin.",
+      "seed": 44
     },
     "narrator": {
       "role": "Erzähler",
-      "instruct": "A male narrator with a calm, deep baritone voice. Measured storyteller pace, dark and quiet, like reading an old chronicle aloud by candlelight. Clear diction, no excitement.",
-      "ref_text": "Ein leerer Karren rollt durch das Moortor. Die Frau darauf hat seit Tagen niemanden gesehen, der noch glüht.",
-      "seed": 15
+      "instruct": "A male narrator around forty-five with a crisp, dry baritone voice. Deadpan documentary wit with subtle amusement, clear modern German diction, brisk pacing, never solemn or gothic.",
+      "ref_text": "Linus klappt das Crash-Log auf, scrollt drei Sekunden und bekommt sofort dieses berühmte Mailinglisten-Zucken im Augenlid.",
+      "seed": 45
     },
     "abbot": {
-      "role": "Der Hohle Admin",
-      "instruct": "A very old man with a hollow, breathy, half-whispered voice. Thin and dry, sounds empty and far away, like a monk reciting a list of names in a cold crypt. Slow.",
-      "ref_text": "Bruder Benno. Bruder Kaspar. Bruder Thewes. Lest die Namen. Lest sie laut, damit jemand sie hört.",
-      "seed": 16
+      "role": "Der Geister-Pilot, Account-Booster (generische Parodiestimme, keine echte Person)",
+      "instruct": "A young man around twenty-five with a tense, fast, slightly raspy mid-high voice. Sleep-deprived, over-caffeinated competitive gamer grinding overnight shifts, stressed and defensive.",
+      "ref_text": "Nicht jetzt! Ich muss bis Mitternacht noch zwanzig Paragon-Stufen für den Chef grinden, sonst streicht er mir den blauen Haken!",
+      "seed": 46
     },
     "kilnmother": {
-      "role": "Die Taktmutter",
+      "role": "Die Taktmutter (Legacy-Referenz)",
       "instruct": "A clearly female voice: an old woman around sixty-five with a low, dark, smoky alto, rasping from decades of kiln heat. Cold, slow and calculating, never raises her voice, every word a flat statement of fact.",
       "ref_text": "Ich habe niemanden geholt. Sie wurden mir gebracht. Zwölf Körbe Asche für eine Laterne. Rechnet nach.",
       "seed": 37
     },
     "glasswright": {
-      "role": "RAM Altman (Speicher-Echo)",
-      "instruct": "An old man around seventy with a soft, gentle, fragile voice. Tender and sorrowful, speaks lovingly and quietly, as if comforting someone right beside him.",
-      "ref_text": "Wendeline, hab keine Angst. Ihr nennt es Gefangenschaft. Ich nenne es: nicht loslassen.",
-      "seed": 18
+      "role": "RAM Altman (Kampfstimme, identisch mit Altman)",
+      "instruct": "A man around forty with a smooth, mid-pitched, slightly nasal voice. Fast, confident startup-founder cadence, half amused and half condescending, like someone explaining scale to a child. Slick but hollow, never shouting.",
+      "ref_text": "Eine 5070 Ti. Am Release-Tag. Für dich. Gib sie her, ich nehme sie mit nach Hause. Nicht zum Benutzen. Nur zum Haben.",
+      "seed": 21
     },
     "altman": {
       "role": "Altman, Speicherbaron (generische Parodiestimme, keine echte Person)",
@@ -85,5 +108,6 @@
       "ref_text": "Willkommen auf der Bühne. Heute zeige ich euch etwas, das euch sehr viel Geld sparen wird. Ihr müsst nur mehr kaufen.",
       "seed": 25
     }
-  }
+  },
+  "pronounce_note": "Spoken forms for TTS only (voice_lines.tts_text): acronyms as German letter names, AI/AGI/SI English, GPU model 'Ti' as 'Tai'. Catalog texts stay unchanged."
 }
