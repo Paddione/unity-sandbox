@@ -589,7 +589,7 @@ public static class CutsceneDirector
                 case "SkillBarCanvas": case "LifeGlobeCanvas": case "TargetBarCanvas":
                 case "MinimapCanvas": case "PartyFramesCanvas": case "StoryCanvas":
                     hiddenHud.Add(canvas);
-                    canvas.enabled = false;
+                    canvas.gameObject.SetActive(false);
                     break;
             }
         }
@@ -608,7 +608,7 @@ public static class CutsceneDirector
             if (renderer) renderer.forceRenderingOff = false;
         hiddenCast.Clear();
         foreach (var canvas in hiddenHud)
-            if (canvas) canvas.enabled = true;
+            if (canvas) canvas.gameObject.SetActive(true);
         hiddenHud.Clear();
         if (introVoice && StoryVoice.lastKey == BossIntroTimeline.VoiceKey) StoryVoice.Stop();
         introVoice = false;
