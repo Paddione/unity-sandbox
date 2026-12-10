@@ -74,6 +74,7 @@ public static class DiabloUIFactory
     /// <summary>True whenever any modal UI is open or pointer hovers UI.</summary>
     public static bool IsAnyModalOpen(GameObject hero = null)
     {
+        if (IntroCutscene.Active) return true;
         if (DiabloClickController.ExternalDrive) return true;
         if (ClassSelectUI.AnyOpen) return true;
         if (PauseMenuUI.AnyOpen) return true;

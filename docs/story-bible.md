@@ -9,14 +9,11 @@ Quest-Kennungen, Zonen-IDs und Save-Struktur bleiben stabil; Figuren, Questtexte
 Items, UI-Texte und Dialoge sind auf Tech-Milieu-Satire im Ton der vier CEO-Bosse
 umgestellt. Änderungen an Namen erst hier, dann im Code.
 
-## Prämisse in drei Sätzen
+## Kampagnenstart
 
-Musk, Altman, Amodei und Huang haben mit Geld und Einfluss aus dem KI-Rennen
-je einen Konzern-Sektor errichtet und halten die Massen über Hirntoast-Terminals
-ruhig. Ein ganz normaler Junge oder ein normales Mädchen sieht als Einzige(r)
-die Wahrheit und schwört, zum Release eine 5070 Ti für 700 Euro zu kaufen und
-der Welt die Wahrheit über KI und Superintelligenz zu zeigen. Die Jagd nach
-Superintelligenz ist sinnlos — genau das feiert das Spiel als Memekultur.
+Eine Werbetafel verspricht die 5070 Ti für 700 Euro. Darunter liegt der Lieferwagen auf der Seite, der Laderaum ist leer. Linus hat die Lieferbestätigung und will wissen, wo der Wagen gehalten hat. In der Signalwacht nimmt die Figur den Auftrag bei ihm an und holt den Fahrtenschreiber aus dem Schrottsektor.
+
+Die Spur führt durch die vier Konzern-Sektoren von Musk, Altman, Amodei und Huang. Jeder hat mit den Versprechen rund um KI sein Geschäft gemacht.
 
 ## Die vier Sektoren (Reiche)
 
@@ -222,7 +219,7 @@ gefahren ist.
 
 | Nr | Titel | Auftraggeber | Ziele | Abschluss |
 |---|---|---|---|---|
-| H1 | Der leere FSD-Frachter | Linus | FSD-Crash-Log am Wrack sichern, Schrottbrecher ausschalten. | Kein Chip an Bord — nur eine Rechnung für Account-Boosting im Kaltarchiv. |
+| H1 | Der leere Lieferwagen | Linus | Fahrtenschreiber am Wrack holen, Schrottbrecher ausschalten. | Kein Chip an Bord — nur eine Rechnung für Account-Boosting im Kaltarchiv. |
 | H2 | Wer spielt deinen Account, Bro? | Linus | Kaltarchiv betreten, Farm-Bots zerlegen (4), Geister-Piloten ausloggen. | Login-Log beweist Musks geboosteten Ladder-Rang und Gigafabrik-Chaos. |
 | H3 | Spaltmaße und Wärmebild | Linus | Mit Steve an der Lötstation sprechen, Gigafabrik betreten. | Steve warnt vor explodierenden Akkus, Demo-Lanzern und Musks Mecha-Bot. |
 | H4 | Ping vom Mars | Linus | Musk in der Gigafabrik bezwingen. Finanz-Log sichern. | Musk flieht auf X („Mars-Ping“); Finanz-Log entlarvt VC-Broker Marc. |

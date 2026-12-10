@@ -10,7 +10,12 @@ public sealed class StoryPickup : MonoBehaviour
     public string itemId;
 
 #if !UNITY_SERVER
-    void Start() => StoryFindArt.Dress(this);
+    void Start()
+    {
+        StoryFindArt.Dress(this);
+        if (itemId == StoryIds.Fuhrbrief)
+            DeliveryWreck.PlaceAtCab(transform);
+    }
 #endif
 
     void OnTriggerEnter(Collider other)

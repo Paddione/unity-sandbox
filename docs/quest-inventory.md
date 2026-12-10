@@ -6,14 +6,14 @@ Bei den Aktbossen kommt die Freigabe durch `ActBossGate.RequiredQuests` hinzu. D
 
 ## Akt 1
 
-### H1 · Der leere FSD-Frachter
+### H1 · Der leere Lieferwagen
 
 Hauptquest · Questgeber Ottilie · Annahme bei Ottilie
 
 - Voraussetzungen: keine
 - Questbelohnung: keine
 - Ziele und Schauplätze:
-  - Das FSD-Crash-Log am Wrack im Schrottsektor sichern
+  - Den Fahrtenschreiber am Wrack im Schrottsektor sichern
   - Den Schrottbrecher am Frachter ausschalten
 - Abschluss: Abgabe bei Ottilie
 - Nachträglicher Abschluss über KilnOpen

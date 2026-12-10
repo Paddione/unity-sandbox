@@ -40,6 +40,7 @@ public sealed class ThirdPersonController : MonoBehaviour
         if (TryGetComponent<NetworkObject>(out var net) && net.IsSpawned && !net.IsOwner)
             return;
 
+        if (IntroCutscene.Active) return;
         var kb = Keyboard.current;
         var mouse = Mouse.current;
         if (kb == null) return;

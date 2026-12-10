@@ -6,7 +6,7 @@
       "act": 1,
       "main": true,
       "giver": "Ottilie",
-      "title": "Der leere FSD-Frachter",
+      "title": "Der leere Lieferwagen",
       "prereq": null,
       "prereqStatus": null,
       "gate": "None",
@@ -20,7 +20,7 @@
           "type": "Collect",
           "target": "Fuhrbrief",
           "count": 1,
-          "label": "Das FSD-Crash-Log am Wrack im Schrottsektor sichern"
+          "label": "Den Fahrtenschreiber am Wrack im Schrottsektor sichern"
         },
         {
           "type": "Kill",

@@ -6,7 +6,7 @@ using UnityEngine.TestTools;
 
 /// <summary>
 /// Screen sides of headless story logic: the intro cutscene overlay (letterbox,
-/// lines, brainrot creatures on the screens beat) and Musk's tweet card view.
+/// lines, camera move across the wreck) and Musk's tweet card view.
 /// </summary>
 public class SloplikeViewsPlayTests
 {
@@ -30,7 +30,7 @@ public class SloplikeViewsPlayTests
     }
 
     [UnityTest]
-    public IEnumerator Intro_ShowsOverlayAndStagesCreaturesOnBeatTwo()
+    public IEnumerator Intro_RevealsWreckAfterBillboard()
     {
         var cam = new GameObject("IntroTestCam", typeof(Camera)) { tag = "MainCamera" };
         try
@@ -41,14 +41,16 @@ public class SloplikeViewsPlayTests
             Assert.IsNotNull(view);
             yield return null;
             Assert.IsTrue(view.GetComponentInChildren<Canvas>().enabled, "overlay up");
-            Assert.AreEqual(0, view.CreatureCount);
+            var shot = view.GetComponentInChildren<UnityEngine.UI.RawImage>();
+            Assert.IsNotNull(shot.texture);
+            var opening = shot.uvRect;
             yield return new WaitForSecondsRealtime(IntroCutscene.BeatSeconds + 0.3f);
-            Assert.AreEqual(IntroCutsceneView.CreatureBeat, IntroCutscene.BeatIndex);
-            Assert.AreEqual(BrainrotCreatures.All.Length, view.CreatureCount, "three creatures on the screens beat");
+            Assert.AreEqual(1, IntroCutscene.BeatIndex);
+            Assert.Greater(shot.uvRect.width, opening.width);
             Assert.IsTrue(IntroCutscene.Skip());
             yield return null;
             yield return null;
-            Assert.IsTrue(view == null, "overlay and creatures gone after skip");
+            Assert.IsTrue(view == null, "overlay gone after skip");
             Assert.AreEqual(0, Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
                 .Count(t => t.name.StartsWith("Brainrot_")));
             Assert.IsFalse(IntroCutsceneView.Begin(resumedFromSave: false), "seen flag: once per campaign");

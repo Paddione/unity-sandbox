@@ -121,16 +121,16 @@
    "seconds": 2.63
   },
   "dlg.h1.done.1": {
-   "hash": "f8be50b3e5b8",
+   "hash": "fbcb6b992483",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 6.19
+   "seconds": 1.89
   },
   "dlg.h1.done.2": {
-   "hash": "8e11e9a851ec",
+   "hash": "9d4af8f2f82a",
    "speaker": "narrator",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 8.54
+   "seconds": 2.68
   },
   "dlg.h1.done.3": {
    "hash": "e396eeb25cfd",
@@ -151,34 +151,34 @@
    "seconds": 10.4
   },
   "dlg.h1.hint.1": {
-   "hash": "04470bb36319",
+   "hash": "61726027f18b",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 6.42
+   "seconds": 3.68
   },
   "dlg.h1.offer.1": {
-   "hash": "1e2635e5a7e5",
+   "hash": "11d747e03f75",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 11.47
+   "seconds": 3.28
   },
   "dlg.h1.offer.2": {
-   "hash": "2770c86f045e",
+   "hash": "5beeb5244116",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 13.08
+   "seconds": 4.83
   },
   "dlg.h1.offer.3": {
-   "hash": "3546fc78d777",
+   "hash": "ec78cd835de9",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 9.49
+   "seconds": 5.52
   },
   "dlg.h1.offer.4": {
-   "hash": "d5d841a44338",
+   "hash": "d0ba34fc1a72",
    "speaker": "ottilie",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "seconds": 9.12
+   "seconds": 4.85
   },
   "dlg.h10.done.1": {
    "hash": "8a4668981faf",

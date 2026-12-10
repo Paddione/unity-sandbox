@@ -18,7 +18,7 @@ public static partial class LocCatalog
         E("npc.jorin.role", "Hardware-Prüfer", "Hardware Reviewer"),
         E("npc.merle.role", "Ex-Chef-Forscher", "Ex-Chief Scientist"),
 
-        E("story.item.fuhrbrief", "FSD-Crash-Log", "FSD crash log"),
+        E("story.item.fuhrbrief", "Fahrtenschreiber", "vehicle recorder"),
         E("story.item.lieferbuch", "Marcs Series-B-Pitch-Deck", "Marc's Series B pitch deck"),
         E("story.item.grabtafel", "Git-Commit-Tag", "Git commit tag"),
         E("story.item.fuhrfetzen", "Telemetrie-Fetzen", "Telemetry scrap"),
@@ -65,9 +65,9 @@ public static partial class LocCatalog
         E("story.log.where", "Sektor: {0}", "Sector: {0}"),
 
         // ---- Akt I Hauptaufgaben (Sloplike: Musks Gigafabrik) ----
-        E("quest.h1.title", "Der leere FSD-Frachter", "The empty FSD hauler"),
-        E("quest.h1.summary", "Musks neuester Edelstahl-Frachter ist auf Autopilot-Beta in eine Kiste im Schrottsektor gekracht. Linus will das FSD-Crash-Log sehen — und wissen, ob überhaupt ein einziger Chip an Bord war.", "Musk's latest stainless-steel hauler crashed into a crate in the Scrap Sector on Autopilot Beta. Linus wants the FSD crash log — and to see if a single chip was even on board."),
-        E("quest.h1.obj.letter", "Das FSD-Crash-Log am Wrack im Schrottsektor sichern", "Recover the FSD crash log at the wreck in the Scrap Sector"),
+        E("quest.h1.title", "Der leere Lieferwagen", "The empty delivery van"),
+        E("quest.h1.summary", "Musks Lieferwagen liegt im Schrottsektor an einer Werbetafel. Linus will den Fahrtenschreiber sehen — und wissen, ob überhaupt ein einziger Chip an Bord war.", "Musk’s delivery van hit a billboard in the Scrap Sector. Linus wants the vehicle recorder — and to see if a single chip was even on board."),
+        E("quest.h1.obj.letter", "Den Fahrtenschreiber am Wrack im Schrottsektor sichern", "Recover the vehicle recorder at the wreck in the Scrap Sector"),
         E("quest.h1.obj.brute", "Den Schrottbrecher am Frachter ausschalten", "Take out the Scrap Crusher at the hauler"),
         E("quest.h2.title", "Wer spielt deinen Account, Bro?", "Who's playing your account, bro?"),
         E("quest.h2.summary", "Das Kaltarchiv ist gar kein KI-Trainingskeller, sondern Musks geheime Boosting-Farm. Der Geister-Pilot grindet dort rund um die Uhr Musks Hardcore-Charakter auf Platz eins der Sloplike-Ladder.", "The Cold Archive isn't an AI training basement at all — it's Musk's secret boosting farm. The Ghost Pilot grinds Musk's hardcore character to rank one on the Sloplike ladder around the clock."),

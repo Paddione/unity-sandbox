@@ -1,23 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// Sloplike intro cutscene (sloplike-intro-cutscene): extension of the
-/// <see cref="CutsceneDirector"/> pattern for a new campaign. Five narration
-/// beats: four overlords seize one realm each with AI money, the masses hang
-/// on brainrot screens, the click-workers are ordinary sympathetic people
-/// (satire guard D2: the joke targets the firms, never the workers), the
-/// protagonist sees the truth and swears to buy a 5070 Ti at release (GOAL
-/// Objective verbatim), with the joyful D4 detail: he gets it for only 700
-/// euros. Skippable (space/esc/click, like <see cref="CutsceneDirector"/>),
-/// headless-callable, save-resume skips (see <see cref="TryStartNewCampaign"/>).
-/// Entry: MainMenu -&gt; ClassSelectUI starts a new campaign; save resume
-/// (Continue / ContinueAfterReload) never plays it.
+/// A new campaign opens at the wreck. Continue skips the opening.
 /// </summary>
 public static class IntroCutscene
 {
     public const string Id = "intro.sloplike";
     public const string SeenFlag = "intro.sloplike.seen";
-    public const float BeatSeconds = 4f;
+    public const float BeatSeconds = 5f;
 
     public static readonly string[] Beats =
     {
@@ -33,7 +23,7 @@ public static class IntroCutscene
     public static int Starts, Skips, Completes;
     public static int BeatIndex { get; private set; }
 
-    public static string BannerText => Active ? IntroText.Get("intro.banner.new") : "";
+    public static string BannerText => Active ? IntroText.Get($"intro.beat{BeatIndex + 1}.title") : "";
     public static string CurrentLine => Active && BeatIndex >= 0 && BeatIndex < Beats.Length ? IntroText.Get(Beats[BeatIndex]) : "";
 
     public static void ResetRun()
@@ -45,11 +35,10 @@ public static class IntroCutscene
         Completes = 0;
         BeatIndex = 0;
         t0 = 0f;
-        playedVoice = false;
     }
 
     static float t0;
-    static bool playedVoice;
+    static int startFrame;
 
     /// <summary>
     /// Headless-callable entry for a new campaign. False when busy, already
@@ -66,14 +55,13 @@ public static class IntroCutscene
         Starts++;
         BeatIndex = 0;
         t0 = now;
-        playedVoice = false;
+        startFrame = Time.frameCount;
         PlayBeatVoice();
         return true;
     }
 
     static void PlayBeatVoice()
     {
-        playedVoice = true;
         try { StoryVoice.Play(Beats[BeatIndex]); } catch { }
     }
 
@@ -87,14 +75,14 @@ public static class IntroCutscene
     static void TickInner(float now)
     {
         if (!Active) return;
-        if (SkipPressed()) { Skip(); return; }
+        if (Time.frameCount != startFrame && SkipPressed()) { Skip(); return; }
         int beat = (int)((now - t0) / BeatSeconds);
         if (beat != BeatIndex && beat < Beats.Length)
         {
             BeatIndex = beat;
             PlayBeatVoice();
         }
-        if (now - t0 >= Beats.Length * BeatSeconds) End(false);
+        if (now - t0 >= Beats.Length * BeatSeconds + 2f) End(false);
     }
 
     static bool SkipPressed()

@@ -70,16 +70,14 @@ public sealed partial class DiabloShotCheck
         if (!started) yield break;
         yield return Wait(1.2f);
         yield return Shot("intro_beat1");
-        var view = Object.FindFirstObjectByType<IntroCutsceneView>();
         float until = Time.unscaledTime + 12f;
-        while (IntroCutscene.Active && IntroCutscene.BeatIndex < IntroCutsceneView.CreatureBeat && Time.unscaledTime < until) yield return null;
+        while (IntroCutscene.Active && IntroCutscene.BeatIndex < 1 && Time.unscaledTime < until) yield return null;
         yield return Wait(1.0f);
-        Log($"sloplike intro beat2: creatures={(view != null ? view.CreatureCount : -1)}");
-        yield return Shot("intro_beat2_brainrot");
+        yield return Shot("intro_beat2_wreck");
         until = Time.unscaledTime + 12f;
         while (IntroCutscene.Active && IntroCutscene.BeatIndex < 3 && Time.unscaledTime < until) yield return null;
         yield return Wait(1.0f);
-        yield return Shot("intro_beat4_vow");
+        yield return Shot("intro_beat4_cab");
         IntroCutscene.Skip();
         yield return Wait(0.4f);
     }

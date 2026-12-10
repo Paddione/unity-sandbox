@@ -391,7 +391,6 @@ SessionAutoplay.cs	phase boss5: jensen={down} kills={JensenBossController.Kills}
 DiabloShotCheck.Sloplike.cs	sloplike altman visit {tags[i]}: visible={visitor.Visible} at={visitor.transform.position}
 DiabloShotCheck.Sloplike.cs	sloplike altman: FAIL visitor missing
 DiabloShotCheck.Sloplike.cs	sloplike crucible: open={open} zone={ZoneMap.IndexAt(hero.transform.position)}
-DiabloShotCheck.Sloplike.cs	sloplike intro beat2: creatures={(view != null ? view.CreatureCount : -1)}
 DiabloShotCheck.Sloplike.cs	sloplike intro: started={started}
 DiabloShotCheck.Sloplike.cs	sloplike menu: product={Application.productName} saved={SaveService.HasSave()} hero={RunProfile.Hero.heroName}
 DiabloShotCheck.Sloplike.cs	sloplike new campaign: class={RunProfile.ClassId} gender={RunProfile.Hero.gender} mesh={(look != null ? look.sharedMesh?.name : 
