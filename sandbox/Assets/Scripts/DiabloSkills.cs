@@ -392,6 +392,7 @@ public sealed class DiabloSkills : MonoBehaviour
     /// </summary>
     public bool CastToward(Skill s, Vector3 dir, ClassDefinition classOverride = null)
     {
+        if (CutsceneDirector.CombatLocked) return false;
         var casterClass = classOverride ?? ActiveClass;
         if (!casterClass.CanCast(s)) return false; // base set for all, specialty only for its class (party-roles S1)
         if (CooldownLeft(s) > 0f) return false;

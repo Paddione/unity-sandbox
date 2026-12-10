@@ -372,6 +372,7 @@ public sealed class StoryDirector : MonoBehaviour
         serverPoll -= Time.unscaledDeltaTime;
         if (serverPoll > 0f) return;
         serverPoll = 0.25f;
+        CutsceneDirector.PollArenaIntros(now);
         State.Refresh(RunProfile.Act, CatchUpHere);
         RunProfile.Finale.OpenMoortor(RunProfile.Act);
         ActBossGate.Tick(now);

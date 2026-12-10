@@ -100,7 +100,7 @@ public sealed class EnemyAttack : MonoBehaviour
     void Update()
     {
         var hero = AcquireHero();
-        if (hero == null)
+        if (hero == null || CutsceneDirector.CombatLocked)
         {
             CancelWindup();
             SetMoving(false);

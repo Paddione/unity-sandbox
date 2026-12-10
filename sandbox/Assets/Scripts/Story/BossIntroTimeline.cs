@@ -25,16 +25,9 @@ public sealed class BossIntroTimeline : MonoBehaviour
         var director = intro.director = host.AddComponent<PlayableDirector>();
         director.playableAsset = timeline;
         director.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
-        var body = boss.GetComponentInChildren<SkinnedMeshRenderer>();
-        var focus = body ? body.bounds.center : boss.position + Vector3.up * 1.65f;
-        var target = new GameObject("Abbot framing target").transform;
-        target.SetParent(host.transform, false);
-        target.position = focus;
-        intro.body = body;
-        intro.target = target;
-        var axis = Vector3.ProjectOnPlane(hero - boss.position, Vector3.up).normalized;
-        if (axis == Vector3.zero) axis = Vector3.back;
-        var side = Vector3.Cross(Vector3.up, axis);
+        intro.actor = boss;
+        intro.renderers = boss.GetComponentsInChildren<Renderer>(true);
+        intro.lens = camera;
         foreach (var track in timeline.GetOutputTracks())
         {
             if (track is CinemachineTrack)
@@ -45,13 +38,9 @@ public sealed class BossIntroTimeline : MonoBehaviour
                 {
                     var shot = new GameObject(clip.displayName);
                     shot.transform.SetParent(host.transform);
-                    shot.transform.position = focus + (i++ == 0 ? axis * 10 + side * 4 + Vector3.up * 6
-                        : axis * 5 - side * 1.5f + Vector3.up * 5);
-                    shot.transform.LookAt(focus);
                     var vcam = shot.AddComponent<CinemachineCamera>();
-                    vcam.LookAt = target;
-                    shot.AddComponent<CinemachineHardLookAt>();
-                    vcam.Lens = LensSettings.FromCamera(camera);
+                    intro.shots.Add(vcam);
+                    intro.Frame(vcam, i++ != 0);
                     director.SetReferenceValue(((CinemachineShot)clip.asset).VirtualCamera.exposedName, vcam);
                 }
             }
@@ -80,12 +69,24 @@ public sealed class BossIntroTimeline : MonoBehaviour
         return intro;
     }
 
-    SkinnedMeshRenderer body;
-    Transform target;
+    Camera lens;
+    Transform actor;
+    Renderer[] renderers;
+    readonly System.Collections.Generic.List<CinemachineCamera> shots = new System.Collections.Generic.List<CinemachineCamera>();
+
+    void Frame(CinemachineCamera shot, bool action)
+    {
+        CutsceneDirector.FrameShot(lens, shot.transform, actor, CutsceneDirector.VisibleBounds(actor, renderers),
+            action, 0.5f, out var size);
+        var settings = LensSettings.FromCamera(lens);
+        settings.OrthographicSize = size;
+        shot.Lens = settings;
+    }
 
     void Update()
     {
-        if (body && target) target.position = body.bounds.center;
+        if (!actor || !lens) return;
+        for (int i = 0; i < shots.Count; i++) Frame(shots[i], i != 0);
     }
 
     public void Release()

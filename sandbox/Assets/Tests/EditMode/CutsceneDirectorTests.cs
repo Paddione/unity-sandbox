@@ -164,6 +164,27 @@ public class CutsceneDirectorTests
     }
 
     [Test]
+    public void GroupPlayback_BlocksSkipAndDamageUntilTheFullIntroEnds()
+    {
+        SpawnBoss(BossController.BossName, Vector3.forward * 8f);
+        int index = System.Array.FindIndex(CutsceneDirector.BossIntros, intro => intro.id == "intro.abbot");
+        var hp = hero.GetComponent<PlayerHealth>();
+        float before = hp.CurrentHP;
+        CutsceneDirector.PlayGroupIntro(index, 20f);
+        Assert.IsTrue(CutsceneDirector.CombatLocked);
+        Assert.IsFalse(CutsceneDirector.Skip());
+        CutsceneDirector.Tick(28.9f);
+        hp.TakeDamage(2f);
+        Assert.AreEqual(before, hp.CurrentHP);
+        Assert.IsTrue(CutsceneDirector.Active);
+        CutsceneDirector.Tick(29f);
+        Assert.IsFalse(CutsceneDirector.Active);
+        Assert.IsFalse(CutsceneDirector.CombatLocked);
+        hp.TakeDamage(2f);
+        Assert.Less(hp.CurrentHP, before);
+    }
+
+    [Test]
     public void FarHero_DoesNotTrigger()
     {
         SpawnBoss(BossController.BossName, new Vector3(10f, 0f, 0f));

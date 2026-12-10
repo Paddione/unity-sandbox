@@ -466,10 +466,11 @@ public class Akt3FinaleTests
             Assert.IsTrue(thewes.activeSelf, "alle anderen Akt-III-Quests erledigt");
             Assert.AreEqual(1, ActBossGate.Spawns[2]);
             Assert.AreEqual("intro.thewes", CutsceneDirector.ActiveId, "Spawn-Cutscene startet sofort");
-            Assert.IsTrue(S().Flags.Contains(ActBossGate.SpawnFlag(3)), "Cutscene gilt als gespielt (Save)");
+            Assert.IsFalse(S().Flags.Contains(ActBossGate.SpawnFlag(3)), "Laufendes Intro ist noch offen");
             ActBossGate.Tick(13f);
             Assert.AreEqual(1, ActBossGate.Spawns[2], "genau 1x");
-            CutsceneDirector.Skip();
+            CutsceneDirector.Tick(22f);
+            Assert.IsTrue(S().Flags.Contains(ActBossGate.SpawnFlag(3)), "Intro-Ende wird gespeichert");
             StoryDirector.BookKill(thewes.name);
             Assert.AreEqual(StoryStatus.Done, S().Status("h12"));
             CollectionAssert.AreEqual(new[] { "3:Thewes:-" }, ActBossGate.KillLog, "Thewes faellt zuletzt");

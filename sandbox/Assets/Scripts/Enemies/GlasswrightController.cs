@@ -311,7 +311,9 @@ public sealed class ShardLance : MonoBehaviour
     bool fired;
     Transform line;
 
-    public static ShardLance Spawn(Vector3 origin, Vector3 dir)
+    bool visualOnly;
+
+    public static ShardLance Spawn(Vector3 origin, Vector3 dir, bool visualOnly = false)
     {
         origin.y = 0.04f;
         dir.y = 0f;
@@ -319,6 +321,7 @@ public sealed class ShardLance : MonoBehaviour
         var go = new GameObject("ShardLance");
         go.transform.position = origin;
         var l = go.AddComponent<ShardLance>();
+        l.visualOnly = visualOnly;
         l.origin = origin;
         l.dir = dir;
         l.bornAt = Time.time;
@@ -366,7 +369,7 @@ public sealed class ShardLance : MonoBehaviour
         if (line != null) line.localScale = new Vector3(Width * Mathf.Lerp(0.3f, 1f, t), 0.02f, Length);
         if (now - bornAt < Telegraph) return false;
         fired = true;
-        if (hero != null && Hits(origin, dir, hero.position))
+        if (!visualOnly && hero != null && Hits(origin, dir, hero.position))
         {
             var hp = hero.GetComponent<PlayerHealth>();
             if (hp != null && hp.CurrentHP > 0f)

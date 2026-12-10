@@ -73,7 +73,9 @@ public static class CutsceneDirector
     };
 
     /// <summary>True while a boss intro runs: the three boss brains hold still (no aggro, no attacks).</summary>
-    public static bool HoldBosses { get; private set; }
+    public static bool HoldBosses => CombatLocked || phaseTwoMode;
+    public static bool CombatLocked => OwnsCamera || DiabloNetworkPlayer.GroupIntroHeld || ActBossGate.IntroPending;
+    static bool groupPlayback;
     /// <summary>True while any sequence (boss intro or highlighted dialogue) runs.</summary>
     public static bool Active { get; private set; }
     /// <summary>True while a boss intro drives the camera (gameplay cameras must not overwrite it).</summary>
@@ -109,10 +111,6 @@ public static class CutsceneDirector
     static bool introVoice;
     static Vector3 camPos;
     static Quaternion camRot;
-    static Vector3 dollyFrom;
-    static Quaternion dollyFromRot;
-    static Vector3 dollyTo;
-    static Quaternion dollyToRot;
     static ThirdPersonController frozenTpc;
     static DiabloMelee frozenMelee;
     static StoryDialogUI dialogUi;
@@ -134,7 +132,7 @@ public static class CutsceneDirector
         bannerText = null;
         Active = false;
         ActiveId = "";
-        HoldBosses = false;
+        groupPlayback = false;
         dialogUi = null;
         Starts = 0;
         Skips = 0;
@@ -164,20 +162,34 @@ public static class CutsceneDirector
             else TickBossIntro(now);
             return;
         }
-        if (!Diablo.IsLocalAuthority()) return;
+        if (!Diablo.IsLocalAuthority() || DiabloNetworkPlayer.GroupIntroHeld) return;
+        PollArenaIntros(now);
+    }
+
+    internal static void PollArenaIntros(float now)
+    {
+        if (Active || DiabloNetworkPlayer.GroupIntroHeld) return;
         var hero = HeroLocator.Solo();
-        if (hero == null) return;
         foreach (var intro in BossIntros)
         {
             // Act bosses introduce themselves on spawn (ActBossGate), never on arena entry.
             if (HasPlayed(intro.id) || ActBossGate.IsGated(intro.id)) continue;
             var anchor = GameObject.Find(intro.anchorName);
             if (anchor == null || !BossAlive(anchor)) continue;
-            var d = anchor.transform.position - hero.position;
-            d.y = 0f;
-            if (d.magnitude <= intro.triggerRange)
-                TryStartBossIntro(intro.id, now);
+            bool inRange = NearArena(hero, anchor.transform, intro.triggerRange);
+            if (!inRange && Diablo.NetcodeListening())
+                foreach (var player in DiabloNetworkPlayer.Live)
+                    if (player && NearArena(player.transform, anchor.transform, intro.triggerRange)) { inRange = true; break; }
+            if (inRange) TryStartBossIntro(intro.id, now);
         }
+    }
+
+    static bool NearArena(Transform hero, Transform boss, float range)
+    {
+        if (!hero) return false;
+        var d = boss.position - hero.position;
+        d.y = 0f;
+        return d.sqrMagnitude <= range * range;
     }
 
     static bool BossAlive(GameObject anchor)
@@ -196,6 +208,7 @@ public static class CutsceneDirector
         var anchor = GameObject.Find(intro.anchorName);
         if (anchor == null || !BossAlive(anchor)) return false;
         var hero = HeroLocator.Solo();
+        if (Diablo.NetcodeListening()) return DiabloNetworkPlayer.BeginGroupIntro(idx);
         if (hero == null) return false;
         StartSequence(intro, id, anchor, hero, now, phaseTwo: false);
         return true;
@@ -217,26 +230,81 @@ public static class CutsceneDirector
         var anchor = GameObject.Find(intro.anchorName);
         if (anchor == null || !BossAlive(anchor)) return false;
         var hero = HeroLocator.Solo();
+        if (Diablo.NetcodeListening()) return DiabloNetworkPlayer.BeginGroupIntro(idx);
         SpawnMode = true;
         StartSequence(intro, id, anchor, hero, now, phaseTwo: false);
         return true;
     }
 
-    /// <summary>Spawn framing: the gameplay camera angle re-centred on the boss, pushing in from 17 m to 11 m.</summary>
-    static void FrameSpawn(Camera cam, Vector3 boss)
+    internal static void GroupWatched(string id)
     {
-        var rot = cam.transform.rotation;
-        var fwd = rot * Vector3.forward;
-        if (fwd.y > -0.2f) // not a top-down angle (tests, odd rigs): use the default iso pitch
+        played.Add(id); // Dedicated authority has no local presentation.
+        ActBossGate.MarkWatched(id);
+    }
+
+    public static void PlayGroupIntro(int index, float now)
+    {
+        if (Active || index < 0 || index >= BossIntros.Length) return;
+        var intro = BossIntros[index];
+        var boss = GameObject.Find(intro.anchorName);
+        var hero = HeroLocator.Solo();
+        if (!boss || !hero) return; // Local scene synchronization can arrive after the ticket.
+        groupPlayback = true;
+        SpawnMode = ActBossGate.IsGated(intro.id);
+        StartSequence(intro, intro.id, boss, hero, now, false);
+    }
+
+    // Fit the currently visible form inside the letterbox. Bounds change substantially
+    // when the human speaker transforms, so fit again for the second shot.
+    internal static void FrameShot(Camera lens, Transform shot, Transform actor, Bounds bounds,
+        bool action, float progress, out float orthoSize)
+    {
+        var facing = Vector3.ProjectOnPlane(actor.forward, Vector3.up).normalized;
+        if (facing == Vector3.zero) facing = Vector3.forward;
+        var direction = Quaternion.AngleAxis(action ? 32f : -18f, Vector3.up) * facing;
+        var offset = (direction + Vector3.up * (action ? 0.60f : 0.32f)).normalized;
+        if (action) bounds.Encapsulate(actor.position + facing * 3f);
+        var focus = bounds.center;
+        var rotation = Quaternion.LookRotation(-offset);
+        var inv = Quaternion.Inverse(rotation);
+        float slope = Mathf.Tan(lens.fieldOfView * Mathf.Deg2Rad * 0.5f);
+        float distance = 3.5f;
+        orthoSize = 1.6f;
+        for (int i = 0; i < 8; ++i)
         {
-            rot = Quaternion.Euler(50f, rot.eulerAngles.y, 0f);
-            fwd = rot * Vector3.forward;
+            var ext = bounds.extents;
+            var corner = inv * new Vector3((i & 1) == 0 ? -ext.x : ext.x,
+                (i & 2) == 0 ? -ext.y : ext.y, (i & 4) == 0 ? -ext.z : ext.z);
+            float fit = Mathf.Max(Mathf.Abs(corner.y) / 0.63f,
+                Mathf.Abs(corner.x) / (0.82f * Mathf.Max(0.1f, lens.aspect)));
+            distance = Mathf.Max(distance, fit / Mathf.Max(0.01f, slope) - corner.z, lens.nearClipPlane + 0.3f - corner.z);
+            orthoSize = Mathf.Max(orthoSize, fit);
         }
-        var focus = boss + Vector3.up * 1.2f;
-        dollyFrom = focus - fwd * 17f;
-        dollyTo = focus - fwd * 11f;
-        dollyFromRot = rot;
-        dollyToRot = rot;
+        var push = Mathf.Lerp(1.13f, 1f, Mathf.SmoothStep(0f, 1f, progress));
+        orthoSize *= push;
+        shot.SetPositionAndRotation(focus + offset * distance * push, rotation);
+    }
+
+    internal static Bounds VisibleBounds(Transform actor, Renderer[] renderers)
+    {
+        Bounds bounds = default;
+        bool found = false;
+        foreach (var r in renderers)
+        {
+            if (!r || !r.enabled || !r.gameObject.activeInHierarchy ||
+                (!(r is SkinnedMeshRenderer) && !(r is MeshRenderer))) continue;
+            if (found) bounds.Encapsulate(r.bounds);
+            else { bounds = r.bounds; found = true; }
+        }
+        return found ? bounds : new Bounds(actor.position + Vector3.up * 1.2f, new Vector3(1.6f, 2.4f, 1.6f));
+    }
+
+    static Renderer[] actorRenderers;
+    static float savedOrtho;
+    static void FrameActor(Transform actor, bool action, float progress)
+    {
+        FrameShot(ownedCamera, ownedCamera.transform, actor, VisibleBounds(actor, actorRenderers), action, progress, out var size);
+        if (ownedCamera.orthographic) ownedCamera.orthographicSize = size;
     }
 
     /// <summary>Headless-callable phase-2 showcase, called from each boss's EnterPhaseTwo.
@@ -261,7 +329,6 @@ public static class CutsceneDirector
     {
         Active = true;
         ActiveId = sequenceId;
-        HoldBosses = true;
         Starts++;
         played.Add(sequenceId);
         t0 = now;
@@ -284,19 +351,11 @@ public static class CutsceneDirector
                 ownedCamera = cam;
                 camPos = cam.transform.position;
                 camRot = cam.transform.rotation;
-                if (SpawnMode || hero == null)
-                {
-                    FrameSpawn(cam, anchor.transform.position);
-                    cam.transform.SetPositionAndRotation(dollyFrom, dollyFromRot); // hard cut to the arena
-                }
-                else
-                {
-                    FrameBoss(cam, anchor.transform.position, hero.position);
-                    dollyFrom = cam.transform.position;
-                    dollyFromRot = cam.transform.rotation;
-                    if (sequenceId == "intro.abbot" && Application.isPlaying && !Application.isBatchMode)
-                        timeline = BossIntroTimeline.StartIntro(cam, anchor.transform, hero.position);
-                }
+                savedOrtho = cam.orthographicSize;
+                actorRenderers = anchor.GetComponentsInChildren<Renderer>(true);
+                FrameActor(anchor.transform, false, 0f);
+                if (!SpawnMode && sequenceId == "intro.abbot" && Application.isPlaying && !Application.isBatchMode)
+                    timeline = BossIntroTimeline.StartIntro(cam, anchor.transform, hero.position);
             }
         }
         if (!phaseTwo && !timeline && sequenceId == "intro.abbot")
@@ -335,25 +394,12 @@ public static class CutsceneDirector
             roared = true;
             try { DiabloAudio.PlayBossRoar(); } catch { }
         }
-        if (!phaseTwoMode && !timeline)
+        if (!phaseTwoMode && !timeline && ownedCamera)
         {
-            if (ownedCamera)
-            {
-                float elapsed = now - t0;
-                if (elapsed < intro.duration * 0.5f)
-                {
-                    float ease = Mathf.SmoothStep(0, 1, elapsed / 1.2f);
-                    ownedCamera.transform.SetPositionAndRotation(Vector3.Lerp(dollyFrom, dollyTo, ease),
-                        Quaternion.Slerp(dollyFromRot, dollyToRot, ease));
-                }
-                else
-                {
-                    var focus = anchor.transform.position + Vector3.up * 1.2f;
-                    float ease = Mathf.InverseLerp(intro.duration * 0.5f, intro.duration, elapsed);
-                    var position = focus + dollyToRot * new Vector3(2.5f, 0.8f, -Mathf.Lerp(7, 5, ease));
-                    ownedCamera.transform.SetPositionAndRotation(position, Quaternion.LookRotation(focus - position));
-                }
-            }
+            float half = intro.duration * 0.5f;
+            float elapsed = now - t0;
+            bool action = elapsed >= half;
+            FrameActor(anchor.transform, action, (elapsed - (action ? half : 0f)) / half);
         }
         // Spawn mode: casts aim at a point in front of the boss so they stay on screen.
         var bossPos = anchor.transform.position;
@@ -365,7 +411,13 @@ public static class CutsceneDirector
             introForms.TransformToMonster();
             introForms = null;
         }
-        if (SkipPressed() || (timeline && timeline.Finished) || now - t0 >= duration) End(SkipPressed());
+        bool skip = !groupPlayback && SkipPressed();
+        if (skip || now - t0 >= duration)
+        {
+            if (groupPlayback) DiabloNetworkPlayer.WatchedGroupIntro();
+            else if (SpawnMode) ActBossGate.MarkWatched(intro.id);
+            End(skip);
+        }
     }
 
     /// <summary>Fire each due showcase cast once: harmless presentation at the boss, no caption
@@ -413,7 +465,7 @@ public static class CutsceneDirector
                         if (away.sqrMagnitude < 0.01f) away = Vector3.forward;
                         away.Normalize();
                         for (int i = -1; i <= 1; i++)
-                            ShardLance.Spawn(bossPos, Quaternion.Euler(0f, i * GlasswrightController.LanceFanDegrees, 0f) * away);
+                            ShardLance.Spawn(bossPos, Quaternion.Euler(0f, i * GlasswrightController.LanceFanDegrees, 0f) * away, visualOnly: true);
                         break;
                     }
                 case "cutscene.ability.thewes.strike":
@@ -440,18 +492,6 @@ public static class CutsceneDirector
         for (int i = 0; i < BossIntros.Length; i++)
             if (BossIntros[i].phaseTwoId == sequenceId) return i;
         return -1;
-    }
-
-    static void FrameBoss(Camera cam, Vector3 boss, Vector3 heroPos)
-    {
-        var axis = boss - heroPos;
-        axis.y = 0f;
-        if (axis.sqrMagnitude < 0.01f) axis = Vector3.forward;
-        axis.Normalize();
-        var side = Vector3.Cross(Vector3.up, axis).normalized;
-        dollyTo = boss - axis * 6.5f + side * 3.5f + Vector3.up * 3f;
-        var mid = (boss + heroPos) * 0.5f + Vector3.up * 1.2f;
-        dollyToRot = Quaternion.LookRotation(mid - dollyTo);
     }
 
     /// <summary>Headless-callable dialogue highlight: letterbox + auto-advance on voice length.</summary>
@@ -504,7 +544,8 @@ public static class CutsceneDirector
     /// <summary>Skip the running sequence (headless-callable). False when idle.</summary>
     public static bool Skip()
     {
-        if (!Active) return false;
+        if (!Active || groupPlayback) return false;
+        if (SpawnMode) ActBossGate.MarkWatched(ActiveId);
         if (dialogUi != null) dialogUi.SetOpen(false);
         End(true);
         return true;
@@ -521,7 +562,7 @@ public static class CutsceneDirector
         HideLetterbox();
         Active = false;
         ActiveId = "";
-        HoldBosses = false;
+        groupPlayback = false;
         phaseTwoMode = false;
         SpawnMode = false;
         dialogUi = null;
@@ -533,7 +574,12 @@ public static class CutsceneDirector
         introVoice = false;
         if (timeline) timeline.Release();
         timeline = null;
-        if (ownedCamera) ownedCamera.transform.SetPositionAndRotation(camPos, camRot);
+        if (ownedCamera)
+        {
+            ownedCamera.transform.SetPositionAndRotation(camPos, camRot);
+            ownedCamera.orthographicSize = savedOrtho;
+        }
+        actorRenderers = null;
         ownedCamera = null;
         if (frozenTpc != null)
         {
@@ -584,8 +630,8 @@ public static class CutsceneDirector
             DiabloPalette.GoldBright, TextAnchor.MiddleCenter);
         var rt = bannerText.rectTransform;
         // Inside the bottom bar: the camera centres the boss, a mid-screen banner would cover it.
-        rt.anchorMin = new Vector2(0f, 0f); rt.anchorMax = new Vector2(1f, 0f);
-        rt.offsetMin = new Vector2(0f, 30f); rt.offsetMax = new Vector2(0f, 110f);
+        rt.anchorMin = new Vector2(0f, 0f); rt.anchorMax = new Vector2(1f, 0.13f);
+        rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         bannerText.enabled = false;
     }
 
@@ -597,8 +643,8 @@ public static class CutsceneDirector
         img.color = Color.black;
         img.raycastTarget = false;
         var rt = go.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0f, anchorY); rt.anchorMax = new Vector2(1f, anchorY);
+        rt.anchorMin = new Vector2(0f, anchorY == 1f ? 0.87f : 0f); rt.anchorMax = new Vector2(1f, anchorY == 1f ? 1f : 0.13f);
         rt.pivot = new Vector2(0.5f, pivotY);
-        rt.sizeDelta = new Vector2(0f, 140f);
+        rt.sizeDelta = Vector2.zero;
     }
 }

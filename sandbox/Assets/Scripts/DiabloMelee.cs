@@ -82,6 +82,7 @@ public sealed class DiabloMelee : MonoBehaviour
     /// </summary>
     public bool TryAttack(GameObject target, Transform attacker)
     {
+        if (CutsceneDirector.CombatLocked) return false;
         if (target == null || attacker == null) return false;
         if (Time.time - lastSwing < cooldown) return false;
         var toTarget = target.transform.position - attacker.position;
@@ -162,6 +163,7 @@ public sealed class DiabloMelee : MonoBehaviour
     /// </summary>
     public bool BeginSwing()
     {
+        if (CutsceneDirector.CombatLocked) return false;
         if (Time.time - lastSwing < cooldown) return false;
         lastSwing = Time.time;
         Swings++;
@@ -175,6 +177,7 @@ public sealed class DiabloMelee : MonoBehaviour
     /// </summary>
     public int SlamAt(Transform attacker)
     {
+        if (CutsceneDirector.CombatLocked) return 0;
         if (attacker == null) return 0;
         var targets = FindRadiusTargets(attacker.position, attackRange);
         foreach (var t in targets)
@@ -197,6 +200,7 @@ public sealed class DiabloMelee : MonoBehaviour
     /// </summary>
     public int TryConeAttack(Transform attacker, Vector3 dir)
     {
+        if (CutsceneDirector.CombatLocked) return 0;
         if (attacker == null) return 0;
         if (Time.time - lastSwing < cooldown) return 0;
         var targets = FindArcTargets(attacker, dir, attackRange, ArcHalfAngle);
@@ -223,6 +227,7 @@ public sealed class DiabloMelee : MonoBehaviour
     /// </summary>
     public int TryThrust(Transform attacker, Vector3 dir)
     {
+        if (CutsceneDirector.CombatLocked) return 0;
         if (attacker == null) return 0;
         if (Time.time - lastThrust < OutreachCooldown) return 0;
         var targets = FindArcTargets(attacker, dir, OutreachRange, OutreachHalfAngle);

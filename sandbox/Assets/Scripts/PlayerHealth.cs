@@ -149,7 +149,7 @@ public sealed class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        if (amount <= 0f || mirrored) return;
+        if (CutsceneDirector.CombatLocked || amount <= 0f || mirrored) return;
         if (TryEvade()) return;
         amount = GearUniqueEffects.ShapeIncoming(this, amount, null);
         HeroComboState.OnHeroDamaged(gameObject, amount); // Iron Vow charges Retribution
@@ -171,7 +171,7 @@ public sealed class PlayerHealth : MonoBehaviour
     /// </summary>
     public void TakeDamage(float amount, Vector3 fromPos)
     {
-        if (amount <= 0f || mirrored) return;
+        if (CutsceneDirector.CombatLocked || amount <= 0f || mirrored) return;
         if (TryEvade()) return;
         var block = GetComponent<DiabloBlock>();
         bool blocked = block != null && block.BlocksFrom(fromPos);

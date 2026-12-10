@@ -138,6 +138,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// <summary>Damage entry point: local solo/host, server relay as client.</summary>
     public void RequestDamage(int amount, ulong attackerClientId, bool crit = false)
     {
+        if (CutsceneDirector.CombatLocked) return;
         var nm = NetworkManager.Singleton;
         if (nm != null && nm.IsListening && !nm.IsServer)
         {
@@ -163,6 +164,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// </summary>
     public void ApplyKnockback(Vector3 fromPos, float distance)
     {
+        if (CutsceneDirector.CombatLocked) return;
         if (dead || distance <= 0f) return;
         var push = transform.position - fromPos;
         push.y = 0f;
@@ -184,6 +186,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// </summary>
     public void TakeDamage(int amount, bool crit, Vector3 from)
     {
+        if (CutsceneDirector.CombatLocked) return;
         if (dead) return;
         foreach (var f in GetComponents<IDamageFilter>()) amount = f.Filter(amount, from);
         TakeDamage(amount, crit);
@@ -196,6 +199,7 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// </summary>
     public void TakeDamage(int amount, bool crit = false)
     {
+        if (CutsceneDirector.CombatLocked) return;
         if (dead) return;
         if (IsSpawned && NetworkManager.Singleton != null
             && NetworkManager.Singleton.IsListening && !IsServer) return;

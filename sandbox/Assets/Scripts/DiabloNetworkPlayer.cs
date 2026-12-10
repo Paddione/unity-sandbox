@@ -44,6 +44,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     void Update()
     {
         if (!IsSpawned || !IsOwner) return;
+        TickOwnedIntro();
         if (ownHealth == null) ownHealth = GetComponent<PlayerHealth>();
         if (ownHealth == null) return;
         var now = new Vector2(ownHealth.CurrentHP, ownHealth.MaxHP);
@@ -625,7 +626,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     [ServerRpc]
     void SubmitCastServerRpc(int skill, Vector3 origin, Vector3 dir)
     {
-        if (!IsCastSkillId(skill)) return;
+        if (CutsceneDirector.CombatLocked || !IsCastSkillId(skill)) return;
         // Anchor the visual to the caster: reject origins far from the player.
         var delta = origin - transform.position;
         delta.y = 0f;
@@ -701,6 +702,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     {
         var nm = NetworkManager.Singleton;
         if (nm == null || !nm.IsServer) return;
+        if (CutsceneDirector.CombatLocked) return;
         if (!System.Enum.IsDefined(typeof(DiabloSkills.Skill), skillId))
         {
             Debug.Log($"[Net] rejected skill cast from {rpcParams.Receive.SenderClientId}: unknown skill {skillId}.");
@@ -763,6 +765,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
         float skillRange, float cooldown,
         System.Collections.Generic.Dictionary<ulong, float> lastHit)
     {
+        if (CutsceneDirector.CombatLocked) return;
         var health = targetNb.GetComponent<EnemyHealth>();
         if (health == null) return;
         // Range validation against the sender's player object (anti-teleportkill).

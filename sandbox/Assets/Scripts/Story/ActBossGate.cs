@@ -38,6 +38,14 @@ public static class ActBossGate
     };
 
     /// <summary>Released-boss bitmask from the co-op host (bit act-1); -1 = none received yet.</summary>
+    public static bool IntroPending => pendingIntro.Count > 0;
+
+    public static void MarkWatched(string introId)
+    {
+        foreach (var boss in Bosses)
+            if (boss.introId == introId) RunProfile.Story?.Flags.Add(SpawnFlag(boss.act));
+    }
+
     public static int HostMask = -1;
     /// <summary>Boss wake-ups this run, per act index 0..3 (test seam).</summary>
     public static readonly int[] Spawns = new int[4];
@@ -139,7 +147,7 @@ public static class ActBossGate
 
     static bool Released(Boss b)
     {
-        if (Diablo.IsLocalAuthority()) return Ready(RunProfile.Story, b.act);
+        if (DedicatedServer.Active || Diablo.IsLocalAuthority()) return Ready(RunProfile.Story, b.act);
         return HostMask >= 0 && (HostMask & (1 << (b.act - 1))) != 0;
     }
 
@@ -159,6 +167,7 @@ public static class ActBossGate
     /// </summary>
     public static void Tick(float now)
     {
+        DiabloNetworkPlayer.PollGroupIntro();
         if (RunProfile.Act != null) RunProfile.Act.TryUnlockCrucible(RunProfile.Finale);
         foreach (var b in Bosses)
         {
@@ -181,13 +190,12 @@ public static class ActBossGate
             {
                 Spawns[b.act - 1]++;
                 Debug.Log($"[ActBoss] {b.anchorName} erscheint (Akt {b.act}).");
-                if (!DedicatedServer.Active && (RunProfile.Story == null || !RunProfile.Story.Flags.Contains(SpawnFlag(b.act))))
+                if ((DedicatedServer.Active || Diablo.IsLocalAuthority()) && (RunProfile.Story == null || !RunProfile.Story.Flags.Contains(SpawnFlag(b.act))))
                     pendingIntro.Add(b.introId);
             }
             if (pendingIntro.Contains(b.introId) && CutsceneDirector.TryStartSpawnIntro(b.introId, now))
             {
                 pendingIntro.Remove(b.introId);
-                RunProfile.Story?.Flags.Add(SpawnFlag(b.act));
                 Debug.Log($"[ActBoss] Spawn-Cutscene {b.introId} (Akt {b.act}, authority={Diablo.IsLocalAuthority()}).");
             }
         }
@@ -239,6 +247,7 @@ public static class ActBossGate
     {
         foreach (var kv in anchors)
             if (kv.Value != null && !kv.Value.activeSelf) kv.Value.SetActive(true);
+        DiabloNetworkPlayer.ResetGroupIntro();
         anchors.Clear();
         pendingIntro.Clear();
         woken.Clear();
