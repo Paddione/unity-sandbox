@@ -1,6 +1,7 @@
 # Goal: sloplike-story-throughline
 
 health_goals: [G-DIABLO03, G-DIABLO07, G-QUESTCOVER01]
+plan_refs: [.agents/plans/sloplike-story-throughline/tasks.md]
 
 ## Objective
 Akt I–IV fühlen sich beim Spielen wie eine fortschreitende Geschichte an: jede Hauptquest übergibt sichtbar an die nächste, jeder Akt kündigt seinen Boss an und endet mit einem Haken zum nächsten, und der Lieferwagen-/5070-Ti-Faden aus H1 wird im Finale aufgelöst. Bosse treten so auf, wie ihr öffentliches Profil (als Parodie) es erwarten lässt.
