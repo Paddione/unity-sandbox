@@ -33,6 +33,7 @@ public class LookLightingTests
         }
     }
 
+    // placement:DiabloZone:ZoneGradeVolume
     [Test]
     public void Scene_HasGlobalGradeVolumeAndPostProcessingCamera()
     {

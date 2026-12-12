@@ -106,6 +106,8 @@ public sealed class StoryDirector : MonoBehaviour
             if (barkLeft > 0f) return;
             barkText.enabled = false;
         }
+        // The start screen covers the subtitle slot: barks wait in the queue until the hero is in play.
+        if (ClassSelectUI.AnyOpen) return;
         if (StoryDialogUI.AnyOpen || StoryDialogUI.AnyShared || !StoryBarks.TryTake(out var bark)) return;
         string who = bark.speaker == "n" ? "" : Loc.T("npc." + bark.speaker + ".name");
         string line = Loc.T(bark.Key);
