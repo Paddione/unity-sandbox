@@ -336,6 +336,14 @@ DiabloShotCheck.CharSelect.cs	)} controller={(ctrl != null)} camDist={camDist:0.
 DiabloShotCheck.cs	DONE {index} charselect shots
 DiabloShotCheck.cs	DONE {index} menu shots
 DiabloShotCheck.cs	DONE {index} sector shots
+DiabloShotCheck.cs	DONE {index} look bench
+DiabloShotCheck.cs	DONE {index} look shots
+DiabloShotCheck.Look.cs	[LookBench] all
+DiabloShotCheck.Look.cs	look {s.name}: no foe in zone, combat frame skipped
+DiabloShotCheck.Look.cs	look {s.name}: zone={ZoneMap.IndexAt(hero.transform.position)}
+DiabloShotCheck.Look.cs	look_{i + 1}_{s.name}_combat
+DiabloShotCheck.Look.cs	look_{i + 1}_{s.name}_side
+DiabloShotCheck.Look.cs	look_{i + 1}_{s.name}_wide
 DiabloShotCheck.Sector.cs	FAIL no sector terminal
 DiabloShotCheck.Sector.cs	FAIL sector run did not start
 DiabloShotCheck.Sector.cs	FAIL sector not cleared

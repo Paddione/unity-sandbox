@@ -61,6 +61,8 @@ public class LookLightingTests
     [Test]
     public void Ensure_HostsOnTheSceneVolume()
     {
+        // Empty scene: an earlier test may have left DiabloZone (with its own grade volume) open.
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var host = new GameObject(ZoneAtmosphere.VolumeObjectName);
         host.AddComponent(typeof(Bloom).Assembly.GetType("UnityEngine.Rendering.Volume")
             ?? System.Type.GetType("UnityEngine.Rendering.Volume, Unity.RenderPipelines.Core.Runtime"));
