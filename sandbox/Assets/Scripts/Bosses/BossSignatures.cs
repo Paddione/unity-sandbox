@@ -142,7 +142,9 @@ public sealed class SignatureZone : MonoBehaviour
         {
             fired = true;
             resolvedNow = true;
-            if (hero != null && Spec.Contains(hero.position)) Resolve(hero, true);
+            bool inside = hero != null && Spec.Contains(hero.position);
+            if (inside) Resolve(hero, true);
+            Debug.Log($"[Signature] {Spec.shape}/{Spec.effect} landed hit={inside} dmg={Spec.damage}");
             DiabloJuice.OnBlast(Spec.center);
         }
         else if (Spec.linger > 0f && hero != null && Spec.Contains(hero.position))

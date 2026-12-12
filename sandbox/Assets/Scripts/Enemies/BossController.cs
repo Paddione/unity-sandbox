@@ -26,12 +26,15 @@ public sealed class BossController : NetworkBehaviour, IDamageFilter
     public const float SwapRadius = 3.5f;
     public const float SwapRange = 14f;
     public const float DecoyLife = 3f;
+    /// <summary>After an account switch the slam waits this long (the hero has to find the real one first).</summary>
+    public const float SwapCalm = 1.2f;
     public static int AfkWindows;
     public static int Swaps;
     public static int AfkBonusHits;
     int grindSlams;
     float afkUntil = float.NegativeInfinity;
     float lastSwap = float.NegativeInfinity;
+    float calmUntil = float.NegativeInfinity;
     Vector3 swapAnchor;
     readonly System.Collections.Generic.HashSet<string> said = new System.Collections.Generic.HashSet<string>();
     bool SignatureAuthority => IsSpawned ? IsServer : Diablo.IsLocalAuthority();
@@ -107,7 +110,7 @@ public sealed class BossController : NetworkBehaviour, IDamageFilter
             ResolveSlam();
             if (!phaseTwo && SignatureAuthority) CountGrindSlam(Time.time);
         }
-        else if (slamStart < 0f && !Afk(Time.time))
+        else if (slamStart < 0f && !Afk(Time.time) && Time.time >= calmUntil)
         {
             var hero = AcquireHero();
             if (hero != null && Planar(hero) <= SlamRadius + 0.5f)
@@ -134,6 +137,7 @@ public sealed class BossController : NetworkBehaviour, IDamageFilter
     {
         afkUntil = now + AfkSeconds;
         AfkWindows++;
+        Debug.Log($"[Boss] {BossName} goes AFK (windows={AfkWindows}).");
         if (Application.isPlaying) AbbotAfkMarker.Show(transform, AfkSeconds);
     }
 
@@ -179,6 +183,8 @@ public sealed class BossController : NetworkBehaviour, IDamageFilter
     {
         Swaps++;
         slamStart = -1f; // a switched account forgets its windup
+        calmUntil = Time.time + SwapCalm;
+        Debug.Log($"[Boss] {BossName} switches account (swaps={Swaps}).");
         if (Application.isPlaying) { AccountDecoy.Spawn(gameObject, d1); AccountDecoy.Spawn(gameObject, d2); }
         transform.position = realPos;
         DiabloJuice.OnBlast(realPos);
