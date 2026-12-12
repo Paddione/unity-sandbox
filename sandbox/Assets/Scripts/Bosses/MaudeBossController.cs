@@ -29,7 +29,9 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
     public const float WallInterval = 5f;
     public const float WallWindup = 0.9f;
     public const float WallLength = 9f;
-    public const float WallThickness = 1.8f;
+    public const float WallThickness = 2.6f;
+    /// <summary>The wall rises this far from the hero toward Maude: between them, where melee stands.</summary>
+    public const float WallLead = 1f;
     public const float WallLinger = 4f;
 
     public enum Phase { Human, Beast, Dead }
@@ -146,7 +148,8 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
         if (now - lastWall < WallInterval) return false;
         lastWall = now;
         Walls++;
-        BossSignatureRelay.Cast(gameObject, SignatureSpec.Wall(at, flat, WallLength, WallThickness, WallWindup,
+        var wallAt = at - flat.normalized * Mathf.Min(WallLead, flat.magnitude * 0.5f);
+        BossSignatureRelay.Cast(gameObject, SignatureSpec.Wall(wallAt, flat, WallLength, WallThickness, WallWindup,
             BalanceTable.MaudeWallDamage, SignatureEffect.SkillLock, 0.3f, WallLinger));
         BossSignatureCatalog.Announce(said, "maude.wall");
         return true;
