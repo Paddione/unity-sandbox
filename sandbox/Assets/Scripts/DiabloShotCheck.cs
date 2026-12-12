@@ -99,6 +99,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(LookBenchFlag))
+        {
+            yield return LookBench(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} look bench");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(LookFlag))
         {
             yield return LookShots(hero);

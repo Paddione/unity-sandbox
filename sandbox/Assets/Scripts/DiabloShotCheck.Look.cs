@@ -69,6 +69,55 @@ public sealed partial class DiabloShotCheck
         hero.pitch = basePitch;
     }
 
+    const string LookBenchFlag = "-look-bench";
+
+    /// <summary>Per look stop, alternates full post / bloom off / post off in 1.5 s windows
+    /// (6 cycles) at a fixed camera and logs mean frame times. External GPU load drifts over all
+    /// three states alike, so the deltas attribute the post stack's cost.</summary>
+    IEnumerator LookBench(DiabloClickController hero)
+    {
+        var hp = hero.GetComponent<PlayerHealth>();
+        string[] modes = { "full", "nobloom", "off" };
+        var total = new double[modes.Length];
+        var count = new int[modes.Length];
+        foreach (var s in LookStops())
+        {
+            TeleportHero(hero, s.pos);
+            DiabloAmbience.ApplyZone(s.zone);
+            yield return Wait(1.6f);
+            var sum = new double[modes.Length];
+            var n = new int[modes.Length];
+            for (int cycle = 0; cycle < 6; cycle++)
+                for (int m = 0; m < modes.Length; m++)
+                {
+                    LookPerfProbe.SetPost(modes[m] != "off");
+                    LookPerfProbe.SetBloom(modes[m] == "full");
+                    if (hp != null) hp.Heal(999f);
+                    yield return new WaitForSecondsRealtime(0.25f);
+                    float end = Time.realtimeSinceStartup + 1.5f;
+                    while (Time.realtimeSinceStartup < end)
+                    {
+                        yield return null;
+                        sum[m] += Time.unscaledDeltaTime * 1000.0;
+                        n[m]++;
+                    }
+                }
+            LookPerfProbe.SetPost(true);
+            LookPerfProbe.SetBloom(true);
+            var line = new System.Text.StringBuilder($"[LookBench] {s.name}");
+            for (int m = 0; m < modes.Length; m++)
+            {
+                line.Append($" {modes[m]}={sum[m] / System.Math.Max(1, n[m]):F2}ms");
+                total[m] += sum[m];
+                count[m] += n[m];
+            }
+            Log(line.ToString());
+        }
+        var all = new System.Text.StringBuilder("[LookBench] all");
+        for (int m = 0; m < modes.Length; m++) all.Append($" {modes[m]}={total[m] / System.Math.Max(1, count[m]):F2}ms");
+        Log(all.ToString());
+    }
+
     static EnemyHealth NearestFoe(Vector3 from, int zone)
     {
         EnemyHealth best = null;
