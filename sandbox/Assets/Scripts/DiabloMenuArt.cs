@@ -351,6 +351,27 @@ public static class DiabloMenuArt
         });
     }
 
+    /// <summary>White radial glow that fades to clear at the edge: halos behind preview figures
+    /// read as light, not as a flat disc.</summary>
+    public static Sprite SoftGlowSprite(int size = 128)
+    {
+        return Get($"soft_glow_{size}", () =>
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            float c0 = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Sqrt((x - c0) * (x - c0) + (y - c0) * (y - c0)) / c0;
+                    float a = Mathf.Clamp01(1f - d);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a * (3f - 2f * a)));
+                }
+            tex.Apply();
+            tex.wrapMode = TextureWrapMode.Clamp;
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+        });
+    }
+
     public static Sprite ProgressFillSprite(int w = 64, int h = 16)
     {
         return Get($"progress_fill_{w}x{h}", () =>

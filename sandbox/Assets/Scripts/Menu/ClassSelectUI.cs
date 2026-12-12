@@ -635,7 +635,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         HudChrome.TopLeft(sLabel.rectTransform, 0f, 0f, 560f, 20f);
         showcaseName = HudChrome.Display(showcase.transform, "ShowcaseName", "", 30, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);
         HudChrome.TopLeft(showcaseName.rectTransform, 0f, 22f, 560f, 40f);
-        var glow = HudChrome.Img(showcase.transform, "ShowcaseGlow", HudChrome.Circle(), DiabloPalette.WithAlpha(DiabloPalette.LanternEmber, 0.10f));
+        var glow = HudChrome.Img(showcase.transform, "ShowcaseGlow", DiabloMenuArt.SoftGlowSprite(), DiabloPalette.WithAlpha(DiabloPalette.LanternEmber, 0.10f));
         HudChrome.TopLeft(glow.rectTransform, 30f, 160f, 500f, 700f);
         var shadow = HudChrome.Img(showcase.transform, "ShowcaseShadow", HudChrome.Circle(), DiabloPalette.Shadow(0.55f));
         HudChrome.TopLeft(shadow.rectTransform, 70f, 862f, 420f, 26f);
@@ -1033,7 +1033,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         figArea.rectTransform.anchorMax = new Vector2(0f, 1f);
         figArea.rectTransform.pivot = new Vector2(0f, 0.5f);
         figArea.rectTransform.sizeDelta = new Vector2(CardFigureWidth, 0f);
-        var glow = HudChrome.Img(figArea.transform, "Glow", HudChrome.Circle(), new Color(accent.r, accent.g, accent.b, 0.22f));
+        var glow = HudChrome.Img(figArea.transform, "Glow", DiabloMenuArt.SoftGlowSprite(), DiabloPalette.WithAlpha(accent, 0.22f));
         HudChrome.Stretch(glow.rectTransform, 30f);
         var edge = HudChrome.Img(figArea.transform, "Edge", null, DiabloPalette.PanelEdge);
         edge.rectTransform.anchorMin = new Vector2(1f, 0f);
