@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-09 (Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-12 (Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -17,6 +17,10 @@ Die Werbetafel verspricht eine 5070 Ti für 700 €. Der Lieferwagen darunter is
 ## Boss-Intros (2026-12-10)
 
 Abt, Musk, Altman, Amodei und Jensen erscheinen in zwei auf ihre sichtbare Form abgestimmten Einstellungen. Kamera und HUD kehren danach zum Spieler zurück. Der Server hält Angriffe und Schaden bis zur letzten Wiedergabebestätigung der verbundenen Spieler an. Bildvergleich und Schadensproben aus beiden Abschlussreihenfolgen liegen unter `docs/sloplike/boss-intros/`. Unity-Verify: 878/878 EditMode, 521/521 PlayMode.
+
+## Look-Scorecard (2026-12-12)
+
+Sechs Zonen und Menü/HUD stehen auf allen sechs Achsen der Scorecard bei mindestens 4/5 (Board mit Vorher/Nachher-Shots unter `docs/sloplike/look-scorecard/`, Art Bible in `art-bible.md`). Die Zonen-Grades kommen jetzt im Bild an: `LightingBuilder.InstallGradeVolume` legt den globalen `ZoneGradeVolume` an und schaltet Post-Processing an der Kamera ein, `ZoneAtmosphere` blendet Bloom (Viertel-Auflösung, 4 Iterationen), Vignette, Belichtung, Weißabgleich und Split-Toning je Zone (kühle Schatten, Zonen-Key in den Lichtern). Die Schmelze hat Platinen-Oberflächen (`CrucibleWafer`, `CrucibleRack`) und einen eigenen Grade, die Glasbrache ein `BarrensGlass`-Paneel, Industrie-Roboter `RobotShell`/`RobotLamp`. Texte laufen nur über Cinzel/Alegreya, UI-Skripte nehmen Farben nur aus `DiabloPalette`; `LookScorecardScanTests` (Default-Material, weiße Partikel, Standardschrift, Farbliterale) und `LookLightingTests` halten das fest. Lebenskugel schattiert, Reglerknöpfe rund, weicher Halo hinter der Heldenvorschau, Story-Barks warten, bis der Startbildschirm zu ist. Perf: Windows-Autoplay-A/B gegen `main` gepoolt 0,971 (Median-Frametime, 3060 Ti, je drei Läufe); `-look-bench` schaltet den Post-Stack im selben Prozess um (Kosten < 1 %).
 
 ## Aktive Goals
 
@@ -619,7 +623,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Blender-Props bekommen Box-UVs beim Import (`WorldPropUvPostprocessor`) und für Stein, Rinde, Holz, Moos,
   Knochen, Eisen, Tuch die Zonen-Materialien. Spielmechanisch lesbare Flächen (Tore, Glasnarbe, Glaspfeiler,
   Risiko-Schrein, Emissions-Marker) bleiben einfarbig. Kiln-Adern bewusst gedimmt, damit Telegraphen dominieren.
-- Zonen-Licht per URP-Volumes (`Settings/Volumes/*`, `ZoneAtmosphere`), Musik pro Zone + Boss
+- Zonen-Licht per URP-Volumes (`Settings/Volumes/*`, globaler `ZoneGradeVolume` in der Szene, `ZoneAtmosphere` mit Split-Toning je Zone; seit 2026-12-12 tatsächlich gerendert, siehe Look-Scorecard), Musik pro Zone + Boss
   (`MusicDirector`, Crossfade; 8 eigene 16-s-Kreispuffer-Melodiethemen inkl. `KilnLoop`, Menü-Thema
   ab Startbildschirm, Boss-Thema ab Phase 2 bzw. Glasswright), 35 warme Audio-Cues (`DiabloAudio`,
   3-Varianten-Pools ohne Direktwiederholung für `Swing`/`Hit`/`Footstep`, materialabhängiges
