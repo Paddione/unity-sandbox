@@ -755,6 +755,11 @@ public sealed class SessionAutoplay : MonoBehaviour
         {
             TickGod(hero);
             if (CutsceneDirector.Active) { yield return null; continue; }
+            if (DiedSinceLastCheck(hero))
+            {
+                yield return ReturnAfterDeath(hero, ActProgress.Crucible, "boss5");
+                continue;
+            }
             FightTick(hero, skills, boss, boss: true);
             yield return null;
         }
