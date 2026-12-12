@@ -117,7 +117,8 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
             VoicelineKey = BarkCombat;
             StoryBarks.Say(BarkCombat);
         }
-        if (BossSignatureRelay.Authority(gameObject))
+        // The keynote starts once someone steps on stage: no zones while the party still clears his adds.
+        if (Engaged && BossSignatureRelay.Authority(gameObject))
             TickSignatures(Time.time, SignatureTargets.Nearest(transform.position));
     }
 
@@ -151,6 +152,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
     public int Filter(int amount, Vector3 from)
     {
         if (amount <= 0) return amount;
+        Engaged = true;
         NoteHit();
         var d = from - transform.position;
         d.y = 0f;
@@ -200,6 +202,9 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
     /// <summary>Landed hit on Jensen: the fans spin up (heat glow per hit).</summary>
     public void NoteHit() => HeatGlow++;
 
+    /// <summary>True after the first landed hit: from then on the keynote and the ramp run.</summary>
+    public bool Engaged { get; private set; }
+
     /// <summary>
     /// 4b transform check: call with the current HP fraction; fires exactly
     /// once at or below <see cref="PhaseTwoFraction"/>. True the first time.
@@ -248,6 +253,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
     public void ResetRun()
     {
         HeatGlow = 0;
+        Engaged = false;
         Transformed = false;
         PointeShown = false;
         TransformEntries = 0;
