@@ -2,6 +2,8 @@
 
 health_goals: [G-DIABLO03, G-DIABLO05]
 
+plan_refs: [.agents/plans/sloplike-look-scorecard/tasks.md]
+
 ## Objective
 Sloplike sieht in jeder Spielfläche wie ein fertiges Spiel aus und nicht wie zusammengesetzte Einzelteile. Die sechs Zonen (Lantern Hold, Fen, Ossuary, Kiln, Glasbrache, Schmelze) und die Menü-/HUD-Fläche erreichen auf allen sechs Scorecard-Achsen (Palette, Stil, Licht, Silhouette, UI, Feedback) mindestens 4/5. Die Art Bible beschreibt den heutigen Konzern-Cyberpunk-Stand.
 
