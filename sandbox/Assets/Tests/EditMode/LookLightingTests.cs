@@ -23,6 +23,17 @@ public class LookLightingTests
     }
 
     [Test]
+    public void EveryZone_SplitsCoolShadowsFromItsKey()
+    {
+        foreach (var z in Zones)
+        {
+            var g = ZoneAtmosphere.ForZone(z);
+            Assert.Greater(g.splitShadows.b, g.splitShadows.r, $"zone {z}: shadows lean cool");
+            Assert.AreNotEqual(g.splitShadows, g.splitHighlights, $"zone {z}: shadows and key differ");
+        }
+    }
+
+    [Test]
     public void Scene_HasGlobalGradeVolumeAndPostProcessingCamera()
     {
         EditorSceneManager.OpenScene("Assets/Scenes/DiabloZone.unity", OpenSceneMode.Single);
@@ -37,7 +48,7 @@ public class LookLightingTests
         var comps = (System.Collections.IList)profile.GetType().GetField("components").GetValue(profile);
         var names = new System.Collections.Generic.List<string>();
         foreach (var c in comps) names.Add(c.GetType().Name);
-        CollectionAssert.IsSubsetOf(new[] { "Bloom", "Vignette", "ColorAdjustments", "WhiteBalance" }, names);
+        CollectionAssert.IsSubsetOf(new[] { "Bloom", "Vignette", "ColorAdjustments", "WhiteBalance", "SplitToning" }, names);
 
         var cam = GameObject.Find("Main Camera");
         Assert.IsNotNull(cam);

@@ -26,6 +26,10 @@ public sealed class ZoneAtmosphere : MonoBehaviour
         public float saturation;
         public float temperature;
         public float tint;
+        /// <summary>Split toning (sloplike-look-scorecard light axis): cool shadows against a warm
+        /// or zone-coloured key. Grey (0.5) is neutral; costs nothing extra, it bakes into the grading LUT.</summary>
+        public Color splitShadows;
+        public Color splitHighlights;
 
         public static Grade Lerp(Grade a, Grade b, float t)
         {
@@ -39,6 +43,8 @@ public sealed class ZoneAtmosphere : MonoBehaviour
                 saturation = Mathf.Lerp(a.saturation, b.saturation, t),
                 temperature = Mathf.Lerp(a.temperature, b.temperature, t),
                 tint = Mathf.Lerp(a.tint, b.tint, t),
+                splitShadows = Color.Lerp(a.splitShadows, b.splitShadows, t),
+                splitHighlights = Color.Lerp(a.splitHighlights, b.splitHighlights, t),
             };
         }
     }
@@ -49,15 +55,20 @@ public sealed class ZoneAtmosphere : MonoBehaviour
         switch (zone)
         {
             case ActProgress.Ossuary: // Sunken Ossuary: near-dark, torch islands pop, vignette.
-                return new Grade { bloomIntensity = 0.9f, bloomThreshold = 0.7f, vignette = 0.45f, exposure = -0.45f, saturation = -15f, temperature = -10f, tint = 5f };
+                return new Grade { bloomIntensity = 0.9f, bloomThreshold = 0.7f, vignette = 0.45f, exposure = -0.45f, saturation = -15f, temperature = -10f, tint = 5f,
+                    splitShadows = new Color(0.30f, 0.40f, 0.62f), splitHighlights = new Color(0.62f, 0.66f, 0.70f) };
             case ActProgress.Kiln: // Cinder Kiln: hot ember dark (shares Ossuary mood, hotter tint).
-                return new Grade { bloomIntensity = 1.0f, bloomThreshold = 0.65f, vignette = 0.5f, exposure = -0.35f, saturation = -5f, temperature = 15f, tint = 10f };
+                return new Grade { bloomIntensity = 1.0f, bloomThreshold = 0.65f, vignette = 0.5f, exposure = -0.35f, saturation = -5f, temperature = 15f, tint = 10f,
+                    splitShadows = new Color(0.42f, 0.34f, 0.58f), splitHighlights = new Color(0.78f, 0.56f, 0.36f) };
             case ActProgress.Crucible: // Jensen's Crucible: dark server hall, green status glow, hot bloom.
-                return new Grade { bloomIntensity = 1.3f, bloomThreshold = 0.7f, vignette = 0.45f, exposure = -0.2f, saturation = 5f, temperature = -10f, tint = -15f };
+                return new Grade { bloomIntensity = 1.3f, bloomThreshold = 0.7f, vignette = 0.45f, exposure = -0.2f, saturation = 5f, temperature = -10f, tint = -15f,
+                    splitShadows = new Color(0.30f, 0.38f, 0.55f), splitHighlights = new Color(0.50f, 0.74f, 0.54f) };
             case ActProgress.Barrens: // Glass Barrens: pale cold glare, bright bloom off the glass, desaturated.
-                return new Grade { bloomIntensity = 1.2f, bloomThreshold = 0.75f, vignette = 0.35f, exposure = 0.05f, saturation = -20f, temperature = -20f, tint = -5f };
+                return new Grade { bloomIntensity = 1.2f, bloomThreshold = 0.75f, vignette = 0.35f, exposure = 0.05f, saturation = -20f, temperature = -20f, tint = -5f,
+                    splitShadows = new Color(0.32f, 0.50f, 0.54f), splitHighlights = new Color(0.70f, 0.62f, 0.48f) };
             default: // Lantern Hold / Ashen Fen town: warm 2700K lantern key-light, gentle bloom.
-                return new Grade { bloomIntensity = 0.6f, bloomThreshold = 0.9f, vignette = 0.25f, exposure = 0.15f, saturation = 10f, temperature = 25f, tint = 5f };
+                return new Grade { bloomIntensity = 0.6f, bloomThreshold = 0.9f, vignette = 0.25f, exposure = 0.15f, saturation = 10f, temperature = 25f, tint = 5f,
+                    splitShadows = new Color(0.34f, 0.44f, 0.60f), splitHighlights = new Color(0.76f, 0.60f, 0.40f) };
         }
     }
 
@@ -147,6 +158,8 @@ public sealed class ZoneAtmosphere : MonoBehaviour
                     SetParam(c, "postExposure", g.exposure); SetParam(c, "saturation", g.saturation); }),
                 new System.Collections.Generic.KeyValuePair<string, System.Action<object>>("WhiteBalance", c => {
                     SetParam(c, "temperature", g.temperature); SetParam(c, "tint", g.tint); }),
+                new System.Collections.Generic.KeyValuePair<string, System.Action<object>>("SplitToning", c => {
+                    SetParam(c, "shadows", g.splitShadows); SetParam(c, "highlights", g.splitHighlights); }),
             })
             {
                 var comp = FindVolumeComponent(profile, kv.Key);
@@ -172,14 +185,14 @@ public sealed class ZoneAtmosphere : MonoBehaviour
         return null;
     }
 
-    static void SetParam(object component, string field, float value)
+    static void SetParam<T>(object component, string field, T value)
     {
         try
         {
             var f = component.GetType().GetField(field);
             var param = f != null ? f.GetValue(component) : null;
             if (param == null) return;
-            var m = param.GetType().GetMethod("Override", new System.Type[] { typeof(float) });
+            var m = param.GetType().GetMethod("Override", new System.Type[] { typeof(T) });
             if (m != null) m.Invoke(param, new object[] { value });
         }
         catch { }

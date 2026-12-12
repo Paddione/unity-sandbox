@@ -51,10 +51,17 @@ public static class LightingBuilder
             profile = ScriptableObject.CreateInstance<VolumeProfile>();
             AssetDatabase.CreateAsset(profile, path);
         }
-        Set(profile, (Bloom b) => { b.intensity.Override(g.bloomIntensity); b.threshold.Override(g.bloomThreshold); });
+        // Quarter-res bloom with 4 iterations: same glow on emissive strips, a fraction of the
+        // fill cost of the Half/6 default (perf A/B in docs/sloplike/look-scorecard/after.md).
+        Set(profile, (Bloom b) =>
+        {
+            b.intensity.Override(g.bloomIntensity); b.threshold.Override(g.bloomThreshold);
+            b.downscale.Override(BloomDownscaleMode.Quarter); b.maxIterations.Override(4);
+        });
         Set(profile, (Vignette v) => v.intensity.Override(g.vignette));
         Set(profile, (ColorAdjustments c) => { c.postExposure.Override(g.exposure); c.saturation.Override(g.saturation); });
         Set(profile, (WhiteBalance w) => { w.temperature.Override(g.temperature); w.tint.Override(g.tint); });
+        Set(profile, (SplitToning s) => { s.shadows.Override(g.splitShadows); s.highlights.Override(g.splitHighlights); });
         // Fog mood lives on the scene (RenderSettings, exponential): Ashen Fen
         // cold-haze vs Ossuary torch-dark. Documented here so the builder that
         // owns the scene (SandboxBuilder) applies it; profiles stay post-only.
@@ -90,6 +97,8 @@ public static class LightingBuilder
         if (!profile.TryGet(out T comp))
         {
             comp = profile.Add<T>();
+            // A component added to an existing profile asset only persists as its sub-asset.
+            if (AssetDatabase.Contains(profile)) AssetDatabase.AddObjectToAsset(comp, profile);
         }
         init(comp);
     }
