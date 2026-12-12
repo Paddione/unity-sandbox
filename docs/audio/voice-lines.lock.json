@@ -6,11 +6,23 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 4.94
   },
+  "bark.abbot.grind": {
+   "hash": "45283544d726",
+   "speaker": "abbot",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 3.36
+  },
   "bark.abbot.phase2": {
    "hash": "22314ba019a4",
    "speaker": "abbot",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 6.44
+  },
+  "bark.abbot.swap": {
+   "hash": "03418b1143fd",
+   "speaker": "abbot",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 3.84
   },
   "bark.altman.2a": {
    "hash": "d7135807dd1c",
@@ -29,6 +41,18 @@
    "speaker": "altman",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 10.88
+  },
+  "bark.altman.hoard": {
+   "hash": "c75dc1ca0ece",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 4.48
+  },
+  "bark.altman.pillars": {
+   "hash": "ea92d008b0b6",
+   "speaker": "altman",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 4.92
   },
   "bark.altman.reveal": {
    "hash": "d52e69757de1",
@@ -66,6 +90,18 @@
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 9.87
   },
+  "bark.jensen.keynote": {
+   "hash": "f6dd2504d723",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 4.07
+  },
+  "bark.jensen.ramp": {
+   "hash": "b0e9a99641fc",
+   "speaker": "jensen",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.31
+  },
   "bark.lancer.fall": {
    "hash": "d6a56f6fc19e",
    "speaker": "narrator",
@@ -89,6 +125,30 @@
    "speaker": "maude",
    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
    "seconds": 8.5
+  },
+  "bark.maude.slow": {
+   "hash": "f471b3d5cdb7",
+   "speaker": "maude",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.23
+  },
+  "bark.maude.wall": {
+   "hash": "a12e0f691845",
+   "speaker": "maude",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 6.09
+  },
+  "bark.musk.fsd": {
+   "hash": "b5b03d45df4f",
+   "speaker": "musk",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 5.44
+  },
+  "bark.musk.tweets": {
+   "hash": "c39925c2f032",
+   "speaker": "musk",
+   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "seconds": 4.0
   },
   "bark.scherben.find": {
    "hash": "0442c785313f",

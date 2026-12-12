@@ -1,0 +1,82 @@
+[
+ {
+  "key": "bark.maude.wall",
+  "speaker": "maude",
+  "cer": 0.176,
+  "text": "Seite vierhundertzwölf des Sicherheitsberichts: Diese Fähigkeit ist leider nicht freigegeben.",
+  "spoken": "Seite vierhundertzwölf des Sicherheitsberichts: Diese Fähigkeit ist leider nicht freigegeben.",
+  "heard": "Seite 412 des Sicherheitsberichts, diese Fähigkeit ist leider nicht freigegeben."
+ },
+ {
+  "key": "bark.maude.slow",
+  "speaker": "maude",
+  "cer": 0.032,
+  "text": "Bitte langsamer. Hier gilt ab sofort verantwortungsvolles Tempo.",
+  "spoken": "Bitte langsamer. Hier gilt ab sofort verantwortungsvolles Tempo.",
+  "heard": "Bitte langsame, her gilt ab sofort verantwortungsvolles Tempo."
+ },
+ {
+  "key": "bark.jensen.keynote",
+  "speaker": "jensen",
+  "cer": 0.032,
+  "text": "Willkommen zur Keynote. Die Rücken-GPUs laufen heute auf Volllast.",
+  "spoken": "Willkommen zur Keynote. Die Rücken-GPUs laufen heute auf Volllast.",
+  "heard": "Willkommen zur Keynote, die Rücken-GPUs laufen heute auf Wollast."
+ },
+ {
+  "key": "bark.abbot.grind",
+  "speaker": "abbot",
+  "cer": 0.02,
+  "text": "Bot-Pause. Mein Skript lädt nach. Bitte nicht melden.",
+  "spoken": "Bot-Pause. Mein Skript lädt nach. Bitte nicht melden.",
+  "heard": "Bootpause, mein Skript lädt nach, bitte nicht melden!"
+ },
+ {
+  "key": "bark.abbot.swap",
+  "speaker": "abbot",
+  "cer": 0.0,
+  "text": "Falscher Account. Ich hab noch elf andere. Alle mit Häkchen.",
+  "spoken": "Falscher Account. Ich hab noch elf andere. Alle mit Häkchen.",
+  "heard": "Falscher Account, ich hab noch elf andere, alle mit Häkchen!"
+ },
+ {
+  "key": "bark.musk.fsd",
+  "speaker": "musk",
+  "cer": 0.0,
+  "text": "Volles autonomes Fahren! Ab jetzt. Fast. Nächstes Jahr ganz bestimmt.",
+  "spoken": "Volles autonomes Fahren! Ab jetzt. Fast. Nächstes Jahr ganz bestimmt.",
+  "heard": "Volles autonomes Fahren? Ab jetzt fast, nächstes Jahr ganz bestimmt!"
+ },
+ {
+  "key": "bark.musk.tweets",
+  "speaker": "musk",
+  "cer": 0.0,
+  "text": "Gepostet. Vom Mars. Rechnet mit ein bisschen Ping.",
+  "spoken": "Gepostet. Vom Mars. Rechnet mit ein bisschen Ping.",
+  "heard": "Gepostet, vom Mars rechnet mit ein bisschen Ping."
+ },
+ {
+  "key": "bark.altman.hoard",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Die GPUs nehme ich. Alle. Ihr bekommt einen Platz auf der Warteliste.",
+  "spoken": "Die GPUs nehme ich. Alle. Ihr bekommt einen Platz auf der Warteliste.",
+  "heard": "Die GPUs nehme ich, alle, ihr bekommt einen Platz auf der Warteliste."
+ },
+ {
+  "key": "bark.altman.pillars",
+  "speaker": "altman",
+  "cer": 0.0,
+  "text": "Mehr Speicher! Jeder Riegel macht mich größer. Das nennt man Skalierung.",
+  "spoken": "Mehr Speicher! Jeder Riegel macht mich größer. Das nennt man Skalierung.",
+  "heard": "Mehr Speicher, jeder Riegel macht mich grösser, das nennt man Skalierung."
+ },
+ {
+  "key": "bark.jensen.ramp",
+  "speaker": "jensen",
+  "cer": 0.0,
+  "text": "Je mehr ihr kauft, desto mehr spart ihr. Je mehr ihr schlagt, desto heißer wird es.",
+  "spoken": "Je mehr ihr kauft, desto mehr spart ihr. Je mehr ihr schlagt, desto heißer wird es.",
+  "heard": "Je mehr ihr kauft, desto mehr spart ihr, je mehr ihr schlagt, desto heisser wird es."
+ }
+]
