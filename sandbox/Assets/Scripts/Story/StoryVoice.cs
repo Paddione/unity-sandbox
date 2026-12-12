@@ -18,6 +18,7 @@ public static class StoryVoice
     public static string lastKey;
 
     static AudioSource source;
+    static float speakingUntil;
 
     /// <summary>The clip for a catalog line key, or null when none is rendered.</summary>
     public static AudioClip Clip(string key) =>
@@ -42,12 +43,13 @@ public static class StoryVoice
         var clip = Clip(key);
         if (clip == null) { missing++; return 0f; }
         played++;
+        MarkSpeaking(clip.length);
         if (!Active) return clip.length;
         try
         {
             EnsureSource();
             source.clip = clip;
-            source.volume = DiabloSettings.EffectiveVoice;
+            source.volume = SloplikeAudioMix.SourceGain(AudioBus.Voice);
             source.Play();
         }
         catch { }
@@ -56,19 +58,37 @@ public static class StoryVoice
 
     public static void Stop()
     {
+        speakingUntil = 0f;
         if (source != null && source.isPlaying) source.Stop();
+    }
+
+    /// <summary>Holds the mix duck for <paramref name="seconds"/> of a line (also when playback is muted,
+    /// so batch runs and tests see the same mix decisions).</summary>
+    public static void MarkSpeaking(float seconds)
+    {
+        speakingUntil = Mathf.Max(speakingUntil, Now + Mathf.Max(0f, seconds));
+    }
+
+    /// <summary>A voice line is running: Music and Ambience duck (<see cref="SloplikeAudioMix"/>).</summary>
+    public static bool Speaking => IsPlaying || Now < speakingUntil;
+
+    static float Now
+    {
+        get { try { return Time.realtimeSinceStartup; } catch { return 0f; } }
     }
 
     public static bool IsPlaying => source != null && source.isPlaying;
 
-    static void EnsureSource()
+    public static AudioSource EnsureSource()
     {
-        if (source != null) return;
+        if (source != null) return source;
         var go = new GameObject("StoryVoice");
         Object.DontDestroyOnLoad(go);
         source = go.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         source.priority = 16;
+        SloplikeAudioMix.Route(source, AudioBus.Voice);
+        return source;
     }
 }

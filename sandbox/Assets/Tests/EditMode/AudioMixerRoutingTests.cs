@@ -7,7 +7,8 @@ using UnityEngine.Audio;
 /// <summary>
 /// sloplike-audio-mix: one mixer with Master/Music/Ambience/SFX/Voice groups, exposed volume
 /// parameters driven by the settings sliders, and every runtime AudioSource factory routed into it.
-/// Factory routing at runtime: <c>AudioMixerRoutingPlayTests</c>.
+/// Factory routing and slider → fader at runtime (AudioMixer.SetFloat only acts in play mode):
+/// <c>AudioMixerRoutingPlayTests</c>.
 /// </summary>
 public class AudioMixerRoutingTests
 {
@@ -43,37 +44,6 @@ public class AudioMixerRoutingTests
         Assert.AreEqual("Ambience", SloplikeAudioMix.Group(AudioBus.Ambience)?.name);
         Assert.AreEqual("SFX", SloplikeAudioMix.Group(AudioBus.Sfx)?.name);
         Assert.AreEqual("Voice", SloplikeAudioMix.Group(AudioBus.Voice)?.name);
-    }
-
-    [Test]
-    public void Sliders_MoveTheExposedParameters()
-    {
-        float master = DiabloSettings.MasterVol, music = DiabloSettings.MusicVol, voice = DiabloSettings.VoiceVol;
-        try
-        {
-            DiabloSettings.MasterVol = 1f;
-            DiabloSettings.MusicVol = 0.5f;
-            DiabloSettings.VoiceVol = 0.25f;
-            SloplikeAudioMix.ApplySettings();
-            var mixer = SloplikeAudioMix.Mixer;
-            Assert.IsTrue(mixer.GetFloat(SloplikeAudioMix.MusicParam, out float m));
-            Assert.IsTrue(mixer.GetFloat(SloplikeAudioMix.VoiceParam, out float v));
-            Assert.IsTrue(mixer.GetFloat(SloplikeAudioMix.MasterParam, out float ms));
-            Assert.AreEqual(-6.02f, m, 0.1f, "music 0.5 → −6 dB");
-            Assert.AreEqual(-12.04f, v, 0.1f, "voice 0.25 → −12 dB");
-            Assert.AreEqual(0f, ms, 0.1f, "master 1 → 0 dB");
-            DiabloSettings.MusicVol = 0f;
-            SloplikeAudioMix.ApplySettings();
-            mixer.GetFloat(SloplikeAudioMix.MusicParam, out m);
-            Assert.LessOrEqual(m, -79f, "a zero slider is silence");
-        }
-        finally
-        {
-            DiabloSettings.MasterVol = master;
-            DiabloSettings.MusicVol = music;
-            DiabloSettings.VoiceVol = voice;
-            SloplikeAudioMix.ApplySettings();
-        }
     }
 
     [Test]

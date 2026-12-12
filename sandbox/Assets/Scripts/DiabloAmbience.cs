@@ -1,8 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// The moor's air: a looping wind-and-drone bed and drifting embers around
-/// the local hero, so the world never sits silent or still. One instance,
+/// The world's air: one looping ambience bed per area (<see cref="AmbienceBeds"/>, picked from the
+/// hero's position and cross-faded on change) and drifting embers around the local hero, so the
+/// world never sits silent or still. One instance,
 /// follows the hero (re-targets when the network hero takes over). Also
 /// hosts the level-up ember pillar so it reuses the same pooled system.
 /// </summary>
@@ -13,14 +14,23 @@ public sealed class DiabloAmbience : MonoBehaviour
 
     static DiabloAmbience instance;
 
+    public const float BedFadeSeconds = 2.5f;
+    const float BedCheckSeconds = 0.5f;
+
     Transform target;
-    AudioSource bed;
+    AudioSource bed;      // the audible bed
+    AudioSource bedOut;   // the bed fading out after a switch
+    float bedFade = 1f;
+    float nextBedCheck;
     ParticleSystem motes;
     ParticleSystem pillar;
     int currentZone = ActProgress.Town;
 
     public static DiabloAmbience Instance => instance;
     public AudioSource Bed => bed;
+    /// <summary>Name of the bed now playing (<see cref="AmbienceBeds"/>).</summary>
+    public string CurrentBed { get; private set; } = AmbienceBeds.Hold;
+    public int bedSwitches;
     public ParticleSystem Motes => motes;
 
     /// <summary>Silent in tests (SetUpFixture mute) and batchmode runs: the
@@ -49,11 +59,10 @@ public sealed class DiabloAmbience : MonoBehaviour
 
     void Build()
     {
-        bed = gameObject.AddComponent<AudioSource>();
-        bed.clip = DiabloAudio.ResolveAmbient();
-        bed.loop = true;
-        bed.volume = BedVolume * DiabloSettings.EffectiveMusic;
-        bed.spatialBlend = 0f;
+        bed = NewBedSource();
+        bedOut = NewBedSource();
+        bed.clip = AmbienceBeds.Clip(CurrentBed) ?? DiabloAudio.ResolveAmbient();
+        bed.volume = BedGain(1f);
         if (!AmbienceMuted) bed.Play();
 
         motes = NewSystem("Embers", "SkillArt/GlowAdditive", 80);
@@ -125,6 +134,52 @@ public sealed class DiabloAmbience : MonoBehaviour
         sol.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 1f, 1f, 0.2f));
     }
 
+    AudioSource NewBedSource()
+    {
+        var s = gameObject.AddComponent<AudioSource>();
+        s.loop = true;
+        s.spatialBlend = 0f;
+        s.playOnAwake = false;
+        SloplikeAudioMix.Route(s, AudioBus.Ambience);
+        return s;
+    }
+
+    float BedGain(float fade) => BedVolumeForZone(currentZone) * SloplikeAudioMix.SourceGain(AudioBus.Ambience) * fade;
+
+    /// <summary>Switches to another bed with an equal-power crossfade (headless-callable).</summary>
+    public void SwitchBed(string name)
+    {
+        if (string.IsNullOrEmpty(name) || name == CurrentBed || bed == null) return;
+        CurrentBed = name;
+        bedSwitches++;
+        var old = bed;
+        bed = bedOut;
+        bedOut = old;
+        bed.clip = AmbienceBeds.Clip(name);
+        bed.volume = 0f;
+        if (!AmbienceMuted && bed.clip != null) bed.Play();
+        bedFade = 0f;
+    }
+
+    void TickBeds()
+    {
+        if (bed == null) return;
+        if (target != null && Time.unscaledTime >= nextBedCheck)
+        {
+            nextBedCheck = Time.unscaledTime + BedCheckSeconds;
+            var p = target.position;
+            currentZone = ZoneMap.IndexAt(p);
+            SwitchBed(AmbienceBeds.BedAt(p));
+        }
+        if (bedFade < 1f) bedFade = Mathf.Min(1f, bedFade + Time.unscaledDeltaTime / BedFadeSeconds);
+        bed.volume = BedGain(Mathf.Sin(bedFade * Mathf.PI * 0.5f));
+        if (bedOut != null)
+        {
+            bedOut.volume = BedGain(Mathf.Cos(bedFade * Mathf.PI * 0.5f));
+            if (bedFade >= 1f && bedOut.isPlaying) bedOut.Stop();
+        }
+    }
+
     /// <summary>S1 light: ambience bed volume per zone (ActProgress id). No API break: <c>Ensure(Transform)</c> untouched.</summary>
     public static float BedVolumeForZone(int zone)
     {
@@ -144,7 +199,11 @@ public sealed class DiabloAmbience : MonoBehaviour
         {
             instance.currentZone = zone;
             if (instance.bed != null)
-                instance.bed.volume = BedVolumeForZone(zone) * DiabloSettings.EffectiveMusic;
+            {
+                bool inHold = instance.target != null && SkillVariantCatalog.IsInLanternHold(instance.target.position);
+                instance.SwitchBed(AmbienceBeds.BedFor(zone, inHold));
+                instance.bed.volume = instance.BedGain(Mathf.Sin(instance.bedFade * Mathf.PI * 0.5f));
+            }
         }
         var atmo = ZoneAtmosphere.Instance;
         if (atmo != null) atmo.ShowZone(zone);
@@ -178,12 +237,13 @@ public sealed class DiabloAmbience : MonoBehaviour
         }
         if (target != null && motes != null)
             motes.transform.position = target.position + Vector3.up * 0.2f;
+        TickBeds();
     }
 
     public static void ApplySettings()
     {
         if (instance != null && instance.bed != null)
-            instance.bed.volume = BedVolumeForZone(instance.currentZone) * DiabloSettings.EffectiveMusic;
+            instance.bed.volume = instance.BedGain(Mathf.Sin(instance.bedFade * Mathf.PI * 0.5f));
     }
 
     void OnDestroy()

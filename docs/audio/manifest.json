@@ -375,6 +375,22 @@
    "synth": "16s circular SynthLoop (GlassMarimba melody + F#m-G-Em-C#5 pad + muted pulse, LP 1200Hz)",
    "license": "free",
    "length": "16s circular boss loop"
+  },
+  {
+   "track": "CrucibleLoop",
+   "prompt": "cold corporate C Phrygian loop, bronze-bell arpeggios Cm-Db-Bbm-Gsus over a quarter-second machine tick 16s circular loop",
+   "seed": 109,
+   "synth": "16s circular SynthLoop (BronzeBell arpeggio + Cm-Db-Bbm-Gsus pad, 0.25s pulse, LP 1300Hz)",
+   "license": "free",
+   "length": "16s circular loop"
+  },
+  {
+   "track": "JensenTrack",
+   "prompt": "D Phrygian dominant boss track, low horn motif D-Eb-Cm-D over a dotted war pulse 16s circular loop",
+   "seed": 110,
+   "synth": "16s circular SynthLoop (LowHorn melody + D-Eb-Cm-D pad, 0.375s pulse, LP 1150Hz)",
+   "license": "free",
+   "length": "16s circular loop"
   }
  ]
 }

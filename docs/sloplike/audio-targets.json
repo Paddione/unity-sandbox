@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "note": "File-level EBU R128 targets per mix bus (ffmpeg ebur128=peak=true). In-game level = file level + bus fader (DiabloSettings slider as dB) + runtime trim (ambience BedVolumeForZone ~ -13 dB). Music and beds are normalized to the band centre, SFX and voice only corrected into the band. min_integrated_s: shorter files only get the true-peak check (R128 integrated needs 400 ms gating blocks).",
+ "categories": {
+  "music": {
+   "glob": [
+    "sandbox/Assets/AddressableAssets/Music/*.wav"
+   ],
+   "integrated": [
+    -20.0,
+    -16.0
+   ],
+   "true_peak_max": -1.0,
+   "normalize": "centre"
+  },
+  "ambience": {
+   "glob": [
+    "sandbox/Assets/AddressableAssets/Ambience/*.wav",
+    "sandbox/Assets/AddressableAssets/Sfx/Ambient.wav"
+   ],
+   "integrated": [
+    -21.0,
+    -17.0
+   ],
+   "true_peak_max": -1.0,
+   "normalize": "centre"
+  },
+  "sfx": {
+   "glob": [
+    "sandbox/Assets/AddressableAssets/Sfx/*.wav"
+   ],
+   "exclude": [
+    "sandbox/Assets/AddressableAssets/Sfx/Ambient.wav"
+   ],
+   "integrated": [
+    -22.0,
+    -12.0
+   ],
+   "true_peak_max": -1.0,
+   "min_integrated_s": 0.5,
+   "normalize": "minimal"
+  },
+  "voice": {
+   "glob": [
+    "sandbox/Assets/AddressableAssets/Voice/*.ogg"
+   ],
+   "integrated": [
+    -22.0,
+    -17.0
+   ],
+   "true_peak_max": -1.0,
+   "normalize": "minimal"
+  }
+ }
+}

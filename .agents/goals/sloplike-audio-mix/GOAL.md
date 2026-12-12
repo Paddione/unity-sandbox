@@ -19,6 +19,9 @@ Sloplike klingt in jeder Zone eigen und ist abgemischt: Musik, Ambience, Effekte
 - D3 Ducking per Code (Snapshot oder Parameter-Hülle): Music und Ambience −8 dB, solange Stimme oder Cutscene läuft, Attack 0,2 s, Release 0,6 s.
 - D4 Je Zone ein eigenes Ambience-Bett (6) und ein eigener Musik-Loop, plus ein Jensen-Boss-Track. Erzeugung lokal (Synthese oder vorhandene Audio-Pipeline), keine Fremd-Downloads.
 - D5 Lautheitsziele je Kategorie in `docs/sloplike/audio-targets.json`, gemessen mit `ffmpeg ebur128` über ein neues Skript.
+- D6 (2026-12-13, Umsetzung): zusätzliche Gruppe `UI` mit `UiVolume`, weil der vorhandene UI-Regler sonst keinen eigenen Fader hätte (`DiabloAudio` spielte UI und SFX über dieselbe Quelle). Ducking-Auslöser ist `StoryVoice.Speaking` (Sprachzeile oder Boss-Intro-Timeline mit Stimme); Cutscenes ohne Stimme ducken nicht.
+- D7 (2026-12-13, Messbefund): 24 von 72 SFX lagen über 0 dBTP (bis +2,9), 4 Voice-Dateien über 0 dBTP, Voice streute 11 LU. Korrektur nur ins Band (`normalize: minimal`), Musik und Betten auf die Bandmitte (`centre`); Decke einheitlich −1 dBTP. Die Bett-Trims `BedVolumeForZone` bleiben als Laufzeit-Mischung.
+- D8 (2026-12-13, Umsetzung): Das Bett folgt der Heldenposition (Zone plus Lantern-Hold-Radius), weil Wegpunktreisen `ApplyZone` nicht aufrufen; Wechsel per 2,5-s-Equal-Power-Crossfade.
 
 ## Erfolgskriterien
 1. Jede AudioSource in Szene, Prefabs und Laufzeit-Fabriken hängt an einer Mixer-Gruppe, die Regler ändern die exponierten Parameter — Nachweis: EditMode-/PlayMode-Tests `AudioMixerRoutingTests` grün.

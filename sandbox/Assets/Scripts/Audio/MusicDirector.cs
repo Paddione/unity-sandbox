@@ -69,12 +69,12 @@ public class MusicDirector : MonoBehaviour
             secondary = gameObject.AddComponent<AudioSource>();
             primary.loop = true;
             secondary.loop = true;
+            SloplikeAudioMix.Route(primary, AudioBus.Music);
+            SloplikeAudioMix.Route(secondary, AudioBus.Music);
         }
     }
 
-    float MusicGain => Application.isPlaying
-        ? DiabloSettings.MasterVol * DiabloSettings.MusicVol
-        : 1f;
+    float MusicGain => Application.isPlaying ? SloplikeAudioMix.SourceGain(AudioBus.Music) : 1f;
 
     enum MelodyTimbre { Lute, Cello, BronzeBell, GlassMarimba, LowHorn }
 
@@ -338,6 +338,84 @@ public class MusicDirector : MonoBehaviour
                     MelodyGain = 0.62f,
                 };
 
+            case "CrucibleLoop":
+                // C Phrygian, cold and corporate: Cm -> Db -> Bbm -> Gsus, bronze-bell arpeggios over a machine tick.
+                return new ThemeSpec
+                {
+                    Chords = new[]
+                    {
+                        new Chord(65.41f, 130.81f, 196.00f),
+                        new Chord(69.30f, 138.59f, 207.65f),
+                        new Chord(58.27f, 116.54f, 174.61f),
+                        new Chord(49.00f, 98.00f, 146.83f),
+                    },
+                    Melody = new[]
+                    {
+                        new NoteEvent(0.00f, 0.45f, 261.63f, 0.70f),
+                        new NoteEvent(0.50f, 0.45f, 311.13f, 0.65f),
+                        new NoteEvent(1.00f, 0.45f, 392.00f, 0.70f),
+                        new NoteEvent(2.00f, 1.60f, 311.13f, 0.60f),
+                        new NoteEvent(4.00f, 0.45f, 277.18f, 0.70f),
+                        new NoteEvent(4.50f, 0.45f, 349.23f, 0.65f),
+                        new NoteEvent(5.00f, 0.45f, 415.30f, 0.70f),
+                        new NoteEvent(6.00f, 1.60f, 349.23f, 0.60f),
+                        new NoteEvent(8.00f, 0.45f, 233.08f, 0.70f),
+                        new NoteEvent(8.50f, 0.45f, 277.18f, 0.65f),
+                        new NoteEvent(9.00f, 0.45f, 349.23f, 0.70f),
+                        new NoteEvent(10.00f, 1.60f, 277.18f, 0.60f),
+                        new NoteEvent(12.00f, 0.45f, 196.00f, 0.70f),
+                        new NoteEvent(12.50f, 0.45f, 246.94f, 0.65f),
+                        new NoteEvent(13.00f, 0.45f, 293.66f, 0.72f),
+                        new NoteEvent(14.00f, 1.80f, 246.94f, 0.60f),
+                    },
+                    Timbre = MelodyTimbre.BronzeBell,
+                    CutoffHz = 1300f,
+                    NoiseAmt = 0.035f,
+                    PulseIntervalSec = 0.25f,
+                    PulseAmp = 0.08f,
+                    PadGain = 0.50f,
+                    MelodyGain = 0.55f,
+                };
+
+            case "JensenTrack":
+                // D Phrygian dominant boss: D -> Eb -> Cm -> D, low horn motif over a dotted war pulse.
+                return new ThemeSpec
+                {
+                    Chords = new[]
+                    {
+                        new Chord(73.42f, 146.83f, 220.00f),
+                        new Chord(77.78f, 155.56f, 233.08f),
+                        new Chord(65.41f, 130.81f, 196.00f),
+                        new Chord(73.42f, 146.83f, 185.00f),
+                    },
+                    Melody = new[]
+                    {
+                        new NoteEvent(0.10f, 0.70f, 293.66f, 0.85f),
+                        new NoteEvent(0.85f, 0.35f, 311.13f, 0.80f),
+                        new NoteEvent(1.25f, 1.20f, 369.99f, 0.85f),
+                        new NoteEvent(2.60f, 1.20f, 293.66f, 0.78f),
+                        new NoteEvent(4.10f, 0.70f, 311.13f, 0.85f),
+                        new NoteEvent(4.85f, 0.35f, 392.00f, 0.80f),
+                        new NoteEvent(5.25f, 1.20f, 369.99f, 0.82f),
+                        new NoteEvent(6.60f, 1.20f, 311.13f, 0.76f),
+                        new NoteEvent(8.10f, 0.70f, 261.63f, 0.85f),
+                        new NoteEvent(8.85f, 0.35f, 311.13f, 0.80f),
+                        new NoteEvent(9.25f, 1.20f, 392.00f, 0.84f),
+                        new NoteEvent(10.60f, 1.20f, 293.66f, 0.76f),
+                        new NoteEvent(12.10f, 0.70f, 369.99f, 0.86f),
+                        new NoteEvent(12.85f, 0.35f, 392.00f, 0.80f),
+                        new NoteEvent(13.25f, 1.40f, 440.00f, 0.86f),
+                        new NoteEvent(14.80f, 1.00f, 369.99f, 0.78f),
+                    },
+                    Timbre = MelodyTimbre.LowHorn,
+                    CutoffHz = 1150f,
+                    NoiseAmt = 0.03f,
+                    PulseIntervalSec = 0.375f,
+                    PulseAmp = 0.2f,
+                    PadGain = 0.50f,
+                    MelodyGain = 0.62f,
+                };
+
             default: // "BossTrack"
                 // G Phrygian/Minor: Gm -> Ab -> Fm -> D5, focused urgent horn motif + war-drum pulse.
                 return new ThemeSpec
@@ -529,10 +607,21 @@ public class MusicDirector : MonoBehaviour
         }
     }
 
+    /// <summary>Address folder of the baked loops (<c>AudioBake</c>); the synth is the fallback.</summary>
+    public const string BakedFolder = "Music/";
+    /// <summary>False forces the synthesized loop (bake step, synth tests).</summary>
+    public static bool PreferBaked = true;
+
     AudioClip SynthLoop(string name, float root, int seed)
     {
         if (clipCache.TryGetValue(name, out var cached) && cached != null)
             return cached;
+        if (PreferBaked)
+        {
+            AudioClip baked = null;
+            try { Res.TryGet(BakedFolder + name, out baked); } catch { baked = null; }
+            if (baked != null) { clipCache[name] = baked; return baked; }
+        }
 
         int n = Mathf.Max(1, Mathf.RoundToInt(LoopSeconds * DiabloAudio.SampleRate));
         var data = new float[n];
@@ -579,12 +668,20 @@ public class MusicDirector : MonoBehaviour
             case "Boss": return SynthLoop("BossTrack", 98f, 105);
             case "Zone4": return SynthLoop("GlassBarrensLoop", 110f, 106);
             case GlassBossTrack: return SynthLoop("GlasswrightTrack", 92.5f, 107);
+            case CrucibleTrack: return SynthLoop("CrucibleLoop", 130.8f, 109);
+            case JensenTrack: return SynthLoop("JensenTrack", 146.8f, 110);
             default: return SynthLoop(track, 174.6f, 42);
         }
     }
 
     /// <summary>act-two-opening S3: the Glasswright's own track.</summary>
     public const string GlassBossTrack = "BossGlass";
+    /// <summary>Lantern Hold hearth theme.</summary>
+    public const string TownTrack = "Zone0";
+    /// <summary>sloplike-audio-mix: the Crucible's own loop (it used to borrow the Fen theme).</summary>
+    public const string CrucibleTrack = "Zone5";
+    /// <summary>sloplike-audio-mix: Jensen's boss track (Leviathan phase).</summary>
+    public const string JensenTrack = "Jensen";
 
     public void PlayMenu() => PlayTrack("Menu");
 
@@ -597,13 +694,14 @@ public class MusicDirector : MonoBehaviour
             case ActProgress.Ossuary: return "Zone2";
             case ActProgress.Kiln: return "Zone3";
             case ActProgress.Barrens: return "Zone4";
+            case ActProgress.Crucible: return CrucibleTrack;
             default: return "Zone1";
         }
     }
 
     public void PlayZone(int zoneIndex) => PlayTrack(ZoneTrack(zoneIndex));
     /// <summary>Lantern Hold hearth theme (waypoint arrival in town).</summary>
-    public void PlayTown() => PlayTrack("Zone0");
+    public void PlayTown() => PlayTrack(TownTrack);
     public void PlayBoss() => PlayTrack("Boss");
 
     public void PlayTrack(string track)

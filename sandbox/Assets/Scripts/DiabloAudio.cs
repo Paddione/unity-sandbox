@@ -81,6 +81,7 @@ public static class DiabloAudio
     }
 
     static AudioSource source;
+    static AudioSource uiSource;
     static AudioClip swingClip, hitClip, deathClip, lootClip, uiClickClip, hurtClip, playerDeathClip;
     static AudioClip whooshClip, blastClip, twangClip, critClip, levelUpClip, ambientClip;
     static AudioClip lanternClip, haloClip, veilClip;
@@ -179,8 +180,8 @@ public static class DiabloAudio
         return synth;
     }
 
-    /// <summary>SFX gain layer via DiabloSettings.</summary>
-    public static float SfxGain => DiabloSettings.EffectiveSFX;
+    /// <summary>Per-source SFX gain: 1 while the mixer's SFX fader carries the slider, else master × sfx.</summary>
+    public static float SfxGain => SloplikeAudioMix.SourceGain(AudioBus.Sfx);
     public static float MusicGain => DiabloSettings.MasterVol * DiabloSettings.MusicVol;
 
     static void PlaySfx(AudioClip synth, string cueName, float volume)
@@ -197,7 +198,7 @@ public static class DiabloAudio
         EnsureBuilt();
         var clip = Resolve(cueName, synth);
         if (PlaybackMuted) return;
-        try { source.PlayOneShot(clip, volume * DiabloSettings.EffectiveUI); }
+        try { uiSource.PlayOneShot(clip, volume * SloplikeAudioMix.SourceGain(AudioBus.Ui)); }
         catch { soundedFallbacks++; }
     }
 
@@ -500,11 +501,16 @@ public static class DiabloAudio
     {
         // Scene opens destroy the synth objects (no DontDestroyOnLoad outside
         // play mode); rebuild instead of handing out dead clips.
-        if (built && source != null && swingClip != null) { EnsureListener(); return; }
+        if (built && source != null && uiSource != null && swingClip != null) { EnsureListener(); return; }
         built = true;
         var go = new GameObject("DiabloAudio");
         if (Application.isPlaying) UnityEngine.Object.DontDestroyOnLoad(go);
         source = go.AddComponent<AudioSource>();
+        SloplikeAudioMix.Route(source, AudioBus.Sfx);
+        var ui = new GameObject("DiabloAudioUI");
+        ui.transform.SetParent(go.transform, false);
+        uiSource = ui.AddComponent<AudioSource>();
+        SloplikeAudioMix.Route(uiSource, AudioBus.Ui);
         EnsureListener();
         var rng = new System.Random(1234); // deterministic clips
 
@@ -609,7 +615,11 @@ public static class DiabloAudio
         };
 
         pitched = new AudioSource[4];
-        for (int i = 0; i < pitched.Length; i++) pitched[i] = go.AddComponent<AudioSource>();
+        for (int i = 0; i < pitched.Length; i++)
+        {
+            pitched[i] = go.AddComponent<AudioSource>();
+            SloplikeAudioMix.Route(pitched[i], AudioBus.Sfx);
+        }
     }
 
     /// <summary>Without an AudioListener Unity renders silence: attach one to the

@@ -54,6 +54,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook
         if (!Transformed && hp.HPFraction() <= PhaseTwoFraction && CheckTransform(hp.HPFraction()))
         {
             StoryBarks.Say(IntroTransform);
+            try { MusicDirector.Ensure().PlayTrack(MusicDirector.JensenTrack); } catch { }
             CutsceneDirector.TryStartPhaseTwoShowcase("intro.jensen", Time.time);
         }
         if (Transformed && !combatBarkSaid)
@@ -105,6 +106,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook
         NoteDefeat();
         if (RunProfile.Story != null) RunProfile.Story.Flags.Add(PointeFlag);
         StoryBarks.Say(PointeDefeat);
+        try { MusicDirector.Ensure().PlayZone(ActProgress.Crucible); } catch { }
         Debug.Log("[Jensen] slain, pointe booked.");
         var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
         if (hero != null && Diablo.IsLocalAuthority())

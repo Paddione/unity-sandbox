@@ -30,9 +30,12 @@ Alle lokalen Audio-Workflows laufen ausschließlich auf **GPU 0 (`RTX 3060 Ti`, 
 
 ## 3. Import-Regeln, Addressables & Runtime-Fallback
 
-- `AssetPipelineImportRules` (`1.1`) erzwingt beim Import:
+- `AssetPipelineImportRules` (`1.2`) erzwingt beim Import (nie Unity-`normalize`: die Dateien tragen ihre gemessene Lautheit, siehe `docs/sloplike/audio-targets.json` und `scripts/audio_loudness.py`):
   - `Assets/AddressableAssets/Sfx/`: Mono, Vorbis `0.75`, `DecompressOnLoad` für One-Shots (`CompressedInMemory` für `Ambient*`).
-  - `Assets/AddressableAssets/{Voice,Music}/`: Mono, Vorbis `0.6`, `CompressedInMemory`.
+  - `Assets/AddressableAssets/Voice/`: Mono, Vorbis `0.6`, `CompressedInMemory`.
+  - `Assets/AddressableAssets/Music/` (gebackene Loops, `AudioBake`): Mono, Vorbis `0.6`, `DecompressOnLoad`.
+  - `Assets/AddressableAssets/Ambience/` (Zonenbetten, `AudioBake`): Stereo, Vorbis `0.6`, `DecompressOnLoad`.
+- Lautheit: nach jedem Render oder Bake `python3 scripts/audio_loudness.py --normalize <kategorie>`, Gate `python3 scripts/audio_loudness.py --check`.
 - Neue Dateien über Unity `AddressablesSetup.Ensure` in `game-content` registrieren (Adressen „Sfx/<key>“, „Voice/<key>“).
 - Laufzeit (`DiabloAudio`, ResolveAmbient in `sandbox/Assets/Scripts/DiabloAmbience.cs`): `Res.TryGet<AudioClip>("Sfx/...")` lädt vorhandene Clips logfrei
   (Priorität: Test-Override → Oberfläche+Variante → Oberfläche → Variante → Basis-Cue); ohne Asset greift

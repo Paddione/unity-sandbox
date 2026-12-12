@@ -48,7 +48,11 @@ public sealed class BossIntroTimeline : MonoBehaviour
             {
                 var source = host.AddComponent<AudioSource>();
                 source.playOnAwake = false;
-                source.volume = StoryVoice.Active ? DiabloSettings.EffectiveVoice : 0;
+                SloplikeAudioMix.Route(source, AudioBus.Voice);
+                source.volume = StoryVoice.Active ? SloplikeAudioMix.SourceGain(AudioBus.Voice) : 0;
+                double end = 0;
+                foreach (var clip in track.GetClips()) end = System.Math.Max(end, clip.end);
+                if (StoryVoice.Active) StoryVoice.MarkSpeaking((float)end);
                 director.SetGenericBinding(track, source);
             }
             else if (track is AnimationTrack) director.SetGenericBinding(track, boss.GetComponentInChildren<Animator>());

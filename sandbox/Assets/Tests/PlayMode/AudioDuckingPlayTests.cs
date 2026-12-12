@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -45,7 +44,8 @@ public class AudioDuckingPlayTests
         float music0 = Param(SloplikeAudioMix.MusicParam);
         float amb0 = Param(SloplikeAudioMix.AmbienceParam);
 
-        var key = StoryBarks.All.Select(b => b.Key).First(k => StoryVoice.Clip(k) != null);
+        const string key = "intro.beat1.line";
+        Assert.IsNotNull(StoryVoice.Clip(key), "voiced intro line " + key);
         float len = StoryVoice.Play(key);
         Assert.Greater(len, 0.6f, "a voiced line");
         Assert.IsTrue(StoryVoice.Speaking, "the line counts as speaking even with playback muted");

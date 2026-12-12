@@ -215,7 +215,9 @@ public static class DiabloSettings
     static void ApplyAudioAndFeel()
     {
         Clamp();
-        try { AudioListener.volume = Mathf.Clamp01(MasterVol); } catch { }
+        // With the mixer the master fader lives in the mixer; the listener stays at unity gain.
+        try { AudioListener.volume = SloplikeAudioMix.Active ? 1f : Mathf.Clamp01(MasterVol); } catch { }
+        try { SloplikeAudioMix.ApplySettings(); } catch { }
         try { global::HitStop.Enabled = HitStop; } catch { }
         try { DiabloAmbience.ApplySettings(); } catch { }
     }

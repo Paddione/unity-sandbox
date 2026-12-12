@@ -46,6 +46,30 @@ def test_judge_flags_values_outside_the_band():
     assert any("true peak" in p for p in problems)
 
 
+def test_centre_mode_aims_at_the_band_centre():
+    cat = {"integrated": [-20.0, -16.0], "true_peak_max": -1.0, "normalize": "centre"}
+    gain, limit = audio_loudness.correction({"integrated": -26.0, "true_peak": -12.0, "duration_s": 10.0}, cat)
+    assert (round(gain, 2), limit) == (8.0, False)
+
+
+def test_minimal_mode_leaves_in_band_files_and_only_trims_peaks():
+    cat = {"integrated": [-22.0, -12.0], "true_peak_max": -1.0, "normalize": "minimal"}
+    assert audio_loudness.correction({"integrated": -16.0, "true_peak": -3.0, "duration_s": 1.0}, cat) == (0.0, False)
+    gain, limit = audio_loudness.correction({"integrated": -16.0, "true_peak": 1.0, "duration_s": 1.0}, cat)
+    assert (round(gain, 2), limit) == (-2.3, False)
+
+
+def test_gain_past_the_ceiling_asks_for_the_limiter():
+    cat = {"integrated": [-22.0, -17.0], "true_peak_max": -1.0, "normalize": "minimal"}
+    gain, limit = audio_loudness.correction({"integrated": -25.0, "true_peak": -1.5, "duration_s": 3.0}, cat)
+    assert limit and round(gain, 2) == 3.5
+
+
+def test_short_clips_skip_the_integrated_check():
+    cat = {"integrated": [-22.0, -12.0], "true_peak_max": -1.0, "min_integrated_s": 0.5}
+    assert audio_loudness.judge({"integrated": -40.0, "lra": 0.0, "true_peak": -3.0, "duration_s": 0.2}, cat) == []
+
+
 def test_targets_cover_every_mix_bus():
     targets = json.loads((ROOT / "docs" / "sloplike" / "audio-targets.json").read_text(encoding="utf-8"))
     assert set(targets["categories"]) == {"music", "ambience", "sfx", "voice"}

@@ -181,12 +181,17 @@ public class AudioRoutingTests
     }
 
     [Test]
-    public void SfxGain_MatchesSettingsLayer()
+    public void SfxGain_IsUnity_TheSfxFaderCarriesTheSlider()
     {
         DiabloSettings.MasterVol = 0.5f;
         DiabloSettings.SFXVol = 0.5f;
-        Assert.AreEqual(0.25f, DiabloAudio.SfxGain, 1e-5f, "Gain layer must be master x sfx (mixer TODO until authored).");
-        Assert.AreEqual(DiabloSettings.EffectiveSFX, DiabloAudio.SfxGain, 1e-6f);
+        SloplikeAudioMix.ApplySettings();
+        Assert.IsTrue(SloplikeAudioMix.Active, "SloplikeMixer must load from Resources.");
+        Assert.AreEqual(1f, DiabloAudio.SfxGain, 1e-6f, "No second gain stage at the source.");
+        Assert.IsTrue(SloplikeAudioMix.Mixer.GetFloat(SloplikeAudioMix.SfxParam, out float sfx));
+        Assert.IsTrue(SloplikeAudioMix.Mixer.GetFloat(SloplikeAudioMix.MasterParam, out float master));
+        Assert.AreEqual(-6.02f, sfx, 0.1f);
+        Assert.AreEqual(-6.02f, master, 0.1f);
     }
 
     [UnityTest]
@@ -376,7 +381,7 @@ public class AudioRoutingTests
     }
 
     [UnityTest]
-    public IEnumerator MusicDirector_LiveVolumeTracksSettingsWhenIdle()
+    public IEnumerator MusicDirector_MusicFaderTracksSettingsWhenIdle()
     {
         var md = MusicDirector.Ensure();
         md.PlayTown();
@@ -388,7 +393,10 @@ public class AudioRoutingTests
         foreach (var src in md.GetComponents<AudioSource>())
             if (src.clip != null && src.clip.name == "LanternHoldLoop") active = src;
         Assert.IsNotNull(active);
-        Assert.AreEqual(0.25f, active.volume, 0.02f, "MusicDirector must track live MusicVol changes.");
+        Assert.AreEqual(1f, active.volume, 0.02f, "Music sources play at unity gain; the fader mixes.");
+        Assert.IsTrue(SloplikeAudioMix.Mixer.GetFloat(SloplikeAudioMix.MusicParam, out float music));
+        Assert.AreEqual(SloplikeAudioMix.ToDb(0.25f) + SloplikeAudioMix.DuckLevelDb, music, 0.1f,
+            "The music fader must track live MusicVol changes.");
     }
 
     [Test]

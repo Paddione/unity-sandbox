@@ -68,6 +68,7 @@ public sealed class IntroCutsceneView : MonoBehaviour
             TextAnchor.LowerRight, font: DiabloUIFactory.BodyFont);
         Stretch(hint.rectTransform, new Vector2(0.6f, 0.005f), new Vector2(0.99f, 0.05f));
         hinge = gameObject.AddComponent<AudioSource>();
+        SloplikeAudioMix.Route(hinge, AudioBus.Sfx);
         hinge.playOnAwake = false;
         hinge.clip = Resources.Load<AudioClip>("VanHinge");
         canvas.enabled = false;
