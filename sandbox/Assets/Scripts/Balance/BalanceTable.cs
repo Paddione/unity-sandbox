@@ -21,14 +21,14 @@ public static class BalanceTable
     /// <summary>Musk tweet salvo, per card.</summary>
     public const int MuskTweetDamage = 3;
     /// <summary>Altman GPU hoard ring (plus the flask lock).</summary>
-    public const int AltmanHoardDamage = 4; // 2 vanished in the Lanternbearer's mercy shield
+    public const int AltmanHoardDamage = 6; // 2 vanished in the Lanternbearer's mercy shield
     /// <summary>Altman melee bonus per standing memory-stick pillar.</summary>
     public const int AltmanPillarMeleeBonus = 1;
     public const int AltmanPillarHP = 16;
     /// <summary>Maude slow field on landing.</summary>
-    public const int MaudeSlowDamage = 3;
+    public const int MaudeSlowDamage = 5;
     /// <summary>Maude safety wall on landing.</summary>
-    public const int MaudeWallDamage = 4;
+    public const int MaudeWallDamage = 6;
     /// <summary>Jensen keynote cone with all three back GPUs running.</summary>
     public const int JensenKeynoteDamage = 4;
     /// <summary>Jensen ramp pulse: base and cap (the-more-you-buy grows it by hits taken).</summary>

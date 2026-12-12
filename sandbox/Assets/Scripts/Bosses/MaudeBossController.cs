@@ -20,13 +20,13 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
     // sloplike-boss-signature-fights: above WallFraction "please slower" fields
     // slow the hero; below it walls of safety-report pages refuse skills.
     // The ram stays Musk's alone (Goal D3).
-    public const float SlowInterval = 5f;
+    public const float SlowInterval = 4f;
     public const float SlowWindup = 0.8f;
     public const float SlowRadius = 3f;
     public const float SlowLinger = 4f;
     public const float SlowFactor = 0.5f;
     public const float WallFraction = 0.5f;
-    public const float WallInterval = 7f;
+    public const float WallInterval = 5f;
     public const float WallWindup = 0.9f;
     public const float WallLength = 9f;
     public const float WallThickness = 1.8f;

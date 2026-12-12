@@ -21,7 +21,7 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
     // sloplike-boss-signature-fights: GPU hoard (a ring at the hero that locks
     // the flask) and, below PillarFraction, memory-stick pillars he grows from.
     // The ram stays Musk's alone (Goal D3).
-    public const float HoardInterval = 6f;
+    public const float HoardInterval = 4f;
     public const float HoardWindup = 1.0f;
     public const float HoardRadius = 3.2f;
     public const float HoardLockSeconds = 4f;
