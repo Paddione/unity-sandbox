@@ -81,7 +81,7 @@ public static partial class HudChrome
         vp.transform.SetParent(scrollGo.transform, false);
         vp.AddComponent<RectMask2D>();
         var vpImg = vp.AddComponent<Image>();
-        vpImg.color = new Color(0f, 0f, 0f, 0.01f);
+        vpImg.color = DiabloPalette.HitArea;
         var vpr = (RectTransform)vp.transform;
         Stretch(vpr, 0f);
         sr.viewport = vpr;

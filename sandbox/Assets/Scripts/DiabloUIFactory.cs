@@ -193,7 +193,7 @@ public static class DiabloUIFactory
         var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         var t = go.AddComponent<Text>();
-        t.font = font != null ? font : DefaultFont;
+        t.font = font != null ? font : BodyFont;
         t.fontSize = size;
         t.color = color;
         t.alignment = align;
@@ -205,7 +205,7 @@ public static class DiabloUIFactory
         if (shadow)
         {
             var sh = go.AddComponent<Shadow>();
-            sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            sh.effectColor = DiabloPalette.Shadow(0.85f);
             sh.effectDistance = new Vector2(1.5f, -1.5f);
         }
         return t;
@@ -291,9 +291,9 @@ public static class DiabloUIFactory
         var btn = go.AddComponent<Button>();
         var cols = btn.colors;
         cols.normalColor = Color.white;
-        cols.highlightedColor = new Color(1.18f, 1.12f, 1.04f, 1f);
-        cols.pressedColor = new Color(0.82f, 0.78f, 0.74f, 1f);
-        cols.disabledColor = new Color(0.45f, 0.43f, 0.42f, 0.75f);
+        cols.highlightedColor = DiabloPalette.ButtonHighlightTint;
+        cols.pressedColor = DiabloPalette.ButtonPressedTint;
+        cols.disabledColor = DiabloPalette.ButtonDisabledTint;
         btn.colors = cols;
         if (onClick != null) btn.onClick.AddListener(onClick);
 

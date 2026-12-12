@@ -41,6 +41,12 @@ public static class ZoneSurfaceBuilder
             { "BloodCloth", (0.6f, 0f) },
             { "WaystoneRune", (0.6f, 2f) },
             { "PortalVeil", (0.6f, 1.4f) },
+            // sloplike-look-scorecard: Crucible wafer floor and racks, Barrens glass scar, robots.
+            { "CrucibleWafer", (0.8f, 1.6f) },
+            { "CrucibleRack", (1.0f, 1.2f) },
+            { "BarrensGlass", (0.4f, 0f) },
+            { "RobotShell", (0.9f, 0f) },
+            { "RobotLamp", (0.5f, 2.2f) },
         };
 
     /// <summary>Scene object name (exact or prefix ending in '_') → (surface, metres per texture repeat).</summary>
@@ -70,6 +76,14 @@ public static class ZoneSurfaceBuilder
         (ZoneEdgeBuilder.Prefix + "Ossuary_", "CryptAshlar", 2.5f),
         (ZoneEdgeBuilder.Prefix + "Kiln_", "KilnBrick", 3f),
         (ZoneEdgeBuilder.Prefix + "Barrens_", "BarrensStone", 2.5f),
+        ("BarrensGlassScar", "BarrensGlass", 4f),
+        ("Inspection cabinet", "Iron", 1.5f),
+        ("JensenWaferFloor", "CrucibleWafer", 6f),
+        (ActFourBuilder.RackPrefix, "CrucibleRack", 1.6f),
+        (ActFourBuilder.FanPrefix, "Iron", 1.5f),
+        (ZoneGate.MoortorGateName + "_Jensen", "PortalVeil", 2.5f),
+        (ZoneGate.MoortorReturnGateName + "_Jensen", "PortalVeil", 2.5f),
+        (ZoneEdgeBuilder.Prefix + StoryIds.ZoneCrucible + "_", "CrucibleRack", 2.5f),
         (ContractBoard.BoardObjectName, "Planks", 1.5f),
         (SmithStation.SmithObjectName, "CryptAshlar", 2.5f),
     };
@@ -188,7 +202,38 @@ public static class ZoneSurfaceBuilder
             r.sharedMaterial = mat;
             applied++;
         }
+        applied += ApplyRobots();
         Debug.Log($"[ZoneSurfaces] Textured {applied} surfaces.");
+    }
+
+    /// <summary>Industrial robots: armour plates get <c>RobotShell</c>, lamps <c>RobotLamp</c>.
+    /// <see cref="IndustrialRobot"/> still tints both per job through a property block, so the
+    /// light shell texture carries the job colour instead of the engine default material.</summary>
+    static int ApplyRobots()
+    {
+        var shell = Load("RobotShell");
+        var lamp = Load("RobotLamp");
+        if (shell == null || lamp == null) return 0;
+        int applied = 0;
+        foreach (var robot in Object.FindObjectsByType<IndustrialRobot>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            applied += Paint(robot.armor, shell);
+            applied += Paint(robot.lamps, lamp);
+        }
+        return applied;
+    }
+
+    static int Paint(Renderer[] parts, Material material)
+    {
+        if (parts == null) return 0;
+        int n = 0;
+        foreach (var r in parts)
+        {
+            if (r == null) continue;
+            r.sharedMaterial = material;
+            n++;
+        }
+        return n;
     }
 
     public static (string surface, float tile) Match(string objectName)

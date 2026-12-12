@@ -248,7 +248,7 @@ public sealed class HeroPreviewView : MonoBehaviour
             var camGo = new GameObject("HeroPreviewCamera");
             cam = camGo.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            cam.backgroundColor = Color.clear;
             cam.cullingMask = Headless ? 0 : -1; // headless: nothing to draw into
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 20f;
@@ -266,7 +266,7 @@ public sealed class HeroPreviewView : MonoBehaviour
             lightGo.transform.localPosition = new Vector3(0.8f, 1.2f, 0f);
             keyLight = lightGo.AddComponent<Light>();
             keyLight.type = LightType.Point;
-            keyLight.color = new Color(1f, 0.93f, 0.82f);
+            keyLight.color = DiabloPalette.PreviewKeyLight;
             keyLight.intensity = 2.2f;
             keyLight.shadows = LightShadows.None;
         }

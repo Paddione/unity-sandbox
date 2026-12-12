@@ -102,7 +102,7 @@ public sealed class HeroPaperdollPreview : MonoBehaviour, IDragHandler
         cam = camGo.AddComponent<Camera>();
         cam.enabled = false;
         cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+        cam.backgroundColor = Color.clear;
         cam.cullingMask = -1;
         cam.nearClipPlane = 0.1f;
         cam.farClipPlane = 12f;
@@ -119,7 +119,7 @@ public sealed class HeroPaperdollPreview : MonoBehaviour, IDragHandler
         l.type = LightType.Point;
         l.range = 7f;
         l.intensity = 2.2f;
-        l.color = new Color(1f, 0.86f, 0.66f);
+        l.color = DiabloPalette.PaperdollKeyLight;
     }
 
     void OnDestroy()

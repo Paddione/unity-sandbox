@@ -79,15 +79,15 @@ public static class MapIcons
     const int Size = 64;
     static readonly Dictionary<MapIconShape, Sprite> sprites = new Dictionary<MapIconShape, Sprite>();
 
-    public static readonly Color QuestMain = new Color(0.98f, 0.80f, 0.28f, 1f);
-    public static readonly Color QuestSide = new Color(0.86f, 0.86f, 0.80f, 1f);
-    public static readonly Color Offer = new Color(0.96f, 0.56f, 0.18f, 1f);
-    public static readonly Color Ally = new Color(0.55f, 0.72f, 0.88f, 1f);
-    public static readonly Color Enemy = new Color(0.82f, 0.16f, 0.14f, 1f);
-    public static readonly Color Npc = new Color(0.91f, 0.85f, 0.75f, 1f);
-    public static readonly Color Gate = new Color(0.68f, 0.48f, 0.95f, 1f);
-    public static readonly Color GateLocked = new Color(0.42f, 0.40f, 0.44f, 1f);
-    public static readonly Color Waypoint = new Color(0.40f, 0.85f, 0.90f, 1f);
+    public static readonly Color QuestMain = DiabloPalette.GoldBright;
+    public static readonly Color QuestSide = DiabloPalette.MapNeutral;
+    public static readonly Color Offer = DiabloPalette.LanternEmber;
+    public static readonly Color Ally = DiabloPalette.FenSteel;
+    public static readonly Color Enemy = DiabloPalette.MapHostile;
+    public static readonly Color Npc = DiabloPalette.Parchment;
+    public static readonly Color Gate = DiabloPalette.MapStory;
+    public static readonly Color GateLocked = DiabloPalette.MapMuted;
+    public static readonly Color Waypoint = DiabloPalette.MapWaypoint;
     public static readonly Color Self = Color.white;
 
     public static Sprite For(MapIconShape shape)

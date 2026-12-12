@@ -129,7 +129,7 @@ public sealed class H13ChoiceUI : MonoBehaviour
     {
         var card = HudChrome.Inset(panel, name);
         if (kind == MenuButtonKind.Primary) card.GetComponent<Outline>().effectColor = DiabloPalette.MenuPrimaryEdge;
-        else card.GetComponent<Outline>().effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        else card.GetComponent<Outline>().effectColor = DiabloPalette.TrimGoldSoft;
         HudChrome.TopLeft(card.rectTransform, x, 186f, 363f, 270f);
         var t = HudChrome.Display(card.transform, "Title", title, 18, DiabloPalette.Parchment);
         HudChrome.TopLeft(t.rectTransform, 18f, 16f, 327f, 28f);

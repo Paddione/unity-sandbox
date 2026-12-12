@@ -84,7 +84,7 @@ public static partial class HudChrome
     public static RectTransform ContentCard(Transform parent, string name, bool highlight, int pad = 14, float spacing = 6f)
     {
         var img = Inset(parent, name);
-        if (highlight) img.GetComponent<Outline>().effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        if (highlight) img.GetComponent<Outline>().effectColor = DiabloPalette.TrimGoldSoft;
         var v = img.gameObject.AddComponent<VerticalLayoutGroup>();
         v.padding = new RectOffset(pad + 2, pad + 2, pad, pad);
         v.spacing = spacing;

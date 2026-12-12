@@ -95,8 +95,8 @@ public static class DiabloMenuArt
                     float edgeFade = Mathf.Sin(t * Mathf.PI);
                     float centerGlow = 0.72f + 0.35f * Mathf.Sin(u * Mathf.PI);
                     Color c = Color.Lerp(
-                        new Color(0.14f, 0.09f, 0.06f, 1f),
-                        new Color(0.32f, 0.21f, 0.11f, 1f), edgeFade) * centerGlow;
+                        DiabloPalette.ArtLeatherDark,
+                        DiabloPalette.ArtLeather, edgeFade) * centerGlow;
                     c.a = 1f;
                     if (y < 2 || y >= h - 2) c = DiabloPalette.PanelEdge * 0.7f;
                     else if (y < 4 || y >= h - 4) c = DiabloPalette.TrimGold * 0.92f;
@@ -263,7 +263,7 @@ public static class DiabloMenuArt
                 for (int x = 0; x < w; x++)
                 {
                     int edge = Mathf.Min(Mathf.Min(x, w - 1 - x), Mathf.Min(y, h - 1 - y));
-                    Color c = edge <= 1 ? DiabloPalette.PanelEdge : new Color(0.06f, 0.05f, 0.08f, 1f);
+                    Color c = edge <= 1 ? DiabloPalette.PanelEdge : DiabloPalette.ArtInk;
                     tex.SetPixel(x, y, c);
                 }
             tex.Apply();
@@ -307,7 +307,7 @@ public static class DiabloMenuArt
                 {
                     float dx = x - c0, dy = y - c0;
                     float d = Mathf.Sqrt(dx * dx + dy * dy);
-                    Color px = new Color(0, 0, 0, 0);
+                    Color px = Color.clear;
                     if (d <= rMax)
                     {
                         float t = d / rMax;
@@ -453,7 +453,7 @@ public static class DiabloMenuArt
         Color ink = DiabloPalette.Parchment;
         // Unique items draw in warm ember ink so the silhouette itself reads
         // "unique" even before the orange rim.
-        if (rarity == ItemRarity.Unique) ink = new Color(1f, 0.82f, 0.55f, 1f);
+        if (rarity == ItemRarity.Unique) ink = DiabloPalette.UniqueInk;
         Color glow = DiabloPalette.Rarity(rarity);
         float c = size * 0.5f;
         for (int y = 0; y < size; y++)
@@ -461,7 +461,7 @@ public static class DiabloMenuArt
             {
                 float dx = (x - c) / c, dy = (y - c) / c;
                 float r = Mathf.Sqrt(dx * dx + dy * dy);
-                Color px = new Color(0, 0, 0, 0);
+                Color px = Color.clear;
                 if (GlyphHitEx(baseType, uniqueId, dx, dy)) px = ink;
                 if (r > 0.82f && r < 0.98f) px = Color.Lerp(px, glow, 0.85f);
                 tex.SetPixel(x, y, px);
@@ -570,7 +570,7 @@ public static class DiabloMenuArt
                 {
                     float dx = (x - c) / c, dy = (y - c) / c;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    Color px = new Color(0, 0, 0, 0);
+                    Color px = Color.clear;
                     bool glyph = GlyphHitEx(baseType, null, dx, dy);
                     if (glyph) px = ink;
                     if (r > 0.82f && r < 0.98f) px = Color.Lerp(px, glow, 0.85f);

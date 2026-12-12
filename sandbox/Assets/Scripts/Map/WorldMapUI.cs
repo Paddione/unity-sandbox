@@ -173,7 +173,7 @@ public sealed class WorldMapUI : MonoBehaviour
         if (dim != null)
         {
             dim.gameObject.SetActive(IsOverlay);
-            dim.color = new Color(0f, 0f, 0f, 0.55f);
+            dim.color = DiabloPalette.Shadow(0.55f);
         }
         if (backing != null)
         {
@@ -250,7 +250,7 @@ public sealed class WorldMapUI : MonoBehaviour
         var dimGo = new GameObject("MapDim", typeof(RectTransform));
         dimGo.transform.SetParent(canvasGo.transform, false);
         dim = dimGo.AddComponent<Image>();
-        dim.color = new Color(0f, 0f, 0f, 0.55f);
+        dim.color = DiabloPalette.Shadow(0.55f);
         dim.raycastTarget = false;
         HudChrome.Stretch(dim.rectTransform, 0f);
 

@@ -300,6 +300,7 @@ public static class WorldArtBuilder
             c.clearFlags = CameraClearFlags.SolidColor;
             c.backgroundColor = RenderSettings.fogColor;
         }
+        LightingBuilder.InstallGradeVolume(); // sloplike-look-scorecard: zone grades reach the picture
     }
 
     public static GameObject Place(string prop, Vector3 pos, float yaw, float scale, Transform parent, string name)

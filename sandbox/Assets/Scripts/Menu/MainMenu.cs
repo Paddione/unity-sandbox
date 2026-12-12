@@ -116,7 +116,7 @@ public sealed class MainMenu : MonoBehaviour
         var root = new GameObject("MainMenuCanvas");
         root.transform.SetParent(transform, false);
         canvas = DiabloUIFactory.ConfigureOverlayCanvas(root, sortingOrder: 30);
-        HudChrome.Scrim(root.transform, "Scrim", new Color(0.020f, 0.016f, 0.031f, 0.45f));
+        HudChrome.Scrim(root.transform, "Scrim", DiabloPalette.WithAlpha(DiabloPalette.MenuScrim, 0.45f));
 
         var panel = HudChrome.MenuPanel(root.transform, "MenuPanel", new Vector2(560f, 640f));
         HudChrome.Column(panel.gameObject, 40, 40, 40, 36, 12f);
@@ -124,7 +124,7 @@ public sealed class MainMenu : MonoBehaviour
         DiabloUIFactory.SetLayout(title.gameObject, prefH: 72f, flexW: 1f);
         var press = HudChrome.Hint(panel, "Press", Loc.T("menu.main.press"), 14, 24f);
         press.alignment = TextAnchor.MiddleCenter;
-        HudChrome.Line(panel, "TitleRule", new Color(0.95f, 0.69f, 0.20f, 0.6f), 10f);
+        HudChrome.Line(panel, "TitleRule", DiabloPalette.TrimGoldSoft, 10f);
 
         bool hasSave = false;
         try { hasSave = SaveService.HasSave(); } catch { }

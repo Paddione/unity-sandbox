@@ -55,7 +55,7 @@ public sealed partial class DiabloInventoryUI
         rt.anchorMax = Vector2.one;
         rt.offsetMin = rt.offsetMax = Vector2.zero;
         cursorBackdrop = go.AddComponent<Image>();
-        cursorBackdrop.color = new Color(0f, 0f, 0f, 0f);
+        cursorBackdrop.color = Color.clear;
         cursorBackdrop.raycastTarget = true;
         go.AddComponent<InventoryOutsideClick>().owner = this;
         // Clicks on panel areas without their own handler bubble up to the canvas root.

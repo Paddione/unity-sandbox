@@ -265,9 +265,9 @@ public static class DiabloJuice
                 var go = new GameObject("DmgNumber");
                 go.transform.SetParent(canvas.transform, false);
                 var t = go.AddComponent<Text>();
-                t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                t.font = DiabloUIFactory.DisplayFont; // Cinzel numbers (art bible)
                 t.fontSize = 26;
-                t.fontStyle = FontStyle.Bold;
+                t.fontStyle = FontStyle.Normal; // Cinzel-Bold is bold already
                 t.alignment = TextAnchor.MiddleCenter;
                 t.raycastTarget = false;
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;

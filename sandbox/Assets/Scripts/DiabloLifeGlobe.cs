@@ -142,7 +142,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         fr.anchoredPosition = new Vector2(-14f, -10f);
         fpsText.enabled = DiabloSettings.ShowFPS;
 
-        deathVeil = MakeImage(canvasGo.transform, "DeathVeil", null, new Color(0.09f, 0.01f, 0.015f, 0f));
+        deathVeil = MakeImage(canvasGo.transform, "DeathVeil", null, DiabloPalette.DeathVeil);
         var vr = deathVeil.rectTransform;
         vr.anchorMin = Vector2.zero;
         vr.anchorMax = Vector2.one;
@@ -154,7 +154,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         deathNotice.font = DiabloUIFactory.DisplayFont;
         deathNotice.text = Loc.T("hud.death.title");
         deathNotice.fontStyle = FontStyle.Bold;
-        deathNotice.color = new Color(0.92f, 0.22f, 0.18f, 1f);
+        deathNotice.color = DiabloPalette.DeathRed;
         var r = deathNotice.rectTransform;
         r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
         r.sizeDelta = new Vector2(1000f, 80f);
@@ -192,7 +192,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         fill.fillOrigin = (int)Image.OriginVertical.Bottom;
         Center(fill.rectTransform, Size);
 
-        var sheen = MakeImage(rim.transform, "GlobeSheen", disc, new Color(1f, 0.92f, 0.82f, 0.22f));
+        var sheen = MakeImage(rim.transform, "GlobeSheen", disc, DiabloPalette.GlobeSheen);
         Place(sheen.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-Size * 0.17f, Size * 0.2f), Size * 0.34f);
 
         label = MakeText(rim.transform, "GlobeLabel", 26);
@@ -209,7 +209,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         caption.rectTransform.sizeDelta = new Vector2(Size, 18f);
 
         // Shield chip above the globe (shown while an absorb shield is live).
-        var chip = HudChrome.Panel(parent, "ShieldChip", new Vector2(150f, 24f), fill: new Color(0.078f, 0.063f, 0.102f, 0.92f));
+        var chip = HudChrome.Panel(parent, "ShieldChip", new Vector2(150f, 24f), fill: DiabloPalette.WithAlpha(DiabloPalette.Panel, 0.92f));
         chip.GetComponent<Outline>().effectColor = DiabloPalette.Shield;
         HudChrome.Anchor(chip, bottomCenter,
             new Vector2(HudLayout.GlobeCenterX, HudLayout.PanelBottom + HudLayout.GlobeSize + 8f), new Vector2(150f, 24f));
@@ -225,7 +225,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         // gear-slots S2: flask slot, now the last cell of the skill row, dark radial sweep while it refills.
         var flaskFrame = MakeImage(parent, "FlaskFrame", DiabloMenuArt.SlotBackground(ItemRarity.Rare, 96), Color.white);
         flaskFrame.type = Image.Type.Sliced;
-        flaskFrame.color = new Color(1f, 0.55f, 0.55f, 1f); // blood-tinted border, as on the canvas
+        flaskFrame.color = DiabloPalette.FlaskFrameTint; // blood-tinted border, as on the canvas
         HudChrome.Anchor(flaskFrame.rectTransform, new Vector2(0.5f, 0f),
             new Vector2(HudLayout.FlaskCenterX, HudLayout.SlotY), new Vector2(HudLayout.SlotSize, HudLayout.SlotSize));
         flaskFrame.rectTransform.pivot = new Vector2(0.5f, 0f);
@@ -388,7 +388,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         if (flaskSweep == null || flask == null) return;
         bool empty = flask.Charges <= 0;
         flaskSweep.fillAmount = flask.IsFull ? 0f : 1f - flask.ReadyFraction;
-        flaskIcon.color = empty ? new Color(0.45f, 0.45f, 0.45f, 1f) : flask.IsHealing ? new Color(0.7f, 1f, 0.7f, 1f) : Color.white;
+        flaskIcon.color = empty ? DiabloPalette.DisabledTint : flask.IsHealing ? DiabloPalette.HealTint : Color.white;
         flaskText.text = flask.IsFull || !empty
             ? (flask.MaxCharges > 1 ? $"{flask.Charges}/{flask.MaxCharges}" : "")
             : $"{Mathf.CeilToInt(flask.CooldownRemaining)}s";

@@ -613,14 +613,14 @@ public sealed class ClassSelectUI : MonoBehaviour
             var artImg = artGo.AddComponent<Image>();
             artImg.sprite = keyArt;
             artImg.preserveAspect = true;
-            artImg.color = new Color(0.88f, 0.84f, 0.82f, 0.92f);
+            artImg.color = DiabloPalette.KeyArtTint;
             artImg.raycastTarget = false;
             Stretch(artGo.GetComponent<RectTransform>());
         }
         var veilGo = new GameObject("BackdropVignette", typeof(RectTransform));
         veilGo.transform.SetParent(canvasGo.transform, false);
         var vImg = veilGo.AddComponent<Image>();
-        vImg.color = new Color(0.035f, 0.03f, 0.055f, 0.55f);
+        vImg.color = DiabloPalette.BackdropVeil;
         vImg.raycastTarget = false;
         Stretch(veilGo.GetComponent<RectTransform>());
 
@@ -635,9 +635,9 @@ public sealed class ClassSelectUI : MonoBehaviour
         HudChrome.TopLeft(sLabel.rectTransform, 0f, 0f, 560f, 20f);
         showcaseName = HudChrome.Display(showcase.transform, "ShowcaseName", "", 30, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);
         HudChrome.TopLeft(showcaseName.rectTransform, 0f, 22f, 560f, 40f);
-        var glow = HudChrome.Img(showcase.transform, "ShowcaseGlow", HudChrome.Circle(), new Color(0.96f, 0.56f, 0.18f, 0.10f));
+        var glow = HudChrome.Img(showcase.transform, "ShowcaseGlow", HudChrome.Circle(), DiabloPalette.WithAlpha(DiabloPalette.LanternEmber, 0.10f));
         HudChrome.TopLeft(glow.rectTransform, 30f, 160f, 500f, 700f);
-        var shadow = HudChrome.Img(showcase.transform, "ShowcaseShadow", HudChrome.Circle(), new Color(0f, 0f, 0f, 0.55f));
+        var shadow = HudChrome.Img(showcase.transform, "ShowcaseShadow", HudChrome.Circle(), DiabloPalette.Shadow(0.55f));
         HudChrome.TopLeft(shadow.rectTransform, 70f, 862f, 420f, 26f);
         var figFrame = new GameObject("ShowcaseFigure", typeof(RectTransform));
         figFrame.transform.SetParent(showcase.transform, false);
@@ -686,7 +686,7 @@ public sealed class ClassSelectUI : MonoBehaviour
             _ = CloudHeroSync.SignInAndSyncAsync(); // online name + cloud hero; offline keeps the local ones
 
         var rule = HudChrome.Line(mainContent.transform, "TitleRule", null, 0f);
-        rule.color = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        rule.color = DiabloPalette.TrimGoldSoft;
 
         // Class cards.
         var cardsRow = new GameObject("CardsRow", typeof(RectTransform));
@@ -959,7 +959,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         HudChrome.TopLeft(v.stats.rectTransform, 90f, 82f, 280f, 24f);
         var cta = HudChrome.Img(card.transform, "Keep", null, DiabloPalette.MenuGoldButton);
         var o = cta.gameObject.AddComponent<Outline>();
-        o.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        o.effectColor = DiabloPalette.TrimGoldSoft;
         o.effectDistance = new Vector2(1f, -1f);
         cta.rectTransform.anchorMin = new Vector2(0f, 0f);
         cta.rectTransform.anchorMax = new Vector2(1f, 0f);
@@ -1059,7 +1059,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         HudChrome.Stretch(fr, 0f);
         cardFigures.Add(new KeyValuePair<string, HeroPreviewView>(cls.id, HeroPreviewView.AttachTo(fr, portraitImg, turntable: false)));
 
-        var badge = HudChrome.Img(figArea.transform, "RoleBadge", HudChrome.Pill(), new Color(0.043f, 0.035f, 0.063f, 0.8f));
+        var badge = HudChrome.Img(figArea.transform, "RoleBadge", HudChrome.Pill(), DiabloPalette.WithAlpha(DiabloPalette.Abyss, 0.8f));
         badge.type = Image.Type.Sliced;
         badge.pixelsPerUnitMultiplier = 4.8f; // 13 px radius
         var bo = badge.gameObject.AddComponent<Outline>();
@@ -1137,7 +1137,7 @@ public sealed class ClassSelectUI : MonoBehaviour
         foreach (var kv in cardRings)
         {
             bool on = kv.Key == SelectedClass;
-            kv.Value.effectColor = on ? new Color(0.95f, 0.69f, 0.20f, 0.55f) : DiabloPalette.Abyss;
+            kv.Value.effectColor = on ? DiabloPalette.WithAlpha(DiabloPalette.TrimGold, 0.55f) : DiabloPalette.Abyss;
             kv.Value.effectDistance = on ? new Vector2(3f, -3f) : new Vector2(1f, -1f);
             var edge = kv.Value.GetComponents<Outline>()[0];
             if (edge != kv.Value) edge.effectColor = on ? DiabloPalette.TrimGold : DiabloPalette.PanelEdge;

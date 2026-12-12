@@ -138,7 +138,9 @@ public class LookScorecardScanTests
     [Test]
     public void UiScripts_UsePaletteInsteadOfLiteralColours()
     {
-        var rx = new Regex(@"new\s+Color(32)?\s*\(");
+        // Constant literals only: colours computed from palette inputs (gradients in generated art) pass.
+        const string num = @"\s*-?\d*\.?\d+f?\s*";
+        var rx = new Regex(@"new\s+Color(32)?\s*\(" + num + "," + num + "," + num + "(," + num + @")?\)");
         var hits = ScriptFiles(IsUiScript)
             .SelectMany(f => File.ReadAllLines(f).Select((l, i) => (f, l, i)))
             .Where(x => rx.IsMatch(x.l) && !x.l.TrimStart().StartsWith("//") && !x.l.TrimStart().StartsWith("///"))

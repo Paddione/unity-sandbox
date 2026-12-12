@@ -25,7 +25,7 @@ public sealed class HoverInfoSource : MonoBehaviour, IPointerEnterHandler, IPoin
         provider = infoProvider;
         highlightTarget = rowImage;
         if (rowImage != null) normalColor = rowImage.color;
-        hoverColor = hoverTint ?? new Color(0.28f, 0.22f, 0.16f, 0.55f);
+        hoverColor = hoverTint ?? DiabloPalette.HoverWash;
         onEnterExtra = onEnter;
     }
 

@@ -284,7 +284,7 @@ public sealed class SpellbookUI : MonoBehaviour
             if (spr != null)
             {
                 var icon = HudChrome.Img(tile.transform, "Icon", spr,
-                    unlocked ? Color.white : new Color(0.45f, 0.45f, 0.45f, 1f));
+                    unlocked ? Color.white : DiabloPalette.DisabledTint);
                 icon.preserveAspect = true;
                 var ir = icon.rectTransform;
                 ir.anchorMin = new Vector2(0.5f, 1f);
@@ -297,7 +297,7 @@ public sealed class SpellbookUI : MonoBehaviour
             if (!unlocked)
             {
                 var veil = HudChrome.Img(tile.transform, "LockVeil", HudChrome.WhiteSprite(),
-                    new Color(0.02f, 0.02f, 0.03f, 0.72f));
+                    DiabloPalette.Shadow(0.72f));
                 HudChrome.Stretch(veil.rectTransform, 3f);
                 veil.raycastTarget = false;
             }

@@ -421,7 +421,7 @@ public sealed class DiabloVendorUI : MonoBehaviour
                 () => SelectOffer(index),
                 () => InspectItem(offer.item, Loc.F("vendor.buy.offer", offer.price)));
             if (!Equipment.CanEquip(offer.item, RunProfile.ClassId))
-                tile.GetComponent<Image>().color = new Color(0.6f, 0.55f, 0.55f, 1f);
+                tile.GetComponent<Image>().color = DiabloPalette.UnusableTint;
             ItemTooltip.AttachHover(tile.gameObject, gameObject, () => offer.item, Loc.F("vendor.buy.offer", offer.price));
         }
     }

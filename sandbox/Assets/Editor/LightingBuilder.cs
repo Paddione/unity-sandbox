@@ -62,6 +62,29 @@ public static class LightingBuilder
         return profile;
     }
 
+    /// <summary>sloplike-look-scorecard: the zone grades only reach the picture through a
+    /// global volume and a camera with post-processing on. Before this, the scene had neither,
+    /// so <see cref="ZoneAtmosphere"/> blended numbers nobody rendered. Runs on the open scene.</summary>
+    public static void InstallGradeVolume()
+    {
+        BuildLighting();
+        var old = GameObject.Find(ZoneAtmosphere.VolumeObjectName);
+        if (old != null) Object.DestroyImmediate(old);
+        var go = new GameObject(ZoneAtmosphere.VolumeObjectName);
+        var volume = go.AddComponent<Volume>();
+        volume.isGlobal = true;
+        volume.priority = 1f;
+        volume.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(LanternHoldPath);
+        var cam = GameObject.Find("Main Camera");
+        if (cam != null)
+        {
+            var data = cam.GetComponent<UniversalAdditionalCameraData>();
+            if (data == null) data = cam.AddComponent<UniversalAdditionalCameraData>();
+            data.renderPostProcessing = true;
+        }
+        Debug.Log("[Lighting] Installed global grade volume, camera post-processing on.");
+    }
+
     static void Set<T>(VolumeProfile profile, System.Action<T> init) where T : VolumeComponent
     {
         if (!profile.TryGet(out T comp))

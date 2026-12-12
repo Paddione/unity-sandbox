@@ -173,7 +173,7 @@ public sealed class PartyFramesHud : MonoBehaviour
         float disc = big ? 64f : 40f;
         f.ring = HudChrome.Img(panel, "PortraitRing", HudChrome.Circle(), DiabloPalette.LanternEmber);
         HudChrome.Anchor(f.ring.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(disc, disc));
-        var well = HudChrome.Img(f.ring.transform, "PortraitWell", HudChrome.Circle(), new Color(0.11f, 0.08f, 0.125f, 1f));
+        var well = HudChrome.Img(f.ring.transform, "PortraitWell", HudChrome.Circle(), DiabloPalette.PortraitWell);
         HudChrome.Anchor(well.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(disc - 4f, disc - 4f));
         // No stencil mask (it breaks UI batching): the bust sits inset inside the round well.
         f.portrait = HudChrome.Img(well.transform, "Portrait", null, Color.white);

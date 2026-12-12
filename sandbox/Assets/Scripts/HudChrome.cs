@@ -56,7 +56,7 @@ public static partial class HudChrome
     /// <summary>Small outlined badge with uppercase display text (tier plaques, key hints).</summary>
     public static Text Badge(Transform parent, string name, string text, Color color, int size = 14)
     {
-        var bg = Img(parent, name, null, new Color(0f, 0f, 0f, 0f));
+        var bg = Img(parent, name, null, Color.clear);
         var outline = bg.gameObject.AddComponent<Outline>();
         outline.effectColor = color;
         outline.effectDistance = new Vector2(1f, -1f);

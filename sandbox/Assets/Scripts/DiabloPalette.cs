@@ -57,6 +57,55 @@ public static class DiabloPalette
     public static readonly Color MenuRing = new Color(0.95f, 0.69f, 0.20f, 0.20f);   // gold ring, drawn by 4 outline copies
     public static readonly Color MenuWarnRing = new Color(0.70f, 0.07f, 0.09f, 0.30f); // blood ring (warning dialogs)
 
+    // sloplike-look-scorecard: former literals in UI scripts, named by role (values unchanged).
+    public static readonly Color TrimGoldSoft = new Color(0.95f, 0.69f, 0.20f, 0.6f); // card and dialog rims
+    public static readonly Color ParchmentBright = new Color(0.97f, 0.86f, 0.75f, 1f);
+    public static readonly Color HitArea = new Color(0f, 0f, 0f, 0.01f);             // invisible raycast catcher
+    public static readonly Color ArtLeatherDark = new Color(0.14f, 0.09f, 0.06f, 1f);  // generated menu art
+    public static readonly Color ArtLeather = new Color(0.32f, 0.21f, 0.11f, 1f);
+    public static readonly Color ArtInk = new Color(0.06f, 0.05f, 0.08f, 1f);
+    public static readonly Color UniqueInk = new Color(1f, 0.82f, 0.55f, 1f);          // unique item silhouettes
+    public static readonly Color BossBarTrack = new Color(0.16f, 0.04f, 0.04f, 1f);
+    public static readonly Color BossBarFill = new Color(0.92f, 0.36f, 0.10f, 1f);    // ember: apart from the red target bar
+    public static readonly Color RejectTint = new Color(1f, 0.35f, 0.3f, 1f);          // inventory drop feedback
+    public static readonly Color AcceptTint = new Color(0.55f, 1f, 0.55f, 1f);
+    public static readonly Color DimTint = new Color(0.55f, 0.55f, 0.55f, 1f);
+    public static readonly Color DisabledTint = new Color(0.45f, 0.45f, 0.45f, 1f);    // greyed icons
+    public static readonly Color HealTint = new Color(0.7f, 1f, 0.7f, 1f);
+    public static readonly Color UnusableTint = new Color(0.6f, 0.55f, 0.55f, 1f);     // vendor tiles the class cannot wear
+    public static readonly Color LabelBackdrop = new Color(0.04f, 0.03f, 0.05f, 0.78f); // ground loot labels
+    public static readonly Color SlotWell = new Color(0.12f, 0.10f, 0.08f, 0.38f);
+    public static readonly Color SlotHover = new Color(0.55f, 0.45f, 0.35f, 0.35f);
+    public static readonly Color DeathVeil = new Color(0.09f, 0.01f, 0.015f, 0f);     // alpha animated on death
+    public static readonly Color DeathRed = new Color(0.92f, 0.22f, 0.18f, 1f);
+    public static readonly Color GlobeSheen = new Color(1f, 0.92f, 0.82f, 0.22f);
+    public static readonly Color FlaskFrameTint = new Color(1f, 0.55f, 0.55f, 1f);     // blood-tinted border
+    public static readonly Color PortraitWell = new Color(0.11f, 0.08f, 0.125f, 1f);
+    public static readonly Color ButtonHighlightTint = new Color(1.18f, 1.12f, 1.04f, 1f); // ColorBlock multipliers
+    public static readonly Color ButtonPressedTint = new Color(0.82f, 0.78f, 0.74f, 1f);
+    public static readonly Color ButtonDisabledTint = new Color(0.45f, 0.43f, 0.42f, 0.75f);
+    public static readonly Color MenuHighlightTint = new Color(1.22f, 1.18f, 1.12f, 1f);
+    public static readonly Color MenuDisabledTint = new Color(0.55f, 0.52f, 0.50f, 0.7f);
+    public static readonly Color MapNeutral = new Color(0.86f, 0.86f, 0.80f, 1f);
+    public static readonly Color MapHostile = new Color(0.82f, 0.16f, 0.14f, 1f);
+    public static readonly Color MapStory = new Color(0.68f, 0.48f, 0.95f, 1f);
+    public static readonly Color MapMuted = new Color(0.42f, 0.40f, 0.44f, 1f);
+    public static readonly Color MapWaypoint = new Color(0.40f, 0.85f, 0.90f, 1f);
+    public static readonly Color PreviewKeyLight = new Color(1f, 0.93f, 0.82f, 1f);
+    public static readonly Color PaperdollKeyLight = new Color(1f, 0.86f, 0.66f, 1f);
+    public static readonly Color HoverWash = new Color(0.28f, 0.22f, 0.16f, 0.55f);
+    public static readonly Color KeyArtTint = new Color(0.88f, 0.84f, 0.82f, 0.92f);
+    public static readonly Color BackdropVeil = new Color(0.035f, 0.03f, 0.055f, 0.55f);
+
+    /// <summary>A palette colour at another opacity (keeps the hue traceable to the bible).</summary>
+    public static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
+
+    /// <summary>Black drop shadow or scrim at the given opacity.</summary>
+    public static Color Shadow(float a) => new Color(0f, 0f, 0f, a);
+
+    /// <summary>White at the given opacity: tints a sprite without changing its own colours.</summary>
+    public static Color Tint(float a) => new Color(1f, 1f, 1f, a);
+
     public static Color ClassAccent(string classId)
     {
         if (classId == ClassCatalog.HeroId) return EffectEmber; // Normalo: orange (menu canvas)

@@ -26,6 +26,12 @@ surfaces = {
     "BloodCloth": ("fabric", "883e41", "efc081"),
     "WaystoneRune": ("circuit", "46565b", "5bd9da"),
     "PortalVeil": ("circuit", "454963", "a6a2ff"),
+    # sloplike-look-scorecard: Crucible, Barrens glass scar and the industrial robots.
+    "CrucibleWafer": ("circuit", "1d2326", "4fe08a"),
+    "CrucibleRack": ("panel", "2c3438", "5be39a"),
+    "BarrensGlass": ("panel", "3c6f6a", "a4f2e6"),
+    "RobotShell": ("panel", "cdc7bc", "e4ba55"),
+    "RobotLamp": ("circuit", "f2a45c", "fff1d6"),
 }
 
 
@@ -48,7 +54,7 @@ def save_map(path, colors):
 
 def bake(name, construction, base, signal):
     path = textures / f"{name}_Albedo.png"
-    large_surfaces = {"BarrensSand", "BarrensStone", "CryptAshlar", "CryptFlagstone", "FenMoor", "KilnBasalt", "KilnBrick"}
+    large_surfaces = {"CrucibleWafer", "BarrensSand", "BarrensStone", "CryptAshlar", "CryptFlagstone", "FenMoor", "KilnBasalt", "KilnBrick"}
     size = 1024 if name in large_surfaces else 512
     y, x = np.indices((size, size)) / size
     u, v = (2 * x + .5 * np.floor(2 * y)) % 1, (2 * y) % 1
@@ -83,9 +89,11 @@ def bake(name, construction, base, signal):
     height = .54 + grain*.4 + .12*rim - .28*recess - .15*screws
     save_map(textures/f"{name}_Height.png", height[:,:,None])
     emission = textures/f"{name}_Emission.png"
-    if name in {"KilnBasalt", "PortalVeil", "WaystoneRune"}:
+    if name in {"KilnBasalt", "PortalVeil", "WaystoneRune", "CrucibleWafer", "CrucibleRack", "RobotLamp"}:
         save_map(emission, marking[:,:,None]*rgb(signal))
 
 
+only = set(__import__("os").environ.get("SURFACES_ONLY", "").split(",")) - {""}
 for slot, parameters in surfaces.items():
-    bake(slot, *parameters)
+    if not only or slot in only:
+        bake(slot, *parameters)

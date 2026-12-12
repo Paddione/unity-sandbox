@@ -108,8 +108,8 @@ public sealed class MenuSettingsPanel
             var b = tabs[i];
             if (b == null) continue;
             var img = b.GetComponent<Image>();
-            img.color = on ? DiabloPalette.MenuChipActive : new Color(0f, 0f, 0f, 0f);
-            b.GetComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0f);
+            img.color = on ? DiabloPalette.MenuChipActive : Color.clear;
+            b.GetComponent<Outline>().effectColor = Color.clear;
             var t = b.transform.Find("Label").GetComponent<Text>();
             t.color = on ? DiabloPalette.Parchment : DiabloPalette.ParchmentDim;
             t.fontStyle = on ? FontStyle.Bold : FontStyle.Normal;

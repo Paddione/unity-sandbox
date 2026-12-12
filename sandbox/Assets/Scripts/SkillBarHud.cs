@@ -94,7 +94,7 @@ public sealed class SkillBarHud
         // HUD plate under skills, names and the XP bar (XpCanvas sorts above at 6), canvas
         // "HUD im Spiel": crypt panel, bronze edge, ember-gold top line.
         var prt = HudChrome.Panel(canvasGo.transform, "HudPlate", new Vector2(HudLayout.PanelWidth, HudLayout.PanelHeight), goldTop: true,
-            fill: new Color(0.078f, 0.063f, 0.102f, 0.94f));
+            fill: DiabloPalette.WithAlpha(DiabloPalette.Panel, 0.94f));
         prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0.5f, 0f);
         prt.anchoredPosition = new Vector2(0f, HudLayout.PanelBottom);
 
@@ -129,7 +129,7 @@ public sealed class SkillBarHud
         var go = new GameObject("SkillBar");
         go.transform.SetParent(canvasGo.transform, false);
         hud = go.AddComponent<Text>();
-        hud.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        hud.font = DiabloUIFactory.BodyFont;
         hud.fontSize = 14;
         hud.alignment = TextAnchor.MiddleCenter;
         hud.color = DiabloPalette.Parchment;

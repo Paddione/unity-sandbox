@@ -129,7 +129,7 @@ public sealed class DiabloLootLabels : MonoBehaviour
             var go = new GameObject("LootLabel", typeof(RectTransform));
             go.transform.SetParent(root, false);
             var bg = go.AddComponent<Image>();
-            bg.color = new Color(0.04f, 0.03f, 0.05f, 0.78f);
+            bg.color = DiabloPalette.LabelBackdrop;
             bg.raycastTarget = false;
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);

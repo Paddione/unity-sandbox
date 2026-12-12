@@ -228,7 +228,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         var panelGo = new GameObject("Panel");
         panelGo.transform.SetParent(canvasGo.transform, false);
         var panel = panelGo.AddComponent<Image>();
-        panel.color = new Color(0.043f, 0.035f, 0.063f, 0.55f); // soft backing so the name reads on bright ground
+        panel.color = DiabloPalette.WithAlpha(DiabloPalette.Abyss, 0.55f); // soft backing so the name reads on bright ground
         panel.raycastTarget = false;
         var rect = panelGo.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0.5f, 1f);
@@ -293,7 +293,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         bossNameText.fontStyle = FontStyle.Bold;
         bossNameText.alignment = TextAnchor.UpperCenter;
         bossNameText.color = DiabloPalette.GoldBright;
-        bossNameText.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+        bossNameText.gameObject.AddComponent<Shadow>().effectColor = DiabloPalette.Shadow(0.9f);
         var nr = bossNameText.rectTransform;
         nr.anchorMin = new Vector2(0f, 1f); nr.anchorMax = new Vector2(1f, 1f); nr.pivot = new Vector2(0.5f, 1f);
         nr.sizeDelta = new Vector2(-40f, 28f); nr.anchoredPosition = new Vector2(0f, -6f);
@@ -309,7 +309,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         var bg = new GameObject("BossBarBg");
         bg.transform.SetParent(bossPanel.transform, false);
         var bgImg = bg.AddComponent<Image>();
-        bgImg.color = new Color(0.16f, 0.04f, 0.04f, 1f);
+        bgImg.color = DiabloPalette.BossBarTrack;
         bgImg.raycastTarget = false;
         var br = bg.GetComponent<RectTransform>();
         br.anchorMin = br.anchorMax = br.pivot = new Vector2(0.5f, 0f);
@@ -319,7 +319,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         f.transform.SetParent(bg.transform, false);
         bossFill = f.AddComponent<Image>();
         bossFill.sprite = DiabloMenuArt.ProgressFillSprite();
-        bossFill.color = new Color(0.92f, 0.36f, 0.10f, 1f); // ember: reads apart from the red target bar
+        bossFill.color = DiabloPalette.BossBarFill; // ember: reads apart from the red target bar
         bossFill.type = Image.Type.Filled;
         bossFill.fillMethod = Image.FillMethod.Horizontal;
         bossFill.raycastTarget = false;

@@ -93,7 +93,7 @@ public sealed partial class DiabloInventoryUI
         dragGhost = ghostGo.AddComponent<Image>();
         dragGhost.preserveAspect = true;
         dragGhost.raycastTarget = false;
-        dragGhost.color = new Color(1f, 1f, 1f, 0.85f);
+        dragGhost.color = DiabloPalette.Tint(0.85f);
         dragGhost.rectTransform.sizeDelta = new Vector2(72f, 72f);
         ghostGo.SetActive(false);
     }
@@ -138,7 +138,7 @@ public sealed partial class DiabloInventoryUI
         scrollGo.transform.SetParent(parent, false);
         DiabloUIFactory.SetLayout(scrollGo, prefH: height, prefW: width, flexW: flexW);
         var scrollBg = scrollGo.AddComponent<Image>();
-        scrollBg.color = new Color(0f, 0f, 0f, 0.16f);
+        scrollBg.color = DiabloPalette.Shadow(0.16f);
         scrollBg.raycastTarget = true;
 
         var scroll = scrollGo.AddComponent<ScrollRect>();
@@ -156,7 +156,7 @@ public sealed partial class DiabloInventoryUI
         vpRt.offsetMax = new Vector2(-4f, -4f);
         viewportGo.AddComponent<RectMask2D>();
         var vpImg = viewportGo.AddComponent<Image>();
-        vpImg.color = new Color(0f, 0f, 0f, 0.01f);
+        vpImg.color = DiabloPalette.HitArea;
         vpImg.raycastTarget = true;
         scroll.viewport = vpRt;
 
@@ -230,7 +230,7 @@ public sealed partial class DiabloInventoryUI
         DiabloUIFactory.SetLayout(rowGo, prefH: 24f, flexW: 1f);
 
         var bg = rowGo.AddComponent<Image>();
-        bg.color = new Color(0.12f, 0.10f, 0.08f, 0.38f);
+        bg.color = DiabloPalette.SlotWell;
         bg.raycastTarget = true;
 
         var hz = rowGo.AddComponent<HorizontalLayoutGroup>();
@@ -277,7 +277,7 @@ public sealed partial class DiabloInventoryUI
         var glow = stage.AddComponent<Image>();
         glow.sprite = DiabloMenuArt.SlotBackground(null, 96);
         glow.type = Image.Type.Sliced;
-        glow.color = new Color(0.55f, 0.45f, 0.35f, 0.35f);
+        glow.color = DiabloPalette.SlotHover;
         glow.raycastTarget = false;
         Place(stage.GetComponent<RectTransform>(), new Vector2(0f, 8f), new Vector2(272f, 400f));
 
@@ -387,7 +387,7 @@ public sealed partial class DiabloInventoryUI
         DiabloUIFactory.SetLayout(gridGo, prefH: BagGridHeight, flexW: 1f);
         // Transparent backdrop: a worn item dropped anywhere on the grid goes back into the bag.
         var gridBg = gridGo.AddComponent<Image>();
-        gridBg.color = new Color(0f, 0f, 0f, 0.18f);
+        gridBg.color = DiabloPalette.Shadow(0.18f);
         var gridCell = gridGo.AddComponent<InventoryCell>();
         gridCell.kind = InventoryCell.Kind.Bag;
         gridCell.index = -1;
@@ -419,7 +419,7 @@ public sealed partial class DiabloInventoryUI
         var frame = go.AddComponent<Image>();
         frame.sprite = DiabloMenuArt.SlotBackground(null);
         frame.type = Image.Type.Sliced;
-        frame.color = new Color(1f, 1f, 1f, 0.30f);
+        frame.color = DiabloPalette.Tint(0.30f);
         frame.raycastTarget = false;
         return go;
     }

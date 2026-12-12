@@ -96,7 +96,7 @@ public sealed class DiabloWaypointUI : MonoBehaviour
         var sigil = DiabloMenuArt.MenuArtSprite("WaypointSigil");
         if (sigil != null)
         {
-            var img = HudChrome.Img(b.transform, "Sigil", sigil, state == RowState.Locked ? new Color(1f, 1f, 1f, 0.35f) : Color.white);
+            var img = HudChrome.Img(b.transform, "Sigil", sigil, state == RowState.Locked ? DiabloPalette.Tint(0.35f) : Color.white);
             img.preserveAspect = true;
             HudChrome.Anchor(img.rectTransform, new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(30f, 30f));
             img.rectTransform.pivot = new Vector2(0f, 0.5f);

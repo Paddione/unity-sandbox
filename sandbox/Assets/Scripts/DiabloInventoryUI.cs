@@ -22,9 +22,9 @@ public sealed partial class DiabloInventoryUI : MonoBehaviour
     public MenuTab CurrentTab { get; private set; }
 
     const float FlashSeconds = 0.6f;
-    static readonly Color RejectTint = new Color(1f, 0.35f, 0.3f);
-    static readonly Color AcceptTint = new Color(0.55f, 1f, 0.55f);
-    static readonly Color DimTint = new Color(0.55f, 0.55f, 0.55f);
+    static readonly Color RejectTint = DiabloPalette.RejectTint;
+    static readonly Color AcceptTint = DiabloPalette.AcceptTint;
+    static readonly Color DimTint = DiabloPalette.DimTint;
 
     Canvas canvas;
     RectTransform canvasRect;

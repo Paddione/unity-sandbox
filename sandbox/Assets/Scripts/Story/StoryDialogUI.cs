@@ -209,7 +209,7 @@ public sealed class StoryDialogUI : MonoBehaviour
 
         portrait = HudChrome.Img(panel, "Portrait", null, DiabloPalette.MenuChip);
         var ring = portrait.gameObject.AddComponent<Outline>();
-        ring.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        ring.effectColor = DiabloPalette.TrimGoldSoft;
         ring.effectDistance = new Vector2(1f, -1f);
         HudChrome.TopLeft(portrait.rectTransform, 24f, 20f, 96f, 96f);
         initialsText = HudChrome.Display(portrait.transform, "Initials", "", 34, DiabloPalette.TrimGold, TextAnchor.MiddleCenter);

@@ -223,10 +223,10 @@ public static partial class HudChrome
         btn.targetGraphic = img;
         var cols = btn.colors;
         cols.normalColor = Color.white;
-        cols.highlightedColor = new Color(1.22f, 1.18f, 1.12f, 1f);
+        cols.highlightedColor = DiabloPalette.MenuHighlightTint;
         cols.selectedColor = Color.white;
-        cols.pressedColor = new Color(0.82f, 0.78f, 0.74f, 1f);
-        cols.disabledColor = new Color(0.55f, 0.52f, 0.50f, 0.7f);
+        cols.pressedColor = DiabloPalette.ButtonPressedTint;
+        cols.disabledColor = DiabloPalette.MenuDisabledTint;
         btn.colors = cols;
         if (onClick != null) btn.onClick.AddListener(onClick);
         var t = Body(go.transform, "Label", label, fontSize, DiabloPalette.Parchment, TextAnchor.MiddleCenter);
@@ -253,7 +253,7 @@ public static partial class HudChrome
         switch (kind)
         {
             case MenuButtonKind.Primary: fill = DiabloPalette.MenuPrimary; line = DiabloPalette.MenuPrimaryEdge; text = Color.white; bold = true; break;
-            case MenuButtonKind.Gold: fill = DiabloPalette.MenuGoldButton; line = new Color(0.95f, 0.69f, 0.20f, 0.6f); text = DiabloPalette.GoldCoin; bold = true; break;
+            case MenuButtonKind.Gold: fill = DiabloPalette.MenuGoldButton; line = DiabloPalette.TrimGoldSoft; text = DiabloPalette.GoldCoin; bold = true; break;
             case MenuButtonKind.Danger: fill = DiabloPalette.MenuDanger; line = DiabloPalette.MenuPrimaryEdge; text = DiabloPalette.MenuDangerText; break;
             case MenuButtonKind.Dim: fill = DiabloPalette.ButtonPlain; line = DiabloPalette.PanelEdge; text = DiabloPalette.ParchmentDim; break;
             default: fill = DiabloPalette.ButtonPlain; line = DiabloPalette.PanelEdge; text = DiabloPalette.Parchment; break;
@@ -287,14 +287,14 @@ public static partial class HudChrome
     /// <summary>Key hint badge pinned to the right edge of a button ("Esc", "I").</summary>
     public static Text KeyBadge(Transform button, string key, bool onPrimary)
     {
-        var bg = Img(button, "KeyBadge", null, onPrimary ? new Color(0f, 0f, 0f, 0.3f) : DiabloPalette.MenuChip);
+        var bg = Img(button, "KeyBadge", null, onPrimary ? DiabloPalette.Shadow(0.3f) : DiabloPalette.MenuChip);
         if (!onPrimary)
         {
             var o = bg.gameObject.AddComponent<Outline>();
             o.effectColor = DiabloPalette.PanelEdge;
             o.effectDistance = new Vector2(1f, -1f);
         }
-        var t = Body(bg.transform, "Key", key, 13, onPrimary ? new Color(0.97f, 0.86f, 0.75f, 1f) : DiabloPalette.TrimGold, TextAnchor.MiddleCenter, bold: true);
+        var t = Body(bg.transform, "Key", key, 13, onPrimary ? DiabloPalette.ParchmentBright : DiabloPalette.TrimGold, TextAnchor.MiddleCenter, bold: true);
         t.horizontalOverflow = HorizontalWrapMode.Overflow;
         Stretch(t.rectTransform, 0f);
         Anchor(bg.rectTransform, new Vector2(1f, 0.5f), new Vector2(-14f, 0f), new Vector2(Mathf.Max(24f, t.preferredWidth + 16f), 22f));
@@ -336,7 +336,7 @@ public static partial class HudChrome
         field.textComponent = text;
         field.targetGraphic = img;
         field.characterLimit = limit;
-        field.selectionColor = new Color(0.95f, 0.69f, 0.20f, 0.35f);
+        field.selectionColor = DiabloPalette.WithAlpha(DiabloPalette.TrimGold, 0.35f);
         field.caretColor = DiabloPalette.GoldCoin;
         if (password) field.contentType = InputField.ContentType.Password;
         if (placeholder != null)
@@ -423,7 +423,7 @@ public static partial class HudChrome
         sGo.transform.SetParent(row.transform, false);
         DiabloUIFactory.SetLayout(sGo, prefH: 44f, flexW: 1f);
         var hit = sGo.AddComponent<Image>();
-        hit.color = new Color(0f, 0f, 0f, 0f); // whole row height is the hit area
+        hit.color = Color.clear; // whole row height is the hit area
         var track = Img(sGo.transform, "Track", null, DiabloPalette.BarTrack);
         track.rectTransform.anchorMin = new Vector2(0f, 0.5f);
         track.rectTransform.anchorMax = new Vector2(1f, 0.5f);

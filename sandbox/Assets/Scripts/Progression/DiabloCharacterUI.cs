@@ -292,7 +292,7 @@ public sealed class DiabloCharacterUI : MonoBehaviour
         var topRow = HudChrome.Row(panelGo.transform, "HeroIdentityRow", 72f, 14f);
         var pFrame = HudChrome.Img(topRow.transform, "PortraitSlot", null, DiabloPalette.MenuChip);
         var pfo = pFrame.gameObject.AddComponent<Outline>();
-        pfo.effectColor = new Color(0.95f, 0.69f, 0.20f, 0.6f);
+        pfo.effectColor = DiabloPalette.TrimGoldSoft;
         pfo.effectDistance = new Vector2(1f, -1f);
         DiabloUIFactory.SetLayout(pFrame.gameObject, prefH: 72f, prefW: 72f);
         portraitImg = HudChrome.Img(pFrame.transform, "Portrait", DiabloMenuArt.ClassPortrait(RunProfile.ClassId), Color.white);

@@ -374,9 +374,10 @@ public sealed class DiabloProgression : MonoBehaviour
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
         var t = go.AddComponent<Text>();
-        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        // Cinzel for the banner and numbers, Alegreya Sans for labels (art bible type pair).
+        t.font = size >= 24 ? DiabloUIFactory.DisplayFont : DiabloUIFactory.BodyFont;
         t.fontSize = size;
-        t.fontStyle = FontStyle.Bold;
+        t.fontStyle = size >= 24 ? FontStyle.Normal : FontStyle.Bold;
         t.alignment = TextAnchor.MiddleCenter;
         t.color = color;
         t.raycastTarget = false;
