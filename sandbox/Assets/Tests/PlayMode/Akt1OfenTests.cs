@@ -276,7 +276,7 @@ public class Akt1OfenTests
         Assert.IsFalse(StoryDialog.Visible(offer.speakers[6], new HashSet<string>()));
         // Das H5-Finale steht in zwei Fassungen je nach N11.
         var finale = StoryDialogs.Get("h5.done");
-        Assert.AreEqual(6, finale.speakers.Length);
+        Assert.AreEqual(7, finale.speakers.Length); // .7: Fahrtenschreiber-Halt (sloplike-story-throughline)
         var ohne = new HashSet<string>();
         var mit = new HashSet<string> { "n11" };
         Assert.IsFalse(StoryDialog.Visible(finale.speakers[4], ohne));

@@ -435,14 +435,14 @@ public class Akt3FinaleTests
 
     [UnityTest]
     public IEnumerator Thewes_ErscheintErstNachAllenAkt3Quests()
-    // quest:h11 quest:h12 quest:h13 quest:n6 quest:n7
+    // quest:h11 quest:h12 quest:h13 quest:n6 quest:n7 quest:h22
     // sloplike-act-boss-gating: Thewes ruht, bis H10/H11/N6/N7 erledigt
     // sind (ersetzt den H11-Auftritt aus S3c), erscheint genau 1x mit
     // Spawn-Cutscene und faellt als letzte Akt-III-Aufgabe vor H13.
     {
         ActBossGate.ResetRun();
         DriveToH11();
-        CollectionAssert.AreEqual(new[] { "h10", "n6", "n7", "h11" }, ActBossGate.RequiredQuests(3));
+        CollectionAssert.AreEqual(new[] { "h10", "n6", "n7", "h11", "h22" }, ActBossGate.RequiredQuests(3));
         var thewes = MakeThewes(ThewesPos);
         try
         {
@@ -462,6 +462,12 @@ public class Akt3FinaleTests
             StoryDirector.BookTalk(StoryIds.Ilsabe, hero);
             Assert.AreEqual(StoryStatus.Done, S().Status("n6"));
             Assert.AreEqual(StoryStatus.Done, S().Status("n7"));
+            ActBossGate.Tick(11.5f);
+            Assert.IsFalse(thewes.activeSelf, "H22 offen: weiter kein Thewes (sloplike-story-throughline)");
+            Assert.IsTrue(S().Accept("h22"));
+            Assert.IsTrue(StoryDirector.BookCollect(StoryIds.Sperrvermerk));
+            StoryDirector.BookTalk(StoryIds.Jorin, hero);
+            Assert.AreEqual(StoryStatus.Done, S().Status("h22"));
             ActBossGate.Tick(12f);
             Assert.IsTrue(thewes.activeSelf, "alle anderen Akt-III-Quests erledigt");
             Assert.AreEqual(1, ActBossGate.Spawns[2]);

@@ -166,14 +166,15 @@ public class ActFourPlayTests
     }
 
     [UnityTest]
-    public IEnumerator ActIV_BossGate_Releases_Jensen_After_H20()
+    public IEnumerator ActIV_BossGate_Releases_Jensen_After_H20_And_H23()
+    // quest:h23
     {
         // Act-4 gate entry: h20 is Jensen's only required quest; once Done,
         // Jensen wakes in the scene exactly once. The fixture Jensen belongs
         // to the other tests, so this one swaps in its own anchor.
         DriveToH13Decision(false);
         ActBossGate.Tick(1f);
-        CollectionAssert.AreEquivalent(new[] { "h20" }, ActBossGate.RequiredQuests(4));
+        CollectionAssert.AreEquivalent(new[] { "h20", "h23" }, ActBossGate.RequiredQuests(4));
         Assert.IsFalse(ActBossGate.Ready(RunProfile.Story, 4));
         Object.DestroyImmediate(jensen);
         jensen = null;
@@ -188,7 +189,14 @@ public class ActFourPlayTests
             StoryDirector.BookEnter(StoryIds.ZoneCrucible);
             StoryDirector.BookEnter(StoryIds.ZoneCrucible);
             Assert.AreEqual(StoryStatus.Done, RunProfile.Story.Status("h20"), "h20 completes on crucible entry");
-            Assert.IsTrue(ActBossGate.Ready(RunProfile.Story, 4), "h20 entered -> Jensen released");
+            // sloplike-story-throughline: h23 (allocation slips) also gates Jensen.
+            Assert.AreEqual(StoryStatus.Active, RunProfile.Story.Status("h23"), "h23 starts by itself after h13");
+            Assert.IsFalse(ActBossGate.Ready(RunProfile.Story, 4), "h23 open -> Jensen still dormant");
+            ActBossGate.Tick(1.8f);
+            Assert.IsFalse(boss.activeSelf);
+            for (int i = 0; i < 3; i++) Assert.IsTrue(StoryDirector.BookCollect(StoryIds.Allokation));
+            Assert.AreEqual(StoryStatus.Done, RunProfile.Story.Status("h23"), "three slips finish h23 without a turn-in");
+            Assert.IsTrue(ActBossGate.Ready(RunProfile.Story, 4), "h20 + h23 done -> Jensen released");
             ActBossGate.Tick(2f);
             Assert.IsTrue(boss.activeSelf);
             Assert.AreEqual(1, ActBossGate.Spawns[3]);

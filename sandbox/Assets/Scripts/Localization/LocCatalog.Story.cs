@@ -222,5 +222,17 @@ public static partial class LocCatalog
         E("boss.amodei.spawn", "Bevor wir anfangen: Ich habe ein Papier über die Risiken dieses Kampfes geschrieben. Vierzig Seiten. Kurzfassung: langsam.", "Before we start: I wrote a paper on the risks of this fight. Forty pages. Short version: slowly."),
         E("story.twist.indians", "Altman hat es selbst gesagt: AI stand nie für Artificial Intelligence. AI heißt Actually Indians.", "Altman said it himself: AI never meant artificial intelligence. AI means Actually Indians."),
         E("story.twist.si", "Amodei hat den Helden überzeugt: Die Welt hätte nicht AI jagen sollen, sondern SI — Superintelligenz.", "Amodei convinced the hero: the world should never have chased AI, but SI — superintelligence."),
+        // sloplike-story-throughline: H22-H24 und ihre Fundstuecke.
+        E("story.item.sperrvermerk", "Sperrvermerk", "hold notice"),
+        E("story.item.allokation", "Allokationsschein", "allocation slip"),
+        E("quest.h22.title", "Die angehaltene Fracht", "The held freight"),
+        E("quest.h22.summary", "Laut Fahrtenschreiber hat der Lieferwagen am Sektortor gehalten. Dort klebt ein Sperrvermerk an der Schranke. Steve will ihn unter die Wärmebildkamera legen.", "According to the recorder, the delivery van stopped at the Sector Gate. A hold notice is stuck to the barrier there. Steve wants it under his thermal camera."),
+        E("quest.h22.obj.vermerk", "Den Sperrvermerk an der Schranke am Sektortor sichern", "Recover the hold notice at the Sector Gate barrier"),
+        E("quest.h23.title", "Zwölf Karten, drei Käufer", "Twelve cards, three buyers"),
+        E("quest.h23.summary", "Die Karten aus dem Lieferwagen haben Jensens Siliziumschmelze nie verlassen. Bei den Wafer-Racks liegen die Allokationsscheine. Linus will wissen, wem Jensen sie verkauft hat.", "The cards from the delivery van never left Jensen's Silicon Foundry. The allocation slips lie by the wafer racks. Linus wants to know who Jensen sold them to."),
+        E("quest.h23.obj.scheine", "Allokationsscheine in Jensens Siliziumschmelze sichern", "Recover allocation slips in Jensen's Silicon Foundry"),
+        E("quest.h24.title", "Zugestellt", "Delivered"),
+        E("quest.h24.summary", "Jensen liegt, die Palette mit den zwölf Karten steht offen. Bring Linus die Lieferung in die Signalwacht.", "Jensen is down and the pallet with the twelve cards is open. Bring Linus the delivery in Signal Hold."),
+        E("quest.h24.obj.ottilie", "In der Signalwacht mit Linus \"RTFM\" sprechen", "Talk to Linus \"RTFM\" in Signal Hold"),
     };
 }

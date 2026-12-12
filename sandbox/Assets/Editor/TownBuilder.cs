@@ -206,6 +206,15 @@ public static class TownBuilder
         SpawnStoryPickup(StoryIds.Lanzenspitze, b + new Vector3(4f, 0.7f, -13f), 2);
         SpawnStoryPickup(StoryIds.Lanzenspitze, b + new Vector3(8.5f, 0.7f, -13.5f), 3);
         SpawnStoryPickup(StoryIds.Spendenseite, b + new Vector3(12f, 0.7f, 2f), 1);
+        // sloplike-story-throughline: H22-Sperrvermerk mitten in der Sued-Lane
+        // am Sektortor (>= 3,6 m zu Glutspuren und Lanzenspitzen), H23-
+        // Allokationsscheine an den Wafer-Racks der Schmelze (Gassen frei,
+        // ausserhalb der Luefterwaende vor Jensen).
+        SpawnStoryPickup(StoryIds.Sperrvermerk, b + new Vector3(-1f, 0.7f, -13f), 0);
+        var c = ActFourZone.ZoneOffset;
+        SpawnStoryPickup(StoryIds.Allokation, c + new Vector3(-6f, 0.7f, 8.5f), 0);
+        SpawnStoryPickup(StoryIds.Allokation, c + new Vector3(6f, 0.7f, 8.5f), 1);
+        SpawnStoryPickup(StoryIds.Allokation, c + new Vector3(0f, 0.7f, -3.5f), 2);
     }
 
     static void SpawnStoryPickup(string itemId, Vector3 pos, int index)

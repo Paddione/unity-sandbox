@@ -912,6 +912,75 @@
           "label": "Jensen bezwingen"
         }
       ]
+    },
+    "h22": {
+      "id": "h22",
+      "act": 3,
+      "main": true,
+      "giver": "Jorin",
+      "title": "Die angehaltene Fracht",
+      "prereq": "H10",
+      "prereqStatus": "Active",
+      "gate": "None",
+      "autoAccept": false,
+      "turnIn": true,
+      "catchUp": "None",
+      "reward": "None",
+      "rewardGold": 0,
+      "objectives": [
+        {
+          "type": "Collect",
+          "target": "Sperrvermerk",
+          "count": 1,
+          "label": "Den Sperrvermerk an der Schranke am Sektortor sichern"
+        }
+      ]
+    },
+    "h23": {
+      "id": "h23",
+      "act": 4,
+      "main": true,
+      "giver": "Ottilie",
+      "title": "Zwölf Karten, drei Käufer",
+      "prereq": "H13",
+      "prereqStatus": "Done",
+      "gate": "None",
+      "autoAccept": true,
+      "turnIn": false,
+      "catchUp": "None",
+      "reward": "None",
+      "rewardGold": 0,
+      "objectives": [
+        {
+          "type": "Collect",
+          "target": "Allokation",
+          "count": 3,
+          "label": "Allokationsscheine in Jensens Siliziumschmelze sichern"
+        }
+      ]
+    },
+    "h24": {
+      "id": "h24",
+      "act": 4,
+      "main": true,
+      "giver": "Ottilie",
+      "title": "Zugestellt",
+      "prereq": "H21",
+      "prereqStatus": "Done",
+      "gate": "None",
+      "autoAccept": true,
+      "turnIn": false,
+      "catchUp": "None",
+      "reward": "None",
+      "rewardGold": 0,
+      "objectives": [
+        {
+          "type": "Talk",
+          "target": "Ottilie",
+          "count": 1,
+          "label": "In der Signalwacht mit Linus \\"
+        }
+      ]
     }
   }
 }

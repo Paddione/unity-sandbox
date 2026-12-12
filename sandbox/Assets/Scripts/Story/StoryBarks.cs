@@ -47,6 +47,8 @@ public static class StoryBarks
         // Akt II Vertiefung S2: Brache — Erzähler bei H18/H19-Aktivierung (R4/R5-Funde).
         new StoryBark("sehglas.find", "n"),
         new StoryBark("scherben.find", "n"),
+        // sloplike-story-throughline: Linus liest die Allokationsscheine per Funk (H23 erledigt).
+        new StoryBark("h23.done", "ottilie"),
         // sloplike-story-rewrite D4/D5/D6 + sloplike-act-four D4: the CEO bosses speak in the fight.
         // Callers pass the full catalog key; Get matches id or key.
         new StoryBark("altman.2a", "altman"),

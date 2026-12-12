@@ -136,7 +136,7 @@ public class SpracheTests
             Assert.IsTrue(Loc.Has(key), key);
         Assert.AreEqual(4, StoryDialogs.Get("h14.offer").speakers.Length);
         Assert.AreEqual(7, StoryDialogs.Get("h9.talk.merle").speakers.Length);
-        Assert.AreEqual(8, StoryDialogs.Get("h9.talk.ottilie").speakers.Length);
+        Assert.AreEqual(9, StoryDialogs.Get("h9.talk.ottilie").speakers.Length);
         Assert.AreEqual(6, StoryDialogs.Get("h10.done").speakers.Length); // N + O×3 + Folgen n6/n7
     }
 }

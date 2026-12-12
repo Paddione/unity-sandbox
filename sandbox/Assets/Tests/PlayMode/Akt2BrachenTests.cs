@@ -415,7 +415,7 @@ public class Akt2BrachenTests
             Assert.AreEqual(StoryStatus.Locked, S().Status("h18"), "R6-Entscheidung startet H18 gar nicht erst");
             // H9-Folgen: Ottilie liest mit fünf Gläsern und nennt den Preis.
             var ottilie = StoryDialogs.Get("h9.talk.ottilie");
-            Assert.AreEqual(8, ottilie.speakers.Length);
+            Assert.AreEqual(9, ottilie.speakers.Length);
             Assert.IsTrue(StoryDialog.Visible(ottilie.speakers[6], new HashSet<string> { "n13" }), "n13 zeigt die Fünf-Gläser-Zeile");
             Assert.IsFalse(StoryDialog.Visible(ottilie.speakers[6], new HashSet<string>()));
             Assert.IsTrue(StoryDialog.Visible(ottilie.speakers[7], new HashSet<string> { "n15" }), "n15 zeigt die Preiszeile");

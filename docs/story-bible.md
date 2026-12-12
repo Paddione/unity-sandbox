@@ -1,6 +1,7 @@
 # Sloplike – Story-Bibel
 
-Stand: 2026-12-10 (Goal `sloplike-tech-satire-dialogues`; Boss-Identitäten fix aus
+Stand: 2026-12-12 (Goal `sloplike-story-throughline`: Fahrtenschreiber-Faden, H22–H24;
+davor 2026-12-10 Goal `sloplike-tech-satire-dialogues`; Boss-Identitäten fix aus
 `cinderreach-hero-boss-redesign` D7–D15; Visuals auf industriellem Konzern-Cyberpunk
 seit `sloplike-industrial-art`). Diese Datei ist die SSOT für Welt, Figuren, Begriffe
 und den erzählerischen Hintergrund. Die aktuellen Questregeln stehen im
@@ -14,6 +15,20 @@ umgestellt. Änderungen an Namen erst hier, dann im Code.
 Eine Werbetafel verspricht die 5070 Ti für 700 Euro. Darunter liegt der Lieferwagen auf der Seite, der Laderaum ist leer. Linus hat die Lieferbestätigung und will wissen, wo der Wagen gehalten hat. In der Signalwacht nimmt die Figur den Auftrag bei ihm an und holt den Fahrtenschreiber aus dem Schrottsektor.
 
 Die Spur führt durch die vier Konzern-Sektoren von Musk, Altman, Amodei und Huang. Jeder hat mit den Versprechen rund um KI sein Geschäft gemacht.
+
+## Der Faden: der Fahrtenschreiber
+
+Der Fahrtenschreiber speichert sechs Halte, jeder mit einem anderen Konzernschlüssel.
+Jeder Boss-Sieg knackt den nächsten Halt; die Spieler lesen die Route rückwärts vom
+Wrack bis zur Abfahrt: Schrottsektor (Unfall) → Kaltarchiv (Boosting-Rechnung) →
+Gigafabrik (als FSD-Hardware vorverkauft, nach Musk) → Speicherpark (ins Lager
+umgebucht, nach Altman) → Sektortor (aus Sicherheitsgründen angehalten, H22) →
+Abfahrt Jensens Siliziumschmelze (zwölf Karten, gewogen zwölf Kilo Luftpolsterfolie).
+In Akt IV zeigen die Allokationsscheine, dass dieselben zwölf Karten an Musk, Altman
+und Maude verkauft wurden und die Schmelze nie verlassen haben (H23). Nach Jensen
+bringen die Spieler die Palette zu Linus (H24). Übergaben je Quest, Boss-Vorahnungen
+und Boss-Profile stehen im
+[Beatsheet](sloplike/story-throughline/beatsheet.md).
 
 ## Die vier Sektoren (Reiche)
 
@@ -284,8 +299,9 @@ dahinter wartet Jensen in seiner Siliziumschmelze.
 |---|---|---|---|---|
 | H10 | Die letzte Standup-Runde | Linus | Mit Linus, Ilya, Marc, Steve sprechen. | Alle vier sind sich einig: Sektortor räumen, weiter zu Jensen. |
 | H11 | Die vierzigseitige Warnung | Ilya | Drei Safety-Fußnoten am Sektortor einsammeln. | Führen direkt zu Maudes Schnecken-Warnschild. |
+| H22 | Die angehaltene Fracht | Steve | Den Sperrvermerk an der Schranke am Sektortor sichern, bei Steve abgeben. | Halt zwei (angehalten bis nach dem Börsengang) und die Abfahrt: Jensens Siliziumschmelze. |
 | H12 | Die Safety-Warnerin | Linus | Maude am Sektortor bezwingen. | Ihr Warnschild fällt. |
-| H13 | Stecker ziehen oder laufen lassen | Linus | In die Signalwacht zurückkehren und entscheiden. | Schließt Akt III ab und öffnet Akt IV. |
+| H13 | Stecker ziehen oder laufen lassen | Linus | In die Signalwacht zurückkehren, mit Linus sprechen, entscheiden. | Linus: Die Karten haben die Schmelze nie verlassen. Schließt Akt III ab und öffnet Akt IV. |
 
 ### Nebenaufgaben
 
@@ -298,8 +314,10 @@ dahinter wartet Jensen in seiner Siliziumschmelze.
 
 | Nr | Titel | Auftraggeber | Ziele | Abschluss |
 |---|---|---|---|---|
-| H20 | Die Siliziumschmelze | — | Jensens Siliziumschmelze betreten. | Zugang zum Endsektor hinter dem Sektortor. |
-| H21 | Die Lederjacke | — | Jensen bezwingen. | Pointe 4d: „Still Indians“. |
+| H20 | Die Siliziumschmelze | Linus (Funk) | Jensens Siliziumschmelze betreten. | Zugang zum Endsektor hinter dem Sektortor. |
+| H23 | Zwölf Karten, drei Käufer | Linus (Funk) | Drei Allokationsscheine an den Wafer-Racks sichern. | Dieselben zwölf Karten an Musk, Altman und Maude verkauft; Jensen erscheint. |
+| H21 | Die Lederjacke | Linus (Funk) | Jensen bezwingen. | Pointe 4d: „Still Indians“. |
+| H24 | Zugestellt | Linus | In der Signalwacht mit Linus sprechen. | Die eigene 5070 Ti ist echt; Linus' Zeile zeigt die H13-Folge (Terminals aus oder an). |
 
 ## Sprachausgabe
 

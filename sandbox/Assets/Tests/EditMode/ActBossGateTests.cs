@@ -76,7 +76,7 @@ public class ActBossGateTests
         CollectionAssert.AreEquivalent(
             new[] { "h6", "h7", "n4", "n5", "h18", "n12", "n13", "n14", "n15" },
             ActBossGate.RequiredQuests(2));
-        CollectionAssert.AreEquivalent(new[] { "h10", "n6", "n7", "h11" }, ActBossGate.RequiredQuests(3));
+        CollectionAssert.AreEquivalent(new[] { "h10", "n6", "n7", "h11", "h22" }, ActBossGate.RequiredQuests(3));
     }
 
     [Test]

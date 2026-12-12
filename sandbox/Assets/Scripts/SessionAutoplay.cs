@@ -254,7 +254,8 @@ public sealed class SessionAutoplay : MonoBehaviour
         // H13 choice (like a player clicking "shatter"); opens Jensen's Crucible.
         yield return WaitFor(() => H13ChoiceUI.AnyOpen || !H13ChoiceUI.Due(), 5f);
         if (H13ChoiceUI.Due()) Log($"phase h13: decided={H13ChoiceUI.Choose(true)} open={H13ChoiceUI.AnyOpen}");
-        yield return PhaseJensen(hero, deadline); // sloplike-act-four: h20 + h21
+        yield return PhaseJensen(hero, deadline); // sloplike-act-four: h20 + h21 (h23 via QuestsUntilBoss)
+        yield return QuestRound(hero, deadline); // sloplike-story-throughline: H24 delivery to Linus
         ReportQuests();
         result.actBossKills = new List<string>(ActBossGate.KillLog);
         Log("phase actbosses: kills=[" + string.Join(" ", result.actBossKills) + "] spawns=" +

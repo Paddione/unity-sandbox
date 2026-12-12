@@ -218,7 +218,7 @@ public class Akt3WachtTests
         var merle = StoryDialogs.Get("h9.talk.merle");
         Assert.AreEqual(7, merle.speakers.Length);
         var ottilie = StoryDialogs.Get("h9.talk.ottilie");
-        Assert.AreEqual(8, ottilie.speakers.Length);
+        Assert.AreEqual(9, ottilie.speakers.Length);
         // S3 loest die Reservierung ein: H10/N6/N7 haengen an H9 (S3-Test faehrt Ketten).
         Assert.AreEqual("h9", StoryCatalog.Get("h10").prereq);
         Assert.AreEqual("h10", StoryCatalog.Get("n6").prereq);

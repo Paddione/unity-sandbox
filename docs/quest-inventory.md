@@ -376,6 +376,16 @@ Hauptquest · Questgeber Ottilie · Annahme automatisch
   - In die Signalwacht zurückkehren und entscheiden
 - Abschluss: automatisch nach den Zielen
 
+### H22 · Die angehaltene Fracht
+
+Hauptquest · Questgeber Jorin · Annahme bei Jorin
+
+- Voraussetzungen: H10 mindestens Active
+- Questbelohnung: keine
+- Ziele und Schauplätze:
+  - Den Sperrvermerk an der Schranke am Sektortor sichern
+- Abschluss: Abgabe bei Jorin
+
 ## Akt 4
 
 ### H20 · Die Siliziumschmelze
@@ -396,4 +406,24 @@ Hauptquest · Questgeber Ottilie · Annahme automatisch
 - Questbelohnung: keine
 - Ziele und Schauplätze:
   - Jensen bezwingen
+- Abschluss: automatisch nach den Zielen
+
+### H23 · Zwölf Karten, drei Käufer
+
+Hauptquest · Questgeber Ottilie · Annahme automatisch
+
+- Voraussetzungen: H13 mindestens Done
+- Questbelohnung: keine
+- Ziele und Schauplätze:
+  - Allokationsscheine in Jensens Siliziumschmelze sichern (×3)
+- Abschluss: automatisch nach den Zielen
+
+### H24 · Zugestellt
+
+Hauptquest · Questgeber Ottilie · Annahme automatisch
+
+- Voraussetzungen: H21 mindestens Done
+- Questbelohnung: keine
+- Ziele und Schauplätze:
+  - In der Signalwacht mit Linus \
 - Abschluss: automatisch nach den Zielen

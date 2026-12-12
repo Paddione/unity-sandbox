@@ -93,9 +93,11 @@ internal static class StoryFindArt
             case StoryIds.Russseite:
             case StoryIds.Spendenseite:
             case StoryIds.Fuhrfetzen:
-                bool scrap = find.itemId == StoryIds.Fuhrfetzen;
+            case StoryIds.Sperrvermerk:
+            case StoryIds.Allokation:
+                bool scrap = find.itemId == StoryIds.Fuhrfetzen || find.itemId == StoryIds.Allokation;
                 Panel(find.itemId == StoryIds.Russseite ? Surface.Polymer : Surface.Display, scrap ? .48f : .82f, scrap ? .66f : 1f);
-                if (find.itemId == StoryIds.Fuhrbrief || find.itemId == StoryIds.Spendenseite)
+                if (find.itemId == StoryIds.Fuhrbrief || find.itemId == StoryIds.Spendenseite || find.itemId == StoryIds.Sperrvermerk)
                     Part("Cylinder", Surface.Seal, new(.21f, .1f, -.32f), new(.16f, .05f, .13f));
                 break;
             case StoryIds.Siegelband:

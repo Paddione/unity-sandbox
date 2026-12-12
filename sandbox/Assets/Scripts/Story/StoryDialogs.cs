@@ -64,7 +64,7 @@ public static class StoryDialogs
     {
         new StoryDialog("h1.offer", O, O, O, O),
         new StoryDialog("h1.hint", O),
-        new StoryDialog("h1.done", O, N, O, O, O),
+        new StoryDialog("h1.done", O, N, O, O, O, O),
         new StoryDialog("h2.offer", O, O, O, O, O + "|n8"),
         new StoryDialog("h2.hint", O),
         new StoryDialog("h2.done", O, O),
@@ -76,7 +76,7 @@ public static class StoryDialogs
         new StoryDialog("h5.offer", N, O, O, O, O + "|n1", O, O + "|n11"),
         new StoryDialog("h5.hint", O),
         new StoryDialog("h5.talk.ilsabe", I, I, I, I),
-        new StoryDialog("h5.done", O, N, O, O, O + "|n11", O + "|!n11"),
+        new StoryDialog("h5.done", O, N, O, O, O + "|n11", O + "|!n11", O),
         new StoryDialog("h6.offer", N, M, M, M, M, M),
         new StoryDialog("h6.hint", M),
         new StoryDialog("h7.hint", M),
@@ -84,7 +84,7 @@ public static class StoryDialogs
         // S2: H9-Varianten stehen hinten (x|nK, dlg-Schlüssel stabil): n12
         // vergräbt das Glas, n13/n15 geben Ilsabes Lesen eine eigene Zeile.
         new StoryDialog("h9.talk.merle", M, M, M, M + "|n4", M + "|!n4", M, M + "|n12"),
-        new StoryDialog("h9.talk.ottilie", N, O, O, O + "|n5", N, O, O + "|n13", O + "|n15"),
+        new StoryDialog("h9.talk.ottilie", N, O, O, O + "|n5", N, O, O + "|n13", O + "|n15", O),
 
         new StoryDialog("n1.offer", I, I, I),
         new StoryDialog("n1.hint", I),
@@ -172,6 +172,16 @@ public static class StoryDialogs
         new StoryDialog("n7.offer", I, I),
         new StoryDialog("n7.hint", I),
         new StoryDialog("n7.done", I, I, I),
+        // ---- Story-Durchgang (sloplike-story-throughline) ----
+        // H13 bekam nie einen Dialog: ohne ihn oeffnete ein Klick auf Linus
+        // nichts und Akt IV war nur per Autoplay erreichbar. H24 zeigt die
+        // Folge der H13-Entscheidung (Flags h13.shatter / h13.hold).
+        new StoryDialog("h13.talk.ottilie", O, O, O, O),
+        new StoryDialog("h22.offer", J, J, J),
+        new StoryDialog("h22.hint", J),
+        new StoryDialog("h22.done", J, N, J, J),
+        new StoryDialog("h23.hint", O),
+        new StoryDialog("h24.talk.ottilie", N, O, O + "|h13.shatter", O + "|h13.hold", O, O),
         new StoryDialog("idle.ottilie.1", O),
         new StoryDialog("idle.ottilie.2", O),
         new StoryDialog("idle.ottilie.3", O),

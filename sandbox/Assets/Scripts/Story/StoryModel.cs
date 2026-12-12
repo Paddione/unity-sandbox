@@ -41,6 +41,10 @@ public static class StoryIds
     public const string Glasscherbe = "glasscherbe";
     public const string Speichenrad = "speichenrad";
     public const string Spendenseite = "spendenseite";
+    // sloplike-story-throughline: Fahrtenschreiber-Faden (Halt 2 am Sektortor,
+    // Allokationsscheine in Jensens Schmelze).
+    public const string Sperrvermerk = "sperrvermerk";
+    public const string Allokation = "allokation";
 
     // Zones as WorldBounds names.
     public const string ZoneOssuary = "Ossuary";
@@ -408,6 +412,24 @@ public static class StoryCatalog
             Kill(StoryIds.Jensen, 1, "quest.h21.obj.jensen"),
         }, prereq: "h20", autoAccept: true, turnIn: false),
 
+        // ---- Story-Durchgang (sloplike-story-throughline): H22-H24 ----
+        // Append-only (Save-Vertrag). Der Fahrtenschreiber aus H1 ist der
+        // Faden: H22 (Akt III, Steve) liest Halt 2 und die Abfahrt, H23 (Akt IV)
+        // findet die Allokationsscheine in der Schmelze, H24 bringt die Palette
+        // zu Linus. H22/H23 zaehlen ueber ActBossGate.RequiredQuests vor Maude
+        // bzw. Jensen; H24 haengt hinter dem Jensen-Kill.
+        new StoryQuest("h22", 3, true, StoryIds.Jorin, new[]
+        {
+            Collect(StoryIds.Sperrvermerk, 1, "quest.h22.obj.vermerk"),
+        }, prereq: "h10", prereqStatus: StoryStatus.Active),
+        new StoryQuest("h23", 4, true, StoryIds.Ottilie, new[]
+        {
+            Collect(StoryIds.Allokation, 3, "quest.h23.obj.scheine"),
+        }, prereq: "h13", autoAccept: true, turnIn: false),
+        new StoryQuest("h24", 4, true, StoryIds.Ottilie, new[]
+        {
+            Talk(StoryIds.Ottilie, "quest.h24.obj.ottilie"),
+        }, prereq: "h21", autoAccept: true, turnIn: false),
     };
 
     static Dictionary<string, StoryQuest> byId;

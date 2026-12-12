@@ -74,7 +74,7 @@ public class Akt3ModellTests
         Assert.AreNotEqual(merle.Key(6), Loc.T(merle.Key(6)), merle.Key(6));
         var ottilie = StoryDialogs.Get("h9.talk.ottilie");
         Assert.IsNotNull(ottilie);
-        Assert.AreEqual(8, ottilie.speakers.Length);
+        Assert.AreEqual(9, ottilie.speakers.Length); // .9: Fahrtenschreiber-Halt (sloplike-story-throughline)
         Assert.AreEqual(StoryIds.Ottilie + "|n13", ottilie.speakers[6]);
         Assert.AreEqual(StoryIds.Ottilie + "|n15", ottilie.speakers[7]);
         Assert.AreNotEqual(ottilie.Key(6), Loc.T(ottilie.Key(6)), ottilie.Key(6));
