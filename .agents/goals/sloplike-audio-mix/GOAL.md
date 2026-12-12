@@ -1,6 +1,7 @@
 # Goal: sloplike-audio-mix
 
 health_goals: [G-DIABLO03, G-DIABLO07]
+plan_refs: [.agents/plans/sloplike-audio-mix/tasks.md]
 
 ## Objective
 Sloplike klingt in jeder Zone eigen und ist abgemischt: Musik, Ambience, Effekte und Stimmen laufen über einen AudioMixer, Dialoge sind immer verständlich, und jede der sechs Zonen hat ein eigenes Klangbett und einen eigenen Musik-Loop im Konzern-Cyberpunk-Ton.
@@ -32,4 +33,4 @@ Sloplike klingt in jeder Zone eigen und ist abgemischt: Musik, Ambience, Effekte
 - Neue SFX für Fähigkeiten (abgeschlossen in `sloplike-cyberpunk-abilities`).
 
 ## Abhängigkeiten
-- `ffmpeg` lokal; Windows-Player-Stage für Kriterium 5.
+- `ffmpeg` lokal (PATH oder das statische Binary aus `imageio_ffmpeg`, Stand 2026-12-13 nur dieses); Windows-Player-Stage für Kriterium 5.
