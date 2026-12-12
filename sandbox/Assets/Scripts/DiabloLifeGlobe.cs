@@ -186,7 +186,8 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         var back = MakeImage(rim.transform, "GlobeBack", disc, DiabloPalette.Abyss);
         Center(back.rectTransform, Size);
 
-        fill = MakeImage(rim.transform, "GlobeFill", disc, DiabloPalette.Blood);
+        // Shaded orb (sloplike-look-scorecard): the liquid reads as a sphere, not a flat disc.
+        fill = MakeImage(rim.transform, "GlobeFill", DiabloMenuArt.OrbSprite(), DiabloPalette.Blood);
         fill.type = Image.Type.Filled;
         fill.fillMethod = Image.FillMethod.Vertical;
         fill.fillOrigin = (int)Image.OriginVertical.Bottom;

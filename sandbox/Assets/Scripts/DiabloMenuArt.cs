@@ -321,6 +321,36 @@ public static class DiabloMenuArt
         });
     }
 
+    /// <summary>White shaded sphere for tinted HUD orbs: lambert from the upper left, darker
+    /// limb, a soft rim light at the lower right and an antialiased edge.</summary>
+    public static Sprite OrbSprite(int size = 128)
+    {
+        return Get($"orb_{size}", () =>
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            float c0 = (size - 1) * 0.5f;
+            float r = size * 0.5f - 1f;
+            var light = new Vector3(-0.45f, 0.55f, 0.70f).normalized;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float nx = (x - c0) / r, ny = (y - c0) / r;
+                    float d2 = nx * nx + ny * ny;
+                    if (d2 > 1f) { tex.SetPixel(x, y, Color.clear); continue; }
+                    var n = new Vector3(nx, ny, Mathf.Sqrt(1f - d2));
+                    float lambert = Mathf.Max(0f, Vector3.Dot(n, light));
+                    float limb = Mathf.Lerp(1f, 0.55f, Mathf.Pow(Mathf.Sqrt(d2), 3f));
+                    float rimLight = Mathf.Pow(Mathf.Clamp01(1f - n.z), 3f) * Mathf.Clamp01(nx - ny) * 0.35f;
+                    float v = Mathf.Clamp01((0.45f + 0.65f * lambert) * limb + rimLight);
+                    float edge = Mathf.Clamp01((1f - Mathf.Sqrt(d2)) * r); // 1-pixel antialias
+                    tex.SetPixel(x, y, new Color(v, v, v, edge));
+                }
+            tex.Apply();
+            tex.wrapMode = TextureWrapMode.Clamp;
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+        });
+    }
+
     public static Sprite ProgressFillSprite(int w = 64, int h = 16)
     {
         return Get($"progress_fill_{w}x{h}", () =>

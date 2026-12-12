@@ -362,6 +362,7 @@ public static class DiabloUIFactory
         handle.transform.SetParent(handleArea.transform, false);
         var hImg = handle.AddComponent<Image>();
         hImg.sprite = DiabloMenuArt.SliderKnobSprite();
+        hImg.preserveAspect = true; // the slider stretches the handle over the row height
         var hr = handle.GetComponent<RectTransform>();
         hr.sizeDelta = new Vector2(18f, 22f);
 

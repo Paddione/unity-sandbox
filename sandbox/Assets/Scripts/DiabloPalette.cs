@@ -1,12 +1,12 @@
 using UnityEngine;
 
 /// <summary>
-/// Ashen-fen art bible, single source for every menu color.
-/// Style: gothic ashen-fen dark fantasy — charred stone panels, ember-gold
-/// trim, parchment text, blood-red life. Mood: torchlight ember key with a
-/// cool fen-night shadow bounce.
-/// Every menu script reads these; no literal <c>Color.*</c> outside this file
-/// and <see cref="LootDrop"/> rarity colors (gameplay, kept in sync).
+/// UI palette of the Sloplike art bible (docs/sloplike/look-scorecard/art-bible.md).
+/// Style: gothic-industrial frame around a corporate-cyberpunk voxel world. Crypt-violet
+/// panels, ember-gold trim, parchment text, blood-red life and primary actions; Cinzel for
+/// titles and numbers, Alegreya Sans for body text.
+/// UI scripts read every colour from here (or via <see cref="WithAlpha"/>, <see cref="Shadow"/>,
+/// <see cref="Tint"/>); LookScorecardScanTests rejects literal colours in UI scripts.
 /// </summary>
 public static class DiabloPalette
 {

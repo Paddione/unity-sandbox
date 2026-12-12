@@ -444,6 +444,7 @@ public static partial class HudChrome
         har.offsetMax = new Vector2(-10f, 0f);
         var knob = Img(handleArea.transform, "Handle", Circle(), DiabloPalette.GoldCoin);
         knob.rectTransform.sizeDelta = new Vector2(20f, 20f);
+        knob.preserveAspect = true; // the slider stretches the handle over the row height
         var kEdge = knob.gameObject.AddComponent<Outline>();
         kEdge.effectColor = DiabloPalette.Abyss;
         kEdge.effectDistance = new Vector2(1f, -1f);
