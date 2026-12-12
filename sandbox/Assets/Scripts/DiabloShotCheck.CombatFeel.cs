@@ -42,8 +42,8 @@ public sealed partial class DiabloShotCheck
         yield return Shot("hit_reaction");
 
         var lane = Quaternion.Euler(0f, 90f, 0f) * toHero.normalized;
-        AttackTelegraph.Line(hero.transform.position - lane * 4f, lane, AltmanBossController.ChargeLength,
-            AltmanBossController.HitRadius * 2f, 1.2f);
+        AttackTelegraph.Line(hero.transform.position - lane * 4f, lane, MuskBossController.ChargeLength,
+            MuskBossController.HitRadius * 2f, 1.2f);
         yield return new WaitForSecondsRealtime(0.6f);
         yield return Shot("telegraph_ram");
 

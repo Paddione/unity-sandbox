@@ -12,21 +12,27 @@ using UnityEngine;
 /// reveal targets firms selling human click-work as AI; the workers appear
 /// as normal, competent people, no accent jokes, no ethnic stereotypes.
 /// </summary>
-public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBossFormListener
+public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBossFormListener, ISignatureEventSink
 {
     public const string BossName = "Altman";
     public const int MaxHP = 380;
     public const float AggroRange = 16f;
-    public const float RamTelegraph = 0.6f;
-    public const float RamChargeSpeed = 15f;
-    public const float ChargeLength = 8f;
-    public const float HitRadius = 1.5f;
-    public const int RamDamage = 5;
-    public const float RamRecover = 1.1f;
     public const float IntroToRam = 2f;
+    // sloplike-boss-signature-fights: GPU hoard (a ring at the hero that locks
+    // the flask) and, below PillarFraction, memory-stick pillars he grows from.
+    // The ram stays Musk's alone (Goal D3).
+    public const float HoardInterval = 6f;
+    public const float HoardWindup = 1.0f;
+    public const float HoardRadius = 3.2f;
+    public const float HoardLockSeconds = 4f;
+    public const float PillarFraction = 0.5f;
+    public const int PillarCount = 3;
+    public const float PillarRadius = 5f;
+    public const float GrowthPerPillar = 0.12f;
+    public const string PillarPrefix = "RAM Stick_";
+    public const byte GrowEvent = 1;
 
     public enum Phase { Human, Ram, Dead }
-    enum RamState { Idle, Telegraph, Charge, Recover }
 
     public Phase Current { get; private set; } = Phase.Human;
     /// <summary>No-fight visits so far (test seam: 2a/2b/2c in order).</summary>
@@ -37,19 +43,32 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
     public string VoicelineText => Loc.T(VoicelineKey);
     /// <summary>Transform announcements this run (test seam: exactly once).</summary>
     public static int RamEntries;
-    /// <summary>Ram charges this run (test seam).</summary>
-    public static int Rams;
-    /// <summary>Hero hits landed by ram charges (test seam).</summary>
-    public static int HeroHits;
+    /// <summary>GPU hoard rings cast this run (test seam).</summary>
+    public static int Hoards;
+    /// <summary>Pillar raises this run (test seam).</summary>
+    public static int PillarRaises;
     public static int Kills;
 
-    RamState ram;
-    float stateSince;
     float introSince = float.NegativeInfinity;
     bool introPlayed;
-    Vector3 ramDir;
-    float rammed;
-    bool hitThisRam;
+    float lastHoard = float.NegativeInfinity;
+    bool pillarsRaised;
+    float baseScale = -1f;
+    int baseMelee = -1;
+    int shownPillars = -1;
+    readonly System.Collections.Generic.List<EnemyHealth> pillars = new System.Collections.Generic.List<EnemyHealth>();
+    readonly System.Collections.Generic.HashSet<string> said = new System.Collections.Generic.HashSet<string>();
+
+    /// <summary>Standing memory-stick pillars (growth, test seam).</summary>
+    public int LivePillars
+    {
+        get
+        {
+            int n = 0;
+            foreach (var p in pillars) if (p != null && p.IsAlive) n++;
+            return n;
+        }
+    }
 
     /// <summary>sloplike-boss-fixes F3: a boss whose spawn intro already played (earlier
     /// session) loads in the monster form and fights at once.</summary>
@@ -74,7 +93,12 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         if (CutsceneDirector.HoldBosses) return;
         if (Current == Phase.Human && introPlayed && Time.time - introSince >= IntroToRam)
             TransformToRam();
-        if (Current == Phase.Ram) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
+        if (Current == Phase.Ram && BossSignatureRelay.Authority(gameObject))
+        {
+            var hp = GetComponent<EnemyHealth>();
+            TickSignatures(Time.time, hp != null ? hp.HPFraction() : 1f,
+                HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+        }
     }
 
     /// <summary>
@@ -118,72 +142,93 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         Current = Phase.Ram;
         RamEntries++;
         ShowMonster();
-        EnterRam(RamState.Idle, Time.time);
         Debug.Log("[Altman] transformed to RAM.");
     }
 
-    /// <summary>State step with explicit time (headless-callable).</summary>
-    public void TickRam(float now, float dt, Transform hero)
+    /// <summary>Signature step (headless-callable): hoard rings, then pillars below half HP.</summary>
+    public void TickSignatures(float now, float hpFraction, Transform hero)
     {
         if (Current != Phase.Ram) return;
-        switch (ram)
-        {
-            case RamState.Idle:
-                if (hero == null) return;
-                var flat = hero.position - transform.position;
-                flat.y = 0f;
-                if (flat.magnitude > AggroRange) return;
-                if (flat.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(flat);
-                EnterRam(RamState.Telegraph, now);
-                ramDir = flat.sqrMagnitude > 0.0001f ? flat.normalized : transform.forward;
-                // sloplike-combat-feel: the charge lane fills over the telegraph.
-                AttackTelegraph.Line(transform.position, ramDir, ChargeLength, HitRadius * 2f, RamTelegraph);
-                break;
-            case RamState.Telegraph:
-                if (now - stateSince >= RamTelegraph)
-                {
-                    EnterRam(RamState.Charge, now);
-                    rammed = 0f;
-                    hitThisRam = false;
-                    Rams++;
-                }
-                break;
-            case RamState.Charge:
-                float step = Mathf.Min(RamChargeSpeed * dt, ChargeLength - rammed);
-                transform.position += ramDir * step;
-                rammed += step;
-                if (!hitThisRam && hero != null && Diablo.IsLocalAuthority())
-                {
-                    var d = hero.position - transform.position;
-                    d.y = 0f;
-                    if (d.magnitude <= HitRadius)
-                    {
-                        hitThisRam = true;
-                        DamageHero(hero);
-                    }
-                }
-                if (rammed >= ChargeLength - 0.001f) EnterRam(RamState.Recover, now);
-                break;
-            case RamState.Recover:
-                if (now - stateSince >= RamRecover) EnterRam(RamState.Idle, now);
-                break;
-        }
-    }
-
-    void DamageHero(Transform hero)
-    {
+        if (!pillarsRaised && hpFraction <= PillarFraction) RaisePillars();
+        ApplyGrowth();
         if (hero == null) return;
-        HeroHits++;
-        int dmg = DifficultyProfile.Current.ScaleDamage(RamDamage);
-        var hp = hero.GetComponent<PlayerHealth>();
-        if (hp != null) hp.TakeDamage(dmg, transform.position);
-        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
+        var flat = hero.position - transform.position;
+        flat.y = 0f;
+        if (flat.magnitude > AggroRange || now - lastHoard < HoardInterval) return;
+        lastHoard = now;
+        Hoards++;
+        if (flat.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(flat);
+        var at = hero.position;
+        at.y = transform.position.y;
+        BossSignatureRelay.Cast(gameObject, SignatureSpec.Ring(at, HoardRadius, HoardWindup,
+            BalanceTable.AltmanHoardDamage, SignatureEffect.FlaskLock, HoardLockSeconds));
+        BossSignatureCatalog.Announce(said, "altman.hoard");
     }
 
-    void EnterRam(RamState s, float now)
+    /// <summary>Below half HP, once: three memory-stick pillars rise (authority spawns, networked like loot).</summary>
+    public void RaisePillars()
     {
-        ram = s;
-        stateSince = now;
+        if (pillarsRaised) return;
+        pillarsRaised = true;
+        PillarRaises++;
+        var nm = Unity.Netcode.NetworkManager.Singleton;
+        bool netServer = nm != null && nm.IsListening && nm.IsServer;
+        for (int i = 0; i < PillarCount; i++)
+        {
+            float a = (30f + i * 120f) * Mathf.Deg2Rad;
+            var pos = transform.position + new Vector3(Mathf.Cos(a) * PillarRadius, 0f, Mathf.Sin(a) * PillarRadius);
+            pillars.Add(SpawnPillar($"{PillarPrefix}{i}", pos, netServer));
+        }
+        BossSignatureCatalog.Announce(said, "altman.pillars");
+        Debug.Log($"[Altman] {PillarCount} memory-stick pillars rise.");
+    }
+
+    /// <summary>Every standing pillar scales him up and adds melee damage.</summary>
+    void ApplyGrowth()
+    {
+        int live = LivePillars;
+        if (live == shownPillars) return;
+        shownPillars = live;
+        Grow(live);
+        BossSignatureRelay.Event(gameObject, GrowEvent, new Vector3(live, 0f, 0f), Vector3.zero, Vector3.zero);
+    }
+
+    void Grow(int live)
+    {
+        if (baseScale < 0f) baseScale = transform.localScale.x;
+        transform.localScale = Vector3.one * baseScale * (1f + GrowthPerPillar * live);
+        var attack = GetComponent<EnemyAttack>();
+        if (attack == null) return;
+        if (baseMelee < 0) baseMelee = attack.damage;
+        attack.damage = baseMelee + BalanceTable.AltmanPillarMeleeBonus * live;
+    }
+
+    public void OnSignatureEvent(byte code, Vector3 a, Vector3 b, Vector3 c)
+    {
+        if (code == GrowEvent) Grow(Mathf.RoundToInt(a.x));
+    }
+
+    static EnemyHealth SpawnPillar(string name, Vector3 pos, bool netServer)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = name;
+        go.tag = "Husk";
+        pos.y += 1.3f;
+        go.transform.position = pos;
+        go.transform.localScale = new Vector3(0.5f, 2.6f, 1.3f); // a DIMM on its edge
+        var r = go.GetComponent<Renderer>();
+        var shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (r != null && shader != null)
+        {
+            var m = new Material(shader) { color = new Color(0.12f, 0.45f, 0.2f) };
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", new Color(0.3f, 1f, 0.45f) * 0.8f);
+            r.sharedMaterial = m;
+        }
+        var hp = go.AddComponent<EnemyHealth>();
+        hp.SetTier(BalanceTable.AltmanPillarHP, LootTier.Normal);
+        if (netServer) go.AddComponent<Unity.Netcode.NetworkObject>().Spawn();
+        return hp;
     }
 
     public void OnEnemyDeath()
@@ -191,6 +236,8 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         if (Current == Phase.Dead) return;
         Current = Phase.Dead;
         Kills++;
+        if (BossSignatureRelay.Authority(gameObject))
+            foreach (var p in pillars) if (p != null && p.IsAlive) Destroy(p.gameObject);
         if (RunProfile.Story != null) RunProfile.Story.Flags.Add(StoryFlags.ActuallyIndians);
         StoryBarks.Say("bark.altman.reveal");
         Debug.Log("[Altman] slain, reveal booked.");
@@ -199,8 +246,8 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
     public static void ResetRun()
     {
         RamEntries = 0;
-        Rams = 0;
-        HeroHits = 0;
+        Hoards = 0;
+        PillarRaises = 0;
         Kills = 0;
     }
 }

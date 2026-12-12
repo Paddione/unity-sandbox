@@ -215,6 +215,7 @@ public static class KilnBuilder
             BossForms.Form.Car, BossForms.Form.Human, "musk.line.1d", "npc.musk.name");
         SandboxBuilder.WireHuskAnimator(go);
         go.AddComponent<MuskBossController>();
+        go.AddComponent<BossSignatureRelay>();  // sloplike-boss-signature-fights: co-op fan-out of the signatures
     }
 
     static GameObject SpawnGate(string name, Vector3 at, Vector3 dest, int zone, bool withHint)

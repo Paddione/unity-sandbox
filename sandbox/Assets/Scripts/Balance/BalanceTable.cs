@@ -15,6 +15,26 @@ public static class BalanceTable
     /// <summary>Melee of Jensen (Leather Leviathan), was 3.</summary>
     public const int JensenMelee = 8;
 
+    // sloplike-boss-signature-fights: damage of the boss signatures (timings live in the controllers).
+    /// <summary>Abbot AFK window (bot grind): damage taken multiplier.</summary>
+    public const float AbbotAfkDamageMul = 1.5f;
+    /// <summary>Musk tweet salvo, per card.</summary>
+    public const int MuskTweetDamage = 3;
+    /// <summary>Altman GPU hoard ring (plus the flask lock).</summary>
+    public const int AltmanHoardDamage = 2;
+    /// <summary>Altman melee bonus per standing memory-stick pillar.</summary>
+    public const int AltmanPillarMeleeBonus = 1;
+    public const int AltmanPillarHP = 16;
+    /// <summary>Maude slow field on landing.</summary>
+    public const int MaudeSlowDamage = 1;
+    /// <summary>Maude safety wall on landing.</summary>
+    public const int MaudeWallDamage = 2;
+    /// <summary>Jensen keynote cone with all three back GPUs running.</summary>
+    public const int JensenKeynoteDamage = 4;
+    /// <summary>Jensen ramp pulse: base and cap (the-more-you-buy grows it by hits taken).</summary>
+    public const int JensenRampBase = 2;
+    public const int JensenRampCap = 9;
+
     /// <summary>
     /// Kill XP multiplier by zone (<see cref="ActProgress"/> index). Before this the hero
     /// stalled at level 6 from the Kiln onward; deeper zones now pay more per kill.

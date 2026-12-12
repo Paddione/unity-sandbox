@@ -14,8 +14,30 @@ using Unity.Netcode;
 /// NetworkObject.Spawn on the server, slam/phase telegraphs fan out per
 /// ClientRpc so clients see the windup.
 /// </summary>
-public sealed class BossController : NetworkBehaviour
+public sealed class BossController : NetworkBehaviour, IDamageFilter
 {
+    // sloplike-boss-signature-fights (ghost pilot): phase 1 grinds a rigid bot
+    // rotation (slam, slam, slam, then an AFK window taking extra damage);
+    // phase 2 switches accounts: teleport to one of three spots, decoys stand
+    // on the other two. Brain on the authority, visuals per ClientRpc.
+    public const int GrindRotation = 3;
+    public const float AfkSeconds = 2.5f;
+    public const float SwapInterval = 7f;
+    public const float SwapRadius = 3.5f;
+    public const float SwapRange = 14f;
+    public const float DecoyLife = 3f;
+    public static int AfkWindows;
+    public static int Swaps;
+    public static int AfkBonusHits;
+    int grindSlams;
+    float afkUntil = float.NegativeInfinity;
+    float lastSwap = float.NegativeInfinity;
+    Vector3 swapAnchor;
+    readonly System.Collections.Generic.HashSet<string> said = new System.Collections.Generic.HashSet<string>();
+    bool SignatureAuthority => IsSpawned ? IsServer : Diablo.IsLocalAuthority();
+    /// <summary>Bot break: the rotation pauses and hits land harder.</summary>
+    public bool Afk(float now) => now < afkUntil;
+
     public const string BossName = "Hollow Abbot";
     public const int BossMaxHP = 260; // sloplike-balance-progression: was 150, fell in 4-5 s
     public const float PhaseTwoFraction = 0.5f;
@@ -78,12 +100,14 @@ public sealed class BossController : NetworkBehaviour
             OnBossDeath(hero != null ? hero.gameObject : null);
             return;
         }
+        if (phaseTwo && SignatureAuthority) TickSwap(Time.time, AcquireHero());
         if (slamStart >= 0f && Time.time - slamStart >= SlamWindup)
         {
             slamStart = -1f;
             ResolveSlam();
+            if (!phaseTwo && SignatureAuthority) CountGrindSlam(Time.time);
         }
-        else if (slamStart < 0f)
+        else if (slamStart < 0f && !Afk(Time.time))
         {
             var hero = AcquireHero();
             if (hero != null && Planar(hero) <= SlamRadius + 0.5f)
@@ -95,12 +119,86 @@ public sealed class BossController : NetworkBehaviour
         }
     }
 
+    /// <summary>Bot grind: every <see cref="GrindRotation"/>th slam opens the AFK window (headless-callable).</summary>
+    public bool CountGrindSlam(float now)
+    {
+        grindSlams++;
+        if (grindSlams % GrindRotation != 0) return false;
+        StartAfk(now);
+        if (IsSpawned && IsServer) AfkClientRpc();
+        BossSignatureCatalog.Announce(said, "abbot.grind");
+        return true;
+    }
+
+    void StartAfk(float now)
+    {
+        afkUntil = now + AfkSeconds;
+        AfkWindows++;
+        if (Application.isPlaying) AbbotAfkMarker.Show(transform, AfkSeconds);
+    }
+
+    [ClientRpc]
+    void AfkClientRpc()
+    {
+        if (IsServer) return;
+        StartAfk(Time.time);
+    }
+
+    /// <summary>AFK window: hits land <see cref="BalanceTable.AbbotAfkDamageMul"/> times harder.</summary>
+    public int Filter(int amount, Vector3 from)
+    {
+        if (amount <= 0 || !Afk(Time.time)) return amount;
+        AfkBonusHits++;
+        return Mathf.CeilToInt(amount * BalanceTable.AbbotAfkDamageMul);
+    }
+
+    /// <summary>Account switch step (headless-callable): every <see cref="SwapInterval"/> s while a hero is near.</summary>
+    public bool TickSwap(float now, Transform hero)
+    {
+        if (!phaseTwo || hero == null || Planar(hero) > SwapRange) return false;
+        if (now - lastSwap < SwapInterval) return false;
+        lastSwap = now;
+        float a0 = (Swaps * 137f + 40f) * Mathf.Deg2Rad;
+        var spots = new Vector3[3];
+        for (int i = 0; i < 3; i++)
+        {
+            float a = a0 + i * Mathf.PI * 2f / 3f;
+            spots[i] = swapAnchor + new Vector3(Mathf.Cos(a) * SwapRadius, 0f, Mathf.Sin(a) * SwapRadius);
+        }
+        int real = Swaps % 3;
+        var realPos = spots[real];
+        var d1 = spots[(real + 1) % 3];
+        var d2 = spots[(real + 2) % 3];
+        ApplySwap(realPos, d1, d2);
+        if (IsSpawned && IsServer) SwapClientRpc(realPos, d1, d2);
+        BossSignatureCatalog.Announce(said, "abbot.swap");
+        return true;
+    }
+
+    void ApplySwap(Vector3 realPos, Vector3 d1, Vector3 d2)
+    {
+        Swaps++;
+        slamStart = -1f; // a switched account forgets its windup
+        if (Application.isPlaying) { AccountDecoy.Spawn(gameObject, d1); AccountDecoy.Spawn(gameObject, d2); }
+        transform.position = realPos;
+        DiabloJuice.OnBlast(realPos);
+    }
+
+    [ClientRpc]
+    void SwapClientRpc(Vector3 realPos, Vector3 d1, Vector3 d2)
+    {
+        if (IsServer) return;
+        ApplySwap(realPos, d1, d2);
+    }
+
     /// <summary>Phase-2 trigger (headless-callable): summons 3 husks once.</summary>
     public void EnterPhaseTwo()
     {
         if (phaseTwo) return;
         phaseTwo = true;
         PhaseTwoEntries++;
+        swapAnchor = transform.position;
+        afkUntil = float.NegativeInfinity;
         Debug.Log($"[Boss] {BossName} enters phase 2 (adds={PhaseTwoEntries}).");
         try { DiabloAudio.PlayBossRoar(); } catch { }
         try { MusicDirector.Ensure().PlayBoss(); } catch { }
@@ -233,6 +331,87 @@ public sealed class BossController : NetworkBehaviour
     {
         BossesKilled = 0;
         PhaseTwoEntries = 0;
+        AfkWindows = 0;
+        Swaps = 0;
+        AfkBonusHits = 0;
         LastBossDrop = "";
     }
+}
+
+/// <summary>Floating "AFK" over the ghost pilot during the bot break.</summary>
+public static class AbbotAfkMarker
+{
+    public static void Show(Transform boss, float seconds)
+    {
+        var go = new GameObject("AbbotAfk");
+        go.transform.SetParent(boss, false);
+        go.transform.localPosition = new Vector3(0f, 2.6f, 0f);
+        var tm = go.AddComponent<TextMesh>();
+        tm.text = "AFK";
+        tm.fontSize = 64;
+        tm.characterSize = 0.06f;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.color = new Color(0.7f, 0.9f, 1f);
+        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (font != null)
+        {
+            tm.font = font;
+            go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+        }
+        go.AddComponent<FaceCamera>();
+        Object.Destroy(go, seconds);
+    }
+
+    sealed class FaceCamera : MonoBehaviour
+    {
+        void LateUpdate()
+        {
+            var cam = Camera.main;
+            if (cam != null) transform.rotation = cam.transform.rotation;
+        }
+    }
+}
+
+/// <summary>
+/// Ghost-pilot decoy account: a frozen copy of the boss's visible meshes
+/// (no collider, no health) that fades after <see cref="BossController.DecoyLife"/> s.
+/// </summary>
+public sealed class AccountDecoy : MonoBehaviour
+{
+    public static int Shown;
+
+    public static GameObject Spawn(GameObject boss, Vector3 at)
+    {
+        Shown++;
+        var go = new GameObject("AccountDecoy");
+        go.transform.SetPositionAndRotation(at, boss.transform.rotation);
+        float s = Mathf.Max(0.01f, boss.transform.lossyScale.x);
+        go.transform.localScale = Vector3.one * s;
+        var shader = Shader.Find("Universal Render Pipeline/Lit");
+        Material mat = null;
+        if (shader != null)
+        {
+            mat = new Material(shader) { color = new Color(0.55f, 0.6f, 0.75f) };
+            mat.EnableKeyword("_EMISSION");
+            mat.SetColor("_EmissionColor", new Color(0.3f, 0.35f, 0.6f));
+        }
+        foreach (var smr in boss.GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            if (!smr.enabled || smr.sharedMesh == null) continue;
+            var mesh = new Mesh();
+            smr.BakeMesh(mesh, true); // world-scaled vertices
+            var part = new GameObject("DecoyPart");
+            part.transform.SetParent(go.transform, false);
+            part.transform.localPosition = boss.transform.InverseTransformPoint(smr.transform.position);
+            part.transform.localRotation = Quaternion.Inverse(boss.transform.rotation) * smr.transform.rotation;
+            part.transform.localScale = Vector3.one / s;
+            part.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var r = part.AddComponent<MeshRenderer>();
+            if (mat != null) r.sharedMaterial = mat;
+        }
+        Destroy(go, BossController.DecoyLife);
+        return go;
+    }
+
+    public static void ResetRun() => Shown = 0;
 }

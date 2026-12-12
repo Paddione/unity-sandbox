@@ -155,6 +155,7 @@ public static class ActFourBuilder
         attack.damage = BalanceTable.JensenMelee;
         attack.encounterGroup = EncounterLayout.FrontGroup;
         boss.AddComponent<JensenBossController>();
+        boss.AddComponent<BossSignatureRelay>();  // sloplike-boss-signature-fights: co-op fan-out of the signatures
         // sloplike-hero-boss-redesign D8/D18: Huang appears in person, says 4a and becomes
         // the Leather Leviathan in the spawn intro (same forms as JensenBoss.prefab).
         BossFormsBuilder.Dress(boss, BossFormAssets.HuangHuman, BossFormAssets.Leviathan, null,

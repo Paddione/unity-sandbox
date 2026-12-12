@@ -147,6 +147,7 @@ public static class BarrensBuilder
         attack.encounterGroup = EncounterLayout.FrontGroup;
         // sloplike-hero-boss-redesign: Amodei appears, says his line and becomes Maude (rams, barks 3e/3f).
         thewes.AddComponent<MaudeBossController>();
+        thewes.AddComponent<BossSignatureRelay>();  // sloplike-boss-signature-fights: co-op fan-out of the signatures
         BossFormsBuilder.Dress(thewes, BossFormAssets.AmodeiHuman, BossFormAssets.Maude, null,
             BossForms.Form.Monster, BossForms.Form.Monster, BossFormsBuilder.AmodeiSpawnLine, "npc.amodei.name");
         SandboxBuilder.WireHuskAnimator(thewes);
@@ -220,6 +221,7 @@ public static class BarrensBuilder
         // sloplike-boss-fixes F3: RAM Altman fights (rams), the Glasswright brain only books the kill.
         boss.AddComponent<GlasswrightController>().altmanFight = true;
         boss.AddComponent<AltmanBossController>();
+        boss.AddComponent<BossSignatureRelay>();  // sloplike-boss-signature-fights: co-op fan-out of the signatures
         // sloplike-hero-boss-redesign: Altman appears, says his line and becomes RAM Altman
         // (the memory-stick horns replace the former glass crown).
         BossFormsBuilder.Dress(boss, BossFormAssets.AltmanHuman, BossFormAssets.RamAltman, null,

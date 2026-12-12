@@ -61,6 +61,17 @@ public static class StoryBarks
         new StoryBark("jensen.4b", "jensen", "intro.jensen.4b"),
         new StoryBark("jensen.4c", "jensen", "boss.jensen.4c"),
         new StoryBark("jensen.4d", "jensen", "pointe.jensen.4d"),
+        // sloplike-boss-signature-fights: one line per boss signature, said on its first use.
+        new StoryBark("abbot.grind", Abbot),
+        new StoryBark("abbot.swap", Abbot),
+        new StoryBark("musk.fsd", "musk"),
+        new StoryBark("musk.tweets", "musk"),
+        new StoryBark("altman.hoard", "altman"),
+        new StoryBark("altman.pillars", "altman"),
+        new StoryBark("maude.slow", "maude"),
+        new StoryBark("maude.wall", "maude"),
+        new StoryBark("jensen.keynote", "jensen"),
+        new StoryBark("jensen.ramp", "jensen"),
     };
 
     static readonly Queue<StoryBark> pending = new Queue<StoryBark>();

@@ -111,6 +111,7 @@ public sealed class HealingFlask : MonoBehaviour
     /// </summary>
     public bool TryDrink()
     {
+        if (HeroDebuffs.FlaskLocked(gameObject)) { HeroDebuffs.FlaskRefused++; return false; } // Altman's GPU hoard
         var net = Net;
         if (net != null && !net.IsServer)
         {

@@ -216,6 +216,17 @@ public static partial class LocCatalog
         E("bark.maude.3d", "Bitte. Langsamer. Wir gehen nächste Woche an die Börse, und ich habe noch drei Sicherheitsbedenken, die ich vorher vortragen muss. Pro Angriff.", "Please. Slower. We IPO next week and I still have three safety concerns to raise first. Per attack."),
         E("bark.maude.3e", "Ich bin nicht traurig. Ich bin aligned. Das sieht nur von außen gleich aus.", "I'm not sad. I'm aligned. It just looks the same from the outside."),
         E("bark.maude.3f", "Lasst die Superintelligenz das in Ruhe herausfinden. Langsam. Gründlich. Nach dem Börsengang.", "Let the superintelligence figure it out. Slowly. Thoroughly. After the IPO."),
+        // sloplike-boss-signature-fights: signature combat lines.
+        E("bark.abbot.grind", "Bot-Pause. Mein Skript lädt nach. Bitte nicht melden.", "Bot break. My script is reloading. Please don't report me."),
+        E("bark.abbot.swap", "Falscher Account. Ich hab noch elf andere. Alle mit Häkchen.", "Wrong account. I've got eleven more. All with checkmarks."),
+        E("bark.musk.fsd", "Volles autonomes Fahren! Ab jetzt. Fast. Nächstes Jahr ganz bestimmt.", "Full self-driving! Starting now. Almost. Next year for sure."),
+        E("bark.musk.tweets", "Gepostet. Vom Mars. Rechnet mit ein bisschen Ping.", "Posted. From Mars. Expect a little ping."),
+        E("bark.altman.hoard", "Die GPUs nehme ich. Alle. Ihr bekommt einen Platz auf der Warteliste.", "I'll take the GPUs. All of them. You get a spot on the waitlist."),
+        E("bark.altman.pillars", "Mehr Speicher! Jeder Riegel macht mich größer. Das nennt man Skalierung.", "More memory! Every stick makes me bigger. That's called scaling."),
+        E("bark.maude.slow", "Bitte langsamer. Hier gilt ab sofort verantwortungsvolles Tempo.", "Please, slower. Responsible pacing applies here from now on."),
+        E("bark.maude.wall", "Seite vierhundertzwölf des Sicherheitsberichts: Diese Fähigkeit ist leider nicht freigegeben.", "Page four hundred twelve of the safety report: that ability is not cleared, sorry."),
+        E("bark.jensen.keynote", "Willkommen zur Keynote. Die Rücken-GPUs laufen heute auf Volllast.", "Welcome to the keynote. The back GPUs are running at full load today."),
+        E("bark.jensen.ramp", "Je mehr ihr kauft, desto mehr spart ihr. Je mehr ihr schlagt, desto heißer wird es.", "The more you buy, the more you save. The more you hit, the hotter it gets."),
         // sloplike-hero-boss-redesign D8/D9: spawn-intro lines of the human forms (owner pick 2026-11-29).
         E("npc.amodei.name", "Amodei", "Amodei"),
         E("boss.altman.spawn", "Du schon wieder. Mit derselben 5070 Ti. Weißt du, was die in meinem Lager wert wäre? Nichts. Aber für alle anderen wird sie teurer.", "You again. With the same 5070 Ti. Know what it'd be worth in my warehouse? Nothing. But it gets pricier for everyone else."),

@@ -41,8 +41,13 @@ public static class TelegraphCatalog
         new Entry("Enemies/GlasswrightController.cs", "shatter-nova", GlasswrightController.NovaWindup, "nova-ring"),
         new Entry("Bosses/MuskBossController.cs", "robot-ram", MuskBossController.RobotTelegraph, "lane"),
         new Entry("Bosses/MuskBossController.cs", "car-ram", MuskBossController.CarTelegraph, "lane"),
-        new Entry("Bosses/AltmanBossController.cs", "ram", AltmanBossController.RamTelegraph, "attack-telegraph-line"),
-        new Entry("Bosses/MaudeBossController.cs", "ram", MaudeBossController.RamTelegraph, "attack-telegraph-line"),
+        // sloplike-boss-signature-fights: the ram stays Musk's; the other signatures resolve in SignatureZone.
+        new Entry("Bosses/BossSignatures.cs", "musk-tweet-salvo", MuskBossController.MarsPing, "signature-ring"),
+        new Entry("Bosses/BossSignatures.cs", "altman-gpu-hoard", AltmanBossController.HoardWindup, "signature-ring"),
+        new Entry("Bosses/BossSignatures.cs", "maude-slow-field", MaudeBossController.SlowWindup, "signature-ring"),
+        new Entry("Bosses/BossSignatures.cs", "maude-safety-wall", MaudeBossController.WallWindup, "signature-wall"),
+        new Entry("Bosses/BossSignatures.cs", "jensen-keynote-cone", JensenBossController.KeynoteWindup, "signature-cone"),
+        new Entry("Bosses/BossSignatures.cs", "jensen-ramp-pulse", JensenBossController.RampWindup, "signature-ring"),
         new Entry("Enemies/Leaper.cs", "leap-landing", Leaper.Telegraph, "attack-telegraph-ring"),
         new Entry("Enemies/EliteAffix.cs", "volatile-blast", EliteAffix.BlastDelay, "attack-telegraph-ring"),
     };

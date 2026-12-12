@@ -27,6 +27,18 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     public const int RamDamage = 5;
     public const float RamRecover = 1.2f;
     public const float IntroToRobot = 2f;
+    // sloplike-boss-signature-fights: FSD ram (car form) disengages after
+    // FsdCutoff of the lane and drifts off it; tweet salvos (car form below
+    // TweetFraction) land after a Mars ping.
+    public const float FsdCutoff = 0.6f;
+    public const float FsdDriftDegrees = 35f;
+    public const float FsdDriftSpeedMul = 0.55f;
+    public const float TweetFraction = 0.6f;
+    public const float TweetInterval = 4.5f;
+    public const float MarsPing = 1.3f;
+    public const float TweetRadius = 1.5f;
+    public const float TweetSpread = 2.4f;
+    public const int TweetsPerSalvo = 3;
 
     public enum Phase { Human, Robot, Car, Dead }
     enum RamState { Idle, Telegraph, Charge, Recover }
@@ -48,8 +60,15 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     public static int CarEntries;
     public static int Rams;
     public static int HeroHits;
+    public static int FsdDisengages;
+    public static int TweetSalvos;
 
     RamState ram;
+    bool fsdOff;
+    float lastTweet = float.NegativeInfinity;
+    readonly System.Collections.Generic.HashSet<string> said = new System.Collections.Generic.HashSet<string>();
+    /// <summary>True while the current ram drifts with FSD off (test seam).</summary>
+    public bool FsdOff => fsdOff;
     float stateSince;
     float introSince = float.NegativeInfinity;
     bool introPlayed;
@@ -73,6 +92,31 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         if (Current == Phase.Human && introPlayed && Time.time - introSince >= IntroToRobot)
             TransformToRobot();
         if (Current == Phase.Robot || Current == Phase.Car) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
+        if (Current == Phase.Car && BossSignatureRelay.Authority(gameObject))
+            TickTweets(Time.time, hp.HPFraction(), HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+    }
+
+    /// <summary>Tweet salvo step (headless-callable): three cards land after the Mars ping.</summary>
+    public bool TickTweets(float now, float hpFraction, Transform hero)
+    {
+        if (Current != Phase.Car || hpFraction > TweetFraction || hero == null) return false;
+        if (KilnLayout.PlazaSafe(hero.position)) return false;
+        var flat = hero.position - transform.position;
+        flat.y = 0f;
+        if (flat.magnitude > AggroRange || now - lastTweet < TweetInterval) return false;
+        lastTweet = now;
+        TweetSalvos++;
+        var across = Vector3.Cross(Vector3.up, SignatureSpec.Flat(flat));
+        for (int i = 0; i < TweetsPerSalvo; i++)
+        {
+            float off = (i - (TweetsPerSalvo - 1) * 0.5f) * TweetSpread;
+            var at = hero.position + across * off;
+            at.y = transform.position.y;
+            BossSignatureRelay.Cast(gameObject,
+                SignatureSpec.Ring(at, TweetRadius, MarsPing, BalanceTable.MuskTweetDamage));
+        }
+        BossSignatureCatalog.Announce(said, "musk.tweets");
+        return true;
     }
 
     /// <summary>Spawn intro: human form with voiceline 1d; robot follows.</summary>
@@ -157,12 +201,22 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
                     EnterRam(RamState.Charge, now);
                     rammed = 0f;
                     hitThisRam = false;
+                    fsdOff = false;
                     Rams++;
                     ShowLine(false, 0f);
                 }
                 break;
             case RamState.Charge:
-                float step = Mathf.Min(speed * dt, ChargeLength - rammed);
+                if (Current == Phase.Car && !fsdOff && rammed >= ChargeLength * FsdCutoff)
+                {
+                    // FSD disengages short of the target: the car drifts off the promised lane.
+                    fsdOff = true;
+                    FsdDisengages++;
+                    float side = FsdDisengages % 2 == 0 ? FsdDriftDegrees : -FsdDriftDegrees;
+                    ramDir = Quaternion.Euler(0f, side, 0f) * ramDir;
+                    if (BossSignatureRelay.Authority(gameObject)) BossSignatureCatalog.Announce(said, "musk.fsd");
+                }
+                float step = Mathf.Min(speed * (fsdOff ? FsdDriftSpeedMul : 1f) * dt, ChargeLength - rammed);
                 transform.position += ramDir * step;
                 rammed += step;
                 if (!hitThisRam && hero != null && Diablo.IsLocalAuthority())
@@ -270,5 +324,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         CarEntries = 0;
         Rams = 0;
         HeroHits = 0;
+        FsdDisengages = 0;
+        TweetSalvos = 0;
     }
 }

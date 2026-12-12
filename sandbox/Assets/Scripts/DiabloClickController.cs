@@ -390,7 +390,8 @@ public sealed class DiabloClickController : MonoBehaviour
             return;
         }
 
-        float speed = walkSpeed * (IsBlocking() ? DiabloBlock.BlockMoveMultiplier : 1f);
+        float speed = walkSpeed * (IsBlocking() ? DiabloBlock.BlockMoveMultiplier : 1f)
+            * HeroDebuffs.MoveFactor(gameObject); // sloplike-boss-signature-fights: Maude's slow fields
         // WASD/arrows win over click orders; facing stays on the cursor.
         if (MoveInput.sqrMagnitude > 0.0001f)
             Move(MoveInput * speed);

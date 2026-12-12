@@ -98,14 +98,10 @@ public class AltmanMaudePlayTests
         ctrl.TransformToRam();
         Assert.AreEqual(1, AltmanBossController.RamEntries, "transform fires exactly once");
         DiabloTestFixture.TeleportHero(hero, new Vector3(0f, 1f, 32f));
-        var before = go.transform.position;
-        float now = Time.time;
-        ctrl.TickRam(now, 0.05f, hero.transform);
-        ctrl.TickRam(now + AltmanBossController.RamTelegraph + 0.1f, 0.05f, hero.transform);
-        Assert.AreEqual(1, AltmanBossController.Rams);
-        for (int i = 0; i < 40; i++)
-            ctrl.TickRam(now + 1f + i * 0.05f, 0.05f, hero.transform);
-        Assert.AreNotEqual(before, go.transform.position, "ram charges");
+        // sloplike-boss-signature-fights D3: no ram any more, the RAM form hoards GPUs.
+        ctrl.TickSignatures(Time.time, 1f, hero.transform);
+        Assert.AreEqual(1, AltmanBossController.Hoards);
+        Assert.AreEqual(SignatureEffect.FlaskLock, SignatureZone.Last.effect);
         yield break;
     }
 
