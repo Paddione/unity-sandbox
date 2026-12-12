@@ -1,6 +1,7 @@
 # Goal: sloplike-boss-signature-fights
 
 health_goals: [G-DIABLO03, G-DIABLO06, G-DIABLO07]
+plan_refs: [.agents/plans/sloplike-boss-signature-fights/tasks.md]
 
 ## Objective
 Geister-Pilot, Musk, RAM Altman, Maude und Jensen kämpfen so, wie ihre Parodie-Rolle es erzählt: je Boss zwei Signaturmechaniken (eine pro Form bzw. Phase), lesbar über Telegraph, Barks und Optik. Keine zwei Bosse teilen dieselbe Hauptmechanik.
