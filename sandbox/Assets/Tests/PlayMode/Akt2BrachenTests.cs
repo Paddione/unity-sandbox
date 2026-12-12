@@ -480,7 +480,7 @@ public class Akt2BrachenTests
         }
         keys.Add("bark.sehglas.find");
         keys.Add("bark.scherben.find");
-        Assert.AreEqual(43, keys.Count);
+        Assert.AreEqual(44, keys.Count); // +h9.talk.ottilie.9 (sloplike-story-throughline)
         var missing = new List<string>();
         foreach (var k in keys) if (!Loc.Has(k)) missing.Add(k);
         Assert.IsEmpty(missing, string.Join("\n", missing));

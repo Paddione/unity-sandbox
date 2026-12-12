@@ -152,7 +152,10 @@ public class StoryThroughlineJourneyTests
     public IEnumerator H22_SteveOffer_HoldNoticeTrigger_TurnIn()
     {
         DriveToActThree();
-        Assert.IsTrue(S().Accept("n6"), "n6 is Steve's earlier offer in catalog order");
+        // Steve offers his older quests first (catalog order); take them so H22 is next.
+        foreach (var q in StoryCatalog.All)
+            if (q.giver == StoryIds.Jorin && q.id != "h22" && S().Status(q.id) == StoryStatus.Available)
+                Assert.IsTrue(S().Accept(q.id), q.id);
         Assert.AreEqual("h22.offer", TalkThrough(StoryIds.Jorin));
         Assert.AreEqual(StoryStatus.Active, S().Status("h22"));
         var pick = MakePickup(StoryIds.Sperrvermerk, 0, SperrPos);
