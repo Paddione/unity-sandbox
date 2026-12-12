@@ -225,6 +225,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(BossSignatureFlag))
+        {
+            yield return BossSignatureShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} boss-signature shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(BossFormFlag))
         {
             yield return BossFormShots(hero);
