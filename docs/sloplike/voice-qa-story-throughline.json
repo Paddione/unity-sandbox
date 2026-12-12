@@ -1,0 +1,186 @@
+[
+ {
+  "key": "dlg.h24.talk.ottilie.1",
+  "speaker": "narrator",
+  "cer": 0.133,
+  "text": "Linus öffnet den Karton von der Palette. Die 5070 Ti ist echt. Die Rechnung über siebenhundert Euro liegt sogar bei.",
+  "spoken": "Linus öffnet den Karton von der Palette. Die fünfzig-siebzig Tai ist echt. Die Rechnung über siebenhundert Euro liegt sogar bei.",
+  "heard": "Linus öffnet den Karton von der Palette. Die 50-70 Thai ist echt, die Rechnung über 700 Euro liegt sogar bei."
+ },
+ {
+  "key": "dlg.h13.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.029,
+  "text": "Eure Entscheidung. Ich will nur ein Commit-Log, in dem steht, wer es war.",
+  "spoken": "Eure Entscheidung. Ich will nur ein Commit-Log, in dem steht, wer es war.",
+  "heard": "Eure Entscheidung. Ich will nur ein Commit-Lock, in dem steht, wer es war."
+ },
+ {
+  "key": "dlg.h24.talk.ottilie.4",
+  "speaker": "ottilie",
+  "cer": 0.025,
+  "text": "Die Terminals laufen noch. Marc verkauft schon „Hirntoast mit lokaler 5070 Ti“. Ich habe beschlossen, das nicht zu kommentieren.",
+  "spoken": "Die Terminals laufen noch. Marc verkauft schon „Hirntoast mit lokaler fünfzig-siebzig Tai“. Ich habe beschlossen, das nicht zu kommentieren.",
+  "heard": "Die Terminals laufen noch. Mark verkauft schon Hirntoast mit lokaler 50-70 Thai, ich habe beschlossen, das nicht zu kommentieren."
+ },
+ {
+  "key": "dlg.h5.done.7",
+  "speaker": "ottilie",
+  "cer": 0.018,
+  "text": "Musks Finanz-Log war der Schlüssel für den nächsten Halt im Fahrtenschreiber. Gigafabrik: Ladung als FSD-Hardware vorverkauft. Davor hielt der Wagen in Altmans Speicherpark.",
+  "spoken": "Musks Finanz-Log war der Schlüssel für den nächsten Halt im Fahrtenschreiber. Gigafabrik: Ladung als Eff-Ess-De-Hardware vorverkauft. Davor hielt der Wagen in Altmans Speicherpark.",
+  "heard": "Musks Finanz-Lock war der Schlüssel für den nächsten Halt im Fahrtenschreiber, Gigafabrik, Ladung als FSD-Hardware vorverkauft. Davor hielt der Wagen in Altmanns Speicherpark."
+ },
+ {
+  "key": "dlg.h22.offer.3",
+  "speaker": "jorin",
+  "cer": 0.012,
+  "text": "Bringt mir den Zettel. Unter der Wärmebildkamera sieht man, was darunter überklebt wurde.",
+  "spoken": "Bringt mir den Zettel. Unter der Wärmebildkamera sieht man, was darunter überklebt wurde.",
+  "heard": "Bring mir den Zettel. Unter der Wärmebildkamera sieht man, was darunter überklebt wurde."
+ },
+ {
+  "key": "dlg.h23.hint.1",
+  "speaker": "ottilie",
+  "cer": 0.011,
+  "text": "Drei Allokationsscheine liegen bei den Wafer-Racks in der Schmelze. Funk bleibt an, ich lese mit.",
+  "spoken": "Drei Allokationsscheine liegen bei den Wafer-Racks in der Schmelze. Funk bleibt an, ich lese mit.",
+  "heard": "Drei Allokationsscheine liegen bei den Warferracks in der Schmelze. Funk bleibt an, ich lese mit."
+ },
+ {
+  "key": "dlg.h13.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.009,
+  "text": "Vorher eine Sache. Marc hat die Hirntoast-Terminals heute Nacht als „Safety-Edition“ neu gestartet. Mit Warnschild-Overlay.",
+  "spoken": "Vorher eine Sache. Marc hat die Hirntoast-Terminals heute Nacht als „Safety-Edition“ neu gestartet. Mit Warnschild-Overlay.",
+  "heard": "Vorher eine Sache. Mark hat die Hirntoast-Terminals heute Nacht als Safety-Edition neu gestartet, mit Warnschild-Overlay."
+ },
+ {
+  "key": "dlg.h22.done.1",
+  "speaker": "jorin",
+  "cer": 0.008,
+  "text": "Her damit. Lila Stempel, vierzig Seiten Begründung. Kurzfassung: Ladung aus Sicherheitsgründen angehalten, bis nach dem Börsengang.",
+  "spoken": "Her damit. Lila Stempel, vierzig Seiten Begründung. Kurzfassung: Ladung aus Sicherheitsgründen angehalten, bis nach dem Börsengang.",
+  "heard": "Heer damit, lila Stempel, vierzig Seiten Begründung, Kurzfassung, Ladung aus Sicherheitsgründen angehalten bis nach dem Börsengang."
+ },
+ {
+  "key": "dlg.h9.talk.ottilie.9",
+  "speaker": "ottilie",
+  "cer": 0.007,
+  "text": "Und Altmans Beichte knackt den nächsten Halt. Speicherpark: Ladung ins Lager umgebucht, nie angekommen. Davor stand der Wagen am Sektortor.",
+  "spoken": "Und Altmans Beichte knackt den nächsten Halt. Speicherpark: Ladung ins Lager umgebucht, nie angekommen. Davor stand der Wagen am Sektortor.",
+  "heard": "Und Altmanns Beichte knackt den nächsten Halt. Speicherpark, Ladung ins Lager umgebucht, nie angekommen. Davor stand der Wagen am Sektortor."
+ },
+ {
+  "key": "bark.h23.done",
+  "speaker": "ottilie",
+  "cer": 0.006,
+  "text": "Dieselben zwölf Karten, drei Käufer. Musk als FSD-Hardware, Altman fürs Lager, Maude als Sicherheitsreserve. Dreimal bezahlt, nie verschickt. Fehlt nur noch der Verkäufer.",
+  "spoken": "Dieselben zwölf Karten, drei Käufer. Musk als Eff-Ess-De-Hardware, Altman fürs Lager, Maude als Sicherheitsreserve. Dreimal bezahlt, nie verschickt. Fehlt nur noch der Verkäufer.",
+  "heard": "Dieselben zwölf Karten, drei Käufer, Musk als FSD-Hardware, Altmann fürs Lager, Maude als Sicherheitsreserve, dreimal bezahlt, nie verschickt, fehlt nur noch der Verkäufer."
+ },
+ {
+  "key": "dlg.h1.done.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Der Rest der Route ist verschlüsselt. Vier weitere Halte, jeder mit einem anderen Konzernschlüssel. Ich knacke sie, einen nach dem anderen.",
+  "spoken": "Der Rest der Route ist verschlüsselt. Vier weitere Halte, jeder mit einem anderen Konzernschlüssel. Ich knacke sie, einen nach dem anderen.",
+  "heard": "Der Rest der Route ist verschlüsselt. Vier weitere Halte, jeder mit einem anderen Konzernschlüssel. Ich knacke sie einen nach dem anderen."
+ },
+ {
+  "key": "dlg.h13.talk.ottilie.1",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Maude ist weg, das Tor steht offen. Steve hat mir den Rest der Route gezeigt. Die Karten haben Jensens Schmelze nie verlassen.",
+  "spoken": "Maude ist weg, das Tor steht offen. Steve hat mir den Rest der Route gezeigt. Die Karten haben Jensens Schmelze nie verlassen.",
+  "heard": "Maude ist weg, das Tor steht offen. Steve hat mir den Rest der Route gezeigt, die Karten haben Jensens Schmelze nie verlassen."
+ },
+ {
+  "key": "dlg.h13.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Ziehen wir den Stecker, ist es still und alle sind sauer. Lassen wir sie laufen, schaut niemand hin, was wir hinter dem Tor finden.",
+  "spoken": "Ziehen wir den Stecker, ist es still und alle sind sauer. Lassen wir sie laufen, schaut niemand hin, was wir hinter dem Tor finden.",
+  "heard": "Ziehen wir den Stecker, ist es still und alle sind sauer. Lassen wir sie laufen, schaut niemand hin, was wir hinter dem Tor finden."
+ },
+ {
+  "key": "dlg.h22.offer.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Linus hat mir euren Fahrtenschreiber gegeben. Ein Halt ist noch zu. Sektortor.",
+  "spoken": "Linus hat mir euren Fahrtenschreiber gegeben. Ein Halt ist noch zu. Sektortor.",
+  "heard": "Linus hat mir euren Fahrtenschreiber gegeben, ein Halt ist noch zu, Sektortor."
+ },
+ {
+  "key": "dlg.h22.offer.2",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Dort hat jemand den Wagen angehalten und einen Sperrvermerk an die Schranke geklebt. Lila Stempel, kleine Schnecke.",
+  "spoken": "Dort hat jemand den Wagen angehalten und einen Sperrvermerk an die Schranke geklebt. Lila Stempel, kleine Schnecke.",
+  "heard": "Dort hat jemand den Wagen angehalten und einen Sperrvermerk an die Schranke geklebt, lila Stempel, kleine Schnecke."
+ },
+ {
+  "key": "dlg.h22.hint.1",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Der Sperrvermerk klebt an der Schranke am Sektortor. Lila Stempel, nicht zu übersehen.",
+  "spoken": "Der Sperrvermerk klebt an der Schranke am Sektortor. Lila Stempel, nicht zu übersehen.",
+  "heard": "Der Sperrvermerk klebt an der Schranke am Sektortor, lila Stempel nicht zu übersehen."
+ },
+ {
+  "key": "dlg.h22.done.2",
+  "speaker": "narrator",
+  "cer": 0.0,
+  "text": "Steve legt den Zettel unter die Wärmebildkamera. Unter dem lila Stempel glüht ein zweiter, grüner.",
+  "spoken": "Steve legt den Zettel unter die Wärmebildkamera. Unter dem lila Stempel glüht ein zweiter, grüner.",
+  "heard": "Steve legt den Zettel unter die Wärmebildkamera, unter dem lila Stempel glüht ein zweiter, grüner,"
+ },
+ {
+  "key": "dlg.h22.done.3",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Erster Halt, Abfahrt: Jensens Siliziumschmelze. Ladung: zwölf Karten. Laut Waage: zwölf Kilo Luftpolsterfolie.",
+  "spoken": "Erster Halt, Abfahrt: Jensens Siliziumschmelze. Ladung: zwölf Karten. Laut Waage: zwölf Kilo Luftpolsterfolie.",
+  "heard": "Erster Halt, Abfahrt, Jensens Siliziumschmelze, Ladung, zwölf Karten, laut Waage zwölf Kilo Luftpolsterfolie."
+ },
+ {
+  "key": "dlg.h22.done.4",
+  "speaker": "jorin",
+  "cer": 0.0,
+  "text": "Die Karten haben die Schmelze nie verlassen. Sagt Linus Bescheid. Und packt Wärmeleitpaste ein, da drüben wird es heiß.",
+  "spoken": "Die Karten haben die Schmelze nie verlassen. Sagt Linus Bescheid. Und packt Wärmeleitpaste ein, da drüben wird es heiß.",
+  "heard": "Die Karten haben die Schmelze nie verlassen. Sagt Linus Bescheid und packt Wärmeleitpaste ein, da drüben wird es heiss."
+ },
+ {
+  "key": "dlg.h24.talk.ottilie.2",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Zwölf Karten, ein Lieferwagen, sechs Halte, vier Barone. Und am Ende stand alles auf einer Palette hinter einer Lederjacke.",
+  "spoken": "Zwölf Karten, ein Lieferwagen, sechs Halte, vier Barone. Und am Ende stand alles auf einer Palette hinter einer Lederjacke.",
+  "heard": "Zwölf Karten, ein Lieferwagen, sechs Halte, vier Barone, und am Ende stand alles auf einer Palette hinter einer Lederjacke."
+ },
+ {
+  "key": "dlg.h24.talk.ottilie.3",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Die Terminals sind aus. Es ist still in der Signalwacht. Die Leute reden wieder miteinander, meistens über euch.",
+  "spoken": "Die Terminals sind aus. Es ist still in der Signalwacht. Die Leute reden wieder miteinander, meistens über euch.",
+  "heard": "Die Terminals sind aus, es ist still in der Signalwacht, die Leute reden wieder miteinander, meistens über euch."
+ },
+ {
+  "key": "dlg.h24.talk.ottilie.5",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Baut die Karte ein. Lokal, ohne Cloud, ohne Abo. Und wer fragt, wer die Wahrheit gezeigt hat, bekommt das Commit-Log.",
+  "spoken": "Baut die Karte ein. Lokal, ohne Cloud, ohne Abo. Und wer fragt, wer die Wahrheit gezeigt hat, bekommt das Commit-Log.",
+  "heard": "Baut die Karte ein, lokal, ohne Cloud, ohne Abo, und wer fragt, wer die Wahrheit gezeigt hat, bekommt das Commit-Log."
+ },
+ {
+  "key": "dlg.h24.talk.ottilie.6",
+  "speaker": "ottilie",
+  "cer": 0.0,
+  "text": "Talk is cheap. Ihr habt den Code gezeigt.",
+  "spoken": "Talk is cheap. Ihr habt den Code gezeigt.",
+  "heard": "Talk is cheap, ihr habt den Code gezeigt."
+ }
+]
