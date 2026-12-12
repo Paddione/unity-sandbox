@@ -92,7 +92,7 @@ public class BossSignaturePlayTests
         Assert.AreEqual(2, AccountDecoy.Shown);
         Assert.AreEqual(BossController.SwapRadius, Vector3.Distance(before, abbot.transform.position), 0.01f);
         Assert.IsFalse(abbot.TickSwap(now + 1f, hero.transform), "one switch per interval");
-        Assert.IsTrue(abbot.TickSwap(now + BossController.SwapInterval, hero.transform));
+        Assert.IsTrue(abbot.TickSwap(now + BossController.SwapInterval + 0.01f, hero.transform)); // float slack at large Time.time
         yield break;
     }
 
@@ -220,7 +220,7 @@ public class BossSignaturePlayTests
         Assert.AreEqual(2, jensen.GpusLeft, "frontal hits leave the GPUs running");
         for (int i = 0; i < 2 * JensenBossController.BackHitsPerGpu; i++) jensen.Filter(5, behind);
         Assert.AreEqual(0, jensen.GpusLeft);
-        Assert.IsFalse(jensen.TickSignatures(now + JensenBossController.KeynoteInterval, hero.transform),
+        Assert.IsFalse(jensen.TickSignatures(now + JensenBossController.KeynoteInterval + 0.01f, hero.transform),
             "no GPUs, no keynote");
         yield break;
     }
