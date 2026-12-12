@@ -97,7 +97,7 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         {
             var hp = GetComponent<EnemyHealth>();
             TickSignatures(Time.time, hp != null ? hp.HPFraction() : 1f,
-                HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+                SignatureTargets.Nearest(transform.position));
         }
     }
 

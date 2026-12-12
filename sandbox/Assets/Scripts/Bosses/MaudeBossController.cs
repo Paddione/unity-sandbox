@@ -87,7 +87,7 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
             if (!combatBarkSaid) SayCombatBark();
             if (BossSignatureRelay.Authority(gameObject))
                 TickSignatures(Time.time, hp != null ? hp.HPFraction() : 1f,
-                    HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+                    SignatureTargets.Nearest(transform.position));
         }
     }
 

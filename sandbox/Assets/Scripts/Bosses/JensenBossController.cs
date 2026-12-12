@@ -118,7 +118,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
             StoryBarks.Say(BarkCombat);
         }
         if (BossSignatureRelay.Authority(gameObject))
-            TickSignatures(Time.time, HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+            TickSignatures(Time.time, SignatureTargets.Nearest(transform.position));
     }
 
     /// <summary>Signature step (headless-callable): keynote cone as human, ramp pulse as Leviathan.</summary>

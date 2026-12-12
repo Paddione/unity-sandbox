@@ -258,6 +258,30 @@ public sealed class SignatureZone : MonoBehaviour
 }
 
 /// <summary>
+/// Signature targeting: the nearest living hero that a peer resolves zones
+/// against. AI companions are skipped: a zone only lands on the hero of the
+/// peer it resolves on, so aiming at a companion would hit nobody.
+/// </summary>
+public static class SignatureTargets
+{
+    public static Transform Nearest(Vector3 from)
+    {
+        Transform best = null;
+        float bestD = float.MaxValue;
+        foreach (var h in Object.FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+        {
+            if (h == null || !h.gameObject.activeInHierarchy || h.CurrentHP <= 0f) continue;
+            var prog = h.GetComponent<DiabloProgression>();
+            if (prog != null && prog.IsCompanion) continue;
+            var d = h.transform.position - from;
+            d.y = 0f;
+            if (d.sqrMagnitude < bestD) { bestD = d.sqrMagnitude; best = h.transform; }
+        }
+        return best != null ? best : HeroLocator.Hero();
+    }
+}
+
+/// <summary>
 /// Hero-side signature debuffs: slow (Maude's fields), flask lock (Altman's
 /// hoard) and skill lock (Maude's safety walls). Applied on the peer that owns
 /// the hero, read by <see cref="DiabloClickController"/>,

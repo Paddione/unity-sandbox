@@ -93,7 +93,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
             TransformToRobot();
         if (Current == Phase.Robot || Current == Phase.Car) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
         if (Current == Phase.Car && BossSignatureRelay.Authority(gameObject))
-            TickTweets(Time.time, hp.HPFraction(), HitValidator.NearestLivingPlayer(transform.position) ?? HeroLocator.Hero());
+            TickTweets(Time.time, hp.HPFraction(), SignatureTargets.Nearest(transform.position));
     }
 
     /// <summary>Tweet salvo step (headless-callable): three cards land after the Mars ping.</summary>

@@ -16,7 +16,8 @@ public static class AutoplayCombat
 
     public static bool IsBoss(GameObject go) =>
         go != null && (go.GetComponent<BossController>() != null || go.GetComponent<MuskBossController>() != null
-            || go.GetComponent<GlasswrightController>() != null || go.name == StoryIds.Thewes);
+            || go.GetComponent<GlasswrightController>() != null || go.name == StoryIds.Thewes
+            || go.GetComponent<JensenBossController>() != null); // sloplike-boss-signature-fights: Jensen falls in boss5, not in a quest sweep
 
     public static int CountHusks(bool excludeBoss)
     {
