@@ -451,3 +451,14 @@ DiabloShotCheck.Feel.cs	feel: {Feel.Summary()} flashes={FeelHud.Flashes} banners
 DiabloShotCheck.Feel.cs	feel: FAIL no husk in scene
 DiabloShotCheck.Feel.cs	Lantern Hold
 Feel/FeelCatalog.cs	blood spray + hit ring, damage number, flash + hit pause + punch, trauma 0.22 (crit 0.4)
+Feel/FeelCatalog.cs	loot chime, gold glint at the hero, item name pops up over the hero
+Feel/FeelCatalog.cs	coin clink, glint, +N rises and the globe's gold counter pops 1 → 1.25 → 1 in 0.15 s
+Feel/FeelCatalog.cs	unique drops only: rare sting, glint burst under the beam, rarity-tinted screen flash, light kick
+Feel/FeelCatalog.cs	death cue, bone dust + blood, trauma 0.3
+Feel/FeelCatalog.cs	hurt grunt, blood spray, red -N number, trauma 0.35; bars glide with a chip trail
+Feel/FeelCatalog.cs	fanfare, pillar + glint burst, flash → banner overshoot → XP bar refills, trauma 0.25
+Feel/FeelCatalog.cs	quest sting, glint at the hero, gold screen glow
+Feel/FeelCatalog.cs	gate thud, arrival dust, fade from black + zone banner
+Feel/FeelCatalog.cs	shrine chime, arrival glint, fade from black + place banner
+Feel/FeelCatalog.cs	death cue, blood + bone burst, red veil flash, trauma 0.7
+Feel/FeelCatalog.cs	warm chime, glint at the camp, fade from black

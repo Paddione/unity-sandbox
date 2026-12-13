@@ -127,7 +127,9 @@ public sealed class LootDrop : MonoBehaviour, IUsable
         if (PresentationVfx.ShouldBeamFor(item.rarity))
         {
             PresentationVfx.RareBeam(transform.position, item.rarity);
-            Feel.Fire(FeelEvent.RareDrop, transform.position, gameObject, (int)item.rarity);
+            // Rare is the common drop (autoplay: 106 of 113): only a Unique earns the sting, flash and kick.
+            if (item.rarity == ItemRarity.Unique)
+                Feel.Fire(FeelEvent.RareDrop, transform.position, gameObject, (int)item.rarity);
         }
     }
 

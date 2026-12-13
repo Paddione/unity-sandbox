@@ -56,7 +56,7 @@ public static class FeelCatalog
         new Entry(FeelEvent.Gold, S | V | U, "Loot/GoldDrop.cs",
             "coin clink, glint, +N rises and the globe's gold counter pops 1 → 1.25 → 1 in 0.15 s"),
         new Entry(FeelEvent.RareDrop, S | V | U | C, "Loot/LootDrop.cs",
-            "rare sting, glint burst under the beam, rarity-tinted screen edge, light kick"),
+            "unique drops only: rare sting, glint burst under the beam, rarity-tinted screen flash, light kick"),
         new Entry(FeelEvent.Hit, V | U | M | C, "EnemyHealth.cs",
             "blood spray + hit ring, damage number, flash + hit pause + punch, trauma 0.22 (crit 0.4)"),
         new Entry(FeelEvent.EnemyDeath, S | V | C, "EnemyHealth.cs",
