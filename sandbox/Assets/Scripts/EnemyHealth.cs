@@ -292,6 +292,14 @@ public sealed class EnemyHealth : NetworkBehaviour
     /// red flash, a short animator pause and a scale punch. Solo/host call it
     /// from <see cref="TakeDamage(int, bool)"/>, clients from the NetHP mirror.
     /// </summary>
+    /// <summary>Client: the server killed this husk (corpse RPC). Plays the death feel once.</summary>
+    public void PlayRemoteDeath()
+    {
+        if (dead) return;
+        dead = true;
+        Feel.Fire(FeelEvent.EnemyDeath, transform.position, gameObject);
+    }
+
     public void PlayHitReaction()
     {
         HitReactions++;

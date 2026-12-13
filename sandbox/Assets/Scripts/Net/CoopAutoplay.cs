@@ -343,6 +343,8 @@ public sealed class CoopAutoplay : MonoBehaviour
         result.finalBossDefeated = RunProfile.Finale.FinalBossDefeated;
         if (result.role == AutoplayResult.RoleFollow) result.nextRunKindled = AutoplayResult.PrepareKindledCampaign();
         result.kindledSaved = AutoplayResult.SaveCarriesKindled();
+        result.feel = AutoplayResult.FeelTotals.Capture(); // sloplike-feel-polish K4: followers prove their own feedback
+        Debug.Log($"[Feel] {Feel.Summary()}");
         result.exit = result.ComputeExit();
         string dir = Arg(SessionAutoplay.OutFlag)
             ?? System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.dataPath) ?? ".", "autoplay");

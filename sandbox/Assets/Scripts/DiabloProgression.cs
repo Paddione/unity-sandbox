@@ -21,6 +21,9 @@ public sealed class DiabloProgression : MonoBehaviour
     public const int XpElite = 40;
     public const int XpChest = 5;
     public const int XpBoss = 120; // S5: The Hollow Abbot (Level 6 Meile)
+    /// <summary>Largest XP one kill can grant (act boss × the deepest zone's ZoneXpMul): the
+    /// co-op share RPC's sanity cap. It was XpElite, which silently dropped boss and deep-zone XP.</summary>
+    public const int MaxKillXp = XpBoss * 2 * 3;
 
     /// <summary>True for AI companions (their progression mirrors the hero, never saves or HUDs).</summary>
     public bool IsCompanion =>
@@ -163,9 +166,10 @@ public sealed class DiabloProgression : MonoBehaviour
         var nm = NetworkManager.Singleton;
         if (nm != null && nm.IsListening && nm.IsServer && nm.SpawnManager != null)
         {
-            var hostObj = nm.SpawnManager.GetLocalPlayerObject();
-            var relay = hostObj != null ? hostObj.GetComponent<DiabloNetworkPlayer>() : null;
-            if (relay != null && relay.IsSpawned)
+            // HostRelay also covers the dedicated server (no own player object): before, its
+            // kills granted XP to a hero the server doesn't have and every client stayed level 1.
+            var relay = DiabloNetworkPlayer.HostRelay();
+            if (relay != null)
             {
                 relay.ShareKillXP(xp, at);
                 return;

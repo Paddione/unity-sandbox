@@ -89,3 +89,21 @@ public class BarGlideTests
         Assert.AreEqual(0.6f, g.Shown, 1e-5f);
     }
 }
+
+/// <summary>
+/// sloplike-feel-polish (team autoplay): co-op clients only level up when the kill XP the server
+/// shares passes the RPC cap; every tier in every zone must fit under it.
+/// </summary>
+public class CoopKillXpTests
+{
+    [Test]
+    public void EveryKillXp_FitsTheShareCap()
+    {
+        foreach (LootTier tier in System.Enum.GetValues(typeof(LootTier)))
+            for (int zone = 0; zone <= ActProgress.LastZone; zone++)
+            {
+                int xp = Mathf.RoundToInt(DiabloProgression.XpFor(tier) * BalanceTable.ZoneXpMul(zone));
+                Assert.LessOrEqual(xp, DiabloProgression.MaxKillXp, $"{tier} in zone {zone}");
+            }
+    }
+}

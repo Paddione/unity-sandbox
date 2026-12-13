@@ -503,7 +503,17 @@ public sealed class StoryDirector : MonoBehaviour
         return plan;
     }
 
-    static void FireQuestComplete()
+    /// <summary>Quests Done in <paramref name="s"/>.</summary>
+    public static int DoneCount(StoryState s)
+    {
+        if (s == null) return 0;
+        int n = 0;
+        foreach (var q in StoryCatalog.All) if (s.Status(q.id) == StoryStatus.Done) n++;
+        return n;
+    }
+
+    /// <summary>Quest-complete feel on this machine's hero (host turn-in, or a client's merged snapshot).</summary>
+    public static void FireQuestComplete()
     {
         var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
         Feel.Fire(FeelEvent.QuestComplete, hero != null ? hero.transform.position : Vector3.zero, hero);

@@ -85,6 +85,8 @@ public static class ZoneTravelRelay
         var nm = NetworkManager.Singleton;
         if (nm == null || nm.SpawnManager == null) return;
         if (!nm.SpawnManager.SpawnedObjects.TryGetValue(huskNetId, out var nb)) return;
+        var eh = nb.GetComponent<EnemyHealth>();
+        if (eh != null) eh.PlayRemoteDeath(); // the despawn outruns NetHP=0: the corpse RPC carries the death feel
         var corpse = DiabloCorpse.SpawnFrom(nb.gameObject, remote: true);
         if (corpse != null) Debug.Log($"[Zone] remote corpse for husk {huskNetId}.");
     }

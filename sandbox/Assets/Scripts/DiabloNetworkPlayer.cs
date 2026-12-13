@@ -224,7 +224,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     [ClientRpc]
     void ShareKillXPClientRpc(int xp, Vector3 at)
     {
-        if (xp <= 0 || xp > DiabloProgression.XpElite) return;
+        if (xp <= 0 || xp > DiabloProgression.MaxKillXp) return;
         DiabloProgression.GrantLocal(xp, at);
     }
 
@@ -552,8 +552,11 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     void NotifyStoryClientRpc(string snapshot)
     {
         if (IsServer) return; // the host books its own talks and kills directly
+        int doneBefore = StoryDirector.DoneCount(RunProfile.Story);
         bool moved = RunProfile.Story.Merge(snapshot);
         if (moved) { RunProfile.Story.Refresh(RunProfile.Act, catchUp: false); SaveLocalHero(); }
+        // sloplike-feel-polish: the host's turn-in reaches clients only as a snapshot; answer it here.
+        if (StoryDirector.DoneCount(RunProfile.Story) > doneBefore) StoryDirector.FireQuestComplete();
     }
 
     /// <summary>Client asks the host to book a finished story talk (host state counts).</summary>
