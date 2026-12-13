@@ -5,6 +5,20 @@ public sealed class DeliveryWreck : MonoBehaviour
 {
     Transform rearDoor;
     Quaternion doorRest;
+    static Material paint;
+
+    /// <summary>
+    /// Shared URP Lit base for the van's primitives: CreatePrimitive's built-in default material
+    /// is stripped from player builds and rendered magenta (sloplike-feel-polish shots).
+    /// </summary>
+    static Material Paint()
+    {
+        if (paint != null) return paint;
+        var shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null) return null; // dedicated server builds ship no shaders
+        paint = new Material(shader) { name = "DeliveryWreckPaint", enableInstancing = true };
+        return paint;
+    }
 
     public static void PlaceAtCab(Transform recorder)
     {
@@ -82,10 +96,13 @@ public sealed class DeliveryWreck : MonoBehaviour
         var col = part.GetComponent<Collider>();
         col.enabled = false;
         Destroy(col);
-        var paint = new MaterialPropertyBlock();
-        paint.SetColor("_BaseColor", tint);
-        paint.SetColor("_Color", tint);
-        part.GetComponent<Renderer>().SetPropertyBlock(paint);
+        var tintBlock = new MaterialPropertyBlock();
+        tintBlock.SetColor("_BaseColor", tint);
+        tintBlock.SetColor("_Color", tint);
+        var renderer = part.GetComponent<Renderer>();
+        var mat = Paint();
+        if (mat != null) renderer.sharedMaterial = mat;
+        renderer.SetPropertyBlock(tintBlock);
         return part.transform;
     }
 
