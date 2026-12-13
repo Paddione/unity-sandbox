@@ -1,6 +1,7 @@
 # Goal: sloplike-feel-polish
 
 health_goals: [G-DIABLO03, G-DIABLO06]
+plan_refs: [.agents/plans/sloplike-feel-polish/tasks.md]
 
 ## Objective
 Jedes wichtige Spielereignis antwortet sichtbar, hörbar und in der Bewegung: Aufheben, Gold, Seltenheitsdrop, Treffer, Tod eines Gegners, eigener Schaden, Levelaufstieg, Quest-Abschluss, Zonenwechsel, Wegpunkt-Reise, Tod und Wiederkehr. Balken gleiten statt zu springen. Das gilt auch für Koop-Clients.
