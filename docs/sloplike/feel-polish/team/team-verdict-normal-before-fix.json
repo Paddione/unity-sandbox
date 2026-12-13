@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "session": "normal",
+  "difficulty": "Normal",
+  "pass": false,
+  "problems": [
+    "client2: feel channels never ran: vfx,sound,motion,ui,camera",
+    "client3: feel channels never ran: vfx,sound,motion,ui,camera"
+  ],
+  "classes": [
+    "hero"
+  ],
+  "serverDifficulty": "[Difficulty] server adopts Normal from client 1: hp x1 damage x1 gold x1 unique x1 affixTier 1, 0 enemies rescaled.",
+  "lead": {
+    "quests": "39/39",
+    "actBossKills": [
+      "1:Musk:-",
+      "2:Glasswright:-",
+      "3:Thewes:-"
+    ],
+    "fellLast": true
+  },
+  "clients": {
+    "client1": {
+      "role": "lead",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 790.9022827148438,
+      "feel": {
+        "vfx": 2771,
+        "sound": 310,
+        "motion": 1439,
+        "ui": 2771,
+        "camera": 2704
+      }
+    },
+    "client2": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 787.972412109375,
+      "feel": {
+        "vfx": 0,
+        "sound": 0,
+        "motion": 0,
+        "ui": 0,
+        "camera": 0
+      }
+    },
+    "client3": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Normal",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": true,
+      "duration_s": 784.9059448242188,
+      "feel": {
+        "vfx": 0,
+        "sound": 0,
+        "motion": 0,
+        "ui": 0,
+        "camera": 0
+      }
+    }
+  }
+}

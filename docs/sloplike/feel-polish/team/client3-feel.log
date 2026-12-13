@@ -1,0 +1,2 @@
+[Feel] vfx=1311 sound=329 motion=570 ui=1167 camera=1249 | Pickup=V24,S24,U24 Gold=V0,S0,U0 RareDrop=V6,S6,U6,C6 Hit=V982,M570,U982,C982 EnemyDeath=V144,S144,C144 PlayerHurt=V110,S110,U110,C110 LevelUp=V7,S7,U7,C7 QuestComplete=V38,S38,U38 ZoneChange=V0,S0,U0 WaypointTravel=V0,S0,U0 PlayerDeath=V0,S0,U0,C0 Respawn=V0,S0,U0
+[CoopAutoplay] result written: /tmp/claude-1000/s/543591720457/scratchpad/team2/normal/client3/autoplay-result.json exit=0 phases=town,zone1,zone2,boss,zone3,actboss,zone4,boss3,boss4 exceptions=0

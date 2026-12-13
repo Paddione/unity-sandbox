@@ -1,0 +1,3 @@
+[Autoplay] DONE phases=15 huskKills=129 bossKills=1 phaseTwo=1 overlay=0 exceptions=0 party=hero heals=0 hpRestored=0 combos= quests=39/39 navPlans=141 navWarps=2 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
+[Feel] vfx=1531 sound=410 motion=571 ui=1387 camera=1410 | Pickup=V63,S63,U63 Gold=V0,S0,U0 RareDrop=V6,S6,U6,C6 Hit=V1121,M571,U1121,C1121 EnemyDeath=V144,S144,C144 PlayerHurt=V132,S132,U132,C132 LevelUp=V7,S7,U7,C7 QuestComplete=V34,S34,U34 ZoneChange=V4,S4,U4 WaypointTravel=V20,S20,U20 PlayerDeath=V0,S0,U0,C0 Respawn=V0,S0,U0
+[Autoplay] result written: /tmp/claude-1000/s/543591720457/scratchpad/team2/normal/client/autoplay-result.json exit=0
