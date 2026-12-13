@@ -16,6 +16,7 @@ def _client(role, cls, difficulty="Normal", **over):
         "finalBossDefeated": True, "kindledUnlocked": True, "kindledSaved": True,
         "phases": ["town", "boss4"], "questsDone": 40, "questsTotal": 40, "questsOpen": [],
         "actBossKills": KILLS if role == "lead" else [],
+        "feel": {"vfx": 9, "sound": 9, "motion": 3, "ui": 7, "camera": 4},
     }
     d.update(over)
     return d
@@ -39,6 +40,20 @@ def test_green_normal_session_passes(tmp_path):
     assert v["pass"], v["problems"]
     assert v["lead"]["fellLast"]
     assert v["classes"] == ["hero"]
+
+
+def test_client_missing_a_feel_channel_fails(tmp_path):
+    # sloplike-feel-polish K4: every client must run every feedback channel itself
+    v = tav.judge(_session(tmp_path, client2={"feel": {"vfx": 4, "sound": 4, "motion": 0, "ui": 2, "camera": 1}}), "Normal")
+    assert not v["pass"]
+    assert any("client2" in p and "motion" in p for p in v["problems"])
+    assert v["clients"]["client2"]["feel"]["motion"] == 0
+
+
+def test_result_without_feel_counters_fails(tmp_path):
+    v = tav.judge(_session(tmp_path, client3={"feel": None}), "Normal")
+    assert not v["pass"]
+    assert any("client3" in p and "feel" in p for p in v["problems"])
 
 
 def test_legacy_class_fails(tmp_path):
