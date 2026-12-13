@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-12 (Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-13 (Audio-Mix eingearbeitet; davor 2026-12-12: Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -21,6 +21,10 @@ Abt, Musk, Altman, Amodei und Jensen erscheinen in zwei auf ihre sichtbare Form 
 ## Look-Scorecard (2026-12-12)
 
 Sechs Zonen und Menü/HUD stehen auf allen sechs Achsen der Scorecard bei mindestens 4/5 (Board mit Vorher/Nachher-Shots unter `docs/sloplike/look-scorecard/`, Art Bible in `art-bible.md`). Die Zonen-Grades kommen jetzt im Bild an: `LightingBuilder.InstallGradeVolume` legt den globalen `ZoneGradeVolume` an und schaltet Post-Processing an der Kamera ein, `ZoneAtmosphere` blendet Bloom (Viertel-Auflösung, 4 Iterationen), Vignette, Belichtung, Weißabgleich und Split-Toning je Zone (kühle Schatten, Zonen-Key in den Lichtern). Die Schmelze hat Platinen-Oberflächen (`CrucibleWafer`, `CrucibleRack`) und einen eigenen Grade, die Glasbrache ein `BarrensGlass`-Paneel, Industrie-Roboter `RobotShell`/`RobotLamp`. Texte laufen nur über Cinzel/Alegreya, UI-Skripte nehmen Farben nur aus `DiabloPalette`; `LookScorecardScanTests` (Default-Material, weiße Partikel, Standardschrift, Farbliterale) und `LookLightingTests` halten das fest. Lebenskugel schattiert, Reglerknöpfe rund, weicher Halo hinter der Heldenvorschau, Story-Barks warten, bis der Startbildschirm zu ist. Perf: Windows-Autoplay-A/B gegen `main` gepoolt 0,971 (Median-Frametime, 3060 Ti, je drei Läufe); `-look-bench` schaltet den Post-Stack im selben Prozess um (Kosten < 1 %).
+
+## Audio-Mix (2026-12-13)
+
+Alle Laufzeit-Audioquellen hängen an `Resources/Audio/SloplikeMixer.mixer` (Master → Music, Ambience, SFX, Voice, UI; gebaut von `AudioMixerBuilder.Build`). `SloplikeAudioMix.Route` verdrahtet `DiabloAudio` (SFX, eigene UI-Quelle `DiabloAudioUI`), `MusicDirector`, `DiabloAmbience`, `StoryVoice`, `BossIntroTimeline` und `IntroCutsceneView`. Die Einstellungsregler sind dB-Fader auf den exponierten Parametern, Quellen spielen mit Gain 1. Ohne Mixer-Asset greift der alte Gain pro Quelle. Solange `StoryVoice.Speaking` gilt (Sprachzeile oder Boss-Intro mit Stimme, auch stumm geschaltet), ducken Music und Ambience um −8 dB (Attack 0,2 s, Release 0,6 s, `SloplikeAudioMixDriver`). Sechs Stereo-Ambience-Betten (`AmbienceBeds`: Hold, Fen, Ossuary, Kiln, Barrens, Crucible) folgen der Heldenposition mit 2,5-s-Crossfade. Die Schmelze hat einen eigenen Loop `CrucibleLoop` (`Zone5`), Jensen ab der Leviathan-Phase `JensenTrack`. Alle zehn Loops und sechs Betten sind gebacken (`AudioBake.BakeAll` → `AddressableAssets/{Music,Ambience}`), die Synthese bleibt Fallback. Lautheit: `scripts/audio_loudness.py` misst mit ffmpeg `ebur128` (PATH oder `imageio_ffmpeg`) gegen `docs/sloplike/audio-targets.json`; Musik −18, Betten −19, SFX Median −16,4, Voice Median −19,9 LUFS, alles ≤ −1 dBTP (vorher 24 SFX und 4 Voice-Dateien über 0 dBTP, Voice-Spreizung 11 LU). Import-Regeln 1.2: kein Unity-`normalize` mehr. Belege: `docs/sloplike/audio-mix/` (Bericht, `loudness.json`, Windows-Autoplay `-seed 0` ohne Audio-Warnung), Tests `AudioMixerRoutingTests`, `AudioMixerRoutingPlayTests`, `AudioDuckingPlayTests`, `AudioZoneMapTests`, `scripts/test_audio_loudness.py`.
 
 ## Aktive Goals
 
@@ -624,8 +628,9 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Knochen, Eisen, Tuch die Zonen-Materialien. Spielmechanisch lesbare Flächen (Tore, Glasnarbe, Glaspfeiler,
   Risiko-Schrein, Emissions-Marker) bleiben einfarbig. Kiln-Adern bewusst gedimmt, damit Telegraphen dominieren.
 - Zonen-Licht per URP-Volumes (`Settings/Volumes/*`, globaler `ZoneGradeVolume` in der Szene, `ZoneAtmosphere` mit Split-Toning je Zone; seit 2026-12-12 tatsächlich gerendert, siehe Look-Scorecard), Musik pro Zone + Boss
-  (`MusicDirector`, Crossfade; 8 eigene 16-s-Kreispuffer-Melodiethemen inkl. `KilnLoop`, Menü-Thema
-  ab Startbildschirm, Boss-Thema ab Phase 2 bzw. Glasswright), 35 warme Audio-Cues (`DiabloAudio`,
+  (`MusicDirector`, Crossfade; 10 eigene 16-s-Kreispuffer-Melodiethemen inkl. `KilnLoop`, `CrucibleLoop`, Menü-Thema
+  ab Startbildschirm, Boss-Thema ab Phase 2 bzw. Glasswright und Jensen, gebacken unter `AddressableAssets/Music`),
+  Mix über `SloplikeMixer` mit Voice-Ducking und Zonen-Ambience-Betten (siehe Audio-Mix), 35 warme Audio-Cues (`DiabloAudio`,
   3-Varianten-Pools ohne Direktwiederholung für `Swing`/`Hit`/`Footstep`, materialabhängiges
   `PlayHitFor` über 5 Oberflächen, zonenbodenabhängige Schritte, Synth als Fallback,
   `docs/audio/manifest.json`; Vertrag `scripts/check-audio-manifest.py` = Probe `G-DIABLO07`),
