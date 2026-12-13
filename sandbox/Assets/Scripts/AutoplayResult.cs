@@ -90,6 +90,24 @@ public sealed class AutoplayResult
     public bool nextRunKindled;
     /// <summary>sloplike-balance-progression: true when the hero ran without -autoplay-god.</summary>
     public bool mortal;
+    /// <summary>sloplike-feel-polish K4: feedback channels this process ran (Feel.Total per channel).</summary>
+    public FeelTotals feel = new FeelTotals();
+
+    [System.Serializable]
+    public sealed class FeelTotals
+    {
+        public int vfx, sound, motion, ui, camera;
+
+        public static FeelTotals Capture() => new FeelTotals
+        {
+            vfx = Feel.Total(FeelChannel.Vfx),
+            sound = Feel.Total(FeelChannel.Sound),
+            motion = Feel.Total(FeelChannel.Motion),
+            ui = Feel.Total(FeelChannel.Ui),
+            camera = Feel.Total(FeelChannel.Camera),
+        };
+    }
+
     /// <summary>sloplike-balance-progression: one entry per reached phase, deltas since the previous one.</summary>
     public List<PhaseMetric> phase_metrics = new List<PhaseMetric>();
 

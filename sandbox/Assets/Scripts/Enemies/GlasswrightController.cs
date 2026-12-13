@@ -377,7 +377,7 @@ public sealed class ShardLance : MonoBehaviour
                 int dmg = DifficultyProfile.Current.ScaleDamage(Damage);
                 hp.TakeDamage(dmg, origin); // directional: a frontal block catches it
                 HeroHits++;
-                DiabloJuice.OnPlayerHurt(hero.position, dmg);
+                Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
             }
         }
         DiabloJuice.OnBlast(origin + dir * (Length * 0.5f));
@@ -449,7 +449,7 @@ public sealed class ShatterNova : MonoBehaviour
                 int dmg = DifficultyProfile.Current.ScaleDamage(GlasswrightController.NovaDamage);
                 hp.TakeDamage(dmg);
                 HeroHits++;
-                DiabloJuice.OnPlayerHurt(hero.position, dmg);
+                Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
             }
         }
         DiabloJuice.OnBlast(transform.position);

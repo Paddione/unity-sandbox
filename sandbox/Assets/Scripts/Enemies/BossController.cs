@@ -153,8 +153,7 @@ public sealed class BossController : NetworkBehaviour
             var hp = hero.GetComponent<PlayerHealth>();
             int slam = DifficultyProfile.Current.ScaleDamage(SlamDamage);
             if (hp != null) hp.TakeDamage(slam, transform.position);
-            DiabloAudio.PlayHurt();
-            DiabloJuice.OnPlayerHurt(hero.position, slam);
+            Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, slam);
         }
         DiabloJuice.OnBlast(transform.position);
         if (phaseTwo) FireFan(hero);

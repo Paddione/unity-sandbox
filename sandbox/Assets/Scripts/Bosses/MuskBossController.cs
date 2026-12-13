@@ -191,7 +191,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         int dmg = DifficultyProfile.Current.ScaleDamage(RamDamage);
         var hp = hero.GetComponent<PlayerHealth>();
         if (hp != null) hp.TakeDamage(dmg, transform.position);
-        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
     }
 
     void ShowForm(BossForms.Form f)

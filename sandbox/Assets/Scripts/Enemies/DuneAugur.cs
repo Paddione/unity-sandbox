@@ -150,7 +150,7 @@ public sealed class ShardField : MonoBehaviour
         int dmg = DifficultyProfile.Current.ScaleDamage(Damage);
         hp.TakeDamage(dmg); // ground hazard: unblockable (no origin)
         HeroHits++;
-        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
         return false;
     }
 

@@ -340,7 +340,7 @@ public sealed class ZoneGate : MonoBehaviour
         // presentation S1+S2: cross-fade light grade + ambience bed + music on every gate.
         try { DiabloAmbience.ApplyZone(targetZone); } catch { }
         try { MusicDirector.Ensure().PlayZone(targetZone); } catch { }
-        try { DiabloAudio.PlayGate(); } catch { }
+        try { Feel.Fire(FeelEvent.ZoneChange, dest, hero, targetZone); } catch { } // thud, dust, fade + banner
         Debug.Log($"[Zone] Gate {gameObject.name} → zone {targetZone} (teleports={Teleports}).");
     }
 

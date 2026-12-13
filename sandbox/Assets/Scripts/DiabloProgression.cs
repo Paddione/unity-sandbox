@@ -35,6 +35,9 @@ public sealed class DiabloProgression : MonoBehaviour
     public CharacterSheet Sheet { get; private set; } = new CharacterSheet();
 
     public static int LevelUps;
+    /// <summary>sloplike-feel-polish seams: strongest level-up flash alpha and banner scale of the run.</summary>
+    public static float LastFlashPeak;
+    public static float LastBannerPeakScale;
     public static int XpGranted;
 
     Image xpFill;
@@ -212,8 +215,15 @@ public sealed class DiabloProgression : MonoBehaviour
         if (IsCompanion) return; // mirrored levels stay quiet: no save, no fanfare
         SaveService.SaveNow(gameObject); // S2 autosave: level-up
         Debug.Log($"[Diablo] Level up: {Level} (max life {(hp != null ? hp.MaxHP : 0f):0}).");
-        DiabloAudio.PlayLevelUp();
-        if (Application.isPlaying) StartCoroutine(LevelUpMoment());
+        Feel.Fire(FeelEvent.LevelUp, transform.position, gameObject); // sting, pillar, shake, LevelUpMoment
+    }
+
+    /// <summary>Start the level-up HUD sequence (Feel's UI channel). False outside play mode.</summary>
+    public bool PlayLevelUpMoment()
+    {
+        if (!Application.isPlaying || !isActiveAndEnabled) return false;
+        StartCoroutine(LevelUpMoment());
+        return true;
     }
 
     /// <summary>
@@ -247,14 +257,23 @@ public sealed class DiabloProgression : MonoBehaviour
     IEnumerator LevelUpMoment()
     {
         EnsureHud();
-        StartCoroutine(Tween(0.1f, t => SetAlpha(flash, 0.6f * (1f - OutCubic(t)))));
+        StartCoroutine(Tween(0.1f, t =>
+        {
+            float a = 0.6f * (1f - OutCubic(t));
+            SetAlpha(flash, a);
+            LastFlashPeak = Mathf.Max(LastFlashPeak, a);
+        }));
         yield return new WaitForSecondsRealtime(0.05f);
         banner.text = Loc.F("hud.levelup.title", Level);
         bannerSub.text = Loc.F("hud.levelup.gains", LifePerLevel, CharacterSheet.AttributesPerLevel);
         banner.enabled = true;
         bannerSub.enabled = true;
-        DiabloAmbience.LevelPillar(transform.position);
-        StartCoroutine(Tween(0.35f, t => banner.rectTransform.localScale = Vector3.one * OutBack(t)));
+        StartCoroutine(Tween(0.35f, t =>
+        {
+            float k = OutBack(t);
+            banner.rectTransform.localScale = Vector3.one * k;
+            LastBannerPeakScale = Mathf.Max(LastBannerPeakScale, k);
+        }));
         yield return new WaitForSecondsRealtime(0.35f);
         shownFill = 0f; // refill from empty: the new level starts its own bar
         TweenFill(Fill);
@@ -427,5 +446,7 @@ public sealed class DiabloProgression : MonoBehaviour
     {
         LevelUps = 0;
         XpGranted = 0;
+        LastFlashPeak = 0f;
+        LastBannerPeakScale = 0f;
     }
 }

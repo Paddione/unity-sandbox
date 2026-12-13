@@ -1040,6 +1040,8 @@ public sealed class SessionAutoplay : MonoBehaviour
         result.difficulty = DifficultyProfile.Current.name;
         result.classId = RunProfile.ClassId;
         result.actOneComplete = RunProfile.Act.ActOneComplete;
+        result.feel = AutoplayResult.FeelTotals.Capture();
+        Debug.Log($"[Feel] {Feel.Summary()}"); // sloplike-feel-polish: channels per event on this machine
         if (coopLead)
         {
             result.nextRunKindled = AutoplayResult.PrepareKindledCampaign();

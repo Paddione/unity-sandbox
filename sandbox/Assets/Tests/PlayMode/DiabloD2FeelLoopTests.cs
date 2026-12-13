@@ -167,11 +167,11 @@ public class DiabloD2FeelLoopTests
         Assert.IsNotNull(globe, "First hero must bring up the life globe.");
         Assert.AreEqual(1f, globe.TestFillAmount, 0.001f, "Full HP fills the globe.");
         health.TakeDamage(health.MaxHP * 0.5f);
-        yield return null;
+        yield return new WaitForSecondsRealtime(BarGlide.GlideSeconds + 0.1f); // the globe glides (sloplike-feel-polish)
         Assert.AreEqual(0.5f, globe.TestFillAmount, 0.001f, "Globe drains with HP.");
         Assert.IsFalse(globe.TestDeathNoticeShown);
         health.DieAndRespawn();
-        yield return null;
+        yield return new WaitForSecondsRealtime(BarGlide.GlideSeconds + 0.1f);
         Assert.IsTrue(globe.TestDeathNoticeShown, "Respawn must say the hero died.");
         Assert.AreEqual(1f, globe.TestFillAmount, 0.001f, "Respawn refills the globe.");
     }

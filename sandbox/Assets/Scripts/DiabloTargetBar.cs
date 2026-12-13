@@ -17,6 +17,9 @@ public sealed class DiabloTargetBar : MonoBehaviour
     Text tierBadge;
     Text pctText;
     Image fill;
+    Image chip;
+    readonly BarGlide glide = new BarGlide(); // sloplike-feel-polish D3/D4
+    EnemyHealth glidingFor;
     RectTransform targetPanel;
     CanvasGroup targetGroup;
 
@@ -27,6 +30,9 @@ public sealed class DiabloTargetBar : MonoBehaviour
     Text bossNameText;
     Text bossPhaseText;
     Image bossFill;
+    Image bossChip;
+    readonly BarGlide bossGlide = new BarGlide();
+    EnemyHealth bossGlidingFor;
     EnemyHealth trackedBoss;
     float nextBossScan;
 
@@ -67,7 +73,10 @@ public sealed class DiabloTargetBar : MonoBehaviour
         SetVisible(true);
         nameText.text = DisplayName(target.gameObject);
         nameText.color = TierColor(health.tier);
-        fill.fillAmount = health.HPFraction();
+        if (glidingFor != health) { glide.Snap(health.HPFraction()); glidingFor = health; }
+        else glide.Tick(health.HPFraction(), Time.unscaledDeltaTime);
+        fill.fillAmount = glide.Shown;
+        chip.fillAmount = glide.Chip;
         if (pctText != null) pctText.text = PercentText(health.HPFraction());
         if (tierBadge != null)
         {
@@ -198,7 +207,10 @@ public sealed class DiabloTargetBar : MonoBehaviour
         ShowBoss(true);
         bossNameText.text = DisplayName(trackedBoss.name).ToUpperInvariant();
         bossPhaseText.text = PhaseLabel(trackedBoss);
-        bossFill.fillAmount = trackedBoss.HPFraction();
+        if (bossGlidingFor != trackedBoss) { bossGlide.Snap(trackedBoss.HPFraction()); bossGlidingFor = trackedBoss; }
+        else bossGlide.Tick(trackedBoss.HPFraction(), Time.unscaledDeltaTime);
+        bossFill.fillAmount = bossGlide.Shown;
+        bossChip.fillAmount = bossGlide.Chip;
         return true;
     }
 
@@ -209,6 +221,12 @@ public sealed class DiabloTargetBar : MonoBehaviour
         if (targetPanel != null) targetPanel.anchoredPosition = new Vector2(0f, on ? -84f : -12f);
         RefreshCanvas();
     }
+
+    /// <summary>sloplike-feel-polish seams: shown and chip fractions of the target and boss bars.</summary>
+    public float TargetShown => fill != null ? fill.fillAmount : -1f;
+    public float TargetChip => chip != null ? chip.fillAmount : -1f;
+    public float BossShown => bossFill != null ? bossFill.fillAmount : -1f;
+    public float BossChip => bossChip != null ? bossChip.fillAmount : -1f;
 
     /// <summary>Test seam (strikeCount precedent): shown fill, -1 when unbuilt.</summary>
     public float TestFillAmount => fill != null ? fill.fillAmount : -1f;
@@ -263,6 +281,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
 
         var bgRect = HudChrome.Bar(panelGo.transform, "BarBg", new Vector2(600f, 18f), DiabloPalette.Blood, out fill);
         fill.gameObject.name = "BarFill";
+        chip = BarGlide.MakeChip(fill, DiabloPalette.BarChip);
         bgRect.anchorMin = bgRect.anchorMax = bgRect.pivot = new Vector2(0.5f, 0f);
         bgRect.anchoredPosition = new Vector2(0f, 10f);
         pctText = DiabloUIFactory.MakeText(bgRect, "BarPct", "", 13, Color.white, TextAnchor.MiddleCenter, font: DiabloUIFactory.BodyFont);
@@ -326,6 +345,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         var fr = f.GetComponent<RectTransform>();
         fr.anchorMin = Vector2.zero; fr.anchorMax = Vector2.one;
         fr.offsetMin = new Vector2(1f, 1f); fr.offsetMax = new Vector2(-1f, -1f);
+        bossChip = BarGlide.MakeChip(bossFill, DiabloPalette.BarChip);
         bossPanel.SetActive(false);
     }
 

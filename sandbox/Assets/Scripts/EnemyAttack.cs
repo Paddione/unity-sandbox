@@ -216,16 +216,15 @@ public sealed class EnemyAttack : MonoBehaviour
         int thorns = heroEq != null ? heroEq.ThornsDamage() : 0;
         var self = GetComponent<EnemyHealth>();
         if (thorns > 0 && self != null) self.TakeDamage(thorns);
-        DiabloAudio.PlayHurt();
-        DiabloJuice.OnPlayerHurt(hero.position, dealt);
+        Feel.Fire(FeelEvent.PlayerHurt, hero.position, hero.gameObject, dealt);
         if (hp.CurrentHP <= 0f)
         {
             var comp = hp.GetComponent<PartyCompanion>();
             if (comp != null) comp.Die(); // AI waits out death at camp, then rejoins (S4)
             else
             {
+                Feel.Fire(FeelEvent.PlayerDeath, hero.position, hero.gameObject); // before the respawn moves the hero
                 hp.DieAndRespawn();
-                DiabloAudio.PlayPlayerDeath();
             }
         }
     }

@@ -93,7 +93,7 @@ public sealed class AffixBlast : MonoBehaviour
                 hp.TakeDamage(dmg, transform.position);
                 if (PlayerHealth.EvadedThisFrame) continue;
                 EliteAffix.BlastHits++;
-                DiabloJuice.OnPlayerHurt(hp.transform.position, dmg);
+                Feel.Fire(FeelEvent.PlayerHurt, hp.transform.position, null, dmg);
             }
         Destroy(gameObject);
     }

@@ -19,6 +19,9 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
 
     Canvas canvas;
     Image fill;
+    Image lifeChip; // sloplike-feel-polish D4: pale trail of the life a hit just took
+    readonly BarGlide glide = new BarGlide();
+    GameObject glidingFor;
     Text label;
     Text deathNotice;
     Text deathSub;
@@ -43,6 +46,15 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
     public bool TestShieldChipShown => shieldChip != null && shieldChip.activeSelf;
     public string TestGoldText => goldText != null ? goldText.text : null;
     public static DiabloLifeGlobe Instance => instance;
+    /// <summary>sloplike-feel-polish seams: shown life and chip fractions.</summary>
+    public float ShownFill => fill != null ? fill.fillAmount : 0f;
+    public float ChipFill => lifeChip != null ? lifeChip.fillAmount : 0f;
+
+    /// <summary>Gold counter pops 1 → 1.25 → 1 on a gold pickup (sloplike-feel-polish D3).</summary>
+    public static void PopGold()
+    {
+        if (instance != null && instance.goldText != null) FeelPop.On(instance.goldText.transform);
+    }
 
     public static void Ensure()
     {
@@ -77,7 +89,11 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         if (health == null) return;
         float max = health.MaxHP;
         float cur = health.CurrentHP;
-        fill.fillAmount = max > 0f ? cur / max : 0f;
+        float frac = max > 0f ? cur / max : 0f;
+        if (glidingFor != hero) { glide.Snap(frac); glidingFor = hero; }
+        else glide.Tick(frac, Time.unscaledDeltaTime);
+        fill.fillAmount = glide.Shown;
+        lifeChip.fillAmount = glide.Chip;
         label.text = $"{Mathf.CeilToInt(cur)} / {Mathf.CeilToInt(max)}";
         UpdateDeathVeil(Time.time - PlayerHealth.LastDeathTime);
 
@@ -192,6 +208,7 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         fill.fillMethod = Image.FillMethod.Vertical;
         fill.fillOrigin = (int)Image.OriginVertical.Bottom;
         Center(fill.rectTransform, Size);
+        lifeChip = BarGlide.MakeChip(fill, DiabloPalette.BarChip);
 
         var sheen = MakeImage(rim.transform, "GlobeSheen", disc, DiabloPalette.GlobeSheen);
         Place(sheen.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-Size * 0.17f, Size * 0.2f), Size * 0.34f);

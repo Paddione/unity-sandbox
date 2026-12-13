@@ -177,7 +177,7 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         int dmg = DifficultyProfile.Current.ScaleDamage(RamDamage);
         var hp = hero.GetComponent<PlayerHealth>();
         if (hp != null) hp.TakeDamage(dmg, transform.position);
-        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
     }
 
     void EnterRam(RamState s, float now)

@@ -67,6 +67,8 @@ public static class DiabloPalette
     public static readonly Color UniqueInk = new Color(1f, 0.82f, 0.55f, 1f);          // unique item silhouettes
     public static readonly Color BossBarTrack = new Color(0.16f, 0.04f, 0.04f, 1f);
     public static readonly Color BossBarFill = new Color(0.92f, 0.36f, 0.10f, 1f);    // ember: apart from the red target bar
+    /// <summary>sloplike-feel-polish D4: pale chip trail behind life, target and boss bars.</summary>
+    public static readonly Color BarChip = new Color(0.96f, 0.86f, 0.62f, 0.85f);
     public static readonly Color RejectTint = new Color(1f, 0.35f, 0.3f, 1f);          // inventory drop feedback
     public static readonly Color AcceptTint = new Color(0.55f, 1f, 0.55f, 1f);
     public static readonly Color DimTint = new Color(0.55f, 0.55f, 0.55f, 1f);

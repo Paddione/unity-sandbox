@@ -446,3 +446,8 @@ Audio/SloplikeAudioMix.cs	Music
 Audio/SloplikeAudioMix.cs	SFX
 Audio/SloplikeAudioMix.cs	UI
 Audio/SloplikeAudioMix.cs	Voice
+DiabloShotCheck.cs	DONE {index} feel shots
+DiabloShotCheck.Feel.cs	feel: {Feel.Summary()} flashes={FeelHud.Flashes} banners={FeelHud.Banners}
+DiabloShotCheck.Feel.cs	feel: FAIL no husk in scene
+DiabloShotCheck.Feel.cs	Lantern Hold
+Feel/FeelCatalog.cs	blood spray + hit ring, damage number, flash + hit pause + punch, trauma 0.22 (crit 0.4)

@@ -83,7 +83,7 @@ public sealed class ThrallBlast : MonoBehaviour
                 int dmg = DifficultyProfile.Current.ScaleDamage(CinderThrall.BlastDamage);
                 hp.TakeDamage(dmg, transform.position);
                 HeroHits++;
-                DiabloJuice.OnPlayerHurt(hero.transform.position, dmg);
+                Feel.Fire(FeelEvent.PlayerHurt, hero.transform.position, null, dmg);
             }
         }
         DiabloJuice.OnBlast(transform.position);

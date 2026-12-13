@@ -115,6 +115,6 @@ public sealed class Leaper : MonoBehaviour
         hp.TakeDamage(dmg, Target);
         if (PlayerHealth.EvadedThisFrame) return;
         HeroHits++;
-        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
     }
 }

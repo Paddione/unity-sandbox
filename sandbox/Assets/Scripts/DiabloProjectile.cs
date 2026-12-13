@@ -329,7 +329,7 @@ public sealed class DiabloProjectile : MonoBehaviour
             if (!hit) continue;
             hero.TakeDamage(dmg, point);
             HeroHits++;
-            if (Application.isPlaying) DiabloJuice.OnPlayerHurt(hero.transform.position, dmg);
+            if (Application.isPlaying) Feel.Fire(FeelEvent.PlayerHurt, hero.transform.position, null, dmg);
         }
     }
 

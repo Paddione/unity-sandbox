@@ -29,6 +29,10 @@ SERVER_OVER = "[Server] session over"
 SERVER_ADOPTS = "[Difficulty] server adopts"
 
 
+# sloplike-feel-polish K4: every client must play every feedback channel itself.
+FEEL_CHANNELS = ("vfx", "sound", "motion", "ui", "camera")
+
+
 def fell_last(kills: list[str]) -> bool:
     acts = set()
     for k in kills or []:
@@ -62,6 +66,13 @@ def judge(session: Path, difficulty: str) -> dict:
             problems.append(f"{name}: Kindled not unlocked")
         if not d.get("kindledSaved"):
             problems.append(f"{name}: Kindled unlock not in the save")
+        feel = d.get("feel")
+        if not isinstance(feel, dict):
+            problems.append(f"{name}: no feel counters in the result")
+        else:
+            silent = [ch for ch in FEEL_CHANNELS if not feel.get(ch)]
+            if silent:
+                problems.append(f"{name}: feel channels never ran: {','.join(silent)}")
         if str(d.get("difficulty", "")).lower() != difficulty.lower():
             problems.append(f"{name}: difficulty {d.get('difficulty')} (want {difficulty})")
 
@@ -109,7 +120,7 @@ def judge(session: Path, difficulty: str) -> dict:
         "clients": {
             n: {k: d.get(k) for k in ("role", "classId", "exit", "exceptions", "difficulty",
                                       "finalBossDefeated", "kindledUnlocked", "kindledSaved",
-                                      "nextRunKindled", "duration_s")}
+                                      "nextRunKindled", "duration_s", "feel")}
             for n, d in clients.items()
         },
     }

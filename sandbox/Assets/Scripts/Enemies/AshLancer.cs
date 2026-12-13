@@ -93,7 +93,7 @@ public sealed class AshLancer : MonoBehaviour
                         int dmg = DifficultyProfile.Current.ScaleDamage(ChargeDamage);
                         var hp = hero.GetComponent<PlayerHealth>();
                         if (hp != null) hp.TakeDamage(dmg, transform.position);
-                        DiabloJuice.OnPlayerHurt(hero.position, dmg);
+                        Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
                     }
                 }
                 if (charged >= ChargeLength - 0.001f) Enter(State.Exhausted, now, chargeDir);

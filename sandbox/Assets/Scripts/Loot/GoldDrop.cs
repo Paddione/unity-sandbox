@@ -49,16 +49,17 @@ public static class GoldDrop
         if (player != null && player.IsSpawned && nm != null && nm.IsListening)
         {
             if (!player.GrantPickupGold(amount)) return false;
+            // the owner's client answers with the pickup chime (SendItemState lootSound)
+            DiabloJuice.ShowText(at + Vector3.up * 2.0f, Loc.F("hud.gold.gain", amount), DiabloPalette.TrimGold);
         }
         else
         {
             var eq = hero.GetComponent<Equipment>();
             Wallet.EnsureWallet(hero).Add(Equipment.ApplyGoldFind(amount, eq != null ? eq.GoldFindPct() : 0f));
-            DiabloAudio.PlayGold();
+            Feel.Fire(FeelEvent.Gold, at, hero, amount); // clink, glint, +N, counter pop
         }
         Awards++;
         AwardedRaw += amount;
-        DiabloJuice.ShowText(at + Vector3.up * 2.0f, Loc.F("hud.gold.gain", amount), DiabloPalette.TrimGold);
         Debug.Log($"[Gold] Credited {amount} gold to {hero.name}.");
         return true;
     }

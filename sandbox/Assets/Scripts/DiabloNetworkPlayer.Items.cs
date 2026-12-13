@@ -212,7 +212,7 @@ public sealed partial class DiabloNetworkPlayer
 
     void RefreshOwnedItemState(string stock, bool lootSound)
     {
-        if (lootSound) DiabloAudio.PlayLoot();
+        if (lootSound) Feel.Fire(FeelEvent.Pickup, transform.position, gameObject);
         var health = GetComponent<PlayerHealth>();
         health?.Refresh();
         var vendor = GetComponent<DiabloVendorUI>();

@@ -100,11 +100,15 @@ public sealed class EnemyHealth : NetworkBehaviour
             if (!dead)
             {
                 dead = true;
-                DiabloJuice.OnEnemyDeath(transform.position);
+                Feel.Fire(FeelEvent.EnemyDeath, transform.position, gameObject);
             }
             return;
         }
-        if (newV < oldV) PlayHitReaction(); // heals (Flickerin) mirror without a flinch
+        if (newV < oldV) // heals (Flickerin) mirror without a flinch
+        {
+            PlayHitReaction();
+            Feel.Note(FeelEvent.Hit, FeelChannel.Motion); // the client's share of the hit (numbers come by RPC)
+        }
     }
 
     /// <summary>
@@ -148,7 +152,7 @@ public sealed class EnemyHealth : NetworkBehaviour
             if (relay != null && netObj != null && netObj.IsSpawned)
             {
                 relay.SubmitAttackServerRpc(netObj.NetworkObjectId, amount);
-                DiabloJuice.OnEnemyHit(transform.position, amount, crit); // attacker sees own numbers
+                Feel.Fire(FeelEvent.Hit, transform.position, null, amount, crit); // attacker sees own numbers
                 return;
             }
         }
@@ -206,7 +210,7 @@ public sealed class EnemyHealth : NetworkBehaviour
         hp -= amount;
         DamageDealt += amount;
         if (IsSpawned && IsServer) NetHP.Value = Mathf.Max(hp, 0);
-        DiabloJuice.OnEnemyHit(transform.position, amount, crit);
+        Feel.Fire(FeelEvent.Hit, transform.position, gameObject, amount, crit); // + flinch while alive
         // S3: host replicates the number including the crit flag; clients
         // never apply locally (early return above), they only render this.
         if (IsSpawned && NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer)
@@ -220,15 +224,13 @@ public sealed class EnemyHealth : NetworkBehaviour
             Die();
             return;
         }
-        PlayHitReaction();
     }
 
     void Die()
     {
         dead = true;
         HusksKilled++;
-        DiabloAudio.PlayDeath();
-        DiabloJuice.OnEnemyDeath(transform.position);
+        Feel.Fire(FeelEvent.EnemyDeath, transform.position, gameObject);
         DiabloProgression.AwardKill(tier, transform.position);
         GearUniqueEffects.OnKill(DiabloJuice.StrikerThisFrame(), transform.position);
         StoryDirector.BookKill(gameObject.name);

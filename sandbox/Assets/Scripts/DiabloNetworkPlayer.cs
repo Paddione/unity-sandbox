@@ -658,7 +658,7 @@ public sealed partial class DiabloNetworkPlayer : NetworkBehaviour
     void BroadcastHitClientRpc(Vector3 at, int amount, bool crit)
     {
         if (IsServer) return;
-        DiabloJuice.OnEnemyHit(at, amount, crit);
+        Feel.Fire(FeelEvent.Hit, at, null, amount, crit);
     }
 
     /// <summary>Anchor slack for skill intents (lag + cursor aim, mirrors cast visuals).</summary>

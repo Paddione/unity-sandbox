@@ -125,7 +125,10 @@ public sealed class LootDrop : MonoBehaviour, IUsable
         // S5: ground sprite of the concrete item + rarity glow behind it.
         LootDropView.ShowOn(gameObject, item);
         if (PresentationVfx.ShouldBeamFor(item.rarity))
+        {
             PresentationVfx.RareBeam(transform.position, item.rarity);
+            Feel.Fire(FeelEvent.RareDrop, transform.position, gameObject, (int)item.rarity);
+        }
     }
 
     internal static void RecordPickup()
@@ -145,7 +148,7 @@ public sealed class LootDrop : MonoBehaviour, IUsable
         var inv = hero.GetComponent<Inventory>();
         if (inv != null && inv.Add(item))
         {
-            DiabloAudio.PlayLoot();
+            Feel.Fire(FeelEvent.Pickup, hero.transform.position, hero, label: ItemLabel(item));
             return;
         }
         var eq = hero.GetComponent<Equipment>();
@@ -283,7 +286,7 @@ public sealed class LootDrop : MonoBehaviour, IUsable
         }
         collected = true;
         RecordPickup();
-        DiabloAudio.PlayLoot();
+        Feel.Fire(FeelEvent.Pickup, hero.transform.position, hero, label: ItemLabel(item));
         var col = GetComponent<Collider>();
         if (col != null) col.enabled = false;
         foreach (var n in new[] { "LootVisual", "LootBall", "ItemIcon", "RarityGlow", "GroundGlow", "BallMesh" })

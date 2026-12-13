@@ -247,5 +247,6 @@ public sealed class PlayerHealth : MonoBehaviour
         Deaths++;
         LastDeathTime = Time.time;
         Debug.Log("[Diablo] Hero died — respawned at Lantern Hold.");
+        Feel.Fire(FeelEvent.Respawn, pos, gameObject);
     }
 }

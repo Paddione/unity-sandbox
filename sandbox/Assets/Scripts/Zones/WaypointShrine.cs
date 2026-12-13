@@ -100,6 +100,7 @@ public sealed class WaypointShrine : MonoBehaviour, IUsable
         var target = Find(id);
         if (target == null || hero == null || !Destinations().Contains(target)) return false;
         ZoneTravel.TeleportHero(hero, target.Arrival);
+        Feel.Fire(FeelEvent.WaypointTravel, target.Arrival, hero, target.zone, label: Loc.Display(target.displayName));
         try
         {
             if (target.shrineId == "Town") MusicDirector.Ensure().PlayTown();

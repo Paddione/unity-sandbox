@@ -105,6 +105,15 @@ public static class DiabloJuice
         AddTrauma(at, 0.55f);
     }
 
+    /// <summary>Gold sparks (loot, level-up, shrines; sloplike-feel-polish).</summary>
+    public static void Glint(Vector3 at, int count, float speed = 3f) => Burst(at, count, CritSparks, speed, 0.6f);
+
+    /// <summary>Bone-grey dust puff (arrivals, deaths).</summary>
+    public static void Dust(Vector3 at, int count) => Burst(at + Vector3.up * 0.3f, count, BoneDust, 2.2f, 0.9f);
+
+    /// <summary>Blood spray without trauma.</summary>
+    public static void Spray(Vector3 at, int count) => Burst(at, count, BloodSpray, 3.6f, 0.7f);
+
     /// <summary>Loot or XP text that is not damage (e.g. "+12 XP").</summary>
     public static void ShowText(Vector3 at, string text, Color color, float scale = 0.85f) =>
         ShowNumber(at, text, color, scale);

@@ -503,6 +503,12 @@ public sealed class StoryDirector : MonoBehaviour
         return plan;
     }
 
+    static void FireQuestComplete()
+    {
+        var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
+        Feel.Fire(FeelEvent.QuestComplete, hero != null ? hero.transform.position : Vector3.zero, hero);
+    }
+
     /// <summary>Host/solo talk booking (also the ServerRpc target on the host).</summary>
     public static void BookTalkLocal(string npc)
     {
@@ -511,7 +517,7 @@ public sealed class StoryDirector : MonoBehaviour
         switch (plan.kind)
         {
             case StoryTalkKind.Offer: State.Accept(plan.questId); break;
-            case StoryTalkKind.TurnIn: if (State.TurnIn(plan.questId)) DiabloAudio.PlayQuest(); break;
+            case StoryTalkKind.TurnIn: if (State.TurnIn(plan.questId)) FireQuestComplete(); break;
             case StoryTalkKind.Talk: State.Apply(StoryObjectiveType.Talk, npc); break;
         }
         State.Refresh(RunProfile.Act, CatchUpHere);
