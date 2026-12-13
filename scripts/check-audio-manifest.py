@@ -53,7 +53,8 @@ def main():
     # Wired callers: the once-silent events must stay wired.
     callers = {
         "PlayHeal": "sandbox/Assets/Scripts/DiabloSkills.cs",
-        "PlayQuest": "sandbox/Assets/Scripts/Story/StoryDirector.cs",
+        # sloplike-feel-polish: StoryDirector fires FeelEvent.QuestComplete (FeelCatalogTests), Feel plays the cue.
+        "PlayQuest": "sandbox/Assets/Scripts/Feel/Feel.cs",
         "PlayShrine": "sandbox/Assets/Scripts/Zones/WaypointShrine.cs",
         "PlayBlock": "sandbox/Assets/Scripts/PlayerHealth.cs",
         "PlayFootstep": "sandbox/Assets/Scripts/DiabloClickController.cs",
