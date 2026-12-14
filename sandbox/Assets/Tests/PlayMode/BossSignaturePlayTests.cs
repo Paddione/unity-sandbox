@@ -234,7 +234,8 @@ public class BossSignaturePlayTests
         var behind = jensen.transform.position - jensen.transform.forward * 2f;
         for (int i = 0; i < JensenBossController.BackHitsPerGpu; i++) jensen.Filter(5, behind);
         Assert.AreEqual(2, jensen.GpusLeft);
-        Assert.AreEqual(3, jensen.KeynoteDamage);
+        Assert.AreEqual(Mathf.CeilToInt(BalanceTable.JensenKeynoteDamage * 2f / JensenBossController.GpuCount), jensen.KeynoteDamage);
+        Assert.Less(jensen.KeynoteDamage, BalanceTable.JensenKeynoteDamage, "one GPU down, a weaker keynote");
         jensen.Filter(5, jensen.transform.position + jensen.transform.forward * 2f);
         Assert.AreEqual(2, jensen.GpusLeft, "frontal hits leave the GPUs running");
         for (int i = 0; i < 2 * JensenBossController.BackHitsPerGpu; i++) jensen.Filter(5, behind);

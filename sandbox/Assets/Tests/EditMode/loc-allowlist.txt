@@ -464,6 +464,11 @@ Feel/FeelCatalog.cs	death cue, blood + bone burst, red veil flash, trauma 0.7
 Feel/FeelCatalog.cs	warm chime, glint at the camp, fade from black
 Bosses/AltmanBossController.cs	RAM Stick_
 Bosses/BossSignatures.cs	above 50 %: please-slower fields
+Bosses/BossSignatures.cs	human form: keynote heat cone from the back GPUs
+Bosses/BossSignatures.cs	Leviathan: the-more-you-buy pulse grows with hits taken
+Bosses/BossSignatures.cs	phase 1: slam, slam, slam, then an AFK window taking extra damage
+Bosses/BossSignatures.cs	phase 2: account switch to one of three spots, two decoys
+Bosses/BossSignatures.cs	RAM form: hoard ring locks the flask
 Bosses/BossSignatures.cs	below 50 %: memory-stick pillars make him grow
 Bosses/BossSignatures.cs	below 50 %: safety-report walls refuse skills
 Bosses/BossSignatures.cs	above 60 %: tweet salvos land after a Mars ping

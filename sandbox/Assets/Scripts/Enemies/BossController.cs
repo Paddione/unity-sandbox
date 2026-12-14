@@ -358,7 +358,7 @@ public static class AbbotAfkMarker
         tm.characterSize = 0.06f;
         tm.anchor = TextAnchor.MiddleCenter;
         tm.color = new Color(0.7f, 0.9f, 1f);
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var font = DiabloUIFactory.DisplayFont; // art bible font, never the engine default
         if (font != null)
         {
             tm.font = font;
