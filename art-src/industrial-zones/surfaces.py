@@ -80,6 +80,38 @@ def bake(name, construction, base, signal):
         marking |= trace | ((u-.30)**2+(v-.30)**2 < .045**2)
     grain = np.random.default_rng(sum(name.encode())).normal(0, .012, (size,size))
     level = 1 + grain + .025*np.sin(2*np.pi*y*64)
+    if construction == "deck" or name == "CrucibleWafer":
+        # Chamfered service hatches with a directional lip and grime in the joint.
+        a, b = abs(u-.5), abs(v-.5)
+        inset = np.maximum.reduce([a, b, (a+b+.10)/2])
+        level *= 1 - .20*np.exp(-edge*24) + .07*(u-v)
+        level[inset < .365] *= .91
+        recess |= abs(inset-.37) < .008
+        rim |= (abs(inset-.355) < .006) & (v > u)
+        if name == "FenMoor":
+            recess |= (a < .20) & (abs(v-.24) < .055) & ((u*18)%1 < .48)
+        elif name == "CryptFlagstone":
+            # Twin cold-storage rails and a bank of barcode slots.
+            recess |= (abs(a-.255) < .035) & (b < .27)
+            marking = (abs(a-.255) < .009) & (b < .245) & (v% .24 > .035)
+            recess |= (a < .12) & (abs(v-.72) < .046) & (u% .038 < .017)
+        elif name == "KilnBasalt":
+            channel = abs(v-.27-.42*a)
+            recess |= (channel < .068) & (a < .31)
+            marking = (channel < .022) & (a < .29) & (a > .025)
+            level *= 1 + .26*np.exp(-channel*12)
+        elif name == "BarrensSand":
+            facet = a + b
+            recess |= abs(facet-.29) < .012
+            level[facet < .28] *= .78
+            level[(facet < .28) & (u > v)] *= 1.18
+            marking = (abs(facet-.23) < .014) & (b > .045)
+        else:
+            # Nested contacts around each die. Leave dark gaps between traces.
+            recess |= (np.maximum(a,b) < .18)
+            marking = (abs(np.maximum(a,b)-.13) < .012)
+            marking |= (a < .09) & (b < .32) & (b > .17) & (u% .07 < .016)
+            marking |= (b < .09) & (a < .32) & (a > .17) & (v% .07 < .016)
     level[recess] *= .44
     level[rim] *= 1.16
     level[screws] *= .49
@@ -90,7 +122,8 @@ def bake(name, construction, base, signal):
     save_map(textures/f"{name}_Height.png", height[:,:,None])
     emission = textures/f"{name}_Emission.png"
     if name in {"KilnBasalt", "PortalVeil", "WaystoneRune", "CrucibleWafer", "CrucibleRack", "RobotLamp"}:
-        save_map(emission, marking[:,:,None]*rgb(signal))
+        strength = .66 if name == "CrucibleWafer" else 1.0
+        save_map(emission, marking[:,:,None]*rgb(signal)*strength)
 
 
 only = set(__import__("os").environ.get("SURFACES_ONLY", "").split(",")) - {""}
