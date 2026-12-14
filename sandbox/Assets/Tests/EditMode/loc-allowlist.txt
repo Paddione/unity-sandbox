@@ -473,3 +473,19 @@ Bosses/BossSignatures.cs	below 50 %: memory-stick pillars make him grow
 Bosses/BossSignatures.cs	below 50 %: safety-report walls refuse skills
 Bosses/BossSignatures.cs	above 60 %: tweet salvos land after a Mars ping
 Bosses/BossSignatures.cs	car form below 60 %: the ram disengages and drifts off the lane
+Bosses/BossSignatures.cs	RingTelegraph
+Bosses/BossSignatures.cs	WallTelegraph
+DiabloShotCheck.BossSignatures.cs	 (signature shot)
+DiabloShotCheck.BossSignatures.cs	boss-signature: abbot afk={c.Afk(Time.time)} windows={BossController.AfkWindows}
+DiabloShotCheck.BossSignatures.cs	boss-signature: abbot swaps={BossController.Swaps} decoys={AccountDecoy.Shown}
+DiabloShotCheck.BossSignatures.cs	boss-signature: altman pillars={c.LivePillars} scale={altman.transform.localScale.x:F2}
+DiabloShotCheck.BossSignatures.cs	boss-signature: FAIL no boss 
+DiabloShotCheck.BossSignatures.cs	boss-signature: jensen gpus={c.GpusLeft} pulses={JensenBossController.RampPulses}
+DiabloShotCheck.BossSignatures.cs	boss-signature: maude skillsLocked={HeroDebuffs.SkillsLocked(hero.gameObject)}
+DiabloShotCheck.BossSignatures.cs	boss-signature: maude slow={HeroDebuffs.MoveFactor(hero.gameObject):F2}
+DiabloShotCheck.BossSignatures.cs	boss-signature: musk fsd={c.FsdOff} disengages={MuskBossController.FsdDisengages}
+DiabloShotCheck.BossSignatures.cs	boss-signature: musk hp={(mhp != null ? mhp.HPFraction() : -1f):0.00} phaseTwo={c.PhaseTwo}
+DiabloShotCheck.BossSignatures.cs	boss-signature: musk salvos={MuskBossController.TweetSalvos}
+DiabloShotCheck.BossSignatures.cs	boss-signature: staged 
+DiabloShotCheck.cs	DONE {index} boss-signature shots
+Enemies/BossController.cs	AFK
