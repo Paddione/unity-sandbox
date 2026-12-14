@@ -30,13 +30,13 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
     // cone, none left stops it); the Leviathan answers hits taken with the
     // the-more-you-buy pulse that grows with HeatGlow and resets after it lands.
     public const float AggroRange = 14f;
-    public const float KeynoteInterval = 5f;
+    public const float KeynoteInterval = 4f;
     public const float KeynoteWindup = 0.9f;
     public const float KeynoteLength = 8f;
     public const float KeynoteHalfAngle = 30f;
     public const int GpuCount = 3;
     public const int BackHitsPerGpu = 3;
-    public const float RampInterval = 6f;
+    public const float RampInterval = 5f;
     public const float RampWindup = 1.1f;
     public const float RampRadius = 4.5f;
     public const int RampHitsPerPoint = 3;

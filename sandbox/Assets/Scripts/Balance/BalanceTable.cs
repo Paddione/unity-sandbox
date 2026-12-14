@@ -30,10 +30,10 @@ public static class BalanceTable
     /// <summary>Maude safety wall on landing.</summary>
     public const int MaudeWallDamage = 10;
     /// <summary>Jensen keynote cone with all three back GPUs running.</summary>
-    public const int JensenKeynoteDamage = 4;
+    public const int JensenKeynoteDamage = 7; // 4 left boss5 under the Normal band (0.08 HP/min, 2026-12-14)
     /// <summary>Jensen ramp pulse: base and cap (the-more-you-buy grows it by hits taken).</summary>
-    public const int JensenRampBase = 2;
-    public const int JensenRampCap = 9;
+    public const int JensenRampBase = 3;
+    public const int JensenRampCap = 12;
 
     /// <summary>
     /// Kill XP multiplier by zone (<see cref="ActProgress"/> index). Before this the hero
