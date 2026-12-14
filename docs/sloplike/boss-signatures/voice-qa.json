@@ -37,7 +37,7 @@
   "cer": 0.0,
   "text": "Falscher Account. Ich hab noch elf andere. Alle mit Häkchen.",
   "spoken": "Falscher Account. Ich hab noch elf andere. Alle mit Häkchen.",
-  "heard": "Falscher Account, ich hab noch elf andere, alle mit Häkchen!"
+  "heard": "Falscher Account! Ich hab noch elf andere, alle mit Häkchen!"
  },
  {
   "key": "bark.musk.fsd",
@@ -45,7 +45,7 @@
   "cer": 0.0,
   "text": "Volles autonomes Fahren! Ab jetzt. Fast. Nächstes Jahr ganz bestimmt.",
   "spoken": "Volles autonomes Fahren! Ab jetzt. Fast. Nächstes Jahr ganz bestimmt.",
-  "heard": "Volles autonomes Fahren? Ab jetzt fast, nächstes Jahr ganz bestimmt!"
+  "heard": "Volles autonomes Fahren? Ab jetzt fast, nächstes Jahr ganz bestimmt."
  },
  {
   "key": "bark.musk.tweets",
