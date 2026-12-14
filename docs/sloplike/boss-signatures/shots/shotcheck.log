@@ -1,0 +1,15 @@
+[ShotCheck] boss-signature: staged Hollow Abbot
+[ShotCheck] boss-signature: abbot afk=True windows=1
+[ShotCheck] boss-signature: abbot swaps=1 decoys=2
+[ShotCheck] boss-signature: staged Musk
+[ShotCheck] boss-signature: musk salvos=2
+[ShotCheck] boss-signature: musk hp=0,50 phaseTwo=False
+[ShotCheck] boss-signature: musk fsd=True disengages=1
+[ShotCheck] boss-signature: staged The Glasswright
+[ShotCheck] boss-signature: altman pillars=3 scale=2,99
+[ShotCheck] boss-signature: staged Thewes
+[ShotCheck] boss-signature: maude slow=0,50
+[ShotCheck] boss-signature: maude skillsLocked=True
+[ShotCheck] boss-signature: staged Jensen
+[ShotCheck] boss-signature: jensen gpus=2 pulses=2
+[ShotCheck] DONE 10 boss-signature shots

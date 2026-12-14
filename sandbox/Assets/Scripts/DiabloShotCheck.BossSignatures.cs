@@ -12,6 +12,14 @@ public sealed partial class DiabloShotCheck
 {
     const string BossSignatureFlag = "-boss-signature-shots";
 
+    /// <summary>Cutscenes (boss intro, phase-two showcase) own the camera and drop damage: wait them out.</summary>
+    IEnumerator WaitCombatUnlocked(float maxSeconds = 12f)
+    {
+        float until = Time.unscaledTime + maxSeconds;
+        while (CutsceneDirector.CombatLocked && Time.unscaledTime < until) yield return Wait(0.05f);
+        yield return Wait(0.2f);
+    }
+
     IEnumerator BossSignatureShots(DiabloClickController hero)
     {
         keepAlive = hero.GetComponent<PlayerHealth>();
@@ -22,12 +30,14 @@ public sealed partial class DiabloShotCheck
         if (abbot != null)
         {
             var c = abbot.GetComponent<BossController>();
+            yield return WaitCombatUnlocked(); // the boss intro owns the camera first
             for (int i = 0; i < BossController.GrindRotation; i++) c.CountGrindSlam(Time.time);
             yield return Wait(0.4f);
             Log($"boss-signature: abbot afk={c.Afk(Time.time)} windows={BossController.AfkWindows}");
             yield return Shot("sig_abbot_grind");
             c.EnterPhaseTwo();
             yield return Wait(0.3f);
+            yield return WaitCombatUnlocked(); // phase-two showcase
             c.TickSwap(Time.time, hero.transform);
             yield return Wait(0.5f);
             Log($"boss-signature: abbot swaps={BossController.Swaps} decoys={AccountDecoy.Shown}");
@@ -41,16 +51,21 @@ public sealed partial class DiabloShotCheck
             var c = musk.GetComponent<MuskBossController>();
             c.TransformToRobot();
             c.TransformToCar(true);
-            // Phase 1 (full HP): the tweet salvo lands after the Mars ping.
-            yield return Wait(0.1f);
-            if (MuskBossController.TweetSalvos == 0) c.TickTweets(Time.time, 1f, hero.transform);
+            yield return WaitCombatUnlocked(); // the car showcase owns the camera and holds the boss
+            // Phase 1 (full HP): the next tweet salvo lands after the Mars ping.
+            int salvos = MuskBossController.TweetSalvos;
+            float until = Time.unscaledTime + MuskBossController.TweetInterval + 0.5f;
+            while (MuskBossController.TweetSalvos == salvos && Time.unscaledTime < until) yield return Wait(0.02f);
+            if (MuskBossController.TweetSalvos == salvos) c.TickTweets(Time.time, 1f, hero.transform);
             yield return Wait(MuskBossController.MarsPing * 0.6f);
             Log($"boss-signature: musk salvos={MuskBossController.TweetSalvos}");
             yield return Shot("sig_musk_tweets");
             // Phase 2 (below 60 %): the FSD ram drifts off its blue lane.
+            yield return WaitCombatUnlocked();
             var mhp = musk.GetComponent<EnemyHealth>();
             if (mhp != null) mhp.TakeDamage(Mathf.CeilToInt(mhp.maxHP * 0.5f));
-            float until = Time.unscaledTime + 8f;
+            Log($"boss-signature: musk hp={(mhp != null ? mhp.HPFraction() : -1f):0.00} phaseTwo={c.PhaseTwo}");
+            until = Time.unscaledTime + 8f;
             while (!c.FsdOff && Time.unscaledTime < until) yield return Wait(0.02f);
             yield return Wait(0.15f);
             Log($"boss-signature: musk fsd={c.FsdOff} disengages={MuskBossController.FsdDisengages}");

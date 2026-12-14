@@ -1,0 +1,61 @@
+[Altman] transformed to RAM.
+[Maude] transformed to the sad spark.
+[Boss] Hollow Abbot goes AFK (windows=1).
+[Autoplay] phase boss start (The Hollow Abbot, phase 1 + 2)
+[Autoplay] phase boss: hero=(221,0,-19) boss=(198,0,-11)
+[Boss] Hollow Abbot enters phase 2 (adds=1).
+[Boss] Hollow Abbot switches account (swaps=1).
+[Boss] Hollow Abbot slain (kills=1, drop=Seltener Hort des Abts).
+[Autoplay] phase boss: fight ended kills=1 hero=(199,0,-8)
+[Autoplay] phase boss: bossKills=1 phaseTwo=1 drop=Seltener Hort des Abts
+[Autoplay] phase boss done (overlay=1 summary='Zeit 153 s  •  Ausgeschaltet 65  •  Gold 842  •  Bester Drop: Seltener Hort des Abts')
+[Musk] transformed to robot.
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Musk] flight tweet shown.
+[Musk] transformed to car.
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Signature] Ring/Damage landed hit=True dmg=3
+[Signature] Ring/Damage landed hit=False dmg=3
+[Musk] victory tweet shown.
+[Musk] slain.
+[Altman] visit altman.2a at (606.01, 0.05, 12.20).
+[Altman] visit altman.2b at (596.01, 0.05, -14.45).
+[Autoplay] phase boss3 start (The Glasswright, phase 1 + 2)
+[Altman] visit altman.2c at (601.29, 0.05, 9.19).
+[Signature] Ring/FlaskLock landed hit=False dmg=9
+[Altman] 3 memory-stick pillars rise.
+[Signature] Ring/FlaskLock landed hit=True dmg=9
+[Altman] slain, reveal booked.
+[Autoplay] phase boss3: fight ended kills=1 hero=(600,0,-18)
+[Autoplay] phase boss3: kills=1 phaseTwo=0 lances=0 novas=0 fields=0 warded=0 zoneBoss=True drop=glasswright-prism overlay=True
+[Autoplay] phase boss4 start (Thewes)
+[Signature] Ring/Slow landed hit=False dmg=8
+[Signature] Ring/Slow landed hit=True dmg=8
+[Signature] Wall/SkillLock landed hit=True dmg=10
+[Maude] slain, SI twist booked.
+[Autoplay] phase boss4: finalBoss=True h12=4
+[Autoplay] phase boss5 start (Jensen)
+[Signature] Cone/Damage landed hit=False dmg=7
+[Signature] Cone/Damage landed hit=True dmg=7
+[Signature] Ring/Damage landed hit=True dmg=3
+[Jensen] slain, pointe booked.
+[Autoplay] phase boss5: jensen=True kills=1 h20=4 h21=4
+[Autoplay] phase actbosses: kills=[1:Musk:- 2:Glasswright:- 3:Thewes:- 4:Jensen:-] spawns=1,1,1,1 fellLast=True
+[Autoplay] DONE phases=15 huskKills=144 bossKills=1 phaseTwo=1 overlay=4 exceptions=0 party=hero,fenwalker,lanternbearer heals=1 hpRestored=1 combos=FenShackle=28,Retribution=13,Shatter=9 quests=39/39 navPlans=146 navWarps=3 result_phases=town,zone1,gate,zone2,boss,zone3,actboss,zone4,boss3,complete,boss4,boss5,quests
