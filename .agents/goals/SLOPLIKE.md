@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-14 (Bodenzeichen und Oberflächen, davor 2026-12-13: Feel-Feinschliff und Audio-Mix eingearbeitet; davor 2026-12-12: Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-14 (Boss-Signaturkämpfe und Tech-Satire-Dialoge abgeschlossen; davor Bodenzeichen und Oberflächen, davor 2026-12-13: Feel-Feinschliff und Audio-Mix eingearbeitet; davor 2026-12-12: Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -13,6 +13,14 @@ Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
 
 [Die fünf priorisierten Empfehlungen](../../docs/sloplike/run-review.md) zu Arenen, Kampagnendruck, Figurenvorschau, Beute und Stufenwahl beruhen auf dem Stand eab9f3a. Das Review ist abgeschlossen. Die Vorschläge sind noch nicht umgesetzt.
 
+
+## Boss-Signaturkämpfe (2026-12-14)
+
+Jeder Boss hat zwei eigene Mechaniken, eine je Form oder Phase; den telegrafierten Ansturm (`RamState`) nutzt nur noch Musk. Geister-Pilot: Bot-Grind (drei Slams, danach AFK-Fenster mit ×1,5 Schaden) und Account-Wechsel (Teleport, zwei Köder, nur der echte nimmt Schaden). Musk: über 60 % HP Tweet-Salven mit 1,3 s Mars-Ping, darunter FSD-Rammfahrt, die kurz vor dem Ziel abschaltet und 35° abdriftet (blau telegrafiert). RAM Altman: GPU-Hortung (Ring sperrt den Trank 4 s), unter 50 % drei Speicherriegel-Säulen mit je +12 % Größe und +1 Nahkampfschaden. Maude: „Bitte langsamer“-Felder (Tempo ×0,5), unter 50 % Warnschild-Wände, die Fertigkeiten sperren. Jensen: Keynote-Hitzekegel aus drei von hinten zerstörbaren Rücken-GPUs und ein „Je mehr ihr kauft“-Puls, der mit erlittenen Treffern wächst. Koop: Die Authority entscheidet die Zonen, `BossSignatureRelay` verteilt sie per ClientRpc, Schaden steht in `Balance/BalanceTable`. Belege unter `docs/sloplike/boss-signatures/` (README, Balance Normal seed 0/1 und Kindled seed 0 PASS, Team-Autoplay bis `boss5` PASS, 10 Windows-Shots, Voice-QA CER 0,026). Unity-Verify auf `24cace9`: EditMode 918/918, PlayMode 541/541; Katalogtest `BossSignatureCatalogTests.NoTwoBosses_ShareAMechanic`. Eigner-Playtest am 2026-12-14 abgenommen.
+
+## Tech-Satire-Dialoge (2026-12-14)
+
+Alle 242 Nicht-Boss-Zeilen (DE + EN) in `LocCatalog.Dialog.cs`, die NPC-, Item- und Questtexte sowie `docs/story-bible.md` und `docs/quest-inventory.{json,md}` sind auf die Tech-Milieu-Besetzung umgestellt: Linus „RTFM“ (`ottilie`), Marc „100x“ (`ilsabe`), Steve „Teardown“ (`jorin`), Ilya „Scale“ (`merle`), der Geister-Pilot (`abbot`), Prüfer Opt-In und Greg. Interne `StoryIds` und Quest-IDs blieben unverändert, kein Save-Bruch. `docs/audio/voices.json` hat neue Stimmprofile für sieben Rollen und eine Aussprache-Map `pronounce`, die Akronyme und Zahlen nur für die TTS ausschreibt. 242 Clips plus 6 Boss-Clips sind lokal per Qwen3-TTS neu gerendert, `qa_transcribe.py` mittlere CER 0,018 (`docs/sloplike/voice-qa-tech-satire.json`). Unity-Verify: EditMode 878/878, PlayMode 521/521. Eigner-Playtest am 2026-12-14 abgenommen.
 
 ## Bodenzeichen und Oberflächen (2026-12-14)
 
