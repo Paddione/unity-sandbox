@@ -97,14 +97,52 @@ public class BossSignaturePlayTests
     }
 
     [UnityTest]
-    public IEnumerator Musk_FsdRam_DisengagesAndDriftsOffTheLane()
+    public IEnumerator Musk_PhaseOne_TweetSalvo_LandsAfterMarsPing()
+    {
+        var musk = Boss(MuskBossController.BossName, MuskBossController.MaxHP).AddComponent<MuskBossController>();
+        musk.TransformToRobot();
+        musk.TransformToCar(true);
+        float now = Time.time;
+        Assert.IsFalse(musk.TickTweets(now, 0.5f, hero.transform), "phase 2 posts no more tweets");
+        Assert.IsTrue(musk.TickTweets(now, 0.9f, hero.transform));
+        Assert.AreEqual(MuskBossController.TweetsPerSalvo, Zones().Length);
+        float hp = HeroHP();
+        foreach (var z in Zones()) Assert.IsFalse(z.Tick(now + MuskBossController.MarsPing - 0.05f, hero.transform));
+        Assert.AreEqual(hp, HeroHP(), "nothing lands before the ping");
+        foreach (var z in Zones()) z.Tick(now + MuskBossController.MarsPing + 0.01f, hero.transform);
+        Assert.Less(HeroHP(), hp, "the middle card lands on the hero");
+        Assert.AreEqual(1, SignatureZone.HeroHits);
+        yield break;
+    }
+
+    [UnityTest]
+    public IEnumerator Musk_PhaseOne_CarRamsStraight()
     {
         var musk = Boss(MuskBossController.BossName, MuskBossController.MaxHP).AddComponent<MuskBossController>();
         musk.TransformToRobot();
         musk.TransformToCar(true);
         hero.transform.position = new Vector3(0f, 0f, 10f);
         float now = Time.time;
-        musk.TickRam(now, 0.02f, hero.transform);
+        musk.TickRam(now, 0.02f, hero.transform, 0.9f);
+        musk.TickRam(now + MuskBossController.CarTelegraph + 0.01f, 0.02f, hero.transform, 0.9f);
+        hero.transform.position = new Vector3(40f, 0f, 40f);
+        for (int i = 0; i < 200; i++) musk.TickRam(now + 1f + i * 0.02f, 0.02f, hero.transform, 0.9f);
+        Assert.IsFalse(musk.FsdOff);
+        Assert.AreEqual(0, MuskBossController.FsdDisengages, "FSD only takes over in phase 2");
+        Assert.Less(Mathf.Abs(musk.transform.position.x), 0.01f, "the ram holds its lane");
+        yield break;
+    }
+
+    [UnityTest]
+    public IEnumerator Musk_PhaseTwo_FsdRam_DisengagesAndDriftsOffTheLane()
+    {
+        var musk = Boss(MuskBossController.BossName, MuskBossController.MaxHP).AddComponent<MuskBossController>();
+        musk.TransformToRobot();
+        musk.TransformToCar(true);
+        hero.transform.position = new Vector3(0f, 0f, 10f);
+        float now = Time.time;
+        musk.TickRam(now, 0.02f, hero.transform, 0.5f);
+        Assert.IsTrue(musk.PhaseTwo);
         musk.TickRam(now + MuskBossController.CarTelegraph + 0.01f, 0.02f, hero.transform);
         hero.transform.position = new Vector3(40f, 0f, 40f); // out of the lane: no contact
         for (int i = 0; i < 200 && !musk.FsdOff; i++)
@@ -113,25 +151,6 @@ public class BossSignaturePlayTests
         Assert.AreEqual(1, MuskBossController.FsdDisengages);
         for (int i = 0; i < 200; i++) musk.TickRam(now + 5f + i * 0.02f, 0.02f, hero.transform);
         Assert.Greater(Mathf.Abs(musk.transform.position.x), 0.5f, "the car drifted off the promised lane");
-        yield break;
-    }
-
-    [UnityTest]
-    public IEnumerator Musk_TweetSalvo_BelowSixtyPercent_LandsAfterMarsPing()
-    {
-        var musk = Boss(MuskBossController.BossName, MuskBossController.MaxHP).AddComponent<MuskBossController>();
-        musk.TransformToRobot();
-        musk.TransformToCar(true);
-        float now = Time.time;
-        Assert.IsFalse(musk.TickTweets(now, 0.9f, hero.transform), "no posting spree above 60 %");
-        Assert.IsTrue(musk.TickTweets(now, 0.5f, hero.transform));
-        Assert.AreEqual(MuskBossController.TweetsPerSalvo, Zones().Length);
-        float hp = HeroHP();
-        foreach (var z in Zones()) Assert.IsFalse(z.Tick(now + MuskBossController.MarsPing - 0.05f, hero.transform));
-        Assert.AreEqual(hp, HeroHP(), "nothing lands before the ping");
-        foreach (var z in Zones()) z.Tick(now + MuskBossController.MarsPing + 0.01f, hero.transform);
-        Assert.Less(HeroHP(), hp, "the middle card lands on the hero");
-        Assert.AreEqual(1, SignatureZone.HeroHits);
         yield break;
     }
 

@@ -27,13 +27,14 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     public const int RamDamage = 5;
     public const float RamRecover = 1.2f;
     public const float IntroToRobot = 2f;
-    // sloplike-boss-signature-fights: FSD ram (car form) disengages after
-    // FsdCutoff of the lane and drifts off it; tweet salvos (car form below
-    // TweetFraction) land after a Mars ping.
+    // sloplike-boss-signature-fights, phases per the story-throughline boss
+    // profile: phase 1 (above PhaseTwoFraction) tweet salvos land after a Mars
+    // ping while the car rams straight; phase 2 (at or below) the FSD ram
+    // disengages after FsdCutoff of the lane and drifts off it, no more posts.
+    public const float PhaseTwoFraction = 0.6f;
     public const float FsdCutoff = 0.6f;
     public const float FsdDriftDegrees = 35f;
     public const float FsdDriftSpeedMul = 0.55f;
-    public const float TweetFraction = 0.6f;
     public const float TweetInterval = 4.5f;
     public const float MarsPing = 1.3f;
     public const float TweetRadius = 1.5f;
@@ -65,10 +66,13 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
 
     RamState ram;
     bool fsdOff;
+    float hpFraction = 1f;
     float lastTweet = float.NegativeInfinity;
     readonly System.Collections.Generic.HashSet<string> said = new System.Collections.Generic.HashSet<string>();
     /// <summary>True while the current ram drifts with FSD off (test seam).</summary>
     public bool FsdOff => fsdOff;
+    /// <summary>Phase 2 of the fight: FSD rams instead of tweet salvos.</summary>
+    public bool PhaseTwo => hpFraction <= PhaseTwoFraction;
     float stateSince;
     float introSince = float.NegativeInfinity;
     bool introPlayed;
@@ -91,15 +95,17 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         if (Current == Phase.Human && !introPlayed && HeroInRange(HeroLocator.Solo())) PlaySpawnIntro();
         if (Current == Phase.Human && introPlayed && Time.time - introSince >= IntroToRobot)
             TransformToRobot();
+        hpFraction = hp.HPFraction();
         if (Current == Phase.Robot || Current == Phase.Car) TickRam(Time.time, Time.deltaTime, HeroLocator.Solo());
-        if (Current == Phase.Car && BossSignatureRelay.Authority(gameObject))
-            TickTweets(Time.time, hp.HPFraction(), SignatureTargets.Nearest(transform.position));
+        if ((Current == Phase.Robot || Current == Phase.Car) && BossSignatureRelay.Authority(gameObject))
+            TickTweets(Time.time, hpFraction, SignatureTargets.Nearest(transform.position));
     }
 
-    /// <summary>Tweet salvo step (headless-callable): three cards land after the Mars ping.</summary>
+    /// <summary>Tweet salvo step (headless-callable), phase 1 only: three cards land after the Mars ping.</summary>
     public bool TickTweets(float now, float hpFraction, Transform hero)
     {
-        if (Current != Phase.Car || hpFraction > TweetFraction || hero == null) return false;
+        if (Current != Phase.Robot && Current != Phase.Car) return false;
+        if (hpFraction <= PhaseTwoFraction || hero == null) return false;
         if (KilnLayout.PlazaSafe(hero.position)) return false;
         var flat = hero.position - transform.position;
         flat.y = 0f;
@@ -177,7 +183,14 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
     /// <summary>Test seam: was the car form reached by a hit (vs collision).</summary>
     public bool CarFromHit => carFromHit;
 
-    /// <summary>State step with explicit time (headless-callable).</summary>
+    /// <summary>State step with explicit time and HP fraction (headless-callable).</summary>
+    public void TickRam(float now, float dt, Transform hero, float hpFraction)
+    {
+        this.hpFraction = hpFraction;
+        TickRam(now, dt, hero);
+    }
+
+    /// <summary>State step with explicit time (headless-callable), HP fraction from the last frame.</summary>
     public void TickRam(float now, float dt, Transform hero)
     {
         if (Current != Phase.Robot && Current != Phase.Car) return;
@@ -207,7 +220,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
                 }
                 break;
             case RamState.Charge:
-                if (Current == Phase.Car && !fsdOff && rammed >= ChargeLength * FsdCutoff)
+                if (Current == Phase.Car && PhaseTwo && !fsdOff && rammed >= ChargeLength * FsdCutoff)
                 {
                     // FSD disengages short of the target: the car drifts off the promised lane.
                     fsdOff = true;
@@ -260,6 +273,9 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         stateSince = now;
     }
 
+    static readonly Color RamLaneColor = new Color(1f, 0.4f, 0.1f);
+    static readonly Color FsdLaneColor = new Color(0.25f, 0.7f, 1f);
+
     float TelegraphWidth() => Current == Phase.Car ? 0.35f : 0.2f;
 
     void ShowLine(bool on, float width)
@@ -285,6 +301,14 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         line.gameObject.SetActive(on);
         if (on)
         {
+            // Phase 2 paints the lane in autopilot blue: FSD promises the whole lane and drops out.
+            var lr = line.GetComponent<Renderer>();
+            if (lr != null && lr.sharedMaterial != null)
+            {
+                var c = PhaseTwo ? FsdLaneColor : RamLaneColor;
+                lr.sharedMaterial.color = c;
+                lr.sharedMaterial.SetColor("_EmissionColor", c * 1.5f);
+            }
             line.position = transform.position + ramDir * (ChargeLength * 0.5f) + Vector3.up * 0.05f;
             line.rotation = Quaternion.LookRotation(ramDir);
             line.localScale = new Vector3(width, 0.02f, ChargeLength);

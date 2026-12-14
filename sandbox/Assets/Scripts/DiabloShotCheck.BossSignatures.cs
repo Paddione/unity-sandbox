@@ -41,16 +41,20 @@ public sealed partial class DiabloShotCheck
             var c = musk.GetComponent<MuskBossController>();
             c.TransformToRobot();
             c.TransformToCar(true);
+            // Phase 1 (full HP): the tweet salvo lands after the Mars ping.
+            yield return Wait(0.1f);
+            if (MuskBossController.TweetSalvos == 0) c.TickTweets(Time.time, 1f, hero.transform);
+            yield return Wait(MuskBossController.MarsPing * 0.6f);
+            Log($"boss-signature: musk salvos={MuskBossController.TweetSalvos}");
+            yield return Shot("sig_musk_tweets");
+            // Phase 2 (below 60 %): the FSD ram drifts off its blue lane.
+            var mhp = musk.GetComponent<EnemyHealth>();
+            if (mhp != null) mhp.TakeDamage(Mathf.CeilToInt(mhp.maxHP * 0.5f));
             float until = Time.unscaledTime + 8f;
             while (!c.FsdOff && Time.unscaledTime < until) yield return Wait(0.02f);
             yield return Wait(0.15f);
             Log($"boss-signature: musk fsd={c.FsdOff} disengages={MuskBossController.FsdDisengages}");
             yield return Shot("sig_musk_fsd");
-            yield return Wait(1.5f);
-            c.TickTweets(Time.time, 0.5f, hero.transform);
-            yield return Wait(MuskBossController.MarsPing * 0.6f);
-            Log($"boss-signature: musk salvos={MuskBossController.TweetSalvos}");
-            yield return Shot("sig_musk_tweets");
             Object.Destroy(musk);
         }
 

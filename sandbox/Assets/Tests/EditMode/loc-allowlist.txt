@@ -466,4 +466,5 @@ Bosses/AltmanBossController.cs	RAM Stick_
 Bosses/BossSignatures.cs	above 50 %: please-slower fields
 Bosses/BossSignatures.cs	below 50 %: memory-stick pillars make him grow
 Bosses/BossSignatures.cs	below 50 %: safety-report walls refuse skills
-Bosses/BossSignatures.cs	car form below 60 %: tweet salvos land after a Mars ping
+Bosses/BossSignatures.cs	above 60 %: tweet salvos land after a Mars ping
+Bosses/BossSignatures.cs	car form below 60 %: the ram disengages and drifts off the lane

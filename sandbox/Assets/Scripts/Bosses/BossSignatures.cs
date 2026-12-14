@@ -166,7 +166,7 @@ public sealed class SignatureZone : MonoBehaviour
             int dmg = DifficultyProfile.Current.ScaleDamage(Spec.damage);
             hp.TakeDamage(dmg, Spec.center);
             HeroHits++;
-            DiabloJuice.OnPlayerHurt(hero.position, dmg);
+            Feel.Fire(FeelEvent.PlayerHurt, hero.position, null, dmg);
         }
         if (Spec.effect == SignatureEffect.Damage) return;
         // Lingering zones refresh a short effect while the hero stands inside.
@@ -386,8 +386,8 @@ public static class BossSignatureCatalog
     {
         new Entry("Abbot", 1, "abbot.grind", "rigid-rotation", "phase 1: slam, slam, slam, then an AFK window taking extra damage"),
         new Entry("Abbot", 2, "abbot.swap", "decoy-swap", "phase 2: account switch to one of three spots, two decoys"),
-        new Entry("Musk", 1, "musk.fsd", "drifting-ram", "car form: the ram disengages and drifts off the lane"),
-        new Entry("Musk", 2, "musk.tweets", "delayed-barrage", "car form below 60 %: tweet salvos land after a Mars ping"),
+        new Entry("Musk", 1, "musk.tweets", "delayed-barrage", "above 60 %: tweet salvos land after a Mars ping"),
+        new Entry("Musk", 2, "musk.fsd", "drifting-ram", "car form below 60 %: the ram disengages and drifts off the lane"),
         new Entry("Altman", 1, "altman.hoard", "flask-lock", "RAM form: hoard ring locks the flask"),
         new Entry("Altman", 2, "altman.pillars", "growth-pillars", "below 50 %: memory-stick pillars make him grow"),
         new Entry("Maude", 1, "maude.slow", "slow-field", "above 50 %: please-slower fields"),
