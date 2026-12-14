@@ -1,6 +1,6 @@
 # Progress: sloplike-boss-signature-fights
 
-Prozent: 90 %
+Prozent: 100 %
 
 ## Erledigt
 - Signaturen (D2–D5), je Boss zwei, Phasen nach der Boss-Profiltabelle (`docs/sloplike/story-throughline/beatsheet.md`):
@@ -26,11 +26,10 @@ Prozent: 90 %
   mittlere CER 0,026 (`docs/sloplike/boss-signatures/voice-qa.json`).
 - Kriterium 6: `python3 -m pytest scripts -q` → 108 passed; `python3 scripts/check-meta.py` → OK;
   `python3 scripts/audio_loudness.py --check` → 0 failing.
+- Kriterium 7: Eigner-Abnahme per Playtest am 2026-12-14 erteilt („alles gut“), Build f030e9c in `Games\sloplike-wip`.
 
 ## Nächste Schritte
-- Eigner-Playtest der fünf Bosskämpfe, Ergebnis hier und im Abschlussbericht vermerken, danach 100 % und Archivierung
-  in `SLOPLIKE.md`.
+- Keine. Goal abgeschlossen, Stand in `SLOPLIKE.md` einarbeiten.
 
 ## Offene Punkte
-- Kriterium 7: Eigner-Abnahme per Playtest („Bosse fühlen sich wie ihre Rolle an“) steht aus. Nur der Eigner kann sie
-  erteilen; Build zum Testen liegt in `C:\Users\PatrickKorczewski\Games\sloplike-wip` (Stand f030e9c).
+Keine.
