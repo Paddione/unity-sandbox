@@ -2,4 +2,4 @@
 
 - [x] Fünf Bodenmaterialien in Blender neu backen.
 - [x] Sechs Bodenzeichen als Atlas in DiabloZone einbinden.
-- [ ] Bildvergleich, Unity-Tests und Repo-Prüfungen durchführen.
+- [x] Bildvergleich, Unity-Tests und Repo-Prüfungen durchführen.
