@@ -9,6 +9,10 @@ eines Goals seinen Stand hier einarbeiten und das Goal-Verzeichnis samt Plan ent
 Historie der konsolidierten Goals liegt in Git. Ein Abruf erfolgt per
 `git log --oneline -- .agents/goals/<slug>` und `git show <sha>^:.agents/goals/<slug>/PROGRESS.md`.
 Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
+## Review des Spielverlaufs (2026-12-14)
+
+[Die fünf priorisierten Empfehlungen](../../docs/sloplike/run-review.md) zu Arenen, Kampagnendruck, Figurenvorschau, Beute und Stufenwahl beruhen auf dem Stand eab9f3a. Das Review ist abgeschlossen. Die Vorschläge sind noch nicht umgesetzt.
+
 
 ## Bodenzeichen und Oberflächen (2026-12-14)
 
