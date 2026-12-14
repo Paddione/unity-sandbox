@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "session": "kindled",
+  "difficulty": "Kindled",
+  "pass": true,
+  "problems": [],
+  "classes": [
+    "hero"
+  ],
+  "serverDifficulty": "[Difficulty] server adopts Kindled from client 2: hp x1.8 damage x1.8 gold x1.5 unique x2 affixTier 2, 166 enemies rescaled.",
+  "lead": {
+    "quests": "39/39",
+    "actBossKills": [
+      "1:Musk:-",
+      "2:Glasswright:-",
+      "3:Thewes:-"
+    ],
+    "fellLast": true
+  },
+  "clients": {
+    "client1": {
+      "role": "lead",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 657.6649780273438,
+      "feel": {
+        "vfx": 1784,
+        "sound": 422,
+        "motion": 719,
+        "ui": 1628,
+        "camera": 1676
+      }
+    },
+    "client2": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 654.5845336914062,
+      "feel": {
+        "vfx": 1463,
+        "sound": 344,
+        "motion": 719,
+        "ui": 1307,
+        "camera": 1398
+      }
+    },
+    "client3": {
+      "role": "follow",
+      "classId": "hero",
+      "exit": 0,
+      "exceptions": 0,
+      "difficulty": "Kindled",
+      "finalBossDefeated": true,
+      "kindledUnlocked": true,
+      "kindledSaved": true,
+      "nextRunKindled": false,
+      "duration_s": 649.2108154296875,
+      "feel": {
+        "vfx": 1493,
+        "sound": 355,
+        "motion": 717,
+        "ui": 1338,
+        "camera": 1425
+      }
+    }
+  }
+}
