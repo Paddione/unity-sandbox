@@ -1,6 +1,6 @@
 # Sloplike — Ist-Stand und Ausgangspunkt
 
-Stand: 2026-12-13 (Feel-Feinschliff und Audio-Mix eingearbeitet; davor 2026-12-12: Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
+Stand: 2026-12-14 (Bodenzeichen und Oberflächen, davor 2026-12-13: Feel-Feinschliff und Audio-Mix eingearbeitet; davor 2026-12-12: Look-Scorecard eingearbeitet; davor 2026-12-09: Sektor-Runs als Endgame und Menü-Redesign eingearbeitet; davor 2026-12-02: Konzern-Cyberpunk-Umbau abgeschlossen, acht weitere Goals eingearbeitet; davor 2026-12-01: Akt IV spielbar, sieben Rest-Goals abgeschlossen; davor 2026-11-28: zuletzt Story-Kette Akt I–III + Sprache/Voice, HUD, Inventar, Karte, Levelup, Ability-VFX;
 alle 20 Rest-Goals konsolidiert, Verzeichnisse + Pläne entfernt). Dieses Dokument ersetzt alle abgeschlossenen Sloplike-Goals,
 ihre Stufenpläne und die alte "ROADMAP.md". Neue Arbeit beginnt hier: neues Goal unter
 `.agents/goals/<slug>/` anlegen und dieses Dokument als Ausgangslage referenzieren. Nach dem Abschluss
@@ -9,6 +9,12 @@ eines Goals seinen Stand hier einarbeiten und das Goal-Verzeichnis samt Plan ent
 Historie der konsolidierten Goals liegt in Git. Ein Abruf erfolgt per
 `git log --oneline -- .agents/goals/<slug>` und `git show <sha>^:.agents/goals/<slug>/PROGRESS.md`.
 Laufprotokolle bleiben unter `docs/` (siehe „Belege und Doku“).
+
+## Bodenzeichen und Oberflächen (2026-12-14)
+
+Hold und Fen teilen sich das Stahldeck mit Lüftungsschlitzen. Kühlschienen im Kaltarchiv, glühende V-Kanäle in der Gigafabrik, geschliffene Rauten im Speicherpark und Chipkontakte in der Schmelze unterscheiden die übrigen Böden. Beim Laden von DiabloZone platziert ZoneStencils sechs kollisionsfreie Konzernzeichen. Die Quellen liegen in art-src/industrial-zones/surfaces.py und stencils.py.
+
+[Materialvergleich und Motive](../../docs/sloplike/look-scorecard/landmarks.jpg) · [Unity-Szenenansichten](../../docs/sloplike/look-scorecard/districts.jpg). Commit 8d9f300 bestand alle 912 EditMode- und 530 PlayMode-Tests, einschließlich ZoneStencilsTests.
 
 ## Kampagnenstart am Lieferwagen (2026-12-10)
 
