@@ -12,6 +12,14 @@ public static class BalanceTable
     public const int ShardbackEliteDamage = 6;
     /// <summary>Melee of the Glasswright fight (RAM Altman) and Thewes (Maude), was 3.</summary>
     public const int LateBossMelee = 5;
+    /// <summary>
+    /// Thewes (Amodei/Maude, boss4), was the Glasswright's 420. sloplike-run-review-polish K5:
+    /// the level-8 hero ended the fight in 12 s with five attacks aimed at him; the finale
+    /// asked fewer decisions than the zones before it.
+    /// </summary>
+    public const int ThewesHP = 660;
+    /// <summary>Jensen (boss5), was 600 (11-s fight, same finding).</summary>
+    public const int JensenHP = 850;
     /// <summary>Melee of Jensen (Leather Leviathan), was 3.</summary>
     public const int JensenMelee = 8;
 
@@ -26,13 +34,13 @@ public static class BalanceTable
     public const int AltmanPillarMeleeBonus = 1;
     public const int AltmanPillarHP = 16;
     /// <summary>Maude slow field on landing.</summary>
-    public const int MaudeSlowDamage = 8;
+    public const int MaudeSlowDamage = 10; // was 8: boss4 sat at 0.16 HP/min on Normal (run-review K5, 2026-12-15)
     /// <summary>Maude safety wall on landing.</summary>
-    public const int MaudeWallDamage = 10;
+    public const int MaudeWallDamage = 12; // was 10
     /// <summary>Jensen keynote cone with all three back GPUs running.</summary>
-    public const int JensenKeynoteDamage = 7; // 4 left boss5 under the Normal band (0.08 HP/min, 2026-12-14)
+    public const int JensenKeynoteDamage = 9; // 4 left boss5 under the Normal band (0.08 HP/min, 2026-12-14); 7 → 9 for K5
     /// <summary>Jensen ramp pulse: base and cap (the-more-you-buy grows it by hits taken).</summary>
-    public const int JensenRampBase = 3;
+    public const int JensenRampBase = 5; // was 3
     public const int JensenRampCap = 12;
 
     /// <summary>

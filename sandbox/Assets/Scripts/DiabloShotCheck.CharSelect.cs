@@ -20,21 +20,23 @@ public sealed partial class DiabloShotCheck
         yield return Shot("charselect_cards");
         foreach (var cls in ClassCatalog.All)
         {
-            ui.OpenCustomize(cls.id);
-            yield return Wait(0.6f);
-            yield return Shot($"create_{cls.id}_{GenderTag(ui)}_{ui.DraftProfile.hairStyle}_{ui.DraftProfile.hairColor}");
-            for (int step = 0; step < 2; step++)
+            // sloplike-run-review-polish K3: every model on open and after a hair change, face to the camera.
+            for (int g = 0; g < 3; g++)
             {
-                ui.CycleGender();
+                ui.OpenCustomize(cls.id);
+                for (int k = 0; k < g; k++) ui.CycleGender();
+                yield return Wait(0.6f);
+                LogPreviewFacing($"{GenderTag(ui)} open");
+                yield return Shot($"create_{cls.id}_{GenderTag(ui)}_open");
                 ui.CycleHair();
                 ui.CycleHairColor();
                 ui.CycleHairColor();
-                ui.CycleHairColor();
                 yield return Wait(0.5f);
-                yield return Shot($"create_{cls.id}_{GenderTag(ui)}_{ui.DraftProfile.hairStyle}_{ui.DraftProfile.hairColor}");
+                LogPreviewFacing($"{GenderTag(ui)} hair={ui.DraftProfile.hairStyle}");
+                yield return Shot($"create_{cls.id}_{GenderTag(ui)}_hair{ui.DraftProfile.hairStyle}");
+                ui.CancelCustomize();
+                yield return Wait(0.2f);
             }
-            ui.CancelCustomize();
-            yield return Wait(0.2f);
         }
 
         // New hero mid-session: the solo world reloads (the reported grey screen).
@@ -70,4 +72,25 @@ public sealed partial class DiabloShotCheck
     }
 
     static string GenderTag(ClassSelectUI ui) => ((HeroGender)ui.DraftProfile.gender).ToString().ToLowerInvariant();
+
+    /// <summary>Angle between the preview figure's front (feet to toes) and the camera, logged per pose.</summary>
+    void LogPreviewFacing(string pose)
+    {
+        HeroPreviewView view = null;
+        foreach (var v in Object.FindObjectsByType<HeroPreviewView>(FindObjectsSortMode.None))
+            if (v.turntable && v.IsLive) view = v;
+        if (view == null || view.Rig == null || view.PreviewCamera == null) { Log($"PREVIEW_FACING {pose}: no preview"); return; }
+        Vector3 front = Vector3.zero;
+        foreach (var tr in view.Rig.GetComponentsInChildren<Transform>(true))
+        {
+            if (tr.name == "toes.l" || tr.name == "toes.r") front += tr.position;
+            if (tr.name == "foot.l" || tr.name == "foot.r") front -= tr.position;
+        }
+        front.y = 0f;
+        var toCam = view.PreviewCamera.transform.position - view.Rig.transform.position;
+        toCam.y = 0f;
+        float angle = Vector3.Angle(front, toCam);
+        string verdict = angle <= HeroPreviewView.SwayDegrees + 5f ? "PASS" : "FAIL";
+        Log($"PREVIEW_FACING {verdict} {pose} angle={angle:0}");
+    }
 }

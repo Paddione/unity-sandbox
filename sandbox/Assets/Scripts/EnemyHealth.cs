@@ -52,6 +52,21 @@ public sealed class EnemyHealth : NetworkBehaviour
 
     int baseMaxHP;
 
+    /// <summary>Unscaled max HP (builder or <see cref="SetTier"/> value).</summary>
+    public int BaseMaxHP => baseMaxHP;
+
+    /// <summary>
+    /// Bring an untouched scene boss to the balance table's HP (sloplike-run-review-polish K5):
+    /// tuning lives in <see cref="BalanceTable"/>, not in the versioned scene. A boss already
+    /// hurt or at that value stays as it is.
+    /// </summary>
+    public bool EnsureBaseMaxHP(int tableHP)
+    {
+        if (dead || tableHP <= 0 || baseMaxHP == tableHP || hp < maxHP) return false;
+        SetTier(tableHP, tier);
+        return true;
+    }
+
     /// <summary>
     /// sloplike-team-autoplay K3: a dedicated server adopts the party's difficulty after
     /// its scene enemies woke; living enemies rescale from their unscaled HP, keeping the

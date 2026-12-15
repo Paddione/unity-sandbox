@@ -13,7 +13,7 @@ public sealed partial class DiabloShotCheck
     {
         SectorRun.SaveOnClear = false;
         RunProfile.SectorUnlocked = true;
-        RunProfile.SectorBest = 4;
+        RunProfile.SectorBest = 30; // K2/K4: tier 30 unlocked, paging back to tier 1, loot phase at tier 30
         keepAlive = hero.GetComponent<PlayerHealth>();
         var terminal = SectorTerminal.Ensure();
         if (terminal == null) { Log("FAIL no sector terminal"); yield break; }
@@ -23,6 +23,15 @@ public sealed partial class DiabloShotCheck
         terminal.Use(hero.gameObject);
         yield return Wait(0.4f);
         yield return Shot("sector_terminal_panel");
+        while (terminal.UI.CanPageBack) { terminal.UI.PageBack(); yield return Wait(0.2f); }
+        terminal.UI.SelectTier(1);
+        yield return Wait(0.3f);
+        Log($"sector terminal first={terminal.UI.FirstVisibleTier} selected={terminal.UI.SelectedTier}");
+        yield return Shot("sector_terminal_tier1");
+        while (terminal.UI.CanPageForward) { terminal.UI.PageForward(); yield return Wait(0.1f); }
+        terminal.UI.SelectTier(30);
+        yield return Wait(0.3f);
+        yield return Shot("sector_terminal_tier30");
 
         var run = terminal.UI.StartSelected();
         if (run == null) { Log("FAIL sector run did not start"); yield break; }

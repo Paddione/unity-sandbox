@@ -541,3 +541,10 @@ DiabloShotCheck.Tooltips.cs	FAIL tooltip shots incomplete
 DiabloShotCheck.Tooltips.cs	no tip-bearing map icon in this zone (skipped)
 DiabloShotCheck.Tooltips.cs	hover {shotName}: visible={tip.IsVisible} title='{tip.TitleText}'
 DiabloShotCheck.Tooltips.cs	target bar shown={(bar != null && bar.TestBarShown)} cubeAlive={(enemy != null ? enemy.GetComponent<EnemyHealth>().IsAlive : false)} dist={(bar != null && enemy != null ? (enemy.transform.position - hero.transform.position).magnitude : -1f)}
+DiabloShotCheck.CharSelect.cs	create_{cls.id}_{GenderTag(ui)}_hair{ui.DraftProfile.hairStyle}
+DiabloShotCheck.CharSelect.cs	create_{cls.id}_{GenderTag(ui)}_open
+DiabloShotCheck.CharSelect.cs	PREVIEW_FACING {verdict} {pose} angle={angle:0}
+DiabloShotCheck.CharSelect.cs	PREVIEW_FACING {pose}: no preview
+DiabloShotCheck.Sector.cs	sector terminal first={terminal.UI.FirstVisibleTier} selected={terminal.UI.SelectedTier}
+DiabloShotCheck.CharSelect.cs	PASS
+DiabloShotCheck.CharSelect.cs	FAIL

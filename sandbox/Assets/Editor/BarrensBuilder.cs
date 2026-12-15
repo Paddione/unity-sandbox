@@ -141,7 +141,7 @@ public static class BarrensBuilder
             ActProgress.Barrens, withHint: false);
         ret.transform.SetParent(parent, true);
         var thewes = SpawnBody("Skeletons/Characters/Skeleton_Warrior.fbx", StoryIds.Thewes,
-            ThewesPos, GlasswrightController.MaxHP, LootTier.Boss, 2.2f, parent);
+            ThewesPos, BalanceTable.ThewesHP, LootTier.Boss, 2.2f, parent);
         var attack = thewes.AddComponent<EnemyAttack>();
         attack.damage = BalanceTable.LateBossMelee;
         attack.encounterGroup = EncounterLayout.FrontGroup;

@@ -153,4 +153,24 @@ public class AltmanMaudePlayTests
         Assert.IsTrue(RunProfile.Story.Flags.Contains(StoryFlags.AmodeiSiTwist));
         yield break;
     }
+
+    /// <summary>sloplike-run-review-polish K5: a scene boss built with older HP takes the table value.</summary>
+    [UnityTest]
+    public IEnumerator SceneBoss_TakesTheBalanceTableHP_WhenUntouched()
+    {
+        var go = new GameObject(MaudeBossController.BossName);
+        go.tag = "Husk";
+        go.transform.position = new Vector3(0f, 0f, 40f);
+        go.SetActive(false);
+        var hp = go.AddComponent<EnemyHealth>();
+        hp.SetTier(420, LootTier.Boss); // the versioned scene still carries the Glasswright's HP
+        go.AddComponent<MaudeBossController>();
+        go.SetActive(true);
+        yield return null;
+        Assert.AreEqual(BalanceTable.ThewesHP, hp.BaseMaxHP);
+        Assert.AreEqual(hp.maxHP, hp.CurrentHP, "starts at full HP");
+        hp.TakeDamage(10);
+        Assert.IsFalse(hp.EnsureBaseMaxHP(BalanceTable.ThewesHP + 1), "a hurt boss keeps its HP");
+        Object.Destroy(go);
+    }
 }

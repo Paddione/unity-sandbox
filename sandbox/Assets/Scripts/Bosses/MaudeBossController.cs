@@ -13,7 +13,7 @@ using UnityEngine;
 public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossFormListener
 {
     public const string BossName = "Maude";
-    public const int MaxHP = 460;
+    public const int MaxHP = BalanceTable.ThewesHP;
     public const float PhaseTwoFraction = 0.5f;
     public const float AggroRange = 16f;
     public const float IntroToMaude = 2f;
@@ -62,6 +62,8 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
     /// session) loads in the monster form and fights at once.</summary>
     void Start()
     {
+        var health = GetComponent<EnemyHealth>();
+        if (health != null) health.EnsureBaseMaxHP(MaxHP);
         var forms = GetComponent<BossForms>();
         if (forms != null && forms.Current == BossForms.Form.Monster) TransformToBeast();
     }

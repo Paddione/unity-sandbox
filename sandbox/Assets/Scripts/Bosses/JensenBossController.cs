@@ -14,7 +14,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
 {
     public const string BossName = "Jensen";
     public const string KillTarget = "Jensen";
-    public const int MaxHP = 600;
+    public const int MaxHP = BalanceTable.JensenHP;
     public const float PhaseTwoFraction = 0.5f;
     /// <summary>Defeat pointe flag (story flag, no new persisted field).</summary>
     public const string PointeFlag = "act4.pointe.stillindians";
@@ -78,6 +78,8 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
 
     void Start()
     {
+        var health = GetComponent<EnemyHealth>();
+        if (health != null) health.EnsureBaseMaxHP(MaxHP);
         if (!Application.isPlaying) return;
         var shader = Shader.Find("Universal Render Pipeline/Lit");
         for (int i = 0; i < GpuCount; i++)
