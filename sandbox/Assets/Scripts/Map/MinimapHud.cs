@@ -69,7 +69,7 @@ public sealed class MinimapHud : MonoBehaviour
     {
         var canvasGo = new GameObject("MinimapCanvas");
         canvasGo.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 22, raycaster: false);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(canvasGo, sortingOrder: 22, raycaster: true); // sloplike-ui-tooltips: the viewport is a hover target
 
         // hud-redesign: round map, bronze ring with an ember-gold hairline, zone name below in Cinzel.
         var frame = new GameObject("MinimapFrame", typeof(RectTransform));
@@ -117,5 +117,33 @@ public sealed class MinimapHud : MonoBehaviour
         zr.pivot = new Vector2(0.5f, 0f);
         zr.anchoredPosition = new Vector2(0f, 4f);
         zr.sizeDelta = new Vector2(SizePx, 22f);
+
+        // sloplike-ui-tooltips: hover the minimap for the zone card with live
+        // counts (hover is rare, so the scene lookups here are no hot path).
+        maskImg.raycastTarget = true;
+        TooltipWiring.Bind(vpGo, gameObject, () =>
+        {
+            int zone = ZoneMap.IndexAt(transform.position);
+            int waypoints = 0, gates = 0, locked = 0, npcs = 0, enemies = 0, quests = 0;
+            foreach (var w in Object.FindObjectsByType<WaypointShrine>(FindObjectsSortMode.None))
+                if (w != null && w.gameObject.activeInHierarchy && ZoneMap.IndexAt(w.transform.position) == zone) waypoints++;
+            foreach (var g in Object.FindObjectsByType<ZoneGate>(FindObjectsSortMode.None))
+                if (g != null && g.gameObject.activeInHierarchy && ZoneMap.IndexAt(g.transform.position) == zone)
+                { gates++; if (g.Locked) locked++; }
+            foreach (var n in Object.FindObjectsByType<StoryNpc>(FindObjectsSortMode.None))
+                if (n != null && n.isActiveAndEnabled && ZoneMap.IndexAt(n.transform.position) == zone) npcs++;
+            foreach (var e in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+                if (e != null && e.IsAlive && e.gameObject.activeInHierarchy && ZoneMap.IndexAt(e.transform.position) == zone) enemies++;
+            if (director != null && director.Marks != null)
+                foreach (var m in director.Marks)
+                    if (m.zone == zone) quests++;
+            var sb = new System.Text.StringBuilder();
+            if (waypoints > 0) sb.Append(Loc.F("map.tip.count.waypoints", waypoints));
+            if (gates > 0) sb.Append((sb.Length > 0 ? "  ·  " : "") + Loc.F("map.tip.count.gates", gates, locked));
+            if (npcs > 0) sb.Append((sb.Length > 0 ? "  ·  " : "") + Loc.F("map.tip.count.npcs", npcs));
+            if (enemies > 0) sb.Append((sb.Length > 0 ? "  ·  " : "") + Loc.F("map.tip.count.enemies", enemies));
+            if (quests > 0) sb.Append((sb.Length > 0 ? "  ·  " : "") + Loc.F("map.tip.count.quests", quests));
+            return (ActProgress.ZoneName(zone), "", sb.ToString(), Loc.T("map.tip.minimap.hint"));
+        });
     }
 }

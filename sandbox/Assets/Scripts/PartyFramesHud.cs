@@ -8,8 +8,9 @@ using UnityEngine.UI;
 /// level, life bar with shield overlay), below it one compact frame per other
 /// party member — network heroes (<see cref="DiabloNetworkPlayer.Live"/>, HP from
 /// the replicated <c>hpState</c>, level from <c>heroLevel</c>) and solo companions
-/// (<see cref="PartyCompanion.Live"/>). Display-only, raycast-free; hidden while a
-/// full-screen menu is open. Spawned next to <see cref="DiabloLifeGlobe"/>.
+/// (<see cref="PartyCompanion.Live"/>). Hoverable for the member cards
+/// (sloplike-ui-tooltips); hidden while a full-screen menu is open.
+/// Spawned next to <see cref="DiabloLifeGlobe"/>.
 /// </summary>
 public sealed class PartyFramesHud : MonoBehaviour
 {
@@ -71,7 +72,7 @@ public sealed class PartyFramesHud : MonoBehaviour
     {
         var go = new GameObject("PartyFramesCanvas");
         go.transform.SetParent(transform, false);
-        canvas = DiabloUIFactory.ConfigureOverlayCanvas(go, sortingOrder: 4, raycaster: false);
+        canvas = DiabloUIFactory.ConfigureOverlayCanvas(go, sortingOrder: 4, raycaster: true); // sloplike-ui-tooltips: frames are hover targets
         frames.Add(BuildFrame(go.transform, 0, big: true));
         for (int i = 1; i < MaxFrames; i++) frames.Add(BuildFrame(go.transform, i, big: false));
     }
@@ -158,7 +159,7 @@ public sealed class PartyFramesHud : MonoBehaviour
         f.group.alpha = r.alive ? 1f : 0.5f;
     }
 
-    static Frame BuildFrame(Transform parent, int index, bool big)
+    Frame BuildFrame(Transform parent, int index, bool big)
     {
         var f = new Frame();
         float w = big ? 330f : 306f;
@@ -168,7 +169,7 @@ public sealed class PartyFramesHud : MonoBehaviour
         HudChrome.Anchor(panel, new Vector2(0f, 1f), new Vector2(big ? 28f : 52f, y), new Vector2(w, h));
         f.root = panel.gameObject;
         f.group = f.root.AddComponent<CanvasGroup>();
-        f.group.blocksRaycasts = false;
+        f.group.blocksRaycasts = true; // sloplike-ui-tooltips: the frame is a hover target
 
         float disc = big ? 64f : 40f;
         f.ring = HudChrome.Img(panel, "PortraitRing", HudChrome.Circle(), DiabloPalette.LanternEmber);
@@ -204,6 +205,30 @@ public sealed class PartyFramesHud : MonoBehaviour
             sr.sizeDelta = Vector2.zero;
             f.shield.enabled = false;
         }
+
+        // sloplike-ui-tooltips: hover a frame for the member card. Slot i
+        // mirrors Shown[i] (repaint at 10 Hz); the shared tooltip lives on
+        // this HUD, so the card hides with the source via InfoTooltip tracking.
+        int slot = index;
+        TooltipWiring.Bind(f.root, gameObject, () =>
+        {
+            var rows = Shown;
+            if (slot >= rows.Count) return ("", "", "", "");
+            var r = rows[slot];
+            var cls = ClassCatalog.Get(r.classId);
+            var body = new System.Text.StringBuilder()
+                .Append(Loc.F("hud.tip.party.hp", Mathf.RoundToInt(Mathf.Clamp01(r.hp01) * 100f)));
+            if (r.own && r.shield01 > 0f && hero != null)
+            {
+                var h = hero.GetComponent<PlayerHealth>();
+                if (h != null && h.ShieldAmount > 0f)
+                    body.Append('\n').Append(Loc.F("hud.shield.chip",
+                        Mathf.CeilToInt(h.ShieldAmount), Mathf.CeilToInt(h.ShieldSecondsLeft)));
+            }
+            return (r.own && string.IsNullOrEmpty(r.name) ? Loc.T("map.legend.you") : r.name,
+                Loc.F("hud.party.level", cls.displayName, r.level), body.ToString(), "");
+        });
+
         f.root.SetActive(false);
         return f;
     }

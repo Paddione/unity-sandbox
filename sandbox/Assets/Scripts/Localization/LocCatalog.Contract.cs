@@ -8,5 +8,9 @@ public static partial class LocCatalog
         E("contract.status.active", "offen", "Active"),
         E("contract.status.complete", "erledigt", "Complete"),
         E("contract.status.claimed", "abgeholt", "Claimed"),
+        // sloplike-ui-tooltips
+        E("contract.tip.hunt.body", "Besiege das markierte Ziel im Sektor {0} — die Prämie wartet am Brett.", "Defeat the marked target in sector {0} — the reward waits at the board."),
+        E("contract.tip.recovery.body", "Finde das Ziel im Sektor {0} und untersuche es — die Prämie wartet am Brett.", "Find and examine the target in sector {0} — the reward waits at the board."),
+        E("contract.tip.claim.body", "{0} Gold bei Abgabe am Brett.", "{0} gold on hand-in at the board."),
     };
 }

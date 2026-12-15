@@ -207,6 +207,12 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(TooltipFlag))
+        {
+            yield return TooltipShots(hero);
+            yield break;
+        }
+
         if (HasArg(AbilityVfxFlag))
         {
             yield return AbilityVfxShots(hero, skills, camFwd, camRight);

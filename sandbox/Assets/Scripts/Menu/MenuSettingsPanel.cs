@@ -72,10 +72,10 @@ public sealed class MenuSettingsPanel
             p.pages[i] = page;
         }
 
-        BuildAudio(p.pages[0].transform, refreshes);
-        BuildDisplay(p.pages[1].transform, refreshes);
-        BuildFeel(p.pages[2].transform, refreshes, onStartNewRun);
-        BuildLoot(p.pages[3].transform, refreshes);
+        BuildAudio(p.pages[0].transform, p.Root, refreshes);
+        BuildDisplay(p.pages[1].transform, p.Root, refreshes);
+        BuildFeel(p.pages[2].transform, p.Root, refreshes, onStartNewRun);
+        BuildLoot(p.pages[3].transform, p.Root, refreshes);
 
         HudChrome.Line(root, "FooterLine", null, 0f);
         var footer = HudChrome.Row(root, "SettingsFooter", 72f, 12f);
@@ -87,6 +87,8 @@ public sealed class MenuSettingsPanel
             foreach (var r in refreshes) r?.Invoke();
         }, 15);
         DiabloUIFactory.SetLayout(reset.gameObject, prefH: 44f, prefW: 170f);
+        // sloplike-ui-tooltips: the reset card explains the blast radius.
+        BindTip(reset.gameObject, p.Root, Loc.T("settings.reset"), "settings.reset.hint");
         HudChrome.Spacer(footer.transform).GetComponent<LayoutElement>().flexibleWidth = 1f;
         var done = HudChrome.MenuButton(footer.transform, "CloseButton", Loc.T("settings.done"), MenuButtonKind.Primary, onBack, 16, 48f);
         DiabloUIFactory.SetLayout(done.gameObject, prefH: 48f, prefW: 150f);
@@ -119,15 +121,19 @@ public sealed class MenuSettingsPanel
 
     static void Save() { DiabloSettings.Save(); DiabloSettings.Apply(); }
 
-    static void BuildAudio(Transform page, List<UnityEngine.Events.UnityAction> refreshes)
+    /// <summary>sloplike-ui-tooltips: label as the title, hint key as the body.</summary>
+    static void BindTip(GameObject target, GameObject host, string title, string hintKey)
+        => TooltipWiring.Bind(target, host, () => (title, "", Loc.T(hintKey), ""));
+
+    static void BuildAudio(Transform page, GameObject host, List<UnityEngine.Events.UnityAction> refreshes)
     {
         var sliders = new List<(Slider s, Text t, System.Func<float> get)>
         {
-            Vol(page, "Master", "settings.master", () => DiabloSettings.MasterVol, v => DiabloSettings.MasterVol = v),
-            Vol(page, "Music", "settings.music", () => DiabloSettings.MusicVol, v => DiabloSettings.MusicVol = v),
-            Vol(page, "Sfx", "settings.sfx", () => DiabloSettings.SFXVol, v => DiabloSettings.SFXVol = v),
-            Vol(page, "UI", "settings.ui", () => DiabloSettings.UIVol, v => DiabloSettings.UIVol = v),
-            Vol(page, "Voice", "settings.voice", () => DiabloSettings.VoiceVol, v => DiabloSettings.VoiceVol = v),
+            Vol(page, "Master", "settings.master", host, () => DiabloSettings.MasterVol, v => DiabloSettings.MasterVol = v),
+            Vol(page, "Music", "settings.music", host, () => DiabloSettings.MusicVol, v => DiabloSettings.MusicVol = v),
+            Vol(page, "Sfx", "settings.sfx", host, () => DiabloSettings.SFXVol, v => DiabloSettings.SFXVol = v),
+            Vol(page, "UI", "settings.ui", host, () => DiabloSettings.UIVol, v => DiabloSettings.UIVol = v),
+            Vol(page, "Voice", "settings.voice", host, () => DiabloSettings.VoiceVol, v => DiabloSettings.VoiceVol = v),
         };
         refreshes.Add(() =>
         {
@@ -139,15 +145,17 @@ public sealed class MenuSettingsPanel
         });
     }
 
-    static (Slider, Text, System.Func<float>) Vol(Transform page, string id, string key, System.Func<float> get, System.Action<float> set)
+    static (Slider, Text, System.Func<float>) Vol(Transform page, string id, string key, GameObject host,
+        System.Func<float> get, System.Action<float> set)
     {
         HudChrome.SettingRow(page, id + "Row", Loc.T(key), out var c);
         var s = HudChrome.MenuSlider(c, id, get(), v => { set(v); Save(); }, out var pct);
         DiabloUIFactory.SetLayout(s.transform.parent.gameObject, prefH: 44f, flexW: 1f);
+        BindTip(s.gameObject, host, Loc.T(key), key + ".hint"); // sloplike-ui-tooltips
         return (s, pct, get);
     }
 
-    static void BuildDisplay(Transform page, List<UnityEngine.Events.UnityAction> refreshes)
+    static void BuildDisplay(Transform page, GameObject host, List<UnityEngine.Events.UnityAction> refreshes)
     {
         HudChrome.SettingRow(page, "QualityRow", Loc.T("settings.quality.label"), out var qc);
         string[] qNames = { Loc.T("settings.quality.low"), Loc.T("settings.quality.med"), Loc.T("settings.quality.high") };
@@ -162,6 +170,7 @@ public sealed class MenuSettingsPanel
                 Save();
                 Refresh(refreshes);
             });
+            BindTip(q[i].gameObject, host, qNames[i], "settings.quality.hint"); // sloplike-ui-tooltips
         }
 
         HudChrome.SettingRow(page, "ResolutionRow", Loc.T("settings.resolution"), out var rc);
@@ -172,6 +181,7 @@ public sealed class MenuSettingsPanel
             Save();
             Refresh(refreshes);
         }, 160f);
+        BindTip(res.gameObject, host, Loc.T("settings.resolution"), "settings.resolution.hint"); // sloplike-ui-tooltips
 
         HudChrome.SettingRow(page, "ScreenRow", Loc.T("settings.display"), out var sc);
         var full = HudChrome.Chip(sc, "FullscreenButton", Loc.T("settings.fullscreen"), false, () =>
@@ -181,6 +191,7 @@ public sealed class MenuSettingsPanel
             Save();
             Refresh(refreshes);
         });
+        BindTip(full.gameObject, host, Loc.T("settings.fullscreen"), "settings.fullscreen.hint"); // sloplike-ui-tooltips
         var win = HudChrome.Chip(sc, "WindowButton", Loc.T("settings.screen.window"), false, () =>
         {
             DiabloAudio.PlayUIClick();
@@ -188,9 +199,12 @@ public sealed class MenuSettingsPanel
             Save();
             Refresh(refreshes);
         });
+        BindTip(win.gameObject, host, Loc.T("settings.screen.window"), "settings.screen.window.hint"); // sloplike-ui-tooltips
 
         var vsync = SwitchRow(page, "VSyncRow", "settings.vsync", null, v => { DiabloSettings.VSync = v; Save(); });
+        BindTip(vsync.button.gameObject, host, Loc.T("settings.vsync"), "settings.vsync.hint"); // sloplike-ui-tooltips
         var fps = SwitchRow(page, "FpsRow", "settings.fps", "settings.fps.hint", v => { DiabloSettings.ShowFPS = v; Save(); });
+        BindTip(fps.button.gameObject, host, Loc.T("settings.fps"), "settings.fps.hint"); // sloplike-ui-tooltips
 
         refreshes.Add(() =>
         {
@@ -203,11 +217,14 @@ public sealed class MenuSettingsPanel
         });
     }
 
-    static void BuildFeel(Transform page, List<UnityEngine.Events.UnityAction> refreshes, System.Action<string> onStartNewRun)
+    static void BuildFeel(Transform page, GameObject host, List<UnityEngine.Events.UnityAction> refreshes, System.Action<string> onStartNewRun)
     {
         var shake = SwitchRow(page, "ShakeRow", "settings.shake", "settings.shake.hint", v => { DiabloSettings.ScreenShake = v; Save(); });
+        BindTip(shake.button.gameObject, host, Loc.T("settings.shake"), "settings.shake.hint"); // sloplike-ui-tooltips
         var hit = SwitchRow(page, "HitStopRow", "settings.hitstop", "settings.hitstop.hint", v => { DiabloSettings.HitStop = v; Save(); });
+        BindTip(hit.button.gameObject, host, Loc.T("settings.hitstop"), "settings.hitstop.hint"); // sloplike-ui-tooltips
         var dmg = SwitchRow(page, "DamageNumbersRow", "settings.dmgnums.label", "settings.dmgnums.hint", v => { DiabloSettings.ShowDamageNumbers = v; Save(); });
+        BindTip(dmg.button.gameObject, host, Loc.T("settings.dmgnums.label"), "settings.dmgnums.hint"); // sloplike-ui-tooltips
 
         Text diffText = null;
         Button kindled = null;
@@ -220,9 +237,11 @@ public sealed class MenuSettingsPanel
             var row = HudChrome.Row(page, "RunDiffRow", 44f, 10f);
             var normal = HudChrome.MenuButton(row.transform, "NewRunNormalButton", Loc.T("settings.newrun.normal"), MenuButtonKind.Plain,
                 () => onStartNewRun(RunProfile.Normal), 15);
+            BindTip(normal.gameObject, host, Loc.T("settings.newrun.normal"), "settings.newrun.normal.hint"); // sloplike-ui-tooltips
             DiabloUIFactory.SetLayout(normal.gameObject, prefH: 44f, prefW: 220f);
             kindled = HudChrome.MenuButton(row.transform, "NewRunKindledButton", Loc.T("settings.newrun.kindled"), MenuButtonKind.Danger,
                 () => onStartNewRun(RunProfile.Kindled), 15);
+            BindTip(kindled.gameObject, host, Loc.T("settings.newrun.kindled"), "settings.newrun.kindled.hint"); // sloplike-ui-tooltips
             DiabloUIFactory.SetLayout(kindled.gameObject, prefH: 44f, prefW: 240f);
         }
 
@@ -236,10 +255,11 @@ public sealed class MenuSettingsPanel
         });
     }
 
-    static void BuildLoot(Transform page, List<UnityEngine.Events.UnityAction> refreshes)
+    static void BuildLoot(Transform page, GameObject host, List<UnityEngine.Events.UnityAction> refreshes)
     {
         var labels = SwitchRow(page, "LootLabelsRow", "settings.loot.labels", "settings.loot.labels.hint", v => { DiabloSettings.LootLabelsAlways = v; DiabloSettings.Save(); });
         labels.button.gameObject.name = "LootLabelsButton";
+        BindTip(labels.button.gameObject, host, Loc.T("settings.loot.labels"), "settings.loot.labels.hint"); // sloplike-ui-tooltips
 
         HudChrome.SettingRow(page, "LootFilterRow", Loc.T("settings.loot.filter"), out var fc);
         var all = HudChrome.Chip(fc, "LootFilterAll", Loc.T("settings.loot.filter.all"), false, () =>
@@ -249,6 +269,7 @@ public sealed class MenuSettingsPanel
             DiabloSettings.Save();
             Refresh(refreshes);
         });
+        BindTip(all.gameObject, host, Loc.T("settings.loot.filter.all"), "settings.loot.filter.hint"); // sloplike-ui-tooltips
         var unique = HudChrome.Chip(fc, "LootFilterButton", Loc.T("settings.loot.filter.unique"), false, () =>
         {
             DiabloAudio.PlayUIClick();
@@ -256,9 +277,11 @@ public sealed class MenuSettingsPanel
             DiabloSettings.Save();
             Refresh(refreshes);
         });
+        BindTip(unique.gameObject, host, Loc.T("settings.loot.filter.unique"), "settings.loot.filter.hint"); // sloplike-ui-tooltips
 
         var gate = SwitchRow(page, "LootGateRow", "settings.loot.gate", "settings.loot.gate.hint", v => { DiabloSettings.LootRequiresKey = v; DiabloSettings.Save(); });
         gate.button.gameObject.name = "LootKeyGateButton";
+        BindTip(gate.button.gameObject, host, Loc.T("settings.loot.gate"), "settings.loot.gate.hint"); // sloplike-ui-tooltips
 
         HudChrome.SettingRow(page, "LootKeyRow", Loc.T("settings.loot.key"), out var kc);
         var hint = HudChrome.Body(kc, "Hint", Loc.T("settings.loot.key.hint"), 14, DiabloPalette.ParchmentDim);
@@ -268,6 +291,7 @@ public sealed class MenuSettingsPanel
             DiabloAudio.PlayUIClick();
             LootClick.CapturingKey = !LootClick.CapturingKey;
         }, 16);
+        BindTip(key.gameObject, host, Loc.T("settings.loot.key"), "settings.loot.key.hint"); // sloplike-ui-tooltips
         DiabloUIFactory.SetLayout(key.gameObject, prefH: 44f, prefW: 150f);
         var bind = key.gameObject.AddComponent<LootKeyBindButton>();
         bind.button = key;

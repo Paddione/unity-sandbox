@@ -65,5 +65,20 @@ public static partial class LocCatalog
         E("settings.loot.labels.hint", "Namen über liegender Beute", "Names above dropped loot"),
         E("settings.loot.gate.hint", "Schilder nur bei gehaltener Taste", "Labels only while the key is held"),
         E("settings.loot.key.hint", "Klicken, dann Taste drücken", "Click, then press a key"),
+        // sloplike-ui-tooltips
+        E("settings.master.hint", "Alle Kanäle zusammen", "All channels together"),
+        E("settings.music.hint", "Soundtrack und Zonenmusik", "Soundtrack and zone music"),
+        E("settings.sfx.hint", "Treffer, Beute, Umgebung", "Hits, loot, ambience"),
+        E("settings.ui.hint", "Menüs und HUD", "Menus and HUD"),
+        E("settings.voice.hint", "Gesprochene Ticket- und Boss-Dialoge", "Spoken ticket and boss lines"),
+        E("settings.quality.hint", "Stuft Schatten, Render-Skalierung und Kantenglättung", "Steps shadows, render scale and anti-aliasing"),
+        E("settings.resolution.hint", "Klicken durchläuft die Auflösungen", "Clicking cycles the resolutions"),
+        E("settings.fullscreen.hint", "Spiel füllt den Bildschirm", "The game fills the screen"),
+        E("settings.screen.window.hint", "Spiel läuft im Fenster", "The game runs in a window"),
+        E("settings.vsync.hint", "Bildaufbau synchron zum Monitor", "Frame pace locked to the monitor"),
+        E("settings.loot.filter.hint", "Filtert liegende Beute nach Rarität", "Filters dropped loot by rarity"),
+        E("settings.reset.hint", "Setzt alle Regler und Schalter auf Standard", "Resets every slider and switch to default"),
+        E("settings.newrun.normal.hint", "Neuer Lauf in Normal-Schwierigkeit", "A new run at Normal difficulty"),
+        E("settings.newrun.kindled.hint", "Übertaktet: härtere Gegner, bessere Beute", "Overclocked: tougher enemies, better loot"),
     };
 }

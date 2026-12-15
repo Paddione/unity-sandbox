@@ -333,6 +333,7 @@ public sealed class DiabloProgression : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
+        canvasGo.AddComponent<GraphicRaycaster>(); // sloplike-ui-tooltips: the XP bar is a hover target
         var white = WhiteSprite();
 
         // hud-redesign: thin bar inside the skill plate, "Stufe N" left and "x / y EP" right under it.
@@ -340,6 +341,20 @@ public sealed class DiabloProgression : MonoBehaviour
         xpFill.name = "XpFill";
         xpFill.fillAmount = shownFill;
         Place(back, new Vector2(0.5f, 0f), new Vector2(HudLayout.XpBarWidth, 8f), new Vector2(0f, HudLayout.XpBarY));
+
+        // sloplike-ui-tooltips: hover the XP bar for level progress and
+        // unspent points; the numbers come straight from the progression.
+        TooltipWiring.Bind(back.gameObject, gameObject, () =>
+        {
+            var sheet = Sheet;
+            int pts = sheet != null ? sheet.freeAttributePoints + sheet.freeSkillPoints : 0;
+            var sb = new System.Text.StringBuilder();
+            if (Level >= MaxLevel) sb.Append(Loc.T("hud.xp.max"));
+            else sb.Append(Loc.F("hud.tip.xp.body", DiabloLifeGlobe.FormatGold(XpToNext(Level) - Xp)));
+            if (pts > 0)
+                sb.Append('\n').Append(Loc.F("hud.globe.points", DiabloPalette.ToHex(DiabloPalette.GoldBright), pts));
+            return (Loc.F("hud.xp.level", Level), XpAmountText(Level, Xp), sb.ToString(), "");
+        });
 
         levelLabel = NewText(canvasGo.transform, "LevelLabel", 14, DiabloPalette.ParchmentDim);
         levelLabel.font = DiabloUIFactory.BodyFont;

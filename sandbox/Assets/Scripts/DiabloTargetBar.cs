@@ -3,8 +3,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// D2-style target bar (top-center): name + HP of the last husk struck,
-/// within range and inside the fade window. Display-only canvas (no
-/// GraphicRaycaster, nothing blocks clicks). Solo-first: anchors to the
+/// within range and inside the fade window. Hoverable for the target card
+/// (sloplike-ui-tooltips): the raycaster exists for the invisible hit, which
+/// takes rays only while the bar is visible. Solo-first: anchors to the
 /// hero named "Player".
 /// </summary>
 public sealed class DiabloTargetBar : MonoBehaviour
@@ -71,6 +72,8 @@ public sealed class DiabloTargetBar : MonoBehaviour
             return;
         }
         SetVisible(true);
+        shownTarget = target;
+        shownHealth = health;
         nameText.text = DisplayName(target.gameObject);
         nameText.color = TierColor(health.tier);
         if (glidingFor != health) { glide.Snap(health.HPFraction()); glidingFor = health; }
@@ -153,13 +156,23 @@ public sealed class DiabloTargetBar : MonoBehaviour
     /// <summary>Tier plaque shown (test seam).</summary>
     public bool TestTierBadgeShown => tierBadge != null && tierBadge.transform.parent.gameObject.activeSelf;
 
+    // sloplike-ui-tooltips: what the hit image currently stands for (set in
+    // Update while the bar is visible; the provider reads them on hover).
+    GameObject shownTarget;
+    EnemyHealth shownHealth;
+
     bool targetVisible;
 
     void SetVisible(bool visible)
     {
         targetVisible = visible;
         // Alpha, not SetActive: the panel stays findable while hidden (scene lookups by name).
-        if (targetGroup != null) targetGroup.alpha = visible ? 1f : 0f;
+        if (targetGroup != null)
+        {
+            targetGroup.alpha = visible ? 1f : 0f;
+            targetGroup.blocksRaycasts = visible; // the hover hit only takes rays while shown
+        }
+        if (!visible) { shownTarget = null; shownHealth = null; }
         RefreshCanvas();
     }
 
@@ -242,6 +255,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
+        canvasGo.AddComponent<GraphicRaycaster>(); // sloplike-ui-tooltips: the bars are hover targets
 
         var panelGo = new GameObject("Panel");
         panelGo.transform.SetParent(canvasGo.transform, false);
@@ -288,6 +302,26 @@ public sealed class DiabloTargetBar : MonoBehaviour
         pctText.fontStyle = FontStyle.Bold;
         HudChrome.Stretch(pctText.rectTransform, 0f);
 
+        // sloplike-ui-tooltips: invisible hover hit over the whole panel. The
+        // group only blocks rays while the bar is visible (SetVisible), so the
+        // hidden state never swallows clicks.
+        var hitGo = new GameObject("TargetHoverHit", typeof(RectTransform));
+        hitGo.transform.SetParent(panelGo.transform, false);
+        var hitImg = hitGo.AddComponent<Image>();
+        hitImg.color = Color.clear;
+        hitImg.raycastTarget = true;
+        var hitRect = hitGo.GetComponent<RectTransform>();
+        hitRect.anchorMin = Vector2.zero;
+        hitRect.anchorMax = Vector2.one;
+        hitRect.offsetMin = hitRect.offsetMax = Vector2.zero;
+        TooltipWiring.Bind(hitGo, gameObject, () =>
+        {
+            var health = shownHealth;
+            if (health == null || shownTarget == null) return ("", "", "", "");
+            return (DisplayName(shownTarget), TierLabel(health.tier),
+                Loc.F("hud.tip.target.hp", health.CurrentHP, health.maxHP, PercentText(health.HPFraction())), "");
+        });
+
         BuildBossBar(canvasGo.transform);
     }
 
@@ -297,7 +331,7 @@ public sealed class DiabloTargetBar : MonoBehaviour
         bossPanel.transform.SetParent(parent, false);
         var img = bossPanel.AddComponent<Image>();
         img.color = DiabloPalette.HudPanel;
-        img.raycastTarget = false;
+        img.raycastTarget = true; // sloplike-ui-tooltips: the boss bar is a hover target
         var edge = bossPanel.AddComponent<Outline>();
         edge.effectColor = DiabloPalette.TrimGold;
         edge.effectDistance = new Vector2(1f, -1f);
@@ -346,6 +380,15 @@ public sealed class DiabloTargetBar : MonoBehaviour
         fr.anchorMin = Vector2.zero; fr.anchorMax = Vector2.one;
         fr.offsetMin = new Vector2(1f, 1f); fr.offsetMax = new Vector2(-1f, -1f);
         bossChip = BarGlide.MakeChip(bossFill, DiabloPalette.BarChip);
+
+        // sloplike-ui-tooltips: hover the boss bar for name, phase and life.
+        TooltipWiring.Bind(bossPanel, gameObject, () =>
+        {
+            var boss = trackedBoss;
+            if (boss == null || !boss.isActiveAndEnabled) return ("", "", "", "");
+            return (DisplayName(boss.name).ToUpperInvariant(), PhaseLabel(boss),
+                Loc.F("hud.tip.target.hp", boss.CurrentHP, boss.maxHP, PercentText(boss.HPFraction())), "");
+        });
         bossPanel.SetActive(false);
     }
 

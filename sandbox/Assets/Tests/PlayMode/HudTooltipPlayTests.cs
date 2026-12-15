@@ -33,6 +33,7 @@ public sealed class HudTooltipPlayTests
     [UnityTearDown]
     public IEnumerator TearDown()
     {
+        DiabloClickController.ExternalDrive = false;
         DiabloMelee.LastStruck = null;
         foreach (var go in spawned) if (go != null) Object.Destroy(go);
         spawned.Clear();
@@ -238,6 +239,9 @@ public sealed class HudTooltipPlayTests
         ExecuteEvents.Execute(slider.gameObject, Pointer(), ExecuteEvents.pointerExitHandler);
         Assert.IsFalse(tip.IsVisible);
 
+        // Quality chips sit on the display page: switch tabs first, as a player must.
+        panel.ShowTab(1);
+        yield return null;
         var chip = Find(panel.Root, "Quality2");
         Assert.IsNotNull(chip, "quality chip exists");
         ExecuteEvents.Execute(chip.gameObject, Pointer(), ExecuteEvents.pointerEnterHandler);

@@ -170,6 +170,21 @@ public sealed class DiabloContractUI : MonoBehaviour
     {
         var box = HudChrome.Inset(parent, name, 84f);
         box.GetComponent<Outline>().effectColor = edge;
+        // sloplike-ui-tooltips: hover a card for type explanation, zone and
+        // the frozen reward. Active cards add the live status.
+        var offer = o;
+        bool active = name == "ActiveContract";
+        TooltipWiring.Bind(box.gameObject, gameObject, () =>
+        {
+            string typeKey = offer.type == ContractType.Hunt ? "contract.type.hunt" : "contract.type.recovery";
+            string meta = active
+                ? ActProgress.ZoneName(offer.zone) + "  •  " + ContractText.Status(ContractProgress.Status)
+                : ActProgress.ZoneName(offer.zone);
+            string body = Loc.F(offer.type == ContractType.Hunt ? "contract.tip.hunt.body" : "contract.tip.recovery.body",
+                    ActProgress.ZoneName(offer.zone))
+                + "\n" + Loc.F("contract.tip.claim.body", DiabloLifeGlobe.FormatGold(offer.gold));
+            return (Loc.T(typeKey), meta, body, "");
+        });
         var row = box.gameObject.AddComponent<HorizontalLayoutGroup>();
         row.padding = new RectOffset(16, 16, 14, 14);
         row.spacing = 16f;

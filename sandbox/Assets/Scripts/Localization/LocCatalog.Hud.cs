@@ -36,5 +36,14 @@ public static partial class LocCatalog
         E("hud.zonetoast.keys", "WASD Laufen  •  Klick Schlagen  •  Q/E/R Skills  •  I Tasche  •  C Figur  •  J Ticket-Log  •  M Karte  •  Klick auf Loot Aufheben  •  Esc Pause", "WASD Move  •  Click Strike  •  Q/E/R Skills  •  I Bag  •  C Character  •  J Ticket Log  •  M Map  •  Click loot to pick up  •  Esc Pause"),
         E("hud.xp.gain", "+{0} EP", "+{0} XP"),
         E("hud.gold.gain", "+{0} Gold", "+{0} gold"),
+        // sloplike-ui-tooltips
+        E("hud.tip.globe.hp", "Leben {0} / {1}", "Life {0} / {1}"),
+        E("hud.tip.globe.regen", "Hotfix-Umhang: +{0:0} LP/s, ab {1:0} s nach dem letzten Treffer", "Hotfix cloak: +{0:0} HP/s, {1:0} s after the last hit"),
+        E("hud.tip.flask.charges", "{0} von {1} Ladungen", "{0} of {1} charges"),
+        E("hud.tip.flask.cooldown", "Füllt in {0:0} s", "Refills in {0:0} s"),
+        E("hud.tip.flask.heal", "Heilt {0:0} LP über {1:0} s", "Heals {0:0} HP over {1:0} s"),
+        E("hud.tip.xp.body", "{0} EP bis zur nächsten Stufe", "{0} XP to the next level"),
+        E("hud.tip.party.hp", "Leben: {0} %", "Life: {0} %"),
+        E("hud.tip.target.hp", "Leben: {0} / {1} ({2})", "Life: {0} / {1} ({2})"),
     };
 }

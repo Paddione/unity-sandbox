@@ -196,6 +196,25 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
             new Vector2(HudLayout.GlobeCenterX, HudLayout.PanelBottom), new Vector2(HudLayout.GlobeSize, HudLayout.GlobeSize));
         outerTrim.rectTransform.pivot = new Vector2(0.5f, 0f);
 
+        // sloplike-ui-tooltips: hover the globe for the vitals card (title,
+        // exact life, live shield; the FenWrap regen only while it is worn).
+        TooltipWiring.Bind(outerTrim.gameObject, gameObject, () =>
+        {
+            var hero = Hero();
+            var h = hero != null ? hero.GetComponent<PlayerHealth>() : null;
+            if (h == null) return ("", "", "", "");
+            var body = new System.Text.StringBuilder();
+            if (h.ShieldAmount > 0f)
+                body.Append(Loc.F("hud.shield.chip", Mathf.CeilToInt(h.ShieldAmount), Mathf.CeilToInt(h.ShieldSecondsLeft)));
+            var gear = hero.GetComponent<Equipment>();
+            if (gear != null && GearUniqueEffects.Wears(gear, ItemDatabase.FenWrapId))
+                body.Append(body.Length > 0 ? "\n" : "").Append(Loc.F("hud.tip.globe.regen",
+                    GearUniqueEffects.FenWrapRegenPerSecond, GearUniqueEffects.FenWrapQuietSeconds));
+            return (Loc.T("hud.globe.life"),
+                Loc.F("hud.tip.globe.hp", Mathf.CeilToInt(h.CurrentHP), Mathf.CeilToInt(h.MaxHP)),
+                body.ToString(), "");
+        });
+
         var rim = MakeImage(outerTrim.transform, "GlobeRim", disc, DiabloPalette.PanelEdge);
         Center(rim.rectTransform, HudLayout.GlobeSize - 4f);
 
@@ -269,6 +288,20 @@ public sealed class DiabloLifeGlobe : MonoBehaviour
         flaskKey.alignment = TextAnchor.UpperLeft;
         flaskKey.color = DiabloPalette.TrimGold;
         Stretch(flaskKey.rectTransform, 5f);
+
+        // sloplike-ui-tooltips: hover the flask slot for charges and heal.
+        TooltipWiring.Bind(flaskFrame.gameObject, gameObject, () =>
+        {
+            var hero = Hero();
+            var flask = hero != null ? HealingFlask.For(hero) : null;
+            if (flask == null) return ("", "", "", "");
+            string meta = flask.IsFull
+                ? Loc.F("hud.tip.flask.charges", flask.Charges, flask.MaxCharges)
+                : Loc.F("hud.tip.flask.cooldown", Mathf.CeilToInt(flask.CooldownRemaining));
+            float heal = HealingFlask.HealAmount(hero.GetComponent<PlayerHealth>(), hero.GetComponent<Equipment>());
+            return (Loc.T("hud.flask.name"), meta,
+                Loc.F("hud.tip.flask.heal", Mathf.CeilToInt(heal), HealingFlask.HealSeconds), "");
+        });
 
         var name = DiabloUIFactory.MakeText(parent, "FlaskName", Loc.T("hud.flask.name"), 13, DiabloPalette.ParchmentDim,
             TextAnchor.MiddleCenter, shadow: false, font: DiabloUIFactory.BodyFont);

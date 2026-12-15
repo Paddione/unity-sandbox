@@ -323,6 +323,7 @@ public sealed class WorldMapUI : MonoBehaviour
         ir.anchorMin = ir.anchorMax = ir.pivot = new Vector2(0.5f, 0.5f);
         ir.sizeDelta = Vector2.zero;
         layer = new MapIconLayer(ir);
+        layer.EnableHover(gameObject); // sloplike-ui-tooltips: pins with tips are hover targets
 
         var side = new GameObject("MapSide", typeof(RectTransform));
         side.transform.SetParent(panel.transform, false);
@@ -347,6 +348,22 @@ public sealed class WorldMapUI : MonoBehaviour
         SetZoom(1f);
         ApplyMode();
         PaintFilters();
+
+        // sloplike-ui-tooltips: control help on the map buttons; the mode card
+        // names the mode it would switch to.
+        BindMapButton(prev, "map.tip.prev", "map.tip.cycle.body");
+        BindMapButton(next, "map.tip.next", "map.tip.cycle.body");
+        BindMapButton(zoomOut, "map.tip.zoomout", "map.tip.zoom.body");
+        BindMapButton(zoomIn, "map.tip.zoomin", "map.tip.zoom.body");
+        BindMapButton(modeBtn, "map.tip.mode.title", null,
+            () => Loc.F("map.tip.mode.body", Loc.T(IsFullscreen ? "map.mode.overlay" : "map.mode.fullscreen")));
+    }
+
+    void BindMapButton(Button b, string titleKey, string bodyKey, System.Func<string> body = null)
+    {
+        TooltipWiring.Bind(b.gameObject, gameObject, () => (
+            Loc.T(titleKey), "",
+            body != null ? body() : (bodyKey != null ? Loc.T(bodyKey) : ""), ""));
     }
 
     void FilterRow(Transform parent, MapCategory category, MapIconShape shape, Color color, string key)
@@ -372,6 +389,9 @@ public sealed class WorldMapUI : MonoBehaviour
             filterIcons[category] = img;
             label.text = Loc.T(key);
         }
+        // sloplike-ui-tooltips: the row explains what the toggle does.
+        TooltipWiring.Bind(btn.gameObject, gameObject, () =>
+            (Loc.T(key), "", Loc.F("map.tip.filter.body", Loc.T(key)), ""));
         PaintFilter(category);
     }
 
