@@ -12,6 +12,10 @@ Review vom 14.12.2026 auf `eab9f3a`. Grundlage sind Spielcode, Windows-Aufnahmen
 
 **Prüfung.** Über den Terminalpfad dreimal direkt aufsteigen und dreimal dieselbe Stufe wiederholen. In beiden Serien müssen alle drei Arenen vorkommen.
 
+**Umsetzung.** Die Arena kommt aus Profilseed plus Startzähler, der Beuteseed bleibt. `SectorRunTests.Terminal_DirectAscentAndRepeatedTier_BothVisitAllThreeArenas` prüft beide Serien über den Terminalpfad.
+
+**Status.** umgesetzt (f3e3c15)
+
 ## 2. Den Spannungsabfall im Finale prüfen
 
 **Beleg.** Erlittener Schaden pro Minute in Anteilen des maximalen Lebens, gerundet aus `phase_metrics.hp_lost_per_min`.
@@ -30,6 +34,10 @@ Alle drei Läufe bestehen den [Balancecheck](balance-targets.json). Auf Normal b
 
 **Prüfung.** Dieselben Seeds vor und nach den Signaturangriffen mit identischer Ausrüstung vergleichen. In einer Aufzeichnung kontrollieren, ob geringer Schaden auf aktives Ausweichen zurückgeht.
 
+**Umsetzung.** Die Phasen führen Treffer, Ausweichen und Leerlauf getrennt. Der Druck fiel nicht durch Pausen ab, sondern durch 11–12 s kurze Kämpfe. Thewes 660 und Jensen 850 HP, stärkere Signaturen. Normal boss4/boss5 jetzt 0,27–0,29 bzw. 0,32–0,41 HP/min, alle Läufe bestehen den Balancecheck ([Messung](balance/finale/README.md)).
+
+**Status.** umgesetzt (30cb549)
+
 ## 3. Die Figur beim Erstellen von vorne zeigen
 
 **Beleg.** Die [Windows-Aufnahme](look-scorecard/after/menu_02_menu_create.jpg) zeigt beim Ändern der Frisur den Hinterkopf. Die [Vorschau](../../sandbox/Assets/Scripts/Menu/HeroPreviewView.cs#L29) nimmt 180° als Front an und schwenkt nur um ±25°. Das Bild belegt den Fall für diese Figur. Andere Modelle können anders ausgerichtet sein.
@@ -39,6 +47,10 @@ Alle drei Läufe bestehen den [Balancecheck](balance-targets.json). Auf Normal b
 **Vorschlag.** Die Blickrichtung pro Modell prüfen, die Startpose korrigieren und Drehen per Ziehen wie im Inventar anbieten. **Aufwand gering** für die Pose, mittel mit Eingabesteuerung.
 
 **Prüfung.** Je Modell ein Bild direkt beim Öffnen und nach einem Frisurwechsel aufnehmen. Gesicht und Haaransatz müssen ohne Eingabe erkennbar bleiben.
+
+**Umsetzung.** Die Ausrichtung stimmte bereits. Die Haarkappe nutzte für die Normalo-Köpfe die KayKit-Maße und verdeckte das Gesicht. Jetzt gibt es Normalo-Kopfmaße, die modellierten Haare werden ausgeblendet, die Front wird je Modell gemessen und Drehen per Ziehen ist möglich ([Windows-Aufnahme](run-review-polish/k3-preview-all-models.jpg)).
+
+**Status.** umgesetzt (006592f)
 
 ## 4. Nach dem Sieg Zeit für die Beute lassen
 
@@ -50,6 +62,10 @@ Alle drei Läufe bestehen den [Balancecheck](balance-targets.json). Auf Normal b
 
 **Prüfung.** Auf Stufe 30 mit voller Tasche einen Vergleich öffnen, Platz schaffen und Beute aufnehmen. Solo und zu zweit prüfen, dass niemand währenddessen versetzt wird.
 
+**Umsetzung.** Nach dem Öffnen der Truhe beginnt die Beutezeit ohne Timer. „Zurück nach Lantern Hold“ startet die Rückkehr. Im Koop zeigt der HUD „Bereit: n/m“, die Gruppe reist erst, wenn alle bereit sind ([Stufe 30](run-review-polish/k4-loot-phase-tier30.jpg)).
+
+**Status.** umgesetzt (336466f)
+
 ## 5. Frühere Sektorstufen erreichbar halten
 
 **Beleg.** Die [Regeln](../../sandbox/Assets/Scripts/Endgame/SectorRules.cs#L40) erlauben alle freigeschalteten Stufen. Das [Terminal](../../sandbox/Assets/Scripts/Endgame/SectorTerminalUI.cs) zeigt nur die letzten acht. Sobald Stufe 9 verfügbar ist, fehlt die 1. Bei 30 bleiben 23 bis 30.
@@ -59,3 +75,7 @@ Alle drei Läufe bestehen den [Balancecheck](balance-targets.json). Auf Normal b
 **Vorschlag.** Die höchste Stufe vorauswählen und die bestehende Reihe um Blätterpfeile ergänzen. **Aufwand gering**, die Spielregeln unterstützen die Auswahl bereits.
 
 **Prüfung.** Bei freigeschalteter Stufe 9 und 30 über die Oberfläche zu Stufe 1 zurückblättern. Vorschau, Startknopf und tatsächlicher Lauf müssen dieselbe Stufe anzeigen.
+
+**Umsetzung.** Pfeile ‹ › blättern in Achterseiten bis Stufe 1, die höchste Stufe bleibt vorgewählt ([Stufe 1 bei Bestwert 30](run-review-polish/k2-terminal-tier1-best30.jpg)).
+
+**Status.** umgesetzt (f3e3c15)

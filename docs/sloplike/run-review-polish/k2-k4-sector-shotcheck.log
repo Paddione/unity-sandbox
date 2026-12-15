@@ -1,0 +1,351 @@
+Mono path[0] = 'C:/Users/PatrickKorczewski/Games/sloplike-wip/sloplike_Data/Managed'
+Mono config path = 'C:/Users/PatrickKorczewski/Games/sloplike-wip/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.85f2 (b028303d8e7d)
+[Subsystems] Discovering subsystems at path C:/Users/PatrickKorczewski/Games/sloplike-wip/sloplike_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3060 Ti (ID=0x2489)
+    Vendor:   NVIDIA
+    VRAM:     8024 MB
+    Driver:   32.0.16.2147
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.141 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.541800 ms
+Curl error 6: Could not resolve host: config.uca.cloud.unity3d.com
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Layout] seed=340694070 husks=0 elite=2 brute=0 props=0 kiln=1
+[Party] Sektor-Tank joins the party (Tank).
+[Party] Feed-Supporterin joins the party (Healer).
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Net] Scene: DiabloZone (P2: Greybox + DiabloZone share this starter).
+[Net] Starting host on 127.0.0.1:7777.
+[Net] transport packet ceiling 1200 bytes.
+[Net] client 0 is Wanderer (you).
+[Net] Owned hero took over 'Player' (solo hero stood down=True).
+[Net] join stats from 0: level 1 applied to mirror.
+[Net] Server started, listening for clients.
+[Net] Client connected: 0 (total=1).
+[ShotCheck] start, output C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck
+[Diablo] Entered Lantern Hold — WASD/arrows to move, aim with the mouse, click to strike (click a husk to chase it). Clear the Ashen Fen, loot the west elite, open the chest, extract at the north Fen Gate. I opens your inventory. Warning: husks strike back — watch their crouch, dodge, the campfire heals.
+[Diablo] Husk_4 took 3 dmg (2/5).
+RenderGraph is now enabled.
+[Diablo] Husk_4 took 3 dmg (0/5).
+[Diablo] Husk_4 died (kills=1).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Thermal-Kern).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Perf] FPS avg 4,2 (238,7 ms/frame) over 21 frames.
+Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[Diablo] Husk_0 took 1 dmg (4/5).
+[Diablo] Melee cone #1 hit 1.
+[Diablo] Husk_0 took 1 dmg (3/5).
+[Diablo] Melee cone #2 hit 1.
+[Diablo] Husk_2 took 2 dmg (3/5).
+[Diablo] Husk_0 took 2 dmg (1/5).
+[Diablo] Husk_0 took 4 dmg (0/5).
+[Diablo] Husk_0 died (kills=2).
+[Gold] +7 (purse=7).
+[Gold] Credited 7 gold to Companion_lanternbearer.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Kevlar-Weste).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\01_sector_terminal_world.png
+[Diablo] Husk_2 took 2 dmg (1/5).
+[Diablo] Husk_1 took 4 dmg (1/5).
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\02_sector_terminal_panel.png
+[Diablo] Husk_2 took 2 dmg (0/5).
+[Diablo] Husk_2 died (kills=3).
+[Gold] +3 (purse=3).
+[Gold] Credited 3 gold to Player.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Husk_1 took 4 dmg (0/5).
+[Save] Saved level 2 (3 gold, zone 5).
+[Diablo] Level up: 2 (max life 33).
+[Diablo] Husk_1 died (kills=4).
+[Gold] +8 (purse=15).
+[Gold] Credited 8 gold to Companion_lanternbearer.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Sektor-Stiefel).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[ShotCheck] sector terminal first=1 selected=1
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\03_sector_terminal_tier1.png
+[Diablo] Husk_3 took 1 dmg (4/5).
+[Diablo] Melee cone #3 hit 1.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\04_sector_terminal_tier30.png
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Sector] wave 1/3 enemies=6
+[Sector] start tier=30 arena=0 seed=340695000 sealed=32
+[Summon] Sector Drone_1 appeared (seen=1).
+[Summon] Sector Drone_2 appeared (seen=2).
+[Summon] Sector Drone_3 appeared (seen=3).
+[Summon] Sector Drone_4 appeared (seen=4).
+[Summon] Sector Drone_5 appeared (seen=5).
+[Summon] Sector Drone_6 appeared (seen=6).
+[Diablo] Husk_3 took 3 dmg (1/5).
+[Diablo] Husk_3 took 1 dmg (0/5).
+[Diablo] Husk_3 died (kills=5).
+[Gold] +8 (purse=8).
+[Gold] Credited 8 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Signal-Emitter).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[Diablo] Melee cone #4 hit 1.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\05_sector_wave1.png
+[Diablo] Sector Drone_1 took 1471 dmg (0/472).
+[Diablo] Sector Drone_1 died (kills=6).
+[Gold] +20 (purse=28).
+[Gold] Credited 20 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Richtfunk-Emitter).
+[Diablo] Sector Drone_2 took 1213 dmg (0/214).
+[Diablo] Sector Drone_2 died (kills=7).
+[Gold] +8 (purse=36).
+[Gold] Credited 8 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Werksschutz-Helm).
+[Diablo] Sector Drone_3 took 1213 dmg (0/214).
+[Diablo] Sector Drone_3 died (kills=8).
+[Gold] +3 (purse=39).
+[Gold] Credited 3 gold to Companion_fenwalker.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Rack-Brustpanzer).
+[Diablo] Sector Drone_4 took 1213 dmg (0/214).
+[Diablo] Sector Drone_4 died (kills=9).
+[Gold] +4 (purse=43).
+[Gold] Credited 4 gold to Companion_fenwalker.
+[Diablo] Sector Drone_5 took 1213 dmg (0/214).
+[Save] Saved level 3 (3 gold, zone 5).
+[Diablo] Level up: 3 (max life 46).
+[Diablo] Sector Drone_5 died (kills=10).
+[Gold] +4 (purse=47).
+[Gold] Credited 4 gold to Companion_fenwalker.
+[Diablo] Sector Drone_6 took 1213 dmg (0/214).
+[Diablo] Sector Drone_6 died (kills=11).
+[Gold] +8 (purse=55).
+[Gold] Credited 8 gold to Companion_fenwalker.
+[Sector] wave 2/3 enemies=8
+[Summon] Sector Drone_7 appeared (seen=7).
+[Summon] Sector Drone_8 appeared (seen=8).
+[Summon] Sector Drone_9 appeared (seen=9).
+[Summon] Sector Drone_10 appeared (seen=10).
+[Summon] Sector Drone_11 appeared (seen=11).
+[Summon] Sector Drone_12 appeared (seen=12).
+[Summon] Sector Drone_13 appeared (seen=13).
+[Summon] Sector Drone_14 appeared (seen=14).
+[Diablo] Sector Drone_7 took 1471 dmg (0/472).
+[Diablo] Sector Drone_7 died (kills=12).
+[Gold] +18 (purse=21).
+[Gold] Credited 18 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Werksschutz-Helm).
+[Diablo] Sector Drone_8 took 1213 dmg (0/214).
+[Diablo] Sector Drone_8 died (kills=13).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Signal-Emitter).
+[Diablo] Sector Drone_9 took 1213 dmg (0/214).
+[Diablo] Sector Drone_9 died (kills=14).
+[Diablo] Sector Drone_10 took 1213 dmg (0/214).
+[Diablo] Sector Drone_10 died (kills=15).
+[Gold] +3 (purse=24).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Signal-Kapuze).
+[Diablo] Sector Drone_11 took 1213 dmg (0/214).
+[Diablo] Sector Drone_11 died (kills=16).
+[Diablo] Sector Drone_12 took 1213 dmg (0/214).
+[Diablo] Sector Drone_12 died (kills=17).
+[Gold] +5 (purse=29).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Werksschutz-Helm).
+[Diablo] Sector Drone_13 took 1213 dmg (0/214).
+[Diablo] Sector Drone_13 died (kills=18).
+[Gold] +5 (purse=34).
+[Gold] Credited 5 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Kevlar-Stulpen).
+[Diablo] Sector Drone_14 took 1213 dmg (0/214).
+[Diablo] Sector Drone_14 died (kills=19).
+[Gold] +8 (purse=42).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Signal-Kapuze).
+[Sector] wave 3/3 enemies=11
+[Summon] Sector Drone_15 appeared (seen=15).
+[Summon] Sector Drone_16 appeared (seen=16).
+[Summon] Sector Drone_17 appeared (seen=17).
+[Summon] Sector Drone_18 appeared (seen=18).
+[Summon] Sector Drone_19 appeared (seen=19).
+[Summon] Sector Drone_20 appeared (seen=20).
+[Summon] Sector Drone_21 appeared (seen=21).
+[Summon] Sector Drone_22 appeared (seen=22).
+[Summon] Sector Drone_23 appeared (seen=23).
+[Summon] Sector Drone_24 appeared (seen=24).
+[Summon] Sector Warden appeared (seen=25).
+[Perf] FPS avg 21,0 (47,7 ms/frame) over 105 frames.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\06_sector_wave3_warden.png
+[Diablo] Sector Drone_15 took 1471 dmg (0/472).
+[Diablo] Sector Drone_15 died (kills=20).
+[Gold] +20 (purse=62).
+[Gold] Credited 20 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Richtfunk-Emitter).
+[Diablo] Sector Drone_16 took 1213 dmg (0/214).
+[Save] Saved level 4 (62 gold, zone 5).
+[Diablo] Level up: 4 (max life 59).
+[Diablo] Sector Drone_16 died (kills=21).
+[Gold] +8 (purse=70).
+[Gold] Credited 8 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Rail-Werfer).
+[Diablo] Sector Drone_17 took 1213 dmg (0/214).
+[Diablo] Sector Drone_17 died (kills=22).
+[Gold] +7 (purse=77).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Werkstatt-Handschuhe).
+[Diablo] Sector Drone_18 took 1213 dmg (0/214).
+[Diablo] Sector Drone_18 died (kills=23).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Rack-Brustpanzer).
+[Diablo] Sector Drone_19 took 1213 dmg (0/214).
+[Diablo] Sector Drone_19 died (kills=24).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Kabel-Sandalen).
+[Diablo] Sector Drone_20 took 1213 dmg (0/214).
+[Diablo] Sector Drone_20 died (kills=25).
+[Gold] +3 (purse=80).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Hydraulik-Beil).
+[Diablo] Sector Drone_21 took 1213 dmg (0/214).
+[Diablo] Sector Drone_21 died (kills=26).
+[Gold] +3 (purse=83).
+[Gold] Credited 3 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Werksschutz-Helm).
+[Diablo] Sector Drone_22 took 1213 dmg (0/214).
+[Diablo] Sector Drone_22 died (kills=27).
+[Gold] +7 (purse=90).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Boots (Sektor-Stiefel).
+[Diablo] Sector Drone_23 took 1213 dmg (0/214).
+[Diablo] Sector Drone_23 died (kills=28).
+[Gold] +7 (purse=97).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Hydraulik-Beil).
+[Diablo] Sector Drone_24 took 1213 dmg (0/214).
+[Diablo] Sector Drone_24 died (kills=29).
+[Gold] +7 (purse=104).
+[Gold] Credited 7 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Rail-Werfer).
+[Diablo] Sector Warden took 1857 dmg (0/858).
+[Diablo] Sector Warden died (kills=30).
+[Gold] +22 (purse=126).
+[Gold] Credited 22 gold to Player.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Werkzeug-Gurt).
+[Sector] cleared tier=30 best=30 timeLeft=238,6
+[Diablo] Husk_11 took 4 dmg (1/5).
+[Diablo] Husk_11 took 3 dmg (0/5).
+[Diablo] Husk_11 died (kills=31).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\07_sector_cleared_chest.png
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Vibro-Klinge).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Boots (Patch-Stiefel).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Gloves (Hotfix-Handschuhe).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Kevlar-Weste).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Gloves (Werkstatt-Handschuhe).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Armor (Wafer-Aegis).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Leaker-Klinge).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Belt (Kabelbinder-Schärpe).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Armor (Rack-Brustpanzer).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Helmet (Neural-Reif).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Gloves (Skimmer-Wickel).
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Unique Helmet (Altmans VRAM-Prisma).
+[Sector] cache opened tier=30 items=12
+[Sector] looting, return vote members=1
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\08_sector_chest_loot.png
+[ShotCheck] sector tier=30 best=30 spilled=12
+[Diablo] Husk_10 took 3 dmg (2/5).
+[Diablo] Husk_10 took 1 dmg (1/5).
+[Diablo] Melee cone #5 hit 1.
+[Perf] FPS avg 26,9 (37,2 ms/frame) over 135 frames.
+[ShotCheck] sector loot state=Looting
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\09_sector_loot_return_button.png
+[Diablo] Husk_10 took 4 dmg (0/5).
+[Diablo] Husk_10 died (kills=32).
+[Gold] +3 (purse=18).
+[Gold] Credited 3 gold to Companion_lanternbearer.
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Loot] Dropped Rare Weapon (Richtfunk-Emitter).
+[Netcode] Destroying in-scene network objects can lead to unexpected behavior. It is recommended to use NetworkObject.Despawn(false) instead.
+[ShotCheck] shot C:\Users\PatrickKorczewski\Games\sloplike-wip\shotcheck\10_sector_back_home.png
+[ShotCheck] DONE 10 sector shots
+[Net] Client disconnected: 0 (total=0).
+[Save] Saved level 4 (126 gold, zone 5).
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
