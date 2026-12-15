@@ -1,6 +1,7 @@
 # Goal: sloplike-hero-gear-display
 
 health_goals: none (Einmalige Darstellungskorrektur; die Regression sichert ein PlayMode-Test im R4-Testgate.)
+plan_refs: [.agents/plans/sloplike-hero-gear-display/tasks.md]
 
 ## Objective
 Der Sloplike-Held (NormaloBoy und NormaloGirl) sieht in Spielkamera und Paperdoll ohne Ausrüstung sauber aus und zeigt jede angelegte Rüstung sichtbar und passend sitzend. Das gilt für alle Rüstungsplätze (Rüstung, Helm, Handschuhe, Stiefel, Gürtel) und jede Rarität. Kein angelegtes Teil bleibt unsichtbar, schwebt oder durchdringt Kopf, Haare oder Hoodie sichtbar.
