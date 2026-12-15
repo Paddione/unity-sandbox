@@ -22,6 +22,8 @@ Jeder der fünf Signaturbosse von Sloplike (Geister-Pilot, Musk, RAM Altman, Mau
 - D5 Jede Fähigkeit ist eine eigene Mechanik (Proc, Aura, Trigger oder Fertigkeitsumbau), kein reiner Werteträger. Keine zwei Items teilen sich eine Mechanik. Werte stehen in `Balance/BalanceTable`. (Eigenentscheidung analog zu `BossSignatureCatalogTests.NoTwoBosses_ShareAMechanic`)
 - D6 Die Erstkill-Garantie läuft über Story-Flags pro Lauf. Ein neues Save-Feld kommt nur, falls nötig, dann mit Migration v19→v20. (Eigenentscheidung)
 - D7 Texte (Name, Lore, Effekt) auf DE und EN im Loc-Katalog im Tech-Satire-Ton der Bosse. (Eigenentscheidung)
+- D3a Nachtrag 2026-12-15: Am Helden trägt jedes Stück ein eigenes prozedurales Modell (`HeroGearModels.BossUniques.cs`). Grund: `SloplikeHeroArt.Verify` und `HeroEquipmentAppearanceTests` verlangen für jede Unique-Id ein eigenes Modell mit eigener Geometrie. Das Basis-Modell hätte beide Gates gebrochen.
+- D5a Nachtrag 2026-12-15: Vier Mechaniken wurden für die Koop-Autorität auf eine Seite gelegt: `leather-jacket` gibt Schild statt Schadensring, `buy-more-belt` heilt statt den Flask-Cooldown zu kürzen, `constitution-lantern` markiert Angreifer beim Besitzer, `compute-censer` lässt GPUs nach 10 s verfallen statt bei Treffer. Grund: Gegnerschaden gilt nur auf dem Host, Heldenschaden nur beim Besitzer. Kriterium 3 prüft die Klasse `BossUniqueEffectPlayTests` (PlayMode), die als `BossUniqueEffectTests` geplant war.
 
 ## Erfolgskriterien
 1. `BossUniqueCatalog` ordnet jedem der fünf Bosse genau fünf eindeutige Unique-Ids zu, und `ItemDatabase.CreateUnique` erzeugt jedes Stück. — Nachweis: EditMode `BossUniqueCatalogTests` (5×5, keine Duplikate, keine geteilte Mechanik, DE- und EN-Texte vorhanden).
@@ -33,7 +35,7 @@ Jeder der fünf Signaturbosse von Sloplike (Geister-Pilot, Musk, RAM Altman, Mau
 7. `SLOPLIKE.md` ist um den Abschnitt ergänzt, das Goal per `land` auf `main`. Eigner-Playtest ist als Abnahme markiert. — Nachweis: Commit auf `main`, Abschnitt in `SLOPLIKE.md`.
 
 ## Nicht-Ziele
-- Eigene 3D-Ausrüstungsmodelle am Helden
+- Importierte oder modellierte 3D-Assets für die Stücke (die prozeduralen Heldenmodelle aus D3a bleiben im Scope)
 - Neue Bosse oder Uniques für Glasswright, Thewes oder Eliten
 - Änderungen an Raritätsgewichten der normalen Droptabellen und an der Unique-Pity
 

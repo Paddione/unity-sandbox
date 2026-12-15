@@ -450,6 +450,13 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   Ankunft und Rückzug in allen Layoutvarianten.
 
 ### Progression, Beute und Wirtschaft
+- Boss-Uniques (sloplike-boss-uniques, 2026-12-15): je Signaturboss fünf Uniques (Geister-Pilot, Musk, RAM Altman,
+  Maude, Jensen; `BossUniqueCatalog`, je Waffe, Rüstung, Helm und zwei Gliedmaßen-Slots). Erstkill je Boss und Lauf
+  garantiert je Held ein Stück (Flag `bossunique.<boss>` in `Story.Flags`), danach 35 % × (1+MF/100), höchstens 75 %,
+  je Held; Sektor-Caches würfeln zusätzlich auf den Pool ihres Bodens. 25 eigene Mechaniken in `BossUniqueEffects`
+  (Hooks: `DiabloJuice.RollCrit`, `EnemyHealth.TakeDamage`, `GearUniqueEffects.OnKill`, `PlayerHealth`, `DiabloSkills`
+  Cast, Flask, `Wallet.Gained`), Host→Besitzer per `GearEffect.CooldownCut`/`Heal`. Eigene Blender-Icons `MenuArt/Unique_*`,
+  prozedurale Heldenmodelle, Tooltip mit Lore und „Beute von …“. Details: `docs/sloplike/boss-uniques/README.md`.
 
 - Balance-Kurve (`sloplike-balance-progression`): sterbliche Autoplay-Läufe (`AUTOPLAY_MORTAL=1 bash scripts/run-autoplay.sh <out> -seed N [-difficulty Kindled]`)
   schreiben `phase_metrics`; `python3 scripts/balance_check.py <out>/autoplay-result.json` prüft sie gegen

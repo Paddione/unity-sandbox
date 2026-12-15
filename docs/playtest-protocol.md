@@ -63,3 +63,20 @@ Voraussetzung: ein Held nach dem Jensen-Kill (Quest `h21` mindestens „bereit�
 - Stufe 1 direkt nach Jensen fair, Stufe 5 fordernd (ja/nein)?
 - Zeitlimit 240 s passend (zu knapp / passt / zu lang)?
 - Auffälligkeiten:
+
+## Sloplike Boss-Uniques (sloplike-boss-uniques, Eigner-Abnahme)
+
+Fünf Uniques je Signaturboss (Geister-Pilot, Musk, RAM Altman, Maude, Jensen). Liste und Werte: `docs/sloplike/boss-uniques/README.md`.
+
+1. Ersten Boss eines Laufs töten (z. B. Geister-Pilot im Ossuary): ein Unique aus seinem Pool liegt garantiert neben der Leiche, Icon und Lichtsäule wie andere Uniques.
+2. Tooltip lesen: eigenes Icon, Wirkung (gold), Lore (kursiv), Zeile „Beute von <Boss>“.
+3. Je Boss ein Stück anlegen und die Wirkung im Kampf ausprobieren, z. B. AFK-Farmbogen (jeder 3. Treffer kritisch), Mars-Ping (Echo nach 1,3 s), AGI-bald-Helm (10. Fertigkeit sofort bereit), Ablehnungs-Reif („Abgelehnt.“ alle 12 s), Lederjacke (Schild beim nächsten Skill).
+4. Denselben Boss erneut töten (neue Ebene oder Sektor-Run auf seinem Boden): kein garantierter Drop mehr, rund jeder dritte Kill droppt.
+5. Im Koop: jeder Held erhält beim Erstkill sein eigenes Stück.
+
+### Verdikt (bitte ausfüllen)
+
+- Passen Name, Lore und Wirkung zum jeweiligen Boss (ja/nein, Ausreißer)?
+- Fühlt sich eine Wirkung zu stark oder unsichtbar an (welche)?
+- Dropgefühl 35 % nach dem Erstkill (zu selten / passt / zu oft)?
+- Auffälligkeiten:

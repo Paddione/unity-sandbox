@@ -40,7 +40,7 @@ Effect values live in `BalanceTable` (section `// sloplike-boss-uniques`).
 ### RAM Altman (`altman`): GPU hoarding, memory-stick pillars
 | Id | DE / EN | Slot (base) | Affixes | Effect |
 |---|---|---|---|---|
-| `compute-censer` | Compute-Weihrauchfass / Compute Censer | Weapon (EmberCenser) | SkillRank, Damage | GPU hoard: each kill hoards a GPU (max 5, +4 % damage each). A hit taken loses one. |
+| `compute-censer` | Compute-Weihrauchfass / Compute Censer | Weapon (EmberCenser) | SkillRank, Damage | GPU hoard: each kill hoards a GPU (max 5, +4 % damage each). The hoard expires 10 s after the last kill. (changed 2026-12-15, see Abweichungen) |
 | `memory-leak-vest` | Speicherleck-Weste / Memory Leak Vest | Armor (LeatherVest) | MaxHP, Thorns | Leak: enemies you kill leave a RAM puddle (3 m) that slows every enemy in it for 2 s. |
 | `agi-soon-helm` | AGI-bald-Helm / AGI-Soon Helm | Helmet (Helm) | SkillRank, MaxHP | Hype: every skill cast adds 1 hype. At 10, the cast's cooldown resets at once and hype resets. |
 | `scarcity-sash` | Knappheits-Schärpe / Scarcity Sash | Belt (StuddedGirdle) | MaxHP, FlaskHealing | Scarcity: while the Stim Flask recharges, you take 15 % less damage. |
@@ -49,7 +49,7 @@ Effect values live in `BalanceTable` (section `// sloplike-boss-uniques`).
 ### Maude (`maude`): "Bitte langsamer" fields, warning-shield walls
 | Id | DE / EN | Slot (base) | Affixes | Effect |
 |---|---|---|---|---|
-| `constitution-lantern` | Verfassungs-Laterne / Constitutional Lantern | Weapon (Lantern) | SkillRank, MaxHP | Content warning: enemies you hit deal 30 % less damage for 4 s. |
+| `constitution-lantern` | Verfassungs-Laterne / Constitutional Lantern | Weapon (Lantern) | SkillRank, MaxHP | Content warning: an enemy that hits you is flagged, its hits deal 30 % less for 4 s. (changed 2026-12-15) |
 | `rlhf-robe` | RLHF-Robe / RLHF Robe | Armor (ClothTunic) | MaxHP, Armor | Feedback: every hit taken grants 2 % damage reduction for 8 s (stacks to 10). |
 | `refusal-circlet` | Ablehnungs-Reif / Refusal Circlet | Helmet (Circlet) | MaxHP, CooldownReduction | Refusal: every 12 s the next hit on you is refused entirely. |
 | `scaling-gauntlets` | Verantwortungs-Handschuhe / Responsible Scaling Gauntlets | Gloves (ChainGauntlets) | Damage, MaxHP | Cap: your hits deal at most 8 damage. The capped excess heals you. |
@@ -59,9 +59,9 @@ Effect values live in `BalanceTable` (section `// sloplike-boss-uniques`).
 | Id | DE / EN | Slot (base) | Affixes | Effect |
 |---|---|---|---|---|
 | `keynote-blade` | Keynote-Klinge / Keynote Blade | Weapon (ShortSword) | Damage, FireDamage | Keynote: every 4th hit sends a 5 m, 60° heat cone for 4 damage. |
-| `leather-jacket` | Die Lederjacke / The Leather Jacket | Armor (LeatherVest) | Armor, MaxHP | The more you buy: each hit taken charges +1 (max 20). Your next skill cast releases the charge as damage around you (4 m). |
+| `leather-jacket` | Die Lederjacke / The Leather Jacket | Armor (LeatherVest) | Armor, MaxHP | The more you buy: each hit taken charges +2 (max 30). Your next skill cast turns the charge into a shield for 4 s. (changed 2026-12-15) |
 | `cuda-moat-crown` | CUDA-Graben-Krone / CUDA Moat Crown | Helmet (Helm) | MaxHP, Thorns | Moat: enemies within 2.5 m take 1 damage per second. |
-| `buy-more-belt` | Mehr-kaufen-Gürtel / Buy-More Belt | Belt (RopeSash) | GoldFind, FlaskHealing | The more you save: every 50 gold you gain cuts the Stim Flask cooldown by 5 s. |
+| `buy-more-belt` | Mehr-kaufen-Gürtel / Buy-More Belt | Belt (RopeSash) | GoldFind, FlaskHealing | The more you save: every 50 gold you gain heals 6 HP. (changed 2026-12-15) |
 | `tensor-core-gauntlets` | Tensor-Kern-Handschuhe / Tensor Core Gauntlets | Gloves (ChainGauntlets) | Damage, Crit | Rear GPUs: hits from behind the target deal +40 %. |
 
 Each item also gets a lore line (`unique.lore.<key>`) in the boss's satire tone
@@ -133,3 +133,10 @@ Move-speed effects (fsd-beta-boots) go through one combined speed factor in
 7. Autoplay `-seed 0` Exit 0 to `boss5` (boss drops must not break the phases). Add the boss-unique count to the log line `[BossUnique] dropped <id> boss=<boss>`.
 8. Docs: `SLOPLIKE.md` section, README under `docs/sloplike/boss-uniques/`, goal progress with evidence.
 9. Verify: `python3 ~/scripts/unity-verify.py <worktree> --tests all` (Exit 0, unfiltered full run logged to `docs/test-runs.jsonl`), `python3 -m pytest scripts -q`, `python3 scripts/check-meta.py`. Build metric line if R2 paths changed. Then `python3 ~/scripts/agent-workspace.py land`.
+
+## Abweichungen bei der Umsetzung (2026-12-15)
+
+- Koop-Autorität: Gegner-Schaden gilt nur auf dem Host, eingehender Heldenschaden nur beim Besitzer. Vier Entwürfe hätten beide Seiten gebraucht und wurden auf eine Seite gelegt: `leather-jacket` (Schild statt Schadensring), `buy-more-belt` (Heilung statt Flask-Cooldown), `constitution-lantern` (Markierung des Angreifers beim Besitzer), `compute-censer` (Verfall nach 10 s statt Verlust bei Treffer).
+- Wirkungstests heißen `BossUniqueEffectPlayTests` (PlayMode, echte Frames) statt `BossUniqueEffectTests`.
+- `SloplikeHeroArt.Verify` und `HeroEquipmentAppearanceTests` verlangen je Unique ein eigenes Heldenmodell. Deshalb gibt es 25 prozedurale Modelle (`HeroGearModels.BossUniques.cs`, Limb-`Accent`), abweichend von D3.
+- Gold-Hook: `Foundation/Wallet` darf keinen Spielcode referenzieren, daher `Wallet.Gained` als Delegate.
