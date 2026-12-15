@@ -69,6 +69,23 @@ public class AutoplayResultTests
     }
 
     [Test]
+    public void PhaseMetrics_SplitHitsDodgesAndIdleTime()
+    {
+        var r = new AutoplayResult();
+        r.RecordPhase("zone4", new AutoplayResult.MetricSnapshot { t = 10f, hits = 4, attacks = 10, dodges = 5, fightSeconds = 8f, idleSeconds = 2f });
+        r.RecordPhase("boss4", new AutoplayResult.MetricSnapshot { t = 50f, hits = 7, attacks = 22, dodges = 12, fightSeconds = 38f, idleSeconds = 11f, maxHP = 100f });
+        var b = r.phase_metrics[1];
+        Assert.AreEqual(3, b.hits_taken);
+        Assert.AreEqual(12, b.attacks);
+        Assert.AreEqual(7, b.dodges);
+        Assert.AreEqual(30f, b.fight_s, 0.001f);
+        Assert.AreEqual(9f, b.idle_s, 0.001f);
+        var back = AutoplayResult.FromJson(r.ToJson());
+        Assert.AreEqual(7, back.phase_metrics[1].dodges);
+        Assert.AreEqual(9f, back.phase_metrics[1].idle_s, 0.001f);
+    }
+
+    [Test]
     public void Json_CarriesPartyFields()
     {
         var r = FullRun();

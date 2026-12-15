@@ -128,6 +128,16 @@ public sealed class AutoplayResult
         public float burst_peak;
         /// <summary>damage_taken / max HP per minute of the phase.</summary>
         public float hp_lost_per_min;
+        /// <summary>K5: hits that cost HP in this phase.</summary>
+        public int hits_taken;
+        /// <summary>K5: attacks aimed at the hero (melee windups, signature zones).</summary>
+        public int attacks;
+        /// <summary>K5: of those, resolved without landing (out of reach, outside the zone, dashed through).</summary>
+        public int dodges;
+        /// <summary>K5: seconds the hero fought (driver in a fight tick).</summary>
+        public float fight_s;
+        /// <summary>K5: fight seconds with no attack started for <see cref="AutoplayBalanceProbe.IdleGap"/> s.</summary>
+        public float idle_s;
     }
 
     /// <summary>Cumulative run counters at one moment (the driver samples them).</summary>
@@ -142,6 +152,11 @@ public sealed class AutoplayResult
         /// <summary>Peak burst since the previous snapshot (not cumulative).</summary>
         public float burstPeak;
         public float maxHP;
+        public int hits;
+        public int attacks;
+        public int dodges;
+        public float fightSeconds;
+        public float idleSeconds;
     }
 
     MetricSnapshot lastSnapshot;
@@ -166,6 +181,11 @@ public sealed class AutoplayResult
             potions = now.potions - prev.potions,
             burst_peak = now.burstPeak,
             hp_lost_per_min = now.maxHP > 0f && duration > 0f ? taken / now.maxHP / (duration / 60f) : 0f,
+            hits_taken = now.hits - prev.hits,
+            attacks = now.attacks - prev.attacks,
+            dodges = now.dodges - prev.dodges,
+            fight_s = now.fightSeconds - prev.fightSeconds,
+            idle_s = now.idleSeconds - prev.idleSeconds,
         });
         lastSnapshot = now;
         hasSnapshot = true;

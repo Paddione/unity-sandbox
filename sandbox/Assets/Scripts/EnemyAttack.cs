@@ -169,6 +169,7 @@ public sealed class EnemyAttack : MonoBehaviour
             if (dist > StrikeRange + DodgeLeeway + 1.5f)
             {
                 // Ran far away: cancel, short cooldown before re-engaging.
+                CombatTally.Dodged();
                 CancelWindup();
                 lastStrike = Time.time;
             }
@@ -183,6 +184,7 @@ public sealed class EnemyAttack : MonoBehaviour
         {
             victim = hero;
             windupStart = Time.time;
+            CombatTally.AttackStarted();
             anim.OnAttack();
             // sloplike-combat-feel: the strike's reach fills on the ground until impact.
             AttackTelegraph.Ring(transform.position, StrikeRange, WindupSeconds);
@@ -203,14 +205,15 @@ public sealed class EnemyAttack : MonoBehaviour
         transform.localScale = baseScale;
         windupStart = -1f;
         lastStrike = Time.time;
-        if (hero == null || dist > StrikeRange + DodgeLeeway) return; // dodged
-        if (brood && !brood.InArc(hero.position)) return;
+        if (hero == null) return;
+        if (dist > StrikeRange + DodgeLeeway) { CombatTally.Dodged(); return; } // dodged
+        if (brood && !brood.InArc(hero.position)) { CombatTally.Dodged(); return; }
         if (EnemyStatus.IsBlinded(gameObject)) return; // Smoke Pot: a blinded swing misses
         var hp = hero.GetComponent<PlayerHealth>();
         if (hp == null) return;
         int dealt = DifficultyProfile.Current.ScaleDamage(damage);
         hp.TakeDamage(dealt, transform.position);
-        if (PlayerHealth.EvadedThisFrame) return; // dashed through the swing
+        if (PlayerHealth.EvadedThisFrame) { CombatTally.Dodged(); return; } // dashed through the swing
         // replayability S2: Thorns reflect flat damage onto the striker.
         var heroEq = hero.GetComponent<Equipment>();
         int thorns = heroEq != null ? heroEq.ThornsDamage() : 0;

@@ -332,6 +332,7 @@ public sealed class SessionAutoplay : MonoBehaviour
     /// </summary>
     void FightTick(DiabloClickController hero, DiabloSkills skills, GameObject target, bool boss)
     {
+        if (balance != null) balance.MarkFighting();
         var toTarget = target.transform.position - hero.transform.position;
         toTarget.y = 0f;
         float dist = toTarget.magnitude;
@@ -997,7 +998,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         if (balance == null) return;
         result.RecordPhase(phase, balance.Take());
         var m = result.phase_metrics[result.phase_metrics.Count - 1];
-        Log($"balance {m.phase}: t={m.duration_s:F0}s taken={m.damage_taken:F0} dealt={m.damage_dealt} deaths={m.deaths} level={m.hero_level} potions={m.potions} burst={m.burst_peak:F2} hpPerMin={m.hp_lost_per_min:F2}");
+        Log($"balance {m.phase}: t={m.duration_s:F0}s taken={m.damage_taken:F0} dealt={m.damage_dealt} deaths={m.deaths} level={m.hero_level} potions={m.potions} burst={m.burst_peak:F2} hpPerMin={m.hp_lost_per_min:F2} hits={m.hits_taken} attacks={m.attacks} dodges={m.dodges} fight={m.fight_s:F0}s idle={m.idle_s:F0}s");
     }
 
     void TickGod(DiabloClickController hero)

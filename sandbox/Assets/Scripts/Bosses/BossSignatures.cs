@@ -116,6 +116,7 @@ public sealed class SignatureZone : MonoBehaviour
     {
         Spawned++;
         Last = spec;
+        CombatTally.AttackStarted();
         var go = new GameObject("SignatureZone_" + spec.shape + "_" + spec.effect);
         go.transform.position = new Vector3(spec.center.x, spec.center.y + 0.06f, spec.center.z);
         var z = go.AddComponent<SignatureZone>();
@@ -144,6 +145,7 @@ public sealed class SignatureZone : MonoBehaviour
             resolvedNow = true;
             bool inside = hero != null && Spec.Contains(hero.position);
             if (inside) Resolve(hero, true);
+            else if (hero != null) CombatTally.Dodged();
             Debug.Log($"[Signature] {Spec.shape}/{Spec.effect} landed hit={inside} dmg={Spec.damage}");
             DiabloJuice.OnBlast(Spec.center);
         }

@@ -118,6 +118,8 @@ public sealed class PlayerHealth : MonoBehaviour
     public static int EvadedHits;
     /// <summary>sloplike-balance-progression: damage that landed on this hero (after block, shield, evade).</summary>
     public float DamageTaken { get; private set; }
+    /// <summary>Hits that cost HP (sloplike-run-review-polish K5 balance split).</summary>
+    public int HitsTaken { get; private set; }
     /// <summary>sloplike-balance-progression: deaths of this hero (respawns at Lantern Hold).</summary>
     public int Deaths { get; private set; }
     /// <summary>Frame of the last evaded hit: hurt feedback skips that frame.</summary>
@@ -161,6 +163,7 @@ public sealed class PlayerHealth : MonoBehaviour
         BossUniqueEffects.OnDamaged(this, landedHit, null);
         if (amount <= 0f) return;
         DamageTaken += amount;
+        HitsTaken++;
         currentHP = Mathf.Clamp(CurrentHP - amount, 0f, MaxHP);
     }
 
@@ -204,6 +207,7 @@ public sealed class PlayerHealth : MonoBehaviour
         }
         if (amount <= 0f) return;
         DamageTaken += amount;
+        HitsTaken++;
         currentHP = Mathf.Clamp(CurrentHP - amount, 0f, MaxHP);
     }
 
