@@ -351,15 +351,16 @@ Seit 2578868 messen die begehbaren Quadrate zwischen den Wandinnenkanten in Ashe
 
 ## Spiel in einem Absatz
 
-Sloplike ist ein isometrisches Co-op-ARPG (Unity 6000.0.85f2, URP, `sandbox/`), Arbeitstitel und
-`productName` „Sloplike“. Eine Session führt von der Siedlung **Lantern Hold** durch **Ashen Fen**
-und **Sunken Ossuary** (Boss **The Hollow Abbot**) in den **Cinder Kiln** (Akt-Boss **The Kilnmother**)
-und schließt Akt I ab. Der Kilnmother-Kill öffnet Akt II mit den **Glass Barrens** (Zonen-Boss
-**The Glasswright**). Spieler wählen eine von drei Klassen, sammeln Beute mit Affixen, schmieden,
-nehmen optionale Aufträge an und spielen die Stufen Normal und Kindled. Solo füllt KI die Gruppe auf
-drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO. Interne Bezeichner
-(`Diablo*`-Klassen, Szenendateien) bleiben bewusst unverändert, spielersichtbare Namen sind eigen
-(`IdentityTests` sperrt Altnamen).
+Sloplike ist ein isometrisches Co-op-ARPG (Unity 6000.0.85f2, URP, `sandbox/`) mit „Sloplike“ als Arbeitstitel und
+`productName`. Es spielt in einer Konzern-Cyberpunk-Welt voller Tech-Satire. Die Kampagne beginnt am Lieferwagen in
+der Siedlung **Lantern Hold** und läuft über **vier Akte** mit 39 Quests (24 Hauptquests, `docs/quest-inventory.json`).
+Die Signaturbosse sind Geister-Pilot, **Musk** (Akt-I-Boss), RAM Altman, Maude und **Jensen** (Akt IV, Jensens
+Schmelze). Jeder hat zwei eigene Mechaniken, ein Intro und fünf Boss-Uniques. Nach dem Jensen-Kill öffnet das
+Sektor-Terminal das wiederholbare Endgame mit Sektor-Runs bis Stufe 30. Spieler wählen eine von drei Klassen,
+sammeln Beute mit Affixen, schmieden, nehmen Aufträge an und spielen die Stufen Normal und Kindled. Solo füllt KI die
+Gruppe auf drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO, der Server läuft im
+devmesh (`sloplike-server-direct`). Interne Bezeichner (`Diablo*`-Klassen, Szenendateien) bleiben bewusst unverändert,
+spielersichtbare Namen sind eigen (`IdentityTests` sperrt Altnamen).
 
 ## Projektstruktur
 
