@@ -348,6 +348,7 @@ DiabloShotCheck.Sector.cs	FAIL no sector terminal
 DiabloShotCheck.Sector.cs	FAIL sector run did not start
 DiabloShotCheck.Sector.cs	FAIL sector not cleared
 DiabloShotCheck.Sector.cs	sector tier={run.Tier} best={RunProfile.SectorBest} spilled={SectorCache.ItemsSpilled}
+DiabloShotCheck.Sector.cs	sector loot state={run.State}
 DiabloShotCheck.CharSelect.cs	NEW_HERO_RELOAD {(ok ? 
 Menu/ClassSelectUI.cs	[Class] Fresh hero stands after the reload.
 Menu/ClassSelectUI.cs	[Class] Resumed the saved hero after the reload.

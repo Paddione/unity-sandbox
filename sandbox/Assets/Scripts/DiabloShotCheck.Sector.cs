@@ -48,6 +48,11 @@ public sealed partial class DiabloShotCheck
         yield return Shot("sector_chest_loot");
         Log($"sector tier={run.Tier} best={RunProfile.SectorBest} spilled={SectorCache.ItemsSpilled}");
         yield return Wait(SectorRun.ReturnDelay + 1f);
+        // K4: the loot phase waits for the player; nobody is sent home by a timer.
+        Log($"sector loot state={run.State}");
+        yield return Shot("sector_loot_return_button");
+        SectorRun.RequestReturnLocal();
+        yield return Wait(SectorRun.ReturnDelay + 1f);
         yield return Shot("sector_back_home");
         keepAlive = null;
     }

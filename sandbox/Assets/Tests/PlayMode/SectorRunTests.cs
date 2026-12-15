@@ -231,9 +231,21 @@ public class SectorRunTests
         Assert.AreEqual(SectorRules.ChestItems(1), SectorCache.ItemsSpilled);
         var drops = Object.FindObjectsByType<LootDrop>(FindObjectsSortMode.None);
         Assert.GreaterOrEqual(drops.Length, SectorRules.ChestItems(1));
-        Assert.AreEqual(SectorRun.Phase.Returning, run.State);
+        Assert.AreEqual(SectorRun.Phase.Looting, run.State, "K4: the chest opens the loot phase, no timer");
         cache.Use(hero);
         Assert.AreEqual(SectorRules.ChestItems(1), SectorCache.ItemsSpilled, "no second spill");
+
+        // Sorting loot takes as long as it takes: no trip home without the player's word.
+        float wait = Time.time + SectorRun.ReturnDelay + 1f;
+        while (Time.time < wait) { run.Tick(Time.deltaTime); yield return null; }
+        Assert.AreEqual(SectorRun.Phase.Looting, run.State);
+        Assert.AreSame(run, SectorRun.Active);
+        var button = run.transform.Find(SectorRun.HudName + "/" + SectorReturnPrompt.ButtonName).GetComponent<Button>();
+        Assert.IsTrue(button.gameObject.activeSelf && button.interactable, "solo: the return button waits for the hero");
+        Assert.AreEqual(Loc.T("sector.hud.returnbutton"), button.GetComponentInChildren<Text>().text);
+        button.onClick.Invoke();
+        Assert.AreEqual(SectorRun.Phase.Returning, run.State);
+        Assert.IsFalse(button.gameObject.activeSelf, "one vote");
 
         float until = Time.time + SectorRun.ReturnDelay + 2f;
         while (SectorRun.Active != null && Time.time < until) yield return null;
@@ -244,7 +256,7 @@ public class SectorRunTests
     [UnityTest]
     public IEnumerator Start_SealsTheArena_ZoneEnemiesNearbyLeave_FarOnesStay()
     {
-        var centre = SectorRules.Arenas[SectorRules.ArenaIndex(1, 11)];
+        var centre = SectorRules.Arenas[SectorRules.ArenaIndex(RunProfile.RunSeed, SectorRun.Started)];
         var near = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         near.name = "Zone Husk_near";
         near.transform.position = centre + new Vector3(5f, 0f, 3f);
@@ -290,5 +302,68 @@ public class SectorRunTests
         Assert.AreEqual(0, SectorRun.Cleared);
         Assert.AreEqual(0, RunProfile.SectorBest);
         Assert.IsNull(GameObject.Find(SectorCache.ObjectName));
+    }
+
+    /// <summary>K4: a group in the arena returns together once every member is ready;
+    /// the HUD shows the readiness and a peer who leaves no longer holds the trip.</summary>
+    [UnityTest]
+    public IEnumerator Coop_ReturnWaitsForEveryMember_AndShowsTheReadiness()
+    {
+        SectorRun.VoteMembersOverride = new ulong[] { 0UL, 1UL, 2UL };
+        try
+        {
+            var run = SectorRun.Begin(hero, 1, 7);
+            for (int w = 0; w < 3; w++) { KillWave(run); run.Tick(0.1f); yield return null; }
+            run.Cache.Use(hero);
+            Assert.AreEqual(SectorRun.Phase.Looting, run.State);
+            var timer = run.transform.Find(SectorRun.HudName + "/SectorPanel/Timer").GetComponent<Text>();
+            Assert.AreEqual(Loc.F("sector.hud.ready", 0, 3), timer.text);
+
+            Assert.IsTrue(run.MarkReady(0UL));
+            Assert.IsFalse(run.MarkReady(0UL), "one vote per member");
+            Assert.IsFalse(run.MarkReady(9UL), "strangers do not vote");
+            Assert.IsTrue(run.MarkReady(1UL));
+            Assert.AreEqual(Loc.F("sector.hud.ready", 2, 3), timer.text);
+            float wait = Time.time + SectorRun.ReturnDelay + 1f;
+            while (Time.time < wait) { run.Tick(Time.deltaTime); yield return null; }
+            Assert.AreEqual(SectorRun.Phase.Looting, run.State, "two of three ready: nobody leaves");
+
+            run.DropMember(2UL);
+            Assert.AreEqual(SectorRun.Phase.Returning, run.State, "the last one left: the rest go");
+            float until = Time.time + SectorRun.ReturnDelay + 2f;
+            while (SectorRun.Active != null && Time.time < until) yield return null;
+            Assert.IsNull(SectorRun.Active);
+        }
+        finally { SectorRun.VoteMembersOverride = null; }
+    }
+
+    [Test]
+    public void ReturnVote_CountsMembersOnly_AndAllReadyNeedsEveryone()
+    {
+        var vote = new SectorReturnVote(new ulong[] { 4UL, 7UL });
+        Assert.IsFalse(vote.AllReady);
+        Assert.IsTrue(vote.MarkReady(4UL));
+        Assert.IsFalse(vote.AllReady);
+        Assert.IsFalse(vote.MarkReady(5UL));
+        Assert.IsTrue(vote.MarkReady(7UL));
+        Assert.IsTrue(vote.AllReady);
+        Assert.IsFalse(new SectorReturnVote(new ulong[0]).AllReady, "an empty vote never fires");
+    }
+
+    [Test]
+    public void ClientPrompt_ShowsTheGroupReadiness_AndHidesForOutsiders()
+    {
+        try
+        {
+            SectorReturnPrompt.ShowClient(new ulong[] { 1UL, 2UL }, new ulong[] { 2UL }, false, 1UL);
+            Assert.IsNotNull(SectorReturnPrompt.Client);
+            Assert.AreEqual(Loc.F("sector.hud.ready", 1, 2), SectorReturnPrompt.Client.Status.text);
+            Assert.IsTrue(SectorReturnPrompt.Client.Button.interactable, "not yet ready: may vote");
+            SectorReturnPrompt.ShowClient(new ulong[] { 1UL, 2UL }, new ulong[] { 1UL, 2UL }, true, 1UL);
+            Assert.IsFalse(SectorReturnPrompt.Client.Button.gameObject.activeSelf, "leaving: no button");
+            SectorReturnPrompt.ShowClient(new ulong[] { 2UL }, new ulong[0], false, 1UL);
+            Assert.IsNull(SectorReturnPrompt.Client, "a peer outside the arena sees nothing");
+        }
+        finally { SectorReturnPrompt.HideClient(); }
     }
 }
