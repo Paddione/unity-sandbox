@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -12,7 +13,7 @@ using UnityEngine.UI;
 /// (class, gender, hair, build) through <see cref="Show"/> and is destroyed on
 /// <see cref="Hide"/>.
 /// </summary>
-public sealed class HeroPreviewView : MonoBehaviour
+public sealed class HeroPreviewView : MonoBehaviour, IDragHandler
 {
     /// <summary>Name of the preview rig (test seam).</summary>
     public const string PreviewObjectName = "HeroPreviewRig";
@@ -31,8 +32,10 @@ public sealed class HeroPreviewView : MonoBehaviour
     public const float SwaySpeed = 0.6f;
     /// <summary>Yaw that faces the preview camera (KayKit heroes look along +z, the camera sits at -z).</summary>
     public const float FacingYaw = 180f;
-    /// <summary>Fixed three-quarter turn of the card figures.</summary>
+    /// <summary>Fixed three-quarter turn of the card figures (relative to the measured front).</summary>
     public const float CardYaw = 200f;
+    /// <summary>Drag turn of the creation preview, as in the inventory paperdoll.</summary>
+    public const float DragDegreesPerPixel = 0.5f;
 
     /// <summary>Portrait texture: a standing figure fills it without stretching.</summary>
     public const int TextureWidth = 384;
@@ -56,6 +59,9 @@ public sealed class HeroPreviewView : MonoBehaviour
     bool stageAssigned;
     int reframeFrames;
     float swayTime;
+    float frontYaw = FacingYaw;
+    float dragYaw;
+    bool dragged;
     Light keyLight;
 
     /// <summary>Rotate the rig (creation step) or keep a fixed three-quarter view (cards).</summary>
@@ -79,6 +85,9 @@ public sealed class HeroPreviewView : MonoBehaviour
     /// <summary>The image showing the render (test seam).</summary>
     public RawImage Image => image;
 
+    /// <summary>Yaw that turns the current skin's face to the camera (measured per model).</summary>
+    public float FrontYaw => frontYaw;
+
     /// <summary>Build the creation preview box (label + portrait image) into a layout parent.</summary>
     public static HeroPreviewView BuildInto(Transform parent, float height = 240f, float width = -1f)
     {
@@ -99,6 +108,9 @@ public sealed class HeroPreviewView : MonoBehaviour
         DiabloUIFactory.SetLayout(frame, prefH: Mathf.Max(40f, height - 24f), flexW: 1f, flexH: 1f);
         var view = box.AddComponent<HeroPreviewView>();
         view.image = MakeImage(frame.transform);
+        // The drag target: the image receives the pointer and hands drags to the view.
+        view.image.raycastTarget = true;
+        view.image.gameObject.AddComponent<HeroPreviewDrag>().view = view;
         return view;
     }
 
@@ -159,12 +171,18 @@ public sealed class HeroPreviewView : MonoBehaviour
             if (look != null) look.autoApply = false;
         }
         if (look != null) look.Apply(cls, profile);
+        // sloplike-run-review-polish K3: the skin's front is measured, not assumed, so
+        // every model starts with face and hairline towards the camera.
+        frontYaw = MeasureFrontYaw(rig);
         if (turntable)
         {
             // Measure facing the camera; the sweep then covers the whole sway.
             swayTime = 0f;
-            rig.transform.rotation = Quaternion.Euler(0f, FacingYaw, 0f);
+            dragYaw = 0f;
+            dragged = false;
+            rig.transform.rotation = Quaternion.Euler(0f, frontYaw, 0f);
         }
+        else rig.transform.rotation = Quaternion.Euler(0f, frontYaw + (CardYaw - FacingYaw), 0f);
         Reframe();
         reframeFrames = 3; // new skin and hair settle their bounds over the next frames
         if (cam != null && !cam.enabled && isActiveAndEnabled) cam.enabled = true;
@@ -222,8 +240,53 @@ public sealed class HeroPreviewView : MonoBehaviour
     void Update()
     {
         if (rig == null || !turntable) return;
+        if (dragged) return; // the player turned the figure: keep their angle
         swayTime += Time.unscaledDeltaTime;
-        rig.transform.rotation = Quaternion.Euler(0f, FacingYaw + SwayDegrees * Mathf.Sin(swayTime * SwaySpeed), 0f);
+        rig.transform.rotation = Quaternion.Euler(0f, frontYaw + SwayDegrees * Mathf.Sin(swayTime * SwaySpeed), 0f);
+    }
+
+    /// <summary>Drag on the preview turns the figure (creation step only).</summary>
+    public void OnDrag(PointerEventData e)
+    {
+        if (rig == null || !turntable) return;
+        dragged = true;
+        dragYaw -= e.delta.x * DragDegreesPerPixel;
+        rig.transform.rotation = Quaternion.Euler(0f, frontYaw + dragYaw, 0f);
+    }
+
+    /// <summary>
+    /// Yaw that turns the rig's face towards the preview camera (looking along +z from -z).
+    /// The model front comes from the foot→toe bones, so a skin or clone that faces
+    /// another way than +z is corrected; without those bones <see cref="FacingYaw"/> holds.
+    /// </summary>
+    public static float MeasureFrontYaw(GameObject rig)
+    {
+        if (rig == null) return FacingYaw;
+        var saved = rig.transform.rotation;
+        rig.transform.rotation = Quaternion.identity;
+        Vector3 sum = Vector3.zero;
+        foreach (var side in new[] { "l", "r" })
+        {
+            Transform foot = null, toe = null;
+            foreach (var tr in rig.GetComponentsInChildren<Transform>(true))
+            {
+                if (tr.name == "foot." + side) foot = tr;
+                else if (tr.name == "toes." + side) toe = tr;
+            }
+            if (foot != null && toe != null) sum += toe.position - foot.position;
+        }
+        rig.transform.rotation = saved;
+        return FrontYawFor(sum);
+    }
+
+    /// <summary>Yaw that turns a model whose front points along <paramref name="modelForward"/>
+    /// (at identity rotation) towards -z (pure).</summary>
+    public static float FrontYawFor(Vector3 modelForward)
+    {
+        var flat = new Vector2(modelForward.x, modelForward.z);
+        if (flat.sqrMagnitude < 1e-6f) return FacingYaw;
+        float facing = Mathf.Atan2(flat.x, flat.y) * Mathf.Rad2Deg;
+        return Mathf.Repeat(180f - facing, 360f);
     }
 
     void LateUpdate()
@@ -350,3 +413,4 @@ public sealed class HeroPreviewView : MonoBehaviour
         if (fallback != null) fallback.enabled = !visible;
     }
 }
+

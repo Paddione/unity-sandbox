@@ -160,4 +160,54 @@ public class HeroPreviewTests
         yield return null;
         Assert.IsNull(GameObject.Find(HeroPreviewView.CardObjectName));
     }
+
+#if UNITY_EDITOR
+    /// <summary>sloplike-run-review-polish K3: every selectable model shows its face on open
+    /// and after a hair change; the figure is skinned on a real KayKit skeleton.</summary>
+    [UnityTest]
+    public IEnumerator Preview_ShowsTheFaceForEveryModel_OnOpenAndAfterAHairChange()
+    {
+        var skeleton = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(ClassAppearance.NormaloBoyModelPath));
+        skeleton.transform.SetParent(hero.transform, false);
+        skeleton.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // a clone whose skeleton faces -z
+        var look = hero.GetComponent<ClassAppearance>();
+        look.normaloBoyModel = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(ClassAppearance.NormaloBoyModelPath);
+        look.normaloGirlModel = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(ClassAppearance.NormaloGirlModelPath);
+        var ui = selectGo.AddComponent<ClassSelectUI>();
+        ui.SetOpen(true);
+        ui.OpenCustomize(ClassCatalog.Hero.id);
+        int checkedViews = 0;
+        for (int g = 0; g < 3; g++)
+        {
+            yield return null;
+            AssertFacesCamera($"gender {ui.DraftProfile.gender} on open");
+            ui.CycleHair();
+            yield return null;
+            AssertFacesCamera($"gender {ui.DraftProfile.gender} after a hair change");
+            checkedViews += 2;
+            ui.CycleGender();
+        }
+        Assert.AreEqual(6, checkedViews);
+        ui.CancelCustomize();
+    }
+
+    static void AssertFacesCamera(string what)
+    {
+        HeroPreviewView view = null;
+        foreach (var v in Object.FindObjectsOfType<HeroPreviewView>()) if (v.turntable && v.IsLive) view = v;
+        Assert.IsNotNull(view, what);
+        Vector3 front = Vector3.zero;
+        foreach (var tr in view.Rig.GetComponentsInChildren<Transform>(true))
+        {
+            if (tr.name == "toes.l" || tr.name == "toes.r") front += tr.position;
+            if (tr.name == "foot.l" || tr.name == "foot.r") front -= tr.position;
+        }
+        front.y = 0f;
+        Assert.Greater(front.sqrMagnitude, 1e-6f, $"{what}: skeleton has foot and toe bones");
+        var toCamera = view.PreviewCamera.transform.position - view.Rig.transform.position;
+        toCamera.y = 0f;
+        float angle = Vector3.Angle(front, toCamera);
+        Assert.Less(angle, HeroPreviewView.SwayDegrees + 5f, $"{what}: face turns {angle:0}° away from the camera");
+    }
+#endif
 }

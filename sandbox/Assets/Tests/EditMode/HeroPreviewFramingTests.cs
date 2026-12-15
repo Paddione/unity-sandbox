@@ -167,4 +167,18 @@ public class HeroPreviewFramingTests
         Assert.AreNotEqual(lan.hairColor, rog.hairColor);
         Assert.AreNotEqual(4, fen.hairStyle, "the card hero is not bald, its hair shows");
     }
+
+    [Test]
+    public void FrontYaw_TurnsAnyModelFrontTowardsTheCamera()
+    {
+        Assert.AreEqual(180f, HeroPreviewView.FrontYawFor(Vector3.forward), 1e-3f, "KayKit +z front");
+        Assert.AreEqual(0f, HeroPreviewView.FrontYawFor(Vector3.back), 1e-3f, "a clone facing -z needs no turn");
+        Assert.AreEqual(90f, HeroPreviewView.FrontYawFor(Vector3.right), 1e-3f);
+        Assert.AreEqual(HeroPreviewView.FacingYaw, HeroPreviewView.FrontYawFor(Vector3.up), 1e-3f, "no planar front: default");
+        foreach (var dir in new[] { Vector3.forward, Vector3.back, Vector3.right, new Vector3(-0.3f, 0f, 0.8f) })
+        {
+            var turned = Quaternion.Euler(0f, HeroPreviewView.FrontYawFor(dir), 0f) * dir.normalized;
+            Assert.Less(Vector3.Distance(turned, Vector3.back), 1e-3f, $"{dir} ends facing -z (the camera side)");
+        }
+    }
 }
