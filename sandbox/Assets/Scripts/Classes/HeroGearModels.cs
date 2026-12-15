@@ -297,10 +297,8 @@ public static partial class HeroGearModels
         public readonly Color Main;
         public readonly Color Trim;
         public readonly int Weight;
-        /// <summary>sloplike-boss-uniques: 0 = none, else a boss accent part at its own spot (distinct geometry).</summary>
-        public readonly int Accent;
-        public LimbLook(ItemSlot slot, Color main, Color trim, int weight, int accent = 0)
-        { Slot = slot; Main = main; Trim = trim; Weight = weight; Accent = accent; }
+        public LimbLook(ItemSlot slot, Color main, Color trim, int weight)
+        { Slot = slot; Main = main; Trim = trim; Weight = weight; }
     }
 
     static readonly Dictionary<string, LimbLook> Limbs = new Dictionary<string, LimbLook>(StringComparer.Ordinal)
@@ -346,26 +344,39 @@ public static partial class HeroGearModels
     /// One glove on a wrist bone. Authored in bone space: +Y runs from the
     /// wrist into the hand (KayKit rig convention), so the cuff rings the bone.
     /// </summary>
-    public static GameObject CreateGlove(string key, Transform wrist)
+    public static GameObject CreateGlove(string key, Transform wrist, bool left = true)
     {
         if (!IsKnownLimb(key, ItemSlot.Gloves) || wrist == null) return null;
-        var look = Limbs[key];
         var root = LimbRoot(key, wrist);
+        if (IsModelled(key))
+        {
+            ModelledPart(root, key, left ? "glove.l" : "glove.r");
+            return root.gameObject;
+        }
+        var look = Limbs[key];
         Ring(root, "Glove cuff", look.Main, .082f + .008f * look.Weight, .082f + .008f * look.Weight, -.03f, .05f + .015f * look.Weight);
         Ring(root, "Cuff trim", look.Trim, .09f + .008f * look.Weight, .09f + .008f * look.Weight, -.065f - .01f * look.Weight, .025f);
         Box(root, "Glove back", look.Main, new Vector3(0f, .08f, 0f), new Vector3(.20f, .15f, .19f));
         if (look.Weight >= 2)
             Box(root, "Knuckle plate", look.Trim, new Vector3(0f, .12f, .1f), new Vector3(.2f, .05f, .03f));
-        Accent(root, look, new Vector3(0f, .10f, .105f));
         return root.gameObject;
     }
 
     /// <summary>One boot: shaft rings on the lower leg, the shoe shell on the foot bone.</summary>
-    public static GameObject CreateBoot(string key, Transform lowerLeg, Transform foot)
+    public static GameObject CreateBoot(string key, Transform lowerLeg, Transform foot, bool left = true)
     {
         if (!IsKnownLimb(key, ItemSlot.Boots) || lowerLeg == null || foot == null) return null;
-        var look = Limbs[key];
         var root = LimbRoot(key, lowerLeg);
+        if (IsModelled(key))
+        {
+            string side = left ? ".l" : ".r";
+            ModelledPart(root, key, "shaft" + side);
+            var modelledShoe = LimbRoot("Boot shoe", foot);
+            Link(root.gameObject, modelledShoe.gameObject);
+            ModelledPart(modelledShoe, key, "shoe" + side);
+            return root.gameObject;
+        }
+        var look = Limbs[key];
         float r = .085f + .01f * look.Weight;
         int rings = look.Weight + 1;
         for (int i = 0; i < rings; i++)
@@ -375,7 +386,6 @@ public static partial class HeroGearModels
         Link(root.gameObject, shoe.gameObject);
         Box(shoe, "Shoe", look.Main, new Vector3(0f, .08f, 0f), new Vector3(.21f + .01f * look.Weight, .26f, .17f));
         Box(shoe, "Sole", look.Trim, new Vector3(0f, .085f, -.09f), new Vector3(.22f, .27f, .03f));
-        Accent(root, look, new Vector3(0f, .10f, r + .01f));
         return root.gameObject;
     }
 
@@ -391,6 +401,11 @@ public static partial class HeroGearModels
         forward.y = 0f;
         if (forward.sqrMagnitude < .0001f) forward = Vector3.forward;
         root.localRotation = Quaternion.LookRotation(forward.normalized, Vector3.up);
+        if (IsModelled(key))
+        {
+            ModelledPart(root, key, "belt");
+            return root.gameObject;
+        }
         Ring(root, "Belt strap", look.Main, .235f, .2f, .13f, .05f + .012f * look.Weight);
         Box(root, "Buckle", look.Trim, new Vector3(0f, .13f, .205f), new Vector3(.09f, .075f, .03f));
         if (look.Weight == 0)
@@ -400,17 +415,7 @@ public static partial class HeroGearModels
         if (look.Weight >= 2)
             foreach (float x in new[] { -.13f, .13f })
                 Box(root, "Stud", look.Trim, new Vector3(x, .13f, .19f), new Vector3(.03f, .03f, .03f));
-        Accent(root, look, new Vector3(.20f, .10f, .14f));
         return root.gameObject;
-    }
-
-    /// <summary>Boss accent of a limb piece: a small trim block whose spot and size follow the accent index.</summary>
-    static void Accent(Transform root, LimbLook look, Vector3 anchor)
-    {
-        if (look.Accent <= 0) return;
-        float k = look.Accent;
-        var at = anchor + new Vector3(-.06f + .012f * k, .008f * k, 0f);
-        Box(root, "Boss accent", look.Trim, at, new Vector3(.03f + .004f * k, .03f, .02f));
     }
 
     /// <summary>Both gloves; the right one follows the left one's lifetime and visibility.</summary>
@@ -418,7 +423,7 @@ public static partial class HeroGearModels
     {
         var left = CreateGlove(key, leftWrist);
         if (left == null) return null;
-        Link(left, CreateGlove(key, rightWrist));
+        Link(left, CreateGlove(key, rightWrist, false));
         return left;
     }
 
@@ -427,7 +432,7 @@ public static partial class HeroGearModels
     {
         var left = CreateBoot(key, leftLeg, leftFoot);
         if (left == null) return null;
-        Link(left, CreateBoot(key, rightLeg, rightFoot));
+        Link(left, CreateBoot(key, rightLeg, rightFoot, false));
         return left;
     }
 

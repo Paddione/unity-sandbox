@@ -491,55 +491,11 @@ DiabloShotCheck.BossSignatures.cs	boss-signature: staged
 DiabloShotCheck.cs	DONE {index} boss-signature shots
 Enemies/BossController.cs	AFK
 # sloplike-boss-uniques: mesh part names, shot names, log lines.
-Classes/HeroGearModels.BossUniques.cs	Angular steel
-Classes/HeroGearModels.BossUniques.cs	Cap plate
-Classes/HeroGearModels.BossUniques.cs	Censer chain
-Classes/HeroGearModels.BossUniques.cs	Charter glass
-Classes/HeroGearModels.BossUniques.cs	Crack branch
-Classes/HeroGearModels.BossUniques.cs	Cracked window
-Classes/HeroGearModels.BossUniques.cs	Echo heel
-Classes/HeroGearModels.BossUniques.cs	Feedback robe
-Classes/HeroGearModels.BossUniques.cs	Ghost limb
-Classes/HeroGearModels.BossUniques.cs	GPU housing
-Classes/HeroGearModels.BossUniques.cs	Heat trace
-Classes/HeroGearModels.BossUniques.cs	Heavy sole
-Classes/HeroGearModels.BossUniques.cs	Hoarded chip
-Classes/HeroGearModels.BossUniques.cs	Iris lens
-Classes/HeroGearModels.BossUniques.cs	Iris orb
-Classes/HeroGearModels.BossUniques.cs	Keynote blade
-Classes/HeroGearModels.BossUniques.cs	Lantern bail
-Classes/HeroGearModels.BossUniques.cs	Lantern base
-Classes/HeroGearModels.BossUniques.cs	Lantern roof
-Classes/HeroGearModels.BossUniques.cs	Leather jacket
-Classes/HeroGearModels.BossUniques.cs	Limiter dial
-Classes/HeroGearModels.BossUniques.cs	Loading orb
-Classes/HeroGearModels.BossUniques.cs	Macro box
-Classes/HeroGearModels.BossUniques.cs	Macro key
-Classes/HeroGearModels.BossUniques.cs	Mars core
-Classes/HeroGearModels.BossUniques.cs	Moat block
-Classes/HeroGearModels.BossUniques.cs	PCB vest
-Classes/HeroGearModels.BossUniques.cs	Pilot hood
-Classes/HeroGearModels.BossUniques.cs	Price tag
-Classes/HeroGearModels.BossUniques.cs	Progress bar
-Classes/HeroGearModels.BossUniques.cs	RAM stick
-Classes/HeroGearModels.BossUniques.cs	Rank chevron
-Classes/HeroGearModels.BossUniques.cs	Rank vest
-Classes/HeroGearModels.BossUniques.cs	Rocket axe head
-Classes/HeroGearModels.BossUniques.cs	Sensor strip
-Classes/HeroGearModels.BossUniques.cs	Speed limit plate
-Classes/HeroGearModels.BossUniques.cs	Status LED
-Classes/HeroGearModels.BossUniques.cs	Stop sign
-Classes/HeroGearModels.BossUniques.cs	Tab strap
-Classes/HeroGearModels.BossUniques.cs	Tensor core
-Classes/HeroGearModels.BossUniques.cs	Thumb down
-Classes/HeroGearModels.BossUniques.cs	Thumb up
-Classes/HeroGearModels.BossUniques.cs	Tread sole
-Classes/HeroGearModels.BossUniques.cs	Visor glass
-Classes/HeroGearModels.BossUniques.cs	X sigil cross
-Classes/HeroGearModels.cs	Boss accent
 DiabloShotCheck.BossUniques.cs	bossunique_{key}_{item.uniqueId}_tip
 DiabloShotCheck.BossUniques.cs	bossunique_{key}_bag
 DiabloShotCheck.BossUniques.cs	bossunique_{key}_worn_back
 DiabloShotCheck.BossUniques.cs	bossunique_{key}_worn_front
 DiabloShotCheck.cs	DONE {index} boss-unique shots
 DiabloShotCheck.BossUniques.cs	[BossUnique] floor drop: {drops.Count} piece(s), first {firstId}
+Classes/GearMeshAsset.cs	{name}: not a gear mesh
+Classes/HeroGearModels.BossUniques.cs	Boss gear surface
