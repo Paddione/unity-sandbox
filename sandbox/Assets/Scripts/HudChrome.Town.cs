@@ -127,7 +127,7 @@ public static partial class HudChrome
 
         if (item != null)
         {
-            var icon = Img(go.transform, "Icon", DiabloMenuArt.ItemIcon(item.baseType, item.rarity), Color.white);
+            var icon = Img(go.transform, "Icon", DiabloMenuArt.BagIcon(item), Color.white);
             icon.preserveAspect = true;
             Stretch(icon.rectTransform, 8f);
             if (!string.IsNullOrEmpty(caption)) icon.rectTransform.offsetMin = new Vector2(8f, 22f);

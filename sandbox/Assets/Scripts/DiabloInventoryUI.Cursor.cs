@@ -73,7 +73,7 @@ public sealed partial class DiabloInventoryUI
         ItemTooltip.HideFor(gameObject);
         if (dragGhost != null)
         {
-            dragGhost.sprite = DiabloMenuArt.ItemIcon(item.baseType, item.rarity);
+            dragGhost.sprite = DiabloMenuArt.BagIcon(item);
             dragGhost.gameObject.SetActive(true);
             dragGhost.transform.SetAsLastSibling();
         }

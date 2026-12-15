@@ -546,7 +546,7 @@ public sealed partial class DiabloInventoryUI
         else
         {
             img.enabled = true;
-            img.sprite = DiabloMenuArt.ItemIcon(item.baseType, item.rarity);
+            img.sprite = DiabloMenuArt.BagIcon(item);
             img.color = Color.white;
         }
     }
@@ -593,7 +593,7 @@ public sealed partial class DiabloInventoryUI
             var iconGo = new GameObject("Icon", typeof(RectTransform));
             iconGo.transform.SetParent(go.transform, false);
             var icon = iconGo.AddComponent<Image>();
-            icon.sprite = DiabloMenuArt.ItemIcon(item.baseType, item.rarity);
+            icon.sprite = DiabloMenuArt.BagIcon(item);
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             var ir = iconGo.GetComponent<RectTransform>();

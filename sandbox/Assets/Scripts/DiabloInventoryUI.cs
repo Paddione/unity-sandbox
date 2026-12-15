@@ -349,7 +349,7 @@ public sealed partial class DiabloInventoryUI : MonoBehaviour
         ReleaseHold();
         dragSource = cell;
         ItemTooltip.HideFor(gameObject);
-        dragGhost.sprite = DiabloMenuArt.ItemIcon(item.baseType, item.rarity);
+        dragGhost.sprite = DiabloMenuArt.BagIcon(item);
         dragGhost.gameObject.SetActive(true);
         dragGhost.transform.SetAsLastSibling();
         CellDrag(screen);

@@ -127,6 +127,7 @@ public class BossUniqueCatalogTests
             Assert.IsNotNull(resolved, id + " resolves through Addressables, no glyph fallback.");
             Assert.AreEqual(B.IconName(id), resolved.name);
             Assert.IsTrue(seen.Add(resolved), id + " has its own icon.");
+            Assert.AreSame(resolved, DiabloMenuArt.BagIcon(ItemDatabase.CreateUnique(id)), id + " shows it in bag and paperdoll.");
         }
         Assert.IsNull(DiabloMenuArt.BossUniqueIcon(ItemDatabase.CreateUnique(ItemDatabase.FenWrapId)));
     }

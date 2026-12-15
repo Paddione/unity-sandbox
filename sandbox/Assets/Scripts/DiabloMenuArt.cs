@@ -498,6 +498,17 @@ public static class DiabloMenuArt
         return Res.Get<Sprite>("MenuArt/" + BossUniqueCatalog.IconName(item.uniqueId));
     }
 
+    /// <summary>
+    /// Bag, paperdoll, drag ghost and town tiles: the boss unique's own icon,
+    /// otherwise the base-type icon those views always showed.
+    /// </summary>
+    public static Sprite BagIcon(ItemInstance item)
+    {
+        if (item == null) return ItemIcon("", ItemRarity.Magic);
+        var boss = BossUniqueIcon(item);
+        return boss != null ? boss : ItemIcon(item.baseType, item.rarity);
+    }
+
     static string UniqueBaseFor(string uniqueId)
     {
         try
