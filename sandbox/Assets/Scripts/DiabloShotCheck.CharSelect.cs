@@ -24,7 +24,7 @@ public sealed partial class DiabloShotCheck
             for (int g = 0; g < 3; g++)
             {
                 ui.OpenCustomize(cls.id);
-                for (int k = 0; k < g; k++) ui.CycleGender();
+                while (ui.DraftProfile.gender != g) ui.CycleGender();
                 yield return Wait(0.6f);
                 LogPreviewFacing($"{GenderTag(ui)} open");
                 yield return Shot($"create_{cls.id}_{GenderTag(ui)}_open");
