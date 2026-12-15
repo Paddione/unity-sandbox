@@ -499,3 +499,34 @@ DiabloShotCheck.cs	DONE {index} boss-unique shots
 DiabloShotCheck.BossUniques.cs	[BossUnique] floor drop: {drops.Count} piece(s), first {firstId}
 Classes/GearMeshAsset.cs	{name}: not a gear mesh
 Classes/HeroGearModels.BossUniques.cs	Boss gear surface
+# sloplike-hero-gear-display: base look object names and shotcheck output.
+Classes/HeroGearModels.Bases.cs	Breastplate back
+Classes/HeroGearModels.Bases.cs	Breastplate front
+Classes/HeroGearModels.Bases.cs	Breastplate ridge
+Classes/HeroGearModels.Bases.cs	Circlet gem
+Classes/HeroGearModels.Bases.cs	Collar trim
+Classes/HeroGearModels.Bases.cs	Helm crest
+Classes/HeroGearModels.Bases.cs	Helm skull
+Classes/HeroGearModels.Bases.cs	Hood back
+Classes/HeroGearModels.Bases.cs	Hood cowl
+Classes/HeroGearModels.Bases.cs	Hood hem
+Classes/HeroGearModels.Bases.cs	Nose guard
+Classes/HeroGearModels.Bases.cs	Shoulder strap
+Classes/HeroGearModels.Bases.cs	Tunic back
+Classes/HeroGearModels.Bases.cs	Tunic front
+Classes/HeroGearModels.Bases.cs	Tunic sash
+Classes/HeroGearModels.Bases.cs	Vest back
+Classes/HeroGearModels.Bases.cs	Vest buckle
+Classes/HeroGearModels.Bases.cs	Vest left panel
+Classes/HeroGearModels.Bases.cs	Vest right panel
+DiabloShotCheck.HeroGear.cs	, uniqueSets[i].Select(u => u.uniqueId))}
+DiabloShotCheck.HeroGear.cs	[HeroGear] set {i}: {string.Join(
+DiabloShotCheck.HeroGear.cs	gear_{g}_bare
+DiabloShotCheck.HeroGear.cs	gear_{g}_bare_paperdoll
+DiabloShotCheck.HeroGear.cs	gear_{g}_unique{i:00}
+DiabloShotCheck.HeroGear.cs	gear_build_{gender.ToString().ToLowerInvariant()}_{build.ToString().ToLowerInvariant()}
+DiabloShotCheck.cs	DONE {index} hero-gear shots
+# patch closeup (e33e278): diagnostic output no full EditMode run had covered yet.
+DiabloShotCheck.Look.cs	patch {b.name} motif {m}: empty
+DiabloShotCheck.Look.cs	patch {b.name}: no quilt in scene
+DiabloShotCheck.cs	DONE {index} patch shots
