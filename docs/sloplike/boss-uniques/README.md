@@ -41,8 +41,8 @@ Fünf Unique-Gegenstände je Signaturboss, 25 insgesamt. Code: `Items/BossUnique
 
 ## Art
 
-- Icons: 25 × 256 px aus `art-src/industrial-gear/equipment.py` (`Unique_*`, Boss-Palette, Boss-Emblem unten rechts), gerendert mit `blender -b -P art-src/industrial-gear/equipment.py -- "Unique_*"`, importiert per `MenuArtImporter.ImportAsSprites` und registriert per `AddressablesSetup.Ensure`. `DiabloMenuArt.BossUniqueIcon` bevorzugt sie vor dem Basis-Icon. Kontaktbogen: `icons-sheet.png`.
-- Am Helden: 25 prozedurale Modelle in `Classes/HeroGearModels.BossUniques.cs`, Handschuhe, Stiefel und Gürtel unterscheiden sich über `LimbLook.Accent`.
+- Modelle (sloplike-boss-unique-models): Jedes Stück ist ein eigenes, in Blender modelliertes Mesh aus `art-src/industrial-gear/boss_unique_models.py` mit dem Kit `gear_kit.py`. Rüstungen, Helme, Handschuhe, Stiefel und Gürtel entstehen aus Ringen, die an Körper von Normalo-Junge und -Mädchen angepasst sind (`hero-body-probe.txt`, Dump des Spielhelden mit allen Befestigungspunkten). Waffen sitzen am Hand-Mount. Export: `blender -b -P art-src/industrial-gear/boss_unique_models.py -- export` schreibt `AddressableAssets/GearMeshes/Unique_*.bytes` (je Teil im Mount-Raum, ein Untermesh je Oberfläche). `GearMeshAsset` liest sie, `HeroGearModels` baut sie am Helden: `main` für Waffe, Rüstung und Helm, `glove.l/.r`, `shaft.l/.r` + `shoe.l/.r` und `belt` an den Knochen. Vorschau auf beiden Körpern: `-- preview <ordner>`. Details und Bilder: `docs/sloplike/boss-unique-models/`.
+- Icons: 25 × 256 px, aus denselben Modellen gerendert (`-- icons`, Workbench, Boss-Emblem unten rechts), importiert als Sprites und registriert per `AddressablesSetup.Ensure`. `DiabloMenuArt.BossUniqueIcon` bevorzugt sie vor dem Basis-Icon. Kontaktbogen: `docs/sloplike/boss-unique-models/icons-sheet.png`.
 - Tooltip und Detailansicht zeigen Wirkung, Lore (kursiv) und die Zeile „Beute von <Boss>“.
 
 ## Koop
@@ -53,5 +53,5 @@ Fünf Unique-Gegenstände je Signaturboss, 25 insgesamt. Code: `Items/BossUnique
 
 ## Nachweise
 
-- EditMode `BossUniqueCatalogTests`, `BossUniqueDropTests`, PlayMode `BossUniqueEffectPlayTests` (25 Wirkungen mit und ohne Stück, Host-Relay, Bodendrop).
+- EditMode `BossUniqueCatalogTests`, `BossUniqueDropTests`, `BossUniqueModelTests` (Mesh-Teile je Slot, Mount-Rahmen, beide Seiten an ihren Knochen), PlayMode `BossUniqueEffectPlayTests` (25 Wirkungen mit und ohne Stück, Host-Relay, Bodendrop).
 - Windows-Shotcheck `-boss-unique-shots`: Tasche, Tooltip je Stück, getragenes Set vorn und hinten je Boss, Bodendrop nach Kill. Auswahl unter `shots/`.
