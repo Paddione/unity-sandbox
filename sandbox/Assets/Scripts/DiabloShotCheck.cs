@@ -126,6 +126,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(PatchFlag))
+        {
+            yield return PatchShots(hero);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} patch shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(SectorFlag))
         {
             yield return SectorShots(hero);

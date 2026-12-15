@@ -9,6 +9,7 @@ using UnityEngine;
 public sealed partial class DiabloShotCheck
 {
     const string LookFlag = "-look-shots";
+    const string PatchFlag = "-patch-shots";
 
     struct LookStop
     {
@@ -64,6 +65,42 @@ public sealed partial class DiabloShotCheck
             yield return Wait(0.5f);
             yield return Shot($"look_{i + 1}_{s.name}_side");
             if (hp != null) hp.Heal(999f);
+        }
+        hero.distance = baseDist;
+        hero.pitch = basePitch;
+    }
+
+    /// <summary>
+    /// Shotcheck part: floor patch closeups (-patch-shots, sloplike-ground-variety).
+    /// Per zone one frame straight onto a quilt patch of each motif, so the
+    /// scattered decals can be checked without hunting them in wide shots.
+    /// </summary>
+    IEnumerator PatchShots(DiabloClickController hero)
+    {
+        float baseDist = hero.distance, basePitch = hero.pitch;
+        for (int z = 0; z < WorldBounds.Zones.Length; z++)
+        {
+            var b = WorldBounds.Zones[z];
+            var root = GameObject.Find(ZoneGroundQuilt.Prefix + b.name);
+            if (root == null) { Log($"patch {b.name}: no quilt in scene"); continue; }
+            var mesh = root.GetComponent<MeshFilter>().sharedMesh;
+            var verts = mesh.vertices;
+            for (int m = 0; m < 3; m++)
+            {
+                var tris = mesh.GetTriangles(m);
+                if (tris.Length == 0) { Log($"patch {b.name} motif {m}: empty"); continue; }
+                var center = (root.transform.TransformPoint(verts[tris[0]])
+                              + root.transform.TransformPoint(verts[tris[1]])) * .5f;
+                var stand = center + new Vector3(2.4f, 0f, 2.4f);
+                stand.y = 1f;
+                TeleportHero(hero, stand);
+                Face(hero, center - stand);
+                hero.distance = 4.5f;
+                hero.pitch = 28f;
+                DiabloAmbience.ApplyZone(ZoneMap.IndexAt(hero.transform.position));
+                yield return Wait(1.4f); // atmosphere cross-fade
+                yield return Shot($"patch_{z + 1}_{b.name}_{m}");
+            }
         }
         hero.distance = baseDist;
         hero.pitch = basePitch;

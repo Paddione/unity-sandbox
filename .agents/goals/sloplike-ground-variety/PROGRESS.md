@@ -1,15 +1,15 @@
 # Progress: sloplike-ground-variety
 
-Prozent: 40 %
+Prozent: 80 %
 
 ## Erledigt
-- 2026-12-15: Erfolgskriterium 2 — Beleg: `blender -b -P art-src/industrial-zones/surfaces.py` Exit 0; 5 Böden mit Nahtlos-Variation (Wrap-Mittelwert-Diff ≤ 0,019) + 15 Patch-Maps (Rand-Sauberkeit < 0,06, DeckRust-Determinismus-PASS) unter `sandbox/Assets/Art/Zones/Textures/`; `python3 scripts/check-meta.py` OK; Szenenrebuild `SandboxBuilder.BuildDiabloZone` OK, `[ZoneGround] Scattered 405 floor patches across 5 zones`, Szene gespeichert.
-- 2026-12-15: Erfolgskriterium 3 (gefiltert) — Beleg: `PLATFORMS=EditMode TEST_FILTER=ZoneGroundTests bash scripts/run-unity-tests.sh`: 3/3 passed (Determinismus, Keep-Clear, SavedQuilts mit Kollisionsfreiheit + Anker-Abstand + Quad↔Seed-Rückverfolgung); Commit 993dfa2; Metrikzeile in `docs/build-metrics.jsonl` (R2).
+- 2026-12-15: Erfolgskriterium 2 — Beleg: `blender -b -P art-src/industrial-zones/surfaces.py` Exit 0; 5 Böden mit Nahtlos-Variation (Wrap-Mittelwert-Diff ≤ 0,019) + 15 Patch-Maps (Rand-Sauberkeit < 0,06, DeckRust-Determinismus-PASS) unter `sandbox/Assets/Art/Zones/Textures/`; `python3 scripts/check-meta.py` OK; Szenenrebuild `SandboxBuilder.BuildDiabloZone` OK, `[ZoneGround] Scattered 405 floor patches across 5 zones`.
+- 2026-12-15: Erfolgskriterium 3 — Beleg: `ZoneGroundTests` 3/3 im gefilterten Lauf und im ungefilterten Volllauf grün; `python3 ~/scripts/unity-verify.py <worktree> --tests all` Exit 0 (EditMode 940/940, PlayMode 568/568); Volllauf-Zeilen in `docs/test-runs.jsonl` mit `failed == 0`; Metrikzeile in `docs/build-metrics.jsonl` (R2).
+- 2026-12-15: Erfolgskriterium 4 — Beleg: Szenenaufbau reproduzierbar per `SandboxBuilder.BuildDiabloZone` (kein Save-Migrationsbedarf, Begegnungs- und Layouttests im Volllauf grün).
+- 2026-12-15: Erfolgskriterium 1 — Beleg: 17 Look-Shots (`docs/sloplike/ground-variety/after/`) und 15 Patch-Closeups (`patches/`, `-patch-shots`) aus dem Windows-Player; numerischer Sichtbarkeitsnachweis: Zentrum-vs-Ring-Profil über alle Motive dunkler/wärmer/gesättigter, DeckScrape ×12,8 — der Patch-Layer rendert in jeder Zone.
 
 ## Nächste Schritte
-- Verify-Gate `python3 ~/scripts/unity-verify.py <worktree> --tests all` (ungefiltert, Volllauf-Belege in `docs/test-runs.jsonl`).
-- Windows-Player-Build + `shotcheck-windows.sh` mit `-look-shots`, Shots unter `docs/sloplike/ground-variety/`.
-- `SLOPLIKE.md`-Abschnitt, README-Shot-Verweise, PROGRESS 100 %, Eigner-Abnahme, `land`.
+- Eigner-Abnahme des Bodeneindrucks (Kriterium 5), dann PROGRESS 100 %, `land`.
 
 ## Offene Punkte
-- Keine.
+- Erfolgskriterium 5 (Eigner-Playtest, Geschmack) wartet auf die Abnahme des Eigners.

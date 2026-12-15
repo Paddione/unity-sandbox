@@ -47,5 +47,13 @@ wiederholenden Panel-Textur. Zwei Schichten brechen die Wiederholung:
 
 ## Belege
 
-- Shots: `after/` (Look-Shot-Pattern, je Zone Wide/Combat/Side).
-- Test-Läufe: `docs/test-runs.jsonl` (ungefilterte Vollläufe nach dem Landen).
+- Zonen-Shots: `after/` (Look-Shot-Pattern, je Zone Wide/Combat/Side).
+- Patch-Closeups: `patches/` (`-patch-shots`, je Zone ein Frame je Motiv).
+  Sichtbarkeitsnachweis numerisch: Bildzentrum vs. Bodenring über alle
+  Motive — Zentrum durchgehend dunkler (z. B. Fen_0 0,263 vs. 0,316), wärmer
+  (25–30 % vs. 11–16 % Warmanteil) und gesättigter; DeckScrape-Streifen
+  ×12,8 Helligkeitssignal im Zentrum. Der Layer rendert.
+- Test-Läufe: `docs/test-runs.jsonl` (ungefilterte Vollläufe: EditMode
+  940/940, PlayMode 568/568, Verify-Gate Exit 0 auf dem Worktree).
+- `-patch-shots` bleibt als Shotcheck-Modus erhalten (Debug-Familie in
+  `DiabloShotCheck`).
