@@ -5,7 +5,8 @@ using UnityEngine.SceneManagement;
 [ExecuteAlways]
 public sealed class ZoneStencils : MonoBehaviour
 {
-    static readonly (Vector3 anchor, float across, float ahead)[] Stops =
+    /// <summary>Fixed advert stops: anchor plus deck-local offset (across, ahead) at 45°.</summary>
+    public static readonly (Vector3 anchor, float across, float ahead)[] Stops =
     {
         (SkillVariantCatalog.TownCenter, -7.6f, 4.6f),
         (new Vector3(-22, 0, -18), -3.7f, 2.4f),

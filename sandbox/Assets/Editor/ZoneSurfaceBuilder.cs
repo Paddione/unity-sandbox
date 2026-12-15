@@ -49,6 +49,20 @@ public static class ZoneSurfaceBuilder
             { "RobotLamp", (0.5f, 2.2f) },
         };
 
+    /// <summary>
+    /// Patch decals (sloplike-ground-variety) → (bump, emission). Albedo alpha
+    /// is coverage, so these materials alpha-blend instead of reading smoothness
+    /// from the alpha channel like the opaque surfaces above.
+    /// </summary>
+    public static readonly (string name, float bump, float emission)[] PatchSurfaces =
+    {
+        ("DeckStain", .3f, 0f), ("DeckRust", .7f, 0f), ("DeckScrape", .4f, 0f),
+        ("CryptBone", .5f, 0f), ("CryptAsh", .2f, 0f), ("CryptSlab", 1f, 0f),
+        ("KilnEmber", .8f, 1.6f), ("KilnChar", .3f, 0f), ("KilnSlagSpill", .5f, 0f),
+        ("SandShards", .8f, 0f), ("SandRipple", .6f, 0f), ("SandDrift", .2f, 0f),
+        ("WaferScorch", .4f, 0f), ("WaferCoolant", .3f, 1.4f), ("WaferChips", .6f, 0f),
+    };
+
     /// <summary>Scene object name (exact or prefix ending in '_') → (surface, metres per texture repeat).</summary>
     public static readonly (string name, string surface, float tile)[] Rules =
     {
@@ -93,6 +107,7 @@ public static class ZoneSurfaceBuilder
     {
         Directory.CreateDirectory(Materials);
         foreach (var kv in Surfaces) EnsureMaterial(kv.Key, kv.Value.bump, kv.Value.emission);
+        foreach (var (name, bump, emission) in PatchSurfaces) EnsurePatchMaterial(name, bump, emission);
         AssetDatabase.SaveAssets();
     }
 
@@ -150,6 +165,99 @@ public static class ZoneSurfaceBuilder
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;
+    }
+
+    /// <summary>
+    /// Alpha-blended patch material: coverage rides in the albedo alpha, so
+    /// smoothness falls back to the slider and the surface renders transparent
+    /// (SrcAlpha/OneMinusSrcAlpha, no Z-write) a hair above the opaque floor.
+    /// </summary>
+    static Material EnsurePatchMaterial(string name, float bump, float emission)
+    {
+        string albedoPath = $"{Textures}/{name}_Albedo.png";
+        string heightPath = $"{Textures}/{name}_Height.png";
+        string emissionPath = $"{Textures}/{name}_Emission.png";
+        if (!File.Exists(albedoPath))
+        {
+            Debug.LogWarning($"[ZoneSurfaces] Missing {albedoPath}; run art-src/industrial-zones/surfaces.py.");
+            return null;
+        }
+        ConfigurePatchTexture(albedoPath);
+        ConfigureTexture(heightPath, srgb: false, normal: true);
+        bool glows = emission > 0f && File.Exists(emissionPath);
+        if (glows) ConfigureTexture(emissionPath, srgb: true, normal: false);
+
+        string path = $"{Materials}/{name}.mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (m == null)
+        {
+            m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            AssetDatabase.CreateAsset(m, path);
+        }
+        m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath));
+        m.SetColor("_BaseColor", Color.white);
+        m.SetFloat("_SmoothnessTextureChannel", 0f);
+        m.DisableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+        m.SetFloat("_Smoothness", .35f);
+        m.SetFloat("_Metallic", 0f);
+        var normal = AssetDatabase.LoadAssetAtPath<Texture2D>(heightPath);
+        m.SetTexture("_BumpMap", normal);
+        m.SetFloat("_BumpScale", bump);
+        if (normal != null) m.EnableKeyword("_NORMALMAP");
+        else m.DisableKeyword("_NORMALMAP");
+        if (glows)
+        {
+            m.SetTexture("_EmissionMap", AssetDatabase.LoadAssetAtPath<Texture2D>(emissionPath));
+            m.SetColor("_EmissionColor", Color.white * emission);
+            m.EnableKeyword("_EMISSION");
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        }
+        else
+        {
+            m.SetTexture("_EmissionMap", null);
+            m.SetColor("_EmissionColor", Color.black);
+            m.DisableKeyword("_EMISSION");
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.EmissiveIsBlack;
+        }
+        m.SetFloat("_Surface", 1f);
+        m.SetFloat("_Blend", 0f);
+        m.SetOverrideTag("RenderType", "Transparent");
+        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        m.SetInt("_ZWrite", 0);
+        m.DisableKeyword("_ALPHATEST_ON");
+        m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+        m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        m.enableInstancing = true;
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    static void ConfigurePatchTexture(string path)
+    {
+        var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (ti == null)
+        {
+            AssetDatabase.ImportAsset(path);
+            ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return;
+        }
+        bool dirty = false;
+        void Set<T>(T current, T wanted, System.Action<T> apply)
+        {
+            if (EqualityComparer<T>.Default.Equals(current, wanted)) return;
+            apply(wanted);
+            dirty = true;
+        }
+        Set(ti.textureType, TextureImporterType.Default, v => ti.textureType = v);
+        Set(ti.sRGBTexture, true, v => ti.sRGBTexture = v);
+        // Each decal quad maps UV 0..1 exactly once: clamp instead of repeat.
+        Set(ti.wrapMode, TextureWrapMode.Clamp, v => ti.wrapMode = v);
+        Set(ti.mipmapEnabled, true, v => ti.mipmapEnabled = v);
+        Set(ti.anisoLevel, 4, v => ti.anisoLevel = v);
+        Set(ti.alphaIsTransparency, true, v => ti.alphaIsTransparency = v);
+        if (dirty) ti.SaveAndReimport();
     }
 
     static void ConfigureTexture(string path, bool srgb, bool normal)

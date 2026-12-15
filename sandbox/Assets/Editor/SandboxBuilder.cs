@@ -826,6 +826,7 @@ public static class SandboxBuilder
         WorldArtBuilder.DressDiabloZone();
         LocalArtPilotDressing.SwapAlcoveBanner();
         ZoneSurfaceBuilder.Apply(); // world-textures: textured floors, pillars, domes, spires
+        ZoneGroundBuilder.Apply(); // sloplike-ground-variety: seeded floor patch quilts
 
         BuildDiabloZonePlayerPrefab();
         EnemyRoleBuilder.BuildSummonPrefab(); // sloplike-enemy-variety: summons replicate to clients
