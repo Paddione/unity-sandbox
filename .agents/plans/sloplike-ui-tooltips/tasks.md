@@ -2,7 +2,7 @@
 goal: sloplike-ui-tooltips
 health_goals: none (einmalige UI-Ergänzung; Dauerprüfung über die Unity-Suites und das R4-Test-Gate)
 branch: sloplike-ui-tooltips
-status: active
+status: completed
 ---
 
 # Plan: sloplike-ui-tooltips
