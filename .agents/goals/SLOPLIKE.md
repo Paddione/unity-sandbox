@@ -60,7 +60,8 @@ rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 
 | Goal | Stand |
 |---|---|
-| `sloplike-boss-uniques` | 100 %: 25 Boss-Uniques, je fünf für Geister-Pilot, Musk, RAM Altman, Maude und Jensen (`BossUniqueCatalog`, Factories mit zwei Affixen, DE/EN-Texte mit Lore und „Beute von …“). Erstkill je Boss und Lauf garantiert je Held ein Stück, danach 35 % × (1+MF/100), höchstens 75 %; Sektor-Caches würfeln auf den Pool ihres Bodens. 25 eigene Mechaniken (`BossUniqueEffects`, Koop über Host-Autorität und `GearEffect`-Relay), Blender-Icons `MenuArt/Unique_*` auch in Tasche und Paperdoll (`DiabloMenuArt.BagIcon`), prozedurale Heldenmodelle. Abweichungen D3a/D5a im Goal. Belege: EditMode 932/932, PlayMode 568/568 (`809b813`), Windows-Autoplay `-seed 0` bis `boss5` mit Erstkill-Drop je Boss, Shots unter `docs/sloplike/boss-uniques/`; Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
+| `sloplike-boss-unique-models` | 100 %: 25 eigene, in Blender modellierte Meshes für die Boss-Uniques (`art-src/industrial-gear/boss_unique_models.py` + `gear_kit.py`), an Normalo-Junge und -Mädchen angepasst, als `GearMeshes/Unique_*.bytes` über `GearMeshAsset` geladen; Handschuhe, Stiefel und Gürtel je Seite an ihren Knochen. Icons aus denselben Modellen. Belege: `BossUniqueModelTests`, `KayKitAssets.Verify`, Windows-Shots und Kontaktbogen unter `docs/sloplike/boss-unique-models/` |
+| `sloplike-boss-uniques` | 100 %: 25 Boss-Uniques, je fünf für Geister-Pilot, Musk, RAM Altman, Maude und Jensen (`BossUniqueCatalog`, Factories mit zwei Affixen, DE/EN-Texte mit Lore und „Beute von …“). Erstkill je Boss und Lauf garantiert je Held ein Stück, danach 35 % × (1+MF/100), höchstens 75 %; Sektor-Caches würfeln auf den Pool ihres Bodens. 25 eigene Mechaniken (`BossUniqueEffects`, Koop über Host-Autorität und `GearEffect`-Relay), Blender-Icons `MenuArt/Unique_*` auch in Tasche und Paperdoll (`DiabloMenuArt.BagIcon`), modellierte Heldenmodelle (`sloplike-boss-unique-models`). Abweichungen D3a/D5a im Goal. Belege: EditMode 932/932, PlayMode 568/568 (`809b813`), Windows-Autoplay `-seed 0` bis `boss5` mit Erstkill-Drop je Boss, Shots unter `docs/sloplike/boss-uniques/`; Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
 
 ## Abgeschlossene Ziele vom 9. Dezember
 
@@ -462,7 +463,7 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   je Held; Sektor-Caches würfeln zusätzlich auf den Pool ihres Bodens. 25 eigene Mechaniken in `BossUniqueEffects`
   (Hooks: `DiabloJuice.RollCrit`, `EnemyHealth.TakeDamage`, `GearUniqueEffects.OnKill`, `PlayerHealth`, `DiabloSkills`
   Cast, Flask, `Wallet.Gained`), Host→Besitzer per `GearEffect.CooldownCut`/`Heal`. Eigene Blender-Icons `MenuArt/Unique_*`,
-  prozedurale Heldenmodelle, Tooltip mit Lore und „Beute von …“. Details: `docs/sloplike/boss-uniques/README.md`.
+  modellierte Heldenmeshes (`GearMeshes/Unique_*.bytes`, `GearMeshAsset`, sloplike-boss-unique-models), Tooltip mit Lore und „Beute von …“. Details: `docs/sloplike/boss-uniques/README.md`.
 
 - Balance-Kurve (`sloplike-balance-progression`): sterbliche Autoplay-Läufe (`AUTOPLAY_MORTAL=1 bash scripts/run-autoplay.sh <out> -seed N [-difficulty Kindled]`)
   schreiben `phase_metrics`; `python3 scripts/balance_check.py <out>/autoplay-result.json` prüft sie gegen

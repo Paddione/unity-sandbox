@@ -2,13 +2,15 @@
 goal: sloplike-boss-unique-models
 health_goals: none
 branch: feature/sloplike-boss-unique-models
+status: completed
 ---
 
 # Plan: sloplike-boss-unique-models
 
 ## File Structure
-- `art-src/industrial-gear/boss_unique_models.py` (neu): Modellbau je Id im Unity-Montageraum, Export `.bytes`.
-- `art-src/industrial-gear/equipment.py`: `Unique_*`-Icons aus den Modellen (Rahmen nach Bounding Box, Emblem).
+- `art-src/industrial-gear/gear_kit.py` (neu): Körperprobe, Primitive, Körperanpassung, Export, Vorschau.
+- `art-src/industrial-gear/boss_unique_models.py` (neu): Modellbau je Id im Unity-Montageraum, Export `.bytes`, `Unique_*`-Icons aus den Modellen.
+- `art-src/industrial-gear/equipment.py`: alte `Unique_*`-Kompositionen entfernt, Volllauf überspringt `Unique_*`.
 - `sandbox/Assets/AddressableAssets/GearMeshes/Unique_*.bytes` (neu, 25).
 - `sandbox/Assets/Scripts/Classes/GearMeshAsset.cs` (neu): Parser, Mesh-Cache, Material-Cache nach Oberfläche.
 - `sandbox/Assets/Scripts/Classes/HeroGearModels.BossUniques.cs`: Modelle und Limb-Teile aus den Assets.
