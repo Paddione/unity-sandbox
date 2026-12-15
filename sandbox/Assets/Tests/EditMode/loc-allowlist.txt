@@ -538,3 +538,5 @@ DiabloShotCheck.Tooltips.cs	FAIL no settings panel
 DiabloShotCheck.Tooltips.cs	FAIL no world map
 DiabloShotCheck.Tooltips.cs	FAIL tooltip shots incomplete
 DiabloShotCheck.Tooltips.cs	no tip-bearing map icon in this zone (skipped)
+DiabloShotCheck.Tooltips.cs	hover {shotName}: visible={tip.IsVisible} title='{tip.TitleText}'
+DiabloShotCheck.Tooltips.cs	target bar shown={(bar != null && bar.TestBarShown)} cubeAlive={(enemy != null ? enemy.GetComponent<EnemyHealth>().IsAlive : false)} dist={(bar != null && enemy != null ? (enemy.transform.position - hero.transform.position).magnitude : -1f)}

@@ -31,6 +31,7 @@ public sealed partial class DiabloShotCheck
         tip.PinnedScreen = new Vector2(Screen.width * 0.58f, Screen.height * 0.45f);
         var ped = new PointerEventData(EventSystem.current);
         hover.OnPointerEnter(ped);
+        Log($"hover {shotName}: visible={tip.IsVisible} title='{tip.TitleText}'"); // sloplike-ui-tooltips diagnostics
         yield return Wait(0.35f);
         yield return Shot(shotName);
         hover.OnPointerExit(ped);
@@ -68,9 +69,10 @@ public sealed partial class DiabloShotCheck
         enemy.AddComponent<EnemyHealth>().tier = LootTier.Elite;
         DiabloMelee.LastStruck = enemy;
         DiabloMelee.LastStruckTime = Time.time;
-        var barGo = GameObject.Find("DTargetBar");
+        var bar = GameObject.Find("DTargetBar") != null ? GameObject.Find("DTargetBar").GetComponent<DiabloTargetBar>() : null;
         yield return Wait(0.5f);
-        yield return HoverShot(barGo, FindIn(barGo, "TargetHoverHit"), "tip_target");
+        Log($"target bar shown={(bar != null && bar.TestBarShown)} cubeAlive={(enemy != null ? enemy.GetComponent<EnemyHealth>().IsAlive : false)} dist={(bar != null && enemy != null ? (enemy.transform.position - hero.transform.position).magnitude : -1f)}");
+        yield return HoverShot(bar != null ? bar.gameObject : null, FindIn(bar != null ? bar.gameObject : null, "TargetHoverHit"), "tip_target");
         Object.Destroy(enemy);
         DiabloMelee.LastStruck = null;
 

@@ -156,6 +156,9 @@ public sealed class DiabloTargetBar : MonoBehaviour
     /// <summary>Tier plaque shown (test seam).</summary>
     public bool TestTierBadgeShown => tierBadge != null && tierBadge.transform.parent.gameObject.activeSelf;
 
+    /// <summary>Target panel currently shown (test seam, sloplike-ui-tooltips).</summary>
+    public bool TestBarShown => targetVisible;
+
     // sloplike-ui-tooltips: what the hit image currently stands for (set in
     // Update while the bar is visible; the provider reads them on hover).
     GameObject shownTarget;
