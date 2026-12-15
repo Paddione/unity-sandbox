@@ -205,4 +205,13 @@ public class HeroPreviewFramingTests
                 finally { Object.DestroyImmediate(head); }
             }
     }
+
+    [Test]
+    public void NormaloSculptedHair_IsRecognisedSoTheDraftedHairReplacesIt()
+    {
+        foreach (var n in new[] { "NM Boy Hair", "NM Boy Fringe", "NM Girl Hair", "NM Girl Tail", "NM Girl Tie" })
+            Assert.IsTrue(ClassAppearance.IsBuiltInHair(n), n);
+        foreach (var n in new[] { ClassAppearance.NormaloBoyFace, "NM Boy EyeL", "NM Girl Hoodie", "Rogue_Head" })
+            Assert.IsFalse(ClassAppearance.IsBuiltInHair(n), n);
+    }
 }

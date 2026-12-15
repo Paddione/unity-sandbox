@@ -186,9 +186,19 @@ public sealed class ClassAppearance : MonoBehaviour
     public static bool IsBuiltInHelmet(string rendererName) =>
         !string.IsNullOrEmpty(rendererName) && rendererName.Contains("Helmet");
 
+    /// <summary>
+    /// Sculpted hair of the Normalo bodies (sloplike-run-review-polish K3): the drafted style
+    /// and colour replace it, so it is hidden whenever the hair is rebuilt.
+    /// </summary>
+    public static bool IsBuiltInHair(string rendererName) =>
+        rendererName == "NM Boy Hair" || rendererName == "NM Boy Fringe"
+        || rendererName == "NM Girl Hair" || rendererName == "NM Girl Tail" || rendererName == "NM Girl Tie";
+
     void RebuildHair()
     {
         if (hair != null) { if (Application.isPlaying) Destroy(hair); else DestroyImmediate(hair); hair = null; }
+        foreach (var smr in GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            if (smr != null && IsBuiltInHair(smr.name)) smr.enabled = false;
         var head = FindDeep(transform, "head");
         if (head == null) return;
         // Clones (creation preview, companions) copy the hero's hair; drop it so only the draft hair stands.

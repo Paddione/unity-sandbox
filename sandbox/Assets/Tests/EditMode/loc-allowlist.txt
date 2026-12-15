@@ -548,3 +548,10 @@ DiabloShotCheck.CharSelect.cs	PREVIEW_FACING {pose}: no preview
 DiabloShotCheck.Sector.cs	sector terminal first={terminal.UI.FirstVisibleTier} selected={terminal.UI.SelectedTier}
 DiabloShotCheck.CharSelect.cs	PASS
 DiabloShotCheck.CharSelect.cs	FAIL
+Classes/ClassAppearance.cs	NM Boy Face
+Classes/ClassAppearance.cs	NM Boy Fringe
+Classes/ClassAppearance.cs	NM Boy Hair
+Classes/ClassAppearance.cs	NM Girl Face
+Classes/ClassAppearance.cs	NM Girl Hair
+Classes/ClassAppearance.cs	NM Girl Tail
+Classes/ClassAppearance.cs	NM Girl Tie
