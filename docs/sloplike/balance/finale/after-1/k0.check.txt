@@ -1,0 +1,2 @@
+balance-check: FAIL Kindled seed 0
+  zone3: deaths=2 outside [0, 1]

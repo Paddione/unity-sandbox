@@ -1,0 +1,13 @@
+[Autoplay] balance town: t=10s taken=1 dealt=6 deaths=0 level=1 potions=1 burst=0.05 hpPerMin=0.29 hits=1 attacks=2 dodges=0 fight=0s idle=0s
+[Autoplay] balance zone1: t=74s taken=9 dealt=635 deaths=0 level=4 potions=0 burst=0.09 hpPerMin=0.12 hits=6 attacks=19 dodges=2 fight=55s idle=30s
+[Autoplay] balance gate: t=5s taken=0 dealt=0 deaths=0 level=4 potions=0 burst=0.00 hpPerMin=0.00 hits=0 attacks=0 dodges=0 fight=0s idle=0s
+[Autoplay] balance zone2: t=59s taken=24 dealt=568 deaths=0 level=5 potions=0 burst=0.25 hpPerMin=0.34 hits=12 attacks=20 dodges=1 fight=42s idle=16s
+[Autoplay] balance boss: t=9s taken=12 dealt=357 deaths=0 level=5 potions=0 burst=0.17 hpPerMin=1.06 hits=6 attacks=3 dodges=0 fight=9s idle=4s
+[Autoplay] balance zone3: t=75s taken=70 dealt=875 deaths=0 level=6 potions=0 burst=0.32 hpPerMin=0.66 hits=39 attacks=47 dodges=19 fight=50s idle=28s
+[Autoplay] balance actboss: t=21s taken=26 dealt=571 deaths=0 level=6 potions=1 burst=0.25 hpPerMin=0.89 hits=7 attacks=10 dodges=6 fight=21s idle=10s
+[Autoplay] balance zone4: t=100s taken=69 dealt=1429 deaths=0 level=8 potions=1 burst=0.17 hpPerMin=0.37 hits=18 attacks=30 dodges=4 fight=78s idle=31s
+[Autoplay] balance boss3: t=31s taken=7 dealt=434 deaths=0 level=8 potions=0 burst=0.07 hpPerMin=0.12 hits=1 attacks=5 dodges=1 fight=11s idle=3s
+[Autoplay] balance complete: t=7s taken=0 dealt=0 deaths=0 level=8 potions=0 burst=0.06 hpPerMin=0.00 hits=0 attacks=0 dodges=1 fight=0s idle=0s
+[Autoplay] balance boss4: t=48s taken=22 dealt=631 deaths=0 level=8 potions=0 burst=0.20 hpPerMin=0.25 hits=3 attacks=8 dodges=1 fight=16s idle=4s
+[Autoplay] balance boss5: t=39s taken=23 dealt=986 deaths=0 level=8 potions=0 burst=0.15 hpPerMin=0.32 hits=5 attacks=9 dodges=1 fight=15s idle=2s
+[Autoplay] balance quests: t=0s taken=0 dealt=0 deaths=0 level=8 potions=0 burst=0.07 hpPerMin=0.00 hits=0 attacks=0 dodges=0 fight=0s idle=0s
