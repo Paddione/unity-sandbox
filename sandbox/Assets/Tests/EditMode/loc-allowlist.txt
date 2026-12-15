@@ -530,3 +530,11 @@ DiabloShotCheck.cs	DONE {index} hero-gear shots
 DiabloShotCheck.Look.cs	patch {b.name} motif {m}: empty
 DiabloShotCheck.Look.cs	patch {b.name}: no quilt in scene
 DiabloShotCheck.cs	DONE {index} patch shots
+DiabloShotCheck.Tooltips.cs	Ash Elite_0
+DiabloShotCheck.Tooltips.cs	DONE {index} tooltip shots
+DiabloShotCheck.Tooltips.cs	FAIL no hover target for {shotName}
+DiabloShotCheck.Tooltips.cs	FAIL no life globe
+DiabloShotCheck.Tooltips.cs	FAIL no settings panel
+DiabloShotCheck.Tooltips.cs	FAIL no world map
+DiabloShotCheck.Tooltips.cs	FAIL tooltip shots incomplete
+DiabloShotCheck.Tooltips.cs	no tip-bearing map icon in this zone (skipped)
