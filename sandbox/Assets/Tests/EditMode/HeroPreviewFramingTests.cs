@@ -181,4 +181,28 @@ public class HeroPreviewFramingTests
             Assert.Less(Vector3.Distance(turned, Vector3.back), 1e-3f, $"{dir} ends facing -z (the camera side)");
         }
     }
+
+    /// <summary>K3: on the Normalo heads every hair style leaves the eyes in front of the hair.</summary>
+    [Test]
+    public void NormaloHair_LeavesTheFaceOpen_ForEveryStyle()
+    {
+        foreach (var face in new[] { ClassAppearance.NormaloBoyFace, ClassAppearance.NormaloGirlFace })
+            for (int style = 0; style <= 5; style++)
+            {
+                var head = new GameObject("head");
+                try
+                {
+                    var hair = ClassAppearance.BuildHair(head.transform,
+                        new HeroProfile { heroName = "Test", hairStyle = style, hairColor = 1 },
+                        ClassAppearance.HeadBoundsFor(face), hooded: false);
+                    foreach (Transform part in hair.transform)
+                    {
+                        if (part.name == "HairLockL" || part.name == "HairLockR") continue; // frame the face at the sides
+                        float front = part.localPosition.z + part.localScale.z * 0.5f;
+                        Assert.Less(front, ClassAppearance.NormaloEyeFrontZ, $"{face} style {style}: {part.name} reaches over the eyes");
+                    }
+                }
+                finally { Object.DestroyImmediate(head); }
+            }
+    }
 }

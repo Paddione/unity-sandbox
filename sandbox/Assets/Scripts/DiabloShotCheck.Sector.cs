@@ -35,15 +35,15 @@ public sealed partial class DiabloShotCheck
 
         var run = terminal.UI.StartSelected();
         if (run == null) { Log("FAIL sector run did not start"); yield break; }
-        yield return Wait(2.5f);
+        yield return Wait(0.3f); // tier 30 kills within a frame: keepAlive heals once per frame
         yield return Shot("sector_wave1");
         for (int w = 0; w < 2; w++)
         {
             foreach (var e in run.WaveEnemies.ToList())
                 if (e != null && !e.IsDead) e.TakeDamage(e.CurrentHP + 999);
-            yield return Wait(1.2f);
+            yield return Wait(0.2f);
         }
-        yield return Wait(1.5f);
+        yield return Wait(0.3f);
         yield return Shot("sector_wave3_warden");
         foreach (var e in run.WaveEnemies.ToList())
             if (e != null && !e.IsDead) e.TakeDamage(e.CurrentHP + 999);

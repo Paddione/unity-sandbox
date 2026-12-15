@@ -219,7 +219,18 @@ public sealed class ClassAppearance : MonoBehaviour
         { "Mage_Head", new Bounds(new Vector3(0f, 0.38f, 0.01f), new Vector3(1.037f, 1.08f, .979f)) },
         { "Rogue_Head", new Bounds(new Vector3(0.01f, 0.37f, -0.01f), new Vector3(1.037f, 1.13f, 1.083f)) },
         { "RogueHooded_Head", new Bounds(new Vector3(0f, 0.37f, 0.01f), new Vector3(.946f, 1.12f, 1.045f)) },
+        // sloplike-run-review-polish K3: the Normalo heads are 0.68 m; with the KayKit default the
+        // cap swallowed the whole head and the preview showed no face. Measured face mesh
+        // (centre 0.36/0.02, size 0.68/0.68/0.64, eyes at z 0.29-0.35), centre set 8 cm back
+        // so the cap covers crown and back while eyes and mouth stay open.
+        { NormaloBoyFace, new Bounds(new Vector3(0f, 0.36f, -0.06f), new Vector3(0.68f, 0.68f, 0.64f)) },
+        { NormaloGirlFace, new Bounds(new Vector3(0f, 0.36f, -0.06f), new Vector3(0.68f, 0.68f, 0.64f)) },
     };
+
+    public const string NormaloBoyFace = "NM Boy Face";
+    public const string NormaloGirlFace = "NM Girl Face";
+    /// <summary>Front of the Normalo eyes in head-bone space (z): hair must stay behind it.</summary>
+    public const float NormaloEyeFrontZ = 0.29f;
 
     /// <summary>Head bounds of the visible base head (head-bone space); hooded bases keep their hood.</summary>
     Bounds HeadBounds(Transform head, out bool hooded)
@@ -227,7 +238,9 @@ public sealed class ClassAppearance : MonoBehaviour
         hooded = false;
         foreach (var smr in GetComponentsInChildren<SkinnedMeshRenderer>())
         {
-            if (smr == null || !smr.enabled || !smr.name.EndsWith("_Head")) continue;
+            if (smr == null || !smr.enabled) continue;
+            if (smr.name == NormaloBoyFace || smr.name == NormaloGirlFace) return HeadBoundsFor(smr.name);
+            if (!smr.name.EndsWith("_Head")) continue;
             hooded = smr.name.Contains("Hooded");
             return HeadBoundsFor(smr.name);
         }
