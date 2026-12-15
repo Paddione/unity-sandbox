@@ -61,13 +61,17 @@ public sealed class SectorRulesTests
     }
 
     [Test]
-    public void Arena_RotatesThroughTheClearedBossFloors()
+    public void Arena_StartsAtTheProfileSeedAndAdvancesPerStart()
     {
-        var seen = new HashSet<int>();
-        for (int t = 1; t <= 3; t++) seen.Add(SectorRules.ArenaIndex(t, 12345));
-        Assert.AreEqual(SectorRules.Arenas.Length, seen.Count);
-        Assert.AreEqual(SectorRules.ArenaIndex(4, -7), SectorRules.ArenaIndex(4, -7));
-        Assert.That(SectorRules.ArenaIndex(1, int.MinValue), Is.InRange(0, SectorRules.Arenas.Length - 1));
+        for (int profile = -4; profile <= 4; profile++)
+        {
+            var seen = new HashSet<int>();
+            for (int start = 0; start < SectorRules.Arenas.Length; start++)
+                seen.Add(SectorRules.ArenaIndex(profile, start));
+            Assert.AreEqual(SectorRules.Arenas.Length, seen.Count, $"profile {profile}");
+        }
+        Assert.AreEqual(SectorRules.ArenaIndex(7, 0), SectorRules.ArenaIndex(7, SectorRules.Arenas.Length));
+        Assert.That(SectorRules.ArenaIndex(int.MinValue, 1), Is.InRange(0, SectorRules.Arenas.Length - 1));
     }
 
     [Test]

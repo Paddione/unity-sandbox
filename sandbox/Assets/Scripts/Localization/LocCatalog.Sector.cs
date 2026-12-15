@@ -12,6 +12,8 @@ public static partial class LocCatalog
         E("sector.terminal.nobest", "Noch keine Stufe geschafft", "No tier cleared yet"),
         E("sector.terminal.stakes", "Gegner-Leben +{0} %, Schaden +{1} %\nZeitlimit {2} s, drei Wellen, Sektorwächter am Ende\nTruhe: {3} Gegenstände auf Stufe {4}, mindestens selten, Unique-Chance {5} %", "Enemy life +{0} %, damage +{1} %\nTime limit {2} s, three waves, Sector Warden at the end\nChest: {3} items at level {4}, at least rare, unique chance {5} %"),
         E("sector.terminal.start", "Run starten", "Start run"),
+        E("sector.terminal.prev", "‹", "‹"),
+        E("sector.terminal.next", "›", "›"),
         E("sector.terminal.starttier", "Stufe {0} starten", "Start tier {0}"),
         E("sector.hud.title", "Sektor-Run · Stufe {0}", "Sector run · tier {0}"),
         E("sector.hud.wave", "Welle {0}/{1} · {2} Gegner", "Wave {0}/{1} · {2} enemies"),

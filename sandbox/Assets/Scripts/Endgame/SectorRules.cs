@@ -48,8 +48,14 @@ public static class SectorRules
     public static int EnemyHP(int tier, float mul = 1f) => Mathf.Max(1, Mathf.RoundToInt(BaseHP * mul * HpScale(tier)));
     public static int EnemyDamage(int tier, int bonus = 0) => Mathf.Max(1, Mathf.RoundToInt((BaseDamage + bonus) * DamageScale(tier)));
 
-    /// <summary>Arena index from tier and run seed (rotates through the three floors).</summary>
-    public static int ArenaIndex(int tier, int seed) => (int)(((uint)(seed + tier)) % (uint)Arenas.Length);
+    /// <summary>Arena index (sloplike-run-review-polish K1): the profile seed picks the first floor,
+    /// every further run start moves on by one. Independent of the tier, so a direct ascent and a
+    /// repeated tier both visit all three floors; the loot seed stays separate.</summary>
+    public static int ArenaIndex(int profileSeed, int startIndex)
+    {
+        long n = Arenas.Length;
+        return (int)((((long)profileSeed + startIndex) % n + n) % n);
+    }
 
     /// <summary>Hero arrives 7 m north of the arena centre.</summary>
     public static Vector3 ArrivalFor(int arena) => Arenas[arena] + new Vector3(0f, 1f, 7f);

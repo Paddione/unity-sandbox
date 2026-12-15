@@ -6,16 +6,24 @@ using UnityEngine.UI;
 /// Tier choice window of the sector terminal (sloplike-sector-runs D3), built
 /// from the menu kit (<see cref="HudChrome"/>). Shows the lock hint before the
 /// Jensen kill, else tier chips 1..best+1, the tier's stakes and the start button.
+/// At most <see cref="MaxChips"/> chips are visible; the arrows page through
+/// all unlocked tiers (sloplike-run-review-polish K2), the highest is preselected.
 /// </summary>
 public sealed class SectorTerminalUI : MonoBehaviour
 {
     public const string CanvasName = "SectorTerminalCanvas";
     public static readonly Vector2 PanelSize = new Vector2(600f, 520f);
-    /// <summary>At most this many tier chips (the highest ones) are shown.</summary>
+    /// <summary>At most this many tier chips are shown at once; the arrows page through the rest.</summary>
     public const int MaxChips = 8;
+    const float ChipWidth = 48f, ArrowWidth = 36f;
 
     public bool IsOpen => canvas != null && canvas.activeSelf;
     public int SelectedTier { get; private set; } = 1;
+    /// <summary>Lowest tier of the visible chip page.</summary>
+    public int FirstVisibleTier { get; private set; } = 1;
+    public bool CanPageBack => FirstVisibleTier > 1;
+    public bool CanPageForward => FirstVisibleTier < LastPageStart;
+    int LastPageStart => Mathf.Max(1, SectorRules.HighestSelectable(RunProfile.SectorBest) - MaxChips + 1);
 
     GameObject canvas;
     GameObject hero;
@@ -64,6 +72,7 @@ public sealed class SectorTerminalUI : MonoBehaviour
         hero = heroGo;
         unlocked = isUnlocked;
         SelectedTier = SectorRules.HighestSelectable(RunProfile.SectorBest);
+        FirstVisibleTier = LastPageStart;
         canvas.SetActive(true);
         DiabloClickController.ExternalDrive = true;
         Refresh();
@@ -80,6 +89,22 @@ public sealed class SectorTerminalUI : MonoBehaviour
     {
         if (!SectorRules.CanStart(tier, RunProfile.SectorBest)) return;
         SelectedTier = tier;
+        Refresh();
+    }
+
+    /// <summary>Show the previous page of tier chips (lower tiers).</summary>
+    public void PageBack()
+    {
+        if (!CanPageBack) return;
+        FirstVisibleTier = Mathf.Max(1, FirstVisibleTier - MaxChips);
+        Refresh();
+    }
+
+    /// <summary>Show the next page of tier chips (higher tiers).</summary>
+    public void PageForward()
+    {
+        if (!CanPageForward) return;
+        FirstVisibleTier = Mathf.Min(LastPageStart, FirstVisibleTier + MaxChips);
         Refresh();
     }
 
@@ -105,11 +130,18 @@ public sealed class SectorTerminalUI : MonoBehaviour
         foreach (var c in chips) if (c != null) Destroy(c.gameObject);
         chips.Clear();
         int top = SectorRules.HighestSelectable(RunProfile.SectorBest);
-        for (int t = Mathf.Max(1, top - MaxChips + 1); t <= top; t++)
+        FirstVisibleTier = Mathf.Clamp(FirstVisibleTier, 1, LastPageStart);
+        var prev = HudChrome.Chip(chipRow, "TierPrev", Loc.T("sector.terminal.prev"), false, PageBack, ArrowWidth);
+        prev.interactable = CanPageBack;
+        chips.Add(prev);
+        for (int t = FirstVisibleTier; t <= Mathf.Min(top, FirstVisibleTier + MaxChips - 1); t++)
         {
             int tier = t;
-            chips.Add(HudChrome.Chip(chipRow, "Tier" + tier, tier.ToString(), tier == SelectedTier, () => SelectTier(tier), 52f));
+            chips.Add(HudChrome.Chip(chipRow, "Tier" + tier, tier.ToString(), tier == SelectedTier, () => SelectTier(tier), ChipWidth));
         }
+        var next = HudChrome.Chip(chipRow, "TierNext", Loc.T("sector.terminal.next"), false, PageForward, ArrowWidth);
+        next.interactable = CanPageForward;
+        chips.Add(next);
         stakes.text = Loc.F("sector.terminal.stakes",
             Mathf.RoundToInt((SectorRules.HpScale(SelectedTier) - 1f) * 100f),
             Mathf.RoundToInt((SectorRules.DamageScale(SelectedTier) - 1f) * 100f),

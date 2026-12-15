@@ -98,6 +98,80 @@ public class SectorRunTests
         Assert.AreSame(run, SectorRun.Active);
     }
 
+    static void EndRun(SectorRun run)
+    {
+        foreach (var e in run.WaveEnemies.ToList()) if (e != null) Object.DestroyImmediate(e.gameObject);
+        Object.DestroyImmediate(run.gameObject);
+    }
+
+    [UnityTest]
+    public IEnumerator Terminal_DirectAscentAndRepeatedTier_BothVisitAllThreeArenas()
+    {
+        UnlockStory();
+        RunProfile.RunSeed = 12345;
+        var terminal = SectorTerminal.Ensure();
+        var ascent = new HashSet<int>();
+        for (int tier = 1; tier <= 3; tier++)
+        {
+            RunProfile.SectorBest = tier - 1;
+            terminal.Use(hero);
+            yield return null;
+            Assert.AreEqual(tier, terminal.UI.SelectedTier, "highest tier preselected");
+            var run = terminal.UI.StartSelected();
+            Assert.IsNotNull(run);
+            ascent.Add(run.Arena);
+            EndRun(run);
+            yield return null;
+        }
+        Assert.AreEqual(SectorRules.Arenas.Length, ascent.Count, "direct ascent visits every arena");
+
+        var repeat = new HashSet<int>();
+        RunProfile.SectorBest = 4;
+        for (int i = 0; i < 3; i++)
+        {
+            terminal.Use(hero);
+            yield return null;
+            terminal.UI.SelectTier(2);
+            var run = terminal.UI.StartSelected();
+            Assert.AreEqual(2, run.Tier);
+            repeat.Add(run.Arena);
+            EndRun(run);
+            yield return null;
+        }
+        Assert.AreEqual(SectorRules.Arenas.Length, repeat.Count, "repeating a tier visits every arena");
+    }
+
+    [UnityTest]
+    public IEnumerator Terminal_PagesBackToTierOne_PreviewButtonAndRunAgree([Values(8, 29)] int best)
+    {
+        UnlockStory();
+        RunProfile.SectorBest = best;
+        var terminal = SectorTerminal.Ensure();
+        terminal.Use(hero);
+        yield return null;
+        var ui = terminal.UI;
+        Assert.AreEqual(best + 1, ui.SelectedTier, "highest tier preselected");
+        Assert.IsFalse(ui.CanPageForward);
+        Assert.IsTrue(ui.CanPageBack);
+        while (ui.CanPageBack) ui.PageBack();
+        yield return null;
+        Assert.AreEqual(1, ui.FirstVisibleTier);
+        var row = ui.transform.Find(SectorTerminalUI.CanvasName + "/SectorPanel/SectorBody/TierRow");
+        Assert.IsNotNull(row.Find("Tier1"), "tier 1 chip reachable");
+        Assert.IsFalse(row.Find("TierPrev").GetComponent<Button>().interactable);
+        Assert.IsTrue(row.Find("TierNext").GetComponent<Button>().interactable);
+        ui.SelectTier(1);
+        var body = ui.transform.Find(SectorTerminalUI.CanvasName + "/SectorPanel/SectorBody");
+        StringAssert.StartsWith(Loc.F("sector.terminal.stakes", 0, 0, Mathf.RoundToInt(SectorRules.TimeLimit),
+            SectorRules.ChestItems(1), SectorRules.ChestItemLevel(1), Mathf.RoundToInt(SectorRules.UniqueChance(1) * 100f)),
+            body.Find("Stakes").GetComponent<Text>().text);
+        Assert.AreEqual(Loc.F("sector.terminal.starttier", 1),
+            body.Find("StartSectorButton").GetComponentInChildren<Text>().text);
+        var run = ui.StartSelected();
+        Assert.IsNotNull(run);
+        Assert.AreEqual(1, run.Tier, "the started run uses the previewed tier");
+    }
+
     [UnityTest]
     public IEnumerator Run_ThreeScaledWavesWithRolesAffixesAndHud_ThenChestAndNextTier()
     {

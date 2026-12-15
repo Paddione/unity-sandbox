@@ -59,7 +59,7 @@ public sealed class SectorCache : MonoBehaviour, IUsable
         bool networked = nm != null && nm.IsListening && nm.IsServer;
         var items = SectorRules.RollChest(Tier, Seed);
         // sloplike-boss-uniques: one roll on the boss pool of this floor.
-        int arena = run != null ? run.Arena : SectorRules.ArenaIndex(Tier, Seed);
+        int arena = run != null ? run.Arena : SectorRules.ArenaIndex(Seed, Tier);
         var piece = BossUniqueDrops.RollSectorPiece(arena, SectorRules.ChestItemLevel(Tier),
             Equipment.LocalMagicFind(), new System.Random(unchecked(Seed * 7919 + Tier * 31 + ItemsSpilled)));
         if (piece != null) items.Add(piece);

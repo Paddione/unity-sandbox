@@ -74,7 +74,7 @@ public sealed class SectorRun : MonoBehaviour
         deathsAtStart = heroHealth != null ? heroHealth.Deaths : 0;
         Tier = tier;
         Seed = seed;
-        Arena = SectorRules.ArenaIndex(tier, seed);
+        Arena = SectorRules.ArenaIndex(RunProfile.RunSeed, Started - 1);
         TimeLeft = SectorRules.TimeLimit;
         State = Phase.Running;
         BuildHud();
