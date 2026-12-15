@@ -130,8 +130,8 @@ public sealed class HeroEquipmentAppearance : MonoBehaviour
         }
 
         bool mirror = networkPlayer != null && networkPlayer.IsSpawned && !networkPlayer.IsOwner;
-        string nextArmor = mirror ? networkPlayer.visualArmor.Value.ToString() : Id(equipment.armor);
-        string nextHelmet = mirror ? networkPlayer.visualHelmet.Value.ToString() : Id(equipment.helmet);
+        string nextArmor = mirror ? networkPlayer.visualArmor.Value.ToString() : HeroGearModels.BodyVisualKey(equipment.armor);
+        string nextHelmet = mirror ? networkPlayer.visualHelmet.Value.ToString() : HeroGearModels.BodyVisualKey(equipment.helmet);
         string nextWeapon = mirror ? networkPlayer.visualWeapon.Value.ToString() : Id(equipment.weapon);
         Replace(ref armor, ref armorId, nextArmor, ItemSlot.Armor, chest);
         Replace(ref helmet, ref helmetId, nextHelmet, ItemSlot.Helmet, head);
@@ -183,6 +183,7 @@ public sealed class HeroEquipmentAppearance : MonoBehaviour
 
     static void Replace(ref GameObject model, ref string previous, string id, ItemSlot slot, Transform mount)
     {
+        if (string.IsNullOrEmpty(id)) id = null;
         if (previous == id) return;
         if (model != null)
         {

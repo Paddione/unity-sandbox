@@ -89,6 +89,15 @@ public sealed partial class DiabloShotCheck : MonoBehaviour
             yield break;
         }
 
+        if (HasArg(HeroGearFlag))
+        {
+            yield return HeroGearShots(hero, -camFwd);
+            DiabloClickController.ExternalDrive = false;
+            Log($"DONE {index} hero-gear shots");
+            Quit(0);
+            yield break;
+        }
+
         if (HasArg(BossUniqueFlag))
         {
             yield return BossUniqueShots(hero, -camFwd);

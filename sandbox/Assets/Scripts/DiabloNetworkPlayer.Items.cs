@@ -184,9 +184,14 @@ public sealed partial class DiabloNetworkPlayer
         }
     }
 
-    static FixedString64Bytes VisualId(ItemInstance item, ItemSlot slot) =>
-        item?.rarity == ItemRarity.Unique && HeroGearModels.IsKnown(item.uniqueId, slot)
-            ? new FixedString64Bytes(item.uniqueId) : default;
+    /// <summary>Mirror key of a worn armour/helmet/weapon (sloplike-hero-gear-display: armour and helmet bases too).</summary>
+    public static FixedString64Bytes VisualId(ItemInstance item, ItemSlot slot)
+    {
+        string key = slot == ItemSlot.Weapon
+            ? (item?.rarity == ItemRarity.Unique && HeroGearModels.IsKnown(item.uniqueId, slot) ? item.uniqueId : null)
+            : HeroGearModels.BodyVisualKey(item);
+        return key != null ? new FixedString64Bytes(key) : default;
+    }
 
     [ClientRpc]
     void ApplyItemStateClientRpc(string json, string stock, bool lootSound,

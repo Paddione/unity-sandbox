@@ -533,8 +533,9 @@ public static partial class HeroGearModels
     }
     static readonly int ColorProperty = Shader.PropertyToID("_BaseColor");
 
+    /// <summary>True for a unique with its own model or an armour/helmet base look key.</summary>
     public static bool IsKnown(string id, ItemSlot slot) =>
-        id != null && Models.TryGetValue(id, out var model) && model.Slot == slot;
+        id != null && ((Models.TryGetValue(id, out var model) && model.Slot == slot) || TryBaseLook(id, slot, out _, out _));
 
     public static IEnumerable<string> Ids => Models.Keys;
 
@@ -557,7 +558,8 @@ public static partial class HeroGearModels
             root.transform.localPosition = new Vector3(0f, .47f, 0f);
             root.transform.localScale = new Vector3(1.85f, 1f, 1.85f);
         }
-        Models[id].Build(root.transform);
+        if (Models.TryGetValue(id, out var model) && model.Slot == slot) model.Build(root.transform);
+        else if (TryBaseLook(id, slot, out var look, out var accent)) look.Build(root.transform, accent);
         return root;
     }
 

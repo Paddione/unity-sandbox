@@ -66,6 +66,56 @@ public sealed class HeroEquipmentAppearanceTests
         }
     }
 
+    /// <summary>sloplike-hero-gear-display: every armour/helmet base and rarity is worn visibly at its bone.</summary>
+    [UnityTest]
+    public IEnumerator EveryBodyBaseIsVisibleAtItsBoneAndClearsOnUnequip()
+    {
+        var source = Res.Get<HeroArtSource>("SloplikeHeroArt");
+        Assert.IsNotNull(source);
+        hero = Object.Instantiate(source.LightClothing);
+        var equipment = hero.AddComponent<Equipment>();
+        hero.AddComponent<Inventory>();
+        var appearance = hero.AddComponent<ClassAppearance>();
+        appearance.normaloBoyModel = source.LightClothing;
+        appearance.normaloGirlModel = source.LightClothing;
+        yield return null;
+        appearance.Apply(ClassCatalog.Hero);
+        yield return null;
+
+        var skins = hero.GetComponentsInChildren<SkinnedMeshRenderer>();
+        var body = skins[0].bounds;
+        foreach (var skin in skins) body.Encapsulate(skin.bounds);
+        var bones = hero.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name)
+            .ToDictionary(g => g.Key, g => g.First());
+        foreach (var slot in new[] { ItemSlot.Armor, ItemSlot.Helmet })
+        {
+            var bone = bones[slot == ItemSlot.Armor ? "chest" : "head"];
+            var items = ItemDatabase.GetBaseTypes(slot)
+                .SelectMany(b => new[] { ItemRarity.Magic, ItemRarity.Rare }
+                    .Select(r => new ItemInstance { slot = slot, baseType = b, rarity = r }))
+                .Concat(ItemDatabase.UniqueIds.Select(ItemDatabase.CreateUnique).Where(i => i.slot == slot));
+            foreach (var item in items)
+            {
+                string key = HeroGearModels.BodyVisualKey(item);
+                Assert.IsNotNull(key, $"{slot} {item.baseType} {item.rarity}");
+                equipment.Equip(item);
+                yield return null;
+                var model = hero.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == key);
+                Assert.IsNotNull(model, key);
+                var renderers = model.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToArray();
+                Assert.IsNotEmpty(renderers, key);
+                var bounds = renderers[0].bounds;
+                foreach (var r in renderers) bounds.Encapsulate(r.bounds);
+                var local = hero.transform.InverseTransformPoint(bounds.center) - hero.transform.InverseTransformPoint(bone.position);
+                // Rig-relative sanity bound: worn art stays on the upper body, real fit is judged in the shots.
+                Assert.Less(local.magnitude, .45f * body.size.y, $"{key} floats away from {bone.name}: {local}");
+                equipment.SetSlot(slot, null); // the bag would overflow after ~20 pieces
+                yield return null;
+                Assert.IsNull(hero.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == key), key);
+            }
+        }
+    }
+
     bool Active(string objectName) => hero.GetComponentsInChildren<Transform>()
         .Any(child => child.name == objectName);
 
