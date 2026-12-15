@@ -76,6 +76,8 @@ public sealed class HeroEquipmentAppearanceTests
         var equipment = hero.AddComponent<Equipment>();
         hero.AddComponent<Inventory>();
         var appearance = hero.AddComponent<ClassAppearance>();
+        // Measure on the neutral profile: Start would apply whatever RunProfile.Hero an earlier test left behind.
+        appearance.autoApply = false;
         appearance.normaloBoyModel = source.LightClothing;
         appearance.normaloGirlModel = source.LightClothing;
         yield return null;
