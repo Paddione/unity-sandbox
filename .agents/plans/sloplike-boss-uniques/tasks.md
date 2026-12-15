@@ -2,6 +2,7 @@
 goal: sloplike-boss-uniques
 health_goals: none
 branch: feature/sloplike-boss-uniques
+status: completed
 ---
 
 # Plan: sloplike-boss-uniques

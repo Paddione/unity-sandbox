@@ -56,6 +56,12 @@ Aktiv sind die Ziele mit weniger als 100 % in den jeweiligen `PROGRESS.md`. Vom 
 rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 ```
 
+## Abgeschlossene Ziele vom 15. Dezember
+
+| Goal | Stand |
+|---|---|
+| `sloplike-boss-uniques` | 100 %: 25 Boss-Uniques, je fünf für Geister-Pilot, Musk, RAM Altman, Maude und Jensen (`BossUniqueCatalog`, Factories mit zwei Affixen, DE/EN-Texte mit Lore und „Beute von …“). Erstkill je Boss und Lauf garantiert je Held ein Stück, danach 35 % × (1+MF/100), höchstens 75 %; Sektor-Caches würfeln auf den Pool ihres Bodens. 25 eigene Mechaniken (`BossUniqueEffects`, Koop über Host-Autorität und `GearEffect`-Relay), Blender-Icons `MenuArt/Unique_*` auch in Tasche und Paperdoll (`DiabloMenuArt.BagIcon`), prozedurale Heldenmodelle. Abweichungen D3a/D5a im Goal. Belege: EditMode 932/932, PlayMode 568/568 (`809b813`), Windows-Autoplay `-seed 0` bis `boss5` mit Erstkill-Drop je Boss, Shots unter `docs/sloplike/boss-uniques/`; Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
+
 ## Abgeschlossene Ziele vom 9. Dezember
 
 | Goal | Stand |
