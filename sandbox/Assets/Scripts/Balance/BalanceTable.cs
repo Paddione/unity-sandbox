@@ -34,7 +34,7 @@ public static class BalanceTable
     public const int AltmanPillarMeleeBonus = 1;
     public const int AltmanPillarHP = 16;
     /// <summary>Maude slow field on landing.</summary>
-    public const int MaudeSlowDamage = 10; // was 8: boss4 sat at 0.16 HP/min on Normal (run-review K5, 2026-12-15)
+    public const int MaudeSlowDamage = 12; // was 8: boss4 sat at 0.16 HP/min on Normal (run-review K5, 2026-12-15); 10 left seed 0 at 0.247
     /// <summary>Maude safety wall on landing.</summary>
     public const int MaudeWallDamage = 12; // was 10
     /// <summary>Jensen keynote cone with all three back GPUs running.</summary>
