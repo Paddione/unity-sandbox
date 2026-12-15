@@ -2,7 +2,7 @@
 goal: sloplike-hero-gear-display
 health_goals: none
 branch: feat/sloplike-hero-gear-display
-status: active
+status: completed
 ---
 
 # Plan: sloplike-hero-gear-display

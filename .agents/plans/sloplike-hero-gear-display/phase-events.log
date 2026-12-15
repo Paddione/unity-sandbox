@@ -1,1 +1,7 @@
 plan done 2026-12-15T03:44:32Z plan-gestagt
+task 1 done 2026-12-15T05:11Z RED belegt (EditMode 3/5 rot, HeroGearVisualKeyTests)
+task 2 done 2026-12-15T05:16Z Implementierung bd498fa, gefiltert gruen (17/17, 2/2)
+task 3 done 2026-12-15T05:34Z Windows-Build bd498fa, Stage sloplike-wip, -hero-gear-shots 255 Shots
+task 4 done 2026-12-15T05:50Z keine Sitzfehler belegt (Pixel-Diff 228, GearFit, VL) - Korrektur entfiel
+task 5 done 2026-12-15T06:02Z EditMode 945/945, PlayMode 569/569, loc-allowlist erweitert, Doku, PROGRESS 100 %
+plan done 2026-12-15T06:05Z alle Aufgaben abgeschlossen

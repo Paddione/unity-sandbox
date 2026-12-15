@@ -64,6 +64,7 @@ rg '^Prozent: [0-9]{1,2} ?%' .agents/goals -g PROGRESS.md
 
 | Goal | Stand |
 |---|---|
+| `sloplike-hero-gear-display` | 100 %: Jede angelegte Rüstung und jeder Helm jeder Rarität ist sichtbar und sitzt. Sechs prozedurale Basis-Looks (`HeroGearModels.Bases`: ClothTunic, LeatherVest, Breastplate; Hood, Helm, Circlet) mit `BodyVisualKey` (Basis für Magic, `<Basis>:rare` für Rare, Unique-ID behält ihr Modell), Rarität färbt nur den Akzent; `HeroEquipmentAppearance` und `DiabloNetworkPlayer.VisualId` führen denselben Key, Mirrors sehen denselben Look. Windows-Shotcheck `-hero-gear-shots` (255 Shots, 3 Gender × 13 Unique-Sets × 4 Ansichten + Builds + Paperdolls) mit numerischer Sichtbarkeitsprüfung (228 Vergleiche), 3D-Sitzmessung `[GearFit]` und VL-Sichtung: kein Schweben, kein Clipping, keine Unsichtbarkeit; Kontaktbögen und Befundliste unter `docs/sloplike/hero-gear-display/`. Belege: EditMode 945/945, PlayMode 569/569 (`bd498fa`), `unity-verify.py --tests all` pass; loc-allowlist um die neuen Objektnamen erweitert (deckte zudem ungedeckte Patch-Diagnosezeilen ab) |
 | `sloplike-boss-unique-models` | 100 %: 25 eigene, in Blender modellierte Meshes für die Boss-Uniques (`art-src/industrial-gear/boss_unique_models.py` + `gear_kit.py`), an Normalo-Junge und -Mädchen angepasst, als `GearMeshes/Unique_*.bytes` über `GearMeshAsset` geladen; Handschuhe, Stiefel und Gürtel je Seite an ihren Knochen. Icons aus denselben Modellen. Belege: `BossUniqueModelTests`, `KayKitAssets.Verify`, Windows-Shots und Kontaktbogen unter `docs/sloplike/boss-unique-models/` |
 | `sloplike-boss-uniques` | 100 %: 25 Boss-Uniques, je fünf für Geister-Pilot, Musk, RAM Altman, Maude und Jensen (`BossUniqueCatalog`, Factories mit zwei Affixen, DE/EN-Texte mit Lore und „Beute von …“). Erstkill je Boss und Lauf garantiert je Held ein Stück, danach 35 % × (1+MF/100), höchstens 75 %; Sektor-Caches würfeln auf den Pool ihres Bodens. 25 eigene Mechaniken (`BossUniqueEffects`, Koop über Host-Autorität und `GearEffect`-Relay), Blender-Icons `MenuArt/Unique_*` auch in Tasche und Paperdoll (`DiabloMenuArt.BagIcon`), modellierte Heldenmodelle (`sloplike-boss-unique-models`). Abweichungen D3a/D5a im Goal. Belege: EditMode 932/932, PlayMode 568/568 (`809b813`), Windows-Autoplay `-seed 0` bis `boss5` mit Erstkill-Drop je Boss, Shots unter `docs/sloplike/boss-uniques/`; Eigner-Playtest: Abschnitt in `docs/playtest-protocol.md` |
 
@@ -489,7 +490,10 @@ drei Rollen auf. Im Koop spielen bis zu vier Spieler host-autoritativ über NGO.
   (Handschuhe offensiv, Stiefel Tempo/Verteidigung, Gürtel Leben/Cooldown/Fläche/Flasche), am Helden als
   Bone-Space-Modelle an `wrist`, `lowerleg`/`foot` und `hips` (`HeroGearModels`, Netz-Keys
   `visualGloves/Boots/Belt`). Save v15 ergänzt die Plätze und den Pity-Zähler und erstattet alte
-  Heiltränke mit 2 Gold.
+  Heiltränke mit 2 Gold. Seit sloplike-hero-gear-display (2026-12-15) tragen auch Rüstung und Helm
+  getragene Basis-Looks je Basistyp (`ClothTunic`/`LeatherVest`/`Breastplate`, `Hood`/`Helm`/`Circlet`
+  in `HeroGearModels.Bases`): Magic und Rare unterscheiden sich nur im Akzent, Uniques behalten ihr
+  eigenes Modell, und die Netz-Keys `visualArmor`/`visualHelmet` führen denselben Look zu Mirrors.
 - Heilflasche (`HealingFlask`, Taste 1): 40 % der max. HP über 5 s in 10 Ticks, Schaden bricht nicht ab,
   60 s Cooldown pro Ladung, 1 Ladung. Füllt sich in der Lantern Hold (`SkillVariantCatalog.IsInLanternHold`)
   und an Risk-Shrines. Host entscheidet Ladung/Cooldown, der Besitzer tickt sein HP
