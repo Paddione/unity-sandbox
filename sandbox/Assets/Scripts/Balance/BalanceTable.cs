@@ -49,4 +49,55 @@ public static class BalanceTable
             default: return 1f; // Lantern Hold/Fen, Ossuary, unknown
         }
     }
+
+    // sloplike-boss-uniques: effect values of the 25 boss pieces (BossUniqueEffects).
+    // Geister-Pilot
+    public const int AfkFarmerEvery = 3;
+    public const float BoostedAccountCooldown = 90f;
+    public const float PilotVisorIdleSeconds = 3f;
+    public const float PilotVisorMul = 1.5f;
+    public const float MacroCooldownCut = 0.5f;
+    public const float AltTabDodgeChance = 0.15f;
+    // Musk
+    public const float MarsPingDelay = 1.3f;
+    public const float MarsPingShare = 0.5f;
+    public const float CybertruckRange = 3f;
+    public const float CybertruckMul = 0.5f;
+    public const float TimelineInterval = 8f;
+    public const float TimelineRange = 10f;
+    public const int TimelineDamage = 4;
+    public const float FsdSpeedFactor = 1.35f;
+    public const float FsdClearRadius = 6f;
+    // RAM Altman
+    public const int CenserMaxGpus = 5;
+    public const float CenserPctPerGpu = 4f;
+    public const float CenserHoldSeconds = 10f;
+    public const float MemoryLeakRadius = 3f;
+    public const float MemoryLeakSlowSeconds = 2f;
+    public const int AgiHypeMax = 10;
+    public const float ScarcityMul = 0.85f;
+    public const float OrbScanMul = 1.1f;
+    public const float OrbScanSeconds = 5f;
+    // Maude
+    public const float ConstitutionMul = 0.7f;
+    public const float ConstitutionSeconds = 4f;
+    public const float RlhfPctPerStack = 2f;
+    public const int RlhfMaxStacks = 10;
+    public const float RlhfSeconds = 8f;
+    public const float RefusalInterval = 12f;
+    public const int ScalingCap = 8;
+    public const float SlowDownRadius = 3f;
+    // Jensen
+    public const int KeynoteEvery = 4;
+    public const float KeynoteRange = 5f;
+    public const float KeynoteHalfAngle = 30f;
+    public const int KeynoteDamage = 4;
+    public const float JacketChargePerHit = 2f;
+    public const float JacketMaxCharge = 30f;
+    public const float JacketShieldSeconds = 4f;
+    public const float CudaMoatRadius = 2.5f;
+    public const int CudaMoatDamage = 1;
+    public const int BuyMoreGoldStep = 50;
+    public const float BuyMoreHeal = 6f;
+    public const float TensorRearMul = 1.4f;
 }

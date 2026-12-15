@@ -100,6 +100,8 @@ public static class RunProfile
         Finale = new ActProgressAkt3();
         StoryDirector.ResetFinaleForTests();
         ActBossGate.ResetRun();
+        BossUniqueDrops.ResetRun(); // first-kill flags live in Story and reset with it
+        BossUniqueEffects.ResetRun();
         SmithingMaterial = 0;
         RiskShrine.Reset();
         KindledRewardPending = false;
@@ -126,6 +128,8 @@ public static class RunProfile
         Finale = new ActProgressAkt3();
         StoryDirector.ResetFinaleForTests();
         ActBossGate.ResetRun();
+        BossUniqueDrops.ResetRun(); // first-kill flags live in Story and reset with it
+        BossUniqueEffects.ResetRun();
         RiskShrine.Reset();
         UnityEngine.Debug.Log($"[Difficulty] new campaign on {active} (hero kept).");
         return active;

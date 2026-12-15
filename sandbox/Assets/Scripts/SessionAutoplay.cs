@@ -95,6 +95,7 @@ public sealed class SessionAutoplay : MonoBehaviour
         Log("quest-mode:" + questMode);
         startBosses = BossController.BossesKilled;
         DiabloSkills.ResetRun();
+        BossUniqueDrops.DropLog.Clear();
         // Quest mode walks back to Lantern Hold between zones and makes a second Barrens pass.
         float deadline = Time.realtimeSinceStartup + (questMode ? 2400f : 1100f);
         if (coopLead) deadline += 1200f; // three processes share the machine, the party waits for followers
@@ -258,6 +259,8 @@ public sealed class SessionAutoplay : MonoBehaviour
         yield return QuestRound(hero, deadline); // sloplike-story-throughline: H24 delivery to Linus
         ReportQuests();
         result.actBossKills = new List<string>(ActBossGate.KillLog);
+        result.bossUniqueDrops = new List<string>(BossUniqueDrops.DropLog);
+        Log("phase bossuniques: drops=[" + string.Join(" ", result.bossUniqueDrops) + "]");
         Log("phase actbosses: kills=[" + string.Join(" ", result.actBossKills) + "] spawns=" +
             string.Join(",", ActBossGate.Spawns) + " fellLast=" + result.ActBossesFellLast());
 

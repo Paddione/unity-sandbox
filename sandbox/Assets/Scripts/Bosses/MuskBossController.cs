@@ -325,6 +325,7 @@ public sealed class MuskBossController : MonoBehaviour, IEnemyDeathHook
         if (Current == Phase.Dead) return;
         Current = Phase.Dead;
         Kills++;
+        BossUniqueDrops.OnBossKilled(BossUniqueCatalog.Boss.Musk, transform.position);
         MuskTweetCard.ShowVictoryTweet();
         var hero = GameObject.Find(DiabloNetworkPlayer.HeroName);
         bool completed = RunProfile.Act.CompleteAct();

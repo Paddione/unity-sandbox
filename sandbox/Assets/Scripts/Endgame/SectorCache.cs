@@ -58,6 +58,11 @@ public sealed class SectorCache : MonoBehaviour, IUsable
         var nm = Unity.Netcode.NetworkManager.Singleton;
         bool networked = nm != null && nm.IsListening && nm.IsServer;
         var items = SectorRules.RollChest(Tier, Seed);
+        // sloplike-boss-uniques: one roll on the boss pool of this floor.
+        int arena = run != null ? run.Arena : SectorRules.ArenaIndex(Tier, Seed);
+        var piece = BossUniqueDrops.RollSectorPiece(arena, SectorRules.ChestItemLevel(Tier),
+            Equipment.LocalMagicFind(), new System.Random(unchecked(Seed * 7919 + Tier * 31 + ItemsSpilled)));
+        if (piece != null) items.Add(piece);
         for (int i = 0; i < items.Count; i++)
         {
             float a = i / (float)Mathf.Max(1, items.Count) * Mathf.PI * 2f;

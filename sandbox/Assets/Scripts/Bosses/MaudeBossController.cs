@@ -160,6 +160,7 @@ public sealed class MaudeBossController : MonoBehaviour, IEnemyDeathHook, IBossF
         if (Current == Phase.Dead) return;
         Current = Phase.Dead;
         Kills++;
+        BossUniqueDrops.OnBossKilled(BossUniqueCatalog.Boss.Maude, transform.position);
         if (RunProfile.Story != null) RunProfile.Story.Flags.Add(StoryFlags.AmodeiSiTwist);
         Debug.Log("[Maude] slain, SI twist booked.");
     }

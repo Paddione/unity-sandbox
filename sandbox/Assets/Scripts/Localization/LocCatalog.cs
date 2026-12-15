@@ -47,6 +47,7 @@ public static partial class LocCatalog
         yield return Inv;
         yield return Reward;
         yield return Unique;
+        yield return BossUnique;
         yield return Stat;
         yield return StatBreakdown;
         yield return Affix;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class HeroGearModels
+public static partial class HeroGearModels
 {
     public static readonly Color Brass = new Color32(244, 164, 47, 255);
     static readonly Color Iron = new Color32(106, 145, 159, 255);
@@ -297,7 +297,10 @@ public static class HeroGearModels
         public readonly Color Main;
         public readonly Color Trim;
         public readonly int Weight;
-        public LimbLook(ItemSlot slot, Color main, Color trim, int weight) { Slot = slot; Main = main; Trim = trim; Weight = weight; }
+        /// <summary>sloplike-boss-uniques: 0 = none, else a boss accent part at its own spot (distinct geometry).</summary>
+        public readonly int Accent;
+        public LimbLook(ItemSlot slot, Color main, Color trim, int weight, int accent = 0)
+        { Slot = slot; Main = main; Trim = trim; Weight = weight; Accent = accent; }
     }
 
     static readonly Dictionary<string, LimbLook> Limbs = new Dictionary<string, LimbLook>(StringComparer.Ordinal)
@@ -353,6 +356,7 @@ public static class HeroGearModels
         Box(root, "Glove back", look.Main, new Vector3(0f, .08f, 0f), new Vector3(.20f, .15f, .19f));
         if (look.Weight >= 2)
             Box(root, "Knuckle plate", look.Trim, new Vector3(0f, .12f, .1f), new Vector3(.2f, .05f, .03f));
+        Accent(root, look, new Vector3(0f, .10f, .105f));
         return root.gameObject;
     }
 
@@ -371,6 +375,7 @@ public static class HeroGearModels
         Link(root.gameObject, shoe.gameObject);
         Box(shoe, "Shoe", look.Main, new Vector3(0f, .08f, 0f), new Vector3(.21f + .01f * look.Weight, .26f, .17f));
         Box(shoe, "Sole", look.Trim, new Vector3(0f, .085f, -.09f), new Vector3(.22f, .27f, .03f));
+        Accent(root, look, new Vector3(0f, .10f, r + .01f));
         return root.gameObject;
     }
 
@@ -395,7 +400,17 @@ public static class HeroGearModels
         if (look.Weight >= 2)
             foreach (float x in new[] { -.13f, .13f })
                 Box(root, "Stud", look.Trim, new Vector3(x, .13f, .19f), new Vector3(.03f, .03f, .03f));
+        Accent(root, look, new Vector3(.20f, .10f, .14f));
         return root.gameObject;
+    }
+
+    /// <summary>Boss accent of a limb piece: a small trim block whose spot and size follow the accent index.</summary>
+    static void Accent(Transform root, LimbLook look, Vector3 anchor)
+    {
+        if (look.Accent <= 0) return;
+        float k = look.Accent;
+        var at = anchor + new Vector3(-.06f + .012f * k, .008f * k, 0f);
+        Box(root, "Boss accent", look.Trim, at, new Vector3(.03f + .004f * k, .03f, .02f));
     }
 
     /// <summary>Both gloves; the right one follows the left one's lifetime and visibility.</summary>
@@ -520,11 +535,12 @@ public static class HeroGearModels
 
     /// <summary>Unique bows held in the left hand and drawn like the starter bow.</summary>
     public static bool IsBowUnique(string id) => id == ItemDatabase.NightfangId || id == ItemDatabase.GlassthornBowId
-        || id == ItemDatabase.SmugglersFuseId;
+        || id == ItemDatabase.SmugglersFuseId || id == BossUniqueCatalog.AfkFarmerId;
 
     /// <summary>Unique lanterns that hang straight down from the hand.</summary>
     public static bool IsHangingLantern(string id) =>
-        id == "Lantern of the Hold" || id == ItemDatabase.WickOfHaloId || id == ItemDatabase.OssuaryThuribleId;
+        id == "Lantern of the Hold" || id == ItemDatabase.WickOfHaloId || id == ItemDatabase.OssuaryThuribleId
+        || id == BossUniqueCatalog.ComputeCenserId || id == BossUniqueCatalog.ConstitutionLanternId;
 
     public static GameObject Create(string id, ItemSlot slot, Transform parent)
     {

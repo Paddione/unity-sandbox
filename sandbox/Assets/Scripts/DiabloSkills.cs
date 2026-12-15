@@ -156,11 +156,19 @@ public sealed class DiabloSkills : MonoBehaviour
         return true;
     }
 
+    /// <summary>sloplike-boss-uniques macro-gloves: cut every skill's cooldown at once.</summary>
+    public void ReduceAllCooldowns(float seconds)
+    {
+        foreach (Skill s in System.Enum.GetValues(typeof(Skill)))
+            if (CooldownLeft(s) > 0f) ReduceCooldown(s, seconds);
+    }
+
     /// <summary>Move a skill's last-cast timestamp back (floored at ready).</summary>
     public void ReduceCooldown(Skill skill, float seconds)
     {
         if (seconds <= 0f) return;
-        float floor = Time.time - EffectiveCooldown(skill);
+        // A tiny margin past "ready", so a full reset never leaves a float rest that blocks the cast.
+        float floor = Time.time - EffectiveCooldown(skill) - 0.0001f;
         if (skill == Skill.Fireball) lastFireball = Mathf.Max(lastFireball - seconds, floor);
         else if (skill == Skill.Arrow) lastArrow = Mathf.Max(lastArrow - seconds, floor);
         else if (skill == Skill.Cleave) lastCleave = Mathf.Max(lastCleave - seconds, floor);
@@ -407,6 +415,7 @@ public sealed class DiabloSkills : MonoBehaviour
         else if (s == Skill.Cleave) lastCleave = Time.time;
         else lastLantern[s] = Time.time;
         lastUsed = s;
+        BossUniqueEffects.OnSkillCast(this, s); // agi-soon hype, leather-jacket shield
 
         // sloplike-levelup-empower (D5): a rank-5 cast fires the shared
         // white-gold empower burst once per successful cast, for every skill.

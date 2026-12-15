@@ -52,13 +52,17 @@ public static class DiabloJuice
         lastStriker = attacker;
         lastStrikeFrame = Time.frameCount;
         var eq = attacker != null ? attacker.GetComponent<Equipment>() : null;
+        // sloplike-boss-uniques: afk-farmer cadence, pilot-visor idle window, compute-censer GPUs.
+        damage = BossUniqueEffects.BeforeCrit(attacker, damage, out bool bossCrit);
         if (ForceCrit.HasValue) crit = ForceCrit.Value;
+        else if (bossCrit) crit = true;
         else if (HeroComboState.TryAmbush(attacker)) crit = true; // Ambush (class-kits-parity)
         else if (eq != null) crit = Random.value * 100f < eq.GetCrit();
-        if (!crit) return damage;
+        if (!crit) return BossUniqueEffects.CapOutgoing(attacker, damage);
         CritsRolled++;
         GearUniqueEffects.OnCrit(attacker);
-        return Mathf.Max(damage + 1, Mathf.RoundToInt(damage * GearUniqueEffects.CritMultiplier(eq, CritMultiplier)));
+        return BossUniqueEffects.CapOutgoing(attacker,
+            Mathf.Max(damage + 1, Mathf.RoundToInt(damage * GearUniqueEffects.CritMultiplier(eq, CritMultiplier))));
     }
 
     // ---------------------------------------------------------------- events

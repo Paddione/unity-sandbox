@@ -289,6 +289,9 @@ public sealed class BossController : NetworkBehaviour, IDamageFilter
         if (dead) return;
         dead = true;
         BossesKilled++;
+        // sloplike-boss-uniques: the Geister-Pilot drops from its own pool.
+        var bossDrops = BossUniqueDrops.OnBossKilled(BossUniqueCatalog.Boss.GhostPilot, transform.position);
+        if (bossDrops.Count > 0) LastBossDrop = LootDrop.PrettyName(bossDrops[0].uniqueId);
         if (string.IsNullOrEmpty(LastBossDrop)) LastBossDrop = Loc.T("loot.cache.boss");
         Debug.Log($"[Boss] {BossName} slain (kills={BossesKilled}, drop={LastBossDrop}).");
         // sloplike-team-autoplay K1: Kindled unlocks on the Thewes kill

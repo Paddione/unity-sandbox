@@ -261,6 +261,13 @@ public sealed class ItemTooltip : MonoBehaviour
         string effect = BuildUniqueEffects.EffectTextFor(it);
         if (!string.IsNullOrEmpty(effect))
             sb.AppendLine(Loc.F("inv.tip.colored", DiabloPalette.ToHex(DiabloPalette.GoldBright), effect));
+        // sloplike-boss-uniques: lore line and the boss that drops the piece.
+        string lore = BossUniqueEffects.LoreText(it.uniqueId);
+        if (!string.IsNullOrEmpty(lore))
+            sb.AppendLine(Loc.F("inv.tip.colored", DiabloPalette.ToHex(DiabloPalette.ParchmentDim), "<i>" + lore + "</i>"));
+        string source = BossUniqueEffects.SourceText(it.uniqueId);
+        if (!string.IsNullOrEmpty(source))
+            sb.AppendLine(Loc.F("inv.tip.colored", DiabloPalette.ToHex(DiabloPalette.LanternEmber), source));
     }
 
     void Update()

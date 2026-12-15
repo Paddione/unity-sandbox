@@ -477,6 +477,9 @@ public static class DiabloMenuArt
         string key = $"icon_{ArtKeyFor(item)}_{item.rarity}_{size}";
         return Get(key, () =>
         {
+            // sloplike-boss-uniques: boss pieces carry their own baked art.
+            var bossArt = BossUniqueIcon(item);
+            if (bossArt != null) return bossArt;
             string iconName = ResolveIconName(item.rarity == ItemRarity.Unique && !string.IsNullOrEmpty(item.uniqueId)
                 ? UniqueBaseFor(item.uniqueId) ?? item.baseType : item.baseType);
             if (!string.IsNullOrEmpty(iconName))
@@ -486,6 +489,13 @@ public static class DiabloMenuArt
             }
             return BuildGlyphSprite(item.baseType, item.uniqueId, item.rarity, size);
         });
+    }
+
+    /// <summary>Baked icon of a boss unique (MenuArt/Unique_*), null for every other item.</summary>
+    public static Sprite BossUniqueIcon(ItemInstance item)
+    {
+        if (item == null || item.rarity != ItemRarity.Unique || !BossUniqueCatalog.IsBossUnique(item.uniqueId)) return null;
+        return Res.Get<Sprite>("MenuArt/" + BossUniqueCatalog.IconName(item.uniqueId));
     }
 
     static string UniqueBaseFor(string uniqueId)

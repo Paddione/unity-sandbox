@@ -207,8 +207,12 @@ public sealed class EnemyHealth : NetworkBehaviour
         if (dead) return;
         if (IsSpawned && NetworkManager.Singleton != null
             && NetworkManager.Singleton.IsListening && !IsServer) return;
+        // sloplike-boss-uniques: orb-scanner mark and tensor-core rear hits scale the hit.
+        var striker = DiabloJuice.StrikerThisFrame();
+        amount = BossUniqueEffects.ShapeEnemyDamage(this, striker, amount);
         hp -= amount;
         DamageDealt += amount;
+        BossUniqueEffects.OnEnemyDamaged(this, striker, amount);
         if (IsSpawned && IsServer) NetHP.Value = Mathf.Max(hp, 0);
         Feel.Fire(FeelEvent.Hit, transform.position, gameObject, amount, crit); // + flinch while alive
         // S3: host replicates the number including the crit flag; clients

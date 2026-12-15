@@ -236,6 +236,7 @@ public sealed class AltmanBossController : MonoBehaviour, IEnemyDeathHook, IBoss
         if (Current == Phase.Dead) return;
         Current = Phase.Dead;
         Kills++;
+        BossUniqueDrops.OnBossKilled(BossUniqueCatalog.Boss.Altman, transform.position);
         if (BossSignatureRelay.Authority(gameObject))
             foreach (var p in pillars) if (p != null && p.IsAlive) Destroy(p.gameObject);
         if (RunProfile.Story != null) RunProfile.Story.Flags.Add(StoryFlags.ActuallyIndians);

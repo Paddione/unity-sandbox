@@ -234,6 +234,7 @@ public sealed class JensenBossController : MonoBehaviour, IEnemyDeathHook, IDama
         Current = Phase.Dead;
         Kills++;
         NoteDefeat();
+        BossUniqueDrops.OnBossKilled(BossUniqueCatalog.Boss.Jensen, transform.position);
         if (RunProfile.Story != null) RunProfile.Story.Flags.Add(PointeFlag);
         StoryBarks.Say(PointeDefeat);
         try { MusicDirector.Ensure().PlayZone(ActProgress.Crucible); } catch { }

@@ -53,7 +53,7 @@ public static class GearUniqueEffects
     public static string EffectText(string uniqueId)
     {
         if (string.IsNullOrEmpty(uniqueId)) return "";
-        if (System.Array.IndexOf(ItemDatabase.GearSlotUniqueIds, uniqueId) < 0) return "";
+        if (System.Array.IndexOf(ItemDatabase.GearSlotUniqueIds, uniqueId) < 0) return BossUniqueEffects.EffectText(uniqueId);
         return Loc.T("unique.effect." + uniqueId.Replace("-", ""));
     }
 
@@ -67,6 +67,7 @@ public static class GearUniqueEffects
     /// <summary>Authority side of a drink: pilgrim-steps mends nearby allies at once.</summary>
     public static void OnFlaskDrunk(GameObject hero, float amount)
     {
+        BossUniqueEffects.OnFlaskDrunk(hero); // hyperloop-belt (host mirror side)
         if (!Wears(hero, ItemDatabase.PilgrimStepsId)) return;
         foreach (var hp in Object.FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
         {
@@ -81,6 +82,7 @@ public static class GearUniqueEffects
     /// <summary>Owner side of a drink: the warden's girdle grants its absorb shield.</summary>
     public static void OnFlaskHealBegins(GameObject hero)
     {
+        BossUniqueEffects.OnFlaskDrunk(hero); // hyperloop-belt (owner side)
         if (!Wears(hero, ItemDatabase.WardensGirdleId)) return;
         hero.GetComponent<PlayerHealth>()?.GrantShield(WardenShieldAmount, WardenShieldSeconds);
     }
@@ -109,6 +111,7 @@ public static class GearUniqueEffects
         if (Wears(hero, ItemDatabase.OssuaryThuribleId)) ApplyToOwner(hero, GearEffect.Heal, ThuribleKillHeal);
         if (Wears(hero, ItemDatabase.GhostwalkBootsId)) ApplyToOwner(hero, GearEffect.Haste, GhostwalkHasteSeconds);
         if (Wears(hero, ItemDatabase.CinderfangCleaverId)) CinderBurst(at);
+        BossUniqueEffects.OnKill(killer, at);
     }
 
     /// <summary>Cinderfang: the slain enemy bursts, burning every other husk close by.</summary>
@@ -197,6 +200,18 @@ public static class GearUniqueEffects
         ApplyLocal(hero, effect, value);
     }
 
+    /// <summary>
+    /// Owner side of the host relay (<c>GearEffectClientRpc</c>): validate the
+    /// wire values, then apply. False when the message is rejected.
+    /// </summary>
+    public static bool TryApplyRelayed(GameObject hero, int effect, float value)
+    {
+        if (hero == null || value <= 0f || value > HealingFlask.MaxNetHeal) return false;
+        if (!System.Enum.IsDefined(typeof(GearEffect), effect)) return false;
+        ApplyLocal(hero, (GearEffect)effect, value);
+        return true;
+    }
+
     public static void ApplyLocal(GameObject hero, GearEffect effect, float value)
     {
         if (hero == null) return;
@@ -208,12 +223,15 @@ public static class GearUniqueEffects
             case GearEffect.Haste:
                 GearEffectState.For(hero).GrantHaste(value);
                 break;
+            case GearEffect.CooldownCut:
+                hero.GetComponent<DiabloSkills>()?.ReduceAllCooldowns(value);
+                break;
         }
     }
 }
 
 /// <summary>Owner-side results the host forwards (gear-slots S4/S5).</summary>
-public enum GearEffect { Heal = 0, Haste = 1 }
+public enum GearEffect { Heal = 0, Haste = 1, CooldownCut = 2 }
 
 /// <summary>
 /// Per-wearer runtime state of the gear-slots uniques: stillness and quiet
@@ -228,7 +246,9 @@ public sealed class GearEffectState : MonoBehaviour
     float stillSince;
     float hasteUntil = float.NegativeInfinity;
     float baseWalk;
+    float appliedFactor = 1f;
     bool hasted;
+    bool autopilot;
 
     public static GearEffectState For(GameObject hero)
     {
@@ -263,23 +283,36 @@ public sealed class GearEffectState : MonoBehaviour
 
     public void GrantHaste(float seconds)
     {
-        var controller = GetComponent<DiabloClickController>();
-        if (controller == null) return;
-        if (!hasted)
-        {
-            baseWalk = controller.walkSpeed;
-            controller.walkSpeed = baseWalk * GearUniqueEffects.GhostwalkHasteFactor;
-            hasted = true;
-        }
+        if (GetComponent<DiabloClickController>() == null) return;
+        hasted = true;
         hasteUntil = Mathf.Max(hasteUntil, Time.time + seconds);
+        ApplySpeed();
     }
 
     void EndHaste()
     {
         if (!hasted) return;
-        var controller = GetComponent<DiabloClickController>();
-        if (controller != null) controller.walkSpeed = baseWalk;
         hasted = false;
+        ApplySpeed();
+    }
+
+    /// <summary>
+    /// One walk-speed owner for every timed speed effect: ghostwalk haste and
+    /// the boss-unique FSD autopilot (sloplike-boss-uniques) multiply, so
+    /// neither overwrites the other's base speed.
+    /// </summary>
+    float SpeedFactor() =>
+        (hasted ? GearUniqueEffects.GhostwalkHasteFactor : 1f) * (autopilot ? BalanceTable.FsdSpeedFactor : 1f);
+
+    void ApplySpeed()
+    {
+        var controller = GetComponent<DiabloClickController>();
+        if (controller == null) return;
+        float factor = SpeedFactor();
+        if (Mathf.Approximately(factor, appliedFactor)) return;
+        if (Mathf.Approximately(appliedFactor, 1f)) baseWalk = controller.walkSpeed;
+        controller.walkSpeed = baseWalk * factor;
+        appliedFactor = factor;
     }
 
     void Update()
@@ -288,6 +321,13 @@ public sealed class GearEffectState : MonoBehaviour
         var eq = GetComponent<Equipment>();
         if (hasted && (Time.time >= hasteUntil || !GearUniqueEffects.Wears(eq, ItemDatabase.GhostwalkBootsId)))
             EndHaste();
+        var boss = GetComponent<BossUniqueState>();
+        bool pilot = boss != null && boss.Autopilot;
+        if (pilot != autopilot)
+        {
+            autopilot = pilot;
+            ApplySpeed();
+        }
         if (!GearUniqueEffects.Wears(eq, ItemDatabase.FenWrapId)) return;
         var health = GetComponent<PlayerHealth>();
         if (health == null || health.IsMirror || health.CurrentHP <= 0f) return;
@@ -295,5 +335,10 @@ public sealed class GearEffectState : MonoBehaviour
         health.Heal(GearUniqueEffects.FenWrapRegenPerSecond * Time.deltaTime);
     }
 
-    void OnDestroy() => EndHaste();
+    void OnDestroy()
+    {
+        hasted = false;
+        autopilot = false;
+        ApplySpeed();
+    }
 }

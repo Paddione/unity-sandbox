@@ -68,8 +68,6 @@ public sealed partial class DiabloNetworkPlayer
     void GearEffectClientRpc(int effect, float value, ClientRpcParams rpcParams = default)
     {
         if (!IsOwner || IsServer) return;
-        if (value <= 0f || value > HealingFlask.MaxNetHeal) return;
-        if (!System.Enum.IsDefined(typeof(GearEffect), effect)) return;
-        GearUniqueEffects.ApplyLocal(gameObject, (GearEffect)effect, value);
+        GearUniqueEffects.TryApplyRelayed(gameObject, effect, value);
     }
 }

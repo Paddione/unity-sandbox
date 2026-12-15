@@ -27,6 +27,7 @@ public sealed class PlayerHealth : MonoBehaviour
         {
             DiabloLifeGlobe.Ensure();
             GearEffectState.For(gameObject);
+            BossUniqueState.For(gameObject);
         }
     }
 
@@ -152,9 +153,12 @@ public sealed class PlayerHealth : MonoBehaviour
         if (CutsceneDirector.CombatLocked || amount <= 0f || mirrored) return;
         if (TryEvade()) return;
         amount = GearUniqueEffects.ShapeIncoming(this, amount, null);
+        amount = BossUniqueEffects.ShapeIncoming(this, amount, null);
         HeroComboState.OnHeroDamaged(gameObject, amount); // Iron Vow charges Retribution
+        float landedHit = amount;
         amount = AbsorbShield(amount);
         GearUniqueEffects.OnDamaged(this);
+        BossUniqueEffects.OnDamaged(this, landedHit, null);
         if (amount <= 0f) return;
         DamageTaken += amount;
         currentHP = Mathf.Clamp(CurrentHP - amount, 0f, MaxHP);
@@ -181,10 +185,12 @@ public sealed class PlayerHealth : MonoBehaviour
             DiabloAudio.PlayBlock();
         }
         amount = GearUniqueEffects.ShapeIncoming(this, amount, fromPos);
+        amount = BossUniqueEffects.ShapeIncoming(this, amount, fromPos);
         HeroComboState.OnHeroDamaged(gameObject, amount); // Iron Vow charges Retribution
         float landed = amount;
         amount = AbsorbShield(amount);
         GearUniqueEffects.OnDamaged(this);
+        BossUniqueEffects.OnDamaged(this, landed, fromPos);
         if (blocked)
         {
             var eq = GetComponent<Equipment>();

@@ -79,6 +79,8 @@ public sealed class AutoplayResult
     public int navPlans;
     /// <summary>sloplike-act-boss-gating: act-boss kills in order, "act:boss:open" ("-" = all other act quests were Done).</summary>
     public List<string> actBossKills = new List<string>();
+    /// <summary>sloplike-boss-uniques: boss-unique drops in order, "boss:id:first".</summary>
+    public List<string> bossUniqueDrops = new List<string>();
     public int navWarps;
     /// <summary>sloplike-team-autoplay: Kindled unlocked in this process at the end (Thewes kill).</summary>
     public bool kindledUnlocked;

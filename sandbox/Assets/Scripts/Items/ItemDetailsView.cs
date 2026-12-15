@@ -56,6 +56,10 @@ public sealed class ItemDetailsView : MonoBehaviour
         sb.AppendLine(DeltaLines(item, equipped));
         string effect = BuildUniqueEffects.EffectTextFor(item);
         if (!string.IsNullOrEmpty(effect)) sb.AppendLine(Loc.F("item.card.unique", effect));
+        string lore = BossUniqueEffects.LoreText(item.uniqueId);
+        if (!string.IsNullOrEmpty(lore)) sb.AppendLine(lore);
+        string source = BossUniqueEffects.SourceText(item.uniqueId);
+        if (!string.IsNullOrEmpty(source)) sb.AppendLine(source);
         return sb.ToString().TrimEnd();
     }
 

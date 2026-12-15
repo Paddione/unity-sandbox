@@ -14,6 +14,9 @@ public sealed class Wallet : MonoBehaviour
     /// <summary>Run-scoped gold earned (test/journal seam, like XpGranted).</summary>
     public static int GoldEarned;
 
+    /// <summary>Gold-gain hook for game-side item effects (Foundation cannot reference them).</summary>
+    public static System.Action<GameObject, int> Gained;
+
     /// <summary>Get the hero's wallet, adding one when the hero has none.</summary>
     public static Wallet EnsureWallet(GameObject hero)
     {
@@ -29,6 +32,7 @@ public sealed class Wallet : MonoBehaviour
         if (amount <= 0) return;
         Gold += amount;
         GoldEarned += amount;
+        Gained?.Invoke(gameObject, amount); // sloplike-boss-uniques buy-more-belt
         Debug.Log($"[Gold] +{amount} (purse={Gold}).");
     }
 

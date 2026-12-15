@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 /// <summary>Base types per slot + the 3 fixed uniques (P2).</summary>
-public static class ItemDatabase
+public static partial class ItemDatabase
 {
     // second-class S4: weapon bases per class. Armor and helmets fit every class.
     public static readonly string[] FenwalkerWeapons = { "ShortSword", "HeavyAxe", "Dagger" };
