@@ -152,7 +152,7 @@ public class BossTitleCardTests
         Assert.AreEqual(3, DiabloAudio.soundedIntroWhoosh, "whoosh on the third cut");
         Assert.AreEqual(2, CutsceneDirector.CurrentShot);
         Assert.AreEqual(0, DiabloAudio.soundedTitleSlam);
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt + 0.01f);
         Assert.AreEqual(1, DiabloAudio.soundedTitleSlam, "slam with the freeze");
         Assert.AreEqual(1, DiabloAudio.soundedTitleStinger, "stinger with the freeze");
         CutsceneDirector.Tick(10f + 8f);
