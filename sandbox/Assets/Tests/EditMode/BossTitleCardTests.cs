@@ -28,6 +28,14 @@ public class BossTitleCardTests
         Object.DestroyImmediate(hero);
         if (boss != null) Object.DestroyImmediate(boss);
         boss = null;
+        // Showcase casts leave visual-only telegraphs behind in EditMode (no Update ticks).
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+        {
+            if (go == null) continue;
+            string n;
+            try { n = go.name; } catch { continue; }
+            if (n == "ShardLance") Object.DestroyImmediate(go);
+        }
         CutsceneDirector.ResetRun();
         DiabloAudio.ResetRun();
         DiabloAudio.MutePlayback = false;
