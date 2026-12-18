@@ -35,7 +35,12 @@ public static class BossTitleCard
     };
 
     public static string SpriteAddress(int index, string lang) => $"BossTitles/{Bosses[index]}_{lang}";
-    public static string SubtitleKey(int index) => $"cutscene.title.{Bosses[index]}.sub";
+    static readonly string[] SubtitleKeys =
+    {
+        "cutscene.title.abbot.sub", "cutscene.title.musk.sub", "cutscene.title.glasswright.sub",
+        "cutscene.title.thewes.sub", "cutscene.title.jensen.sub",
+    };
+    public static string SubtitleKey(int index) => SubtitleKeys[index];
 
     /// <summary>Cards shown this run (test seam).</summary>
     public static int Shown { get; private set; }

@@ -12,6 +12,7 @@ public class BossIntroSpectaclePlayTests
     {
         CutsceneDirector.ResetRun();
         DiabloAudio.ResetRun();
+        bool muted = DiabloAudio.MutePlayback;
         DiabloAudio.MutePlayback = true;
         var cam = new GameObject("Main Camera", typeof(Camera)) { tag = "MainCamera" };
         cam.transform.position = new Vector3(0f, 20f, -20f);
@@ -52,7 +53,7 @@ public class BossIntroSpectaclePlayTests
         finally
         {
             CutsceneDirector.ResetRun();
-            DiabloAudio.MutePlayback = false;
+            DiabloAudio.MutePlayback = muted;
             Object.Destroy(boss);
             Object.Destroy(hero);
             Object.Destroy(cam);

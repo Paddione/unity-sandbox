@@ -7,11 +7,21 @@ public class BossTitleCardTests
     GameObject hero;
     GameObject boss;
     string language;
+    bool muted;
 
     [SetUp]
     public void Setup()
     {
         language = Loc.Language;
+        muted = DiabloAudio.MutePlayback;
+        // Earlier suites can leave objects with the hero or boss names behind; Find must hit ours.
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+        {
+            if (go == null) continue;
+            string n;
+            try { n = go.name; } catch { continue; }
+            if (n == "Player" || System.Array.IndexOf(AnchorNames, n) >= 0) Object.DestroyImmediate(go);
+        }
         CutsceneDirector.ResetRun();
         DiabloAudio.ResetRun();
         DiabloAudio.MutePlayback = true;
@@ -38,7 +48,7 @@ public class BossTitleCardTests
         }
         CutsceneDirector.ResetRun();
         DiabloAudio.ResetRun();
-        DiabloAudio.MutePlayback = false;
+        DiabloAudio.MutePlayback = muted;
         BossTitleCard.ForceTextFallback = false;
         Loc.Language = language;
         RunProfile.Reset();
