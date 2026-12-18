@@ -50,7 +50,7 @@ public sealed partial class DiabloShotCheck
             yield return Wait(0.7f);
             if (CutsceneDirector.ActiveId != intro.id) yield break;
             yield return Shot(intro.id + "_closeup");
-            while (Time.unscaledTime - started < CutsceneDirector.SlamAt + 0.9f && CutsceneDirector.ActiveId == intro.id) yield return null;
+            while (Time.unscaledTime - started < CutsceneDirector.SlamTime + 0.9f && CutsceneDirector.ActiveId == intro.id) yield return null;
             if (CutsceneDirector.ActiveId != intro.id) yield break;
             Debug.Log($"[ShotCheck] title card {intro.id} visible={BossTitleCard.Visible} art={BossTitleCard.HasArt} frozen={CutsceneDirector.Frozen}");
             yield return Shot(intro.id + "_title");
@@ -60,7 +60,7 @@ public sealed partial class DiabloShotCheck
                 health = GameObject.Find(intro.anchorName)?.GetComponent<EnemyHealth>();
                 if (!health || !CheckIntroDamage(health, locked: true)) yield break;
             }
-            float deadline = Time.unscaledTime + intro.duration;
+            float deadline = started + CutsceneDirector.RunDuration + 1f;
             while (CutsceneDirector.Active && Time.unscaledTime < deadline) yield return null;
             if (CutsceneDirector.Active) yield break;
             if (pair)

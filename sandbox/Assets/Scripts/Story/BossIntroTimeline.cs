@@ -25,6 +25,9 @@ public sealed class BossIntroTimeline : MonoBehaviour
         var director = intro.director = host.AddComponent<PlayableDirector>();
         director.playableAsset = timeline;
         director.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
+        // The intro can outlast the timeline (slam at the line end, then the title card holds):
+        // keep the last shot instead of handing the camera back mid-intro.
+        director.extrapolationMode = DirectorWrapMode.Hold;
         intro.actor = boss;
         intro.renderers = boss.GetComponentsInChildren<Renderer>(true);
         intro.lens = camera;

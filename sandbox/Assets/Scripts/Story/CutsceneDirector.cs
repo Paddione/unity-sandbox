@@ -104,8 +104,34 @@ public static class CutsceneDirector
     // The third cut follows the spawn transform (BossForms.transformAt 0.45 → 4.05 s, puff 0.35 s),
     // so the close-up shows the monster form instead of the transform flash.
     public const float CutTwoAt = 1.8f, CutThreeAt = 4.4f;
-    /// <summary>Freeze frame with the slamming title card.</summary>
+    /// <summary>Freeze frame with the slamming title card when the intro has no spoken line
+    /// (and the earliest freeze when it has one).</summary>
     public const float SlamAt = 5.4f;
+    /// <summary>Freeze of the running full intro: the spoken intro line ends exactly here.
+    /// Lines longer than <see cref="SlamAt"/> push the slam back, shorter ones start late.
+    /// Timed on the German clip in every language, so co-op clients wait the same time.</summary>
+    public static float SlamTime { get; private set; } = SlamAt;
+    /// <summary>Scale of the running full intro's beats (<see cref="SlamTime"/> / <see cref="SlamAt"/>).</summary>
+    public static float Pace => SlamTime / SlamAt;
+    /// <summary>Second and third cut of the running full intro.</summary>
+    public static float CutTwoTime => CutTwoAt * Pace;
+    public static float CutThreeTime => CutThreeAt * Pace;
+    /// <summary>Length of the running sequence: the title card holds as long after the slam
+    /// as in the base 9 s intro.</summary>
+    public static float RunDuration { get; private set; }
+    /// <summary>Spoken intro line of the running full intro ("" when none) and its start.</summary>
+    public static string IntroLineKey { get; private set; } = "";
+    public static float IntroLineStart { get; private set; }
+    /// <summary>Slam time for an intro line of <paramref name="lineSeconds"/>.</summary>
+    public static float SlamFor(float lineSeconds) => Mathf.Max(SlamAt, lineSeconds);
+    /// <summary>Length of the rendered German clip of <paramref name="key"/>, 0 when none.</summary>
+    public static float LineSeconds(string key)
+    {
+        var clip = StoryVoice.Clip(key);
+        return clip != null ? clip.length : 0f;
+    }
+    static bool lineStarted;
+    static string bannerName = "", bannerQuote = "";
     /// <summary>The riser clip peaks ~1.3 s after its start and cuts into the slam.</summary>
     public const float RiserLead = 1.3f;
     /// <summary>Camera shot of the running full intro (0 wide, 1 action, 2 close), -1 when none.</summary>
@@ -164,6 +190,10 @@ public static class CutsceneDirector
         showcaseStep = 0;
         played.Clear();
         introForms = null;
+        SlamTime = SlamAt;
+        RunDuration = 0f;
+        IntroLineKey = "";
+        IntroLineStart = 0f;
         Unfreeze();
         BossTitleCard.ResetRun();
         CurrentShot = -1;
@@ -422,13 +452,15 @@ public static class CutsceneDirector
                     timeline = BossIntroTimeline.StartIntro(cam, anchor.transform, hero.position);
             }
         }
-        if (!phaseTwo && !timeline && sequenceId == "intro.abbot")
-        {
-            introVoice = true;
-            StoryVoice.Play(BossIntroTimeline.VoiceKey);
-        }
-        string banner = Loc.T(intro.bannerKey);
+        bannerName = Loc.T(intro.bannerKey);
+        bannerQuote = "";
+        IntroLineKey = "";
         introForms = null;
+        if (!phaseTwo && sequenceId == "intro.abbot")
+        {
+            IntroLineKey = BossIntroTimeline.VoiceKey;
+            introVoice = !timeline; // the timeline's own audio track speaks it otherwise
+        }
         if (!phaseTwo && SpawnMode)
         {
             // D8: the human form appears, says its line, then transforms (TickBossIntro).
@@ -437,12 +469,30 @@ public static class CutsceneDirector
             {
                 introForms = forms;
                 forms.BeginIntro();
-                StoryVoice.Play(forms.spawnLineKey);
+                IntroLineKey = forms.spawnLineKey;
                 string speaker = string.IsNullOrEmpty(forms.speakerKey) ? "" : Loc.T(forms.speakerKey) + ": ";
-                banner += "\n" + speaker + "„" + Loc.T(forms.spawnLineKey) + "“";
+                bannerQuote = speaker + "„" + Loc.T(forms.spawnLineKey) + "“";
             }
         }
-        ShowLetterbox(banner);
+        // The spoken line ends exactly on the title-card slam: long lines push the slam back,
+        // short ones start late. The title card then holds as long as in the base intro.
+        float line = phaseTwo ? 0f : LineSeconds(IntroLineKey);
+        SlamTime = phaseTwo ? SlamAt : SlamFor(line);
+        // The timeline speaks from 0 and cannot start late.
+        IntroLineStart = timeline ? 0f : SlamTime - line;
+        RunDuration = phaseTwo ? intro.phaseTwoDuration : intro.duration + (SlamTime - SlamAt);
+        lineStarted = string.IsNullOrEmpty(IntroLineKey) || timeline;
+        ShowLetterbox(bannerName);
+        TickIntroLine(now);
+    }
+
+    /// <summary>Starts the intro line when due; its quote stays in the banner until the slam.</summary>
+    static void TickIntroLine(float now)
+    {
+        if (lineStarted || now - t0 < IntroLineStart) return;
+        lineStarted = true;
+        StoryVoice.Play(IntroLineKey);
+        if (!string.IsNullOrEmpty(bannerQuote)) ShowLetterbox(bannerName + "\n" + bannerQuote);
     }
 
     static void TickBossIntro(float now)
@@ -458,14 +508,19 @@ public static class CutsceneDirector
             roared = true;
             try { DiabloAudio.PlayBossRoar(); } catch { }
         }
-        if (!phaseTwoMode) TickSpectacle(anchor, now);
+        if (!phaseTwoMode)
+        {
+            TickIntroLine(now);
+            TickSpectacle(anchor, now);
+        }
         else BossTitleCard.Tick(now);
         // Spawn mode: casts aim at a point in front of the boss so they stay on screen.
         var bossPos = anchor.transform.position;
         var aim = SpawnMode || hero == null ? bossPos + anchor.transform.forward * 5f : hero.position;
         TickShowcaseSteps(intro, bossPos, aim, now);
-        float duration = phaseTwoMode ? intro.phaseTwoDuration : intro.duration;
-        if (introForms != null && now - t0 >= intro.duration * introForms.transformAt)
+        float duration = RunDuration;
+        // The transform keeps its place relative to the cuts (4.05 s of a 5.4 s slam).
+        if (introForms != null && now - t0 >= intro.duration * introForms.transformAt * Pace)
         {
             introForms.TransformToMonster();
             introForms = null;
@@ -485,7 +540,7 @@ public static class CutsceneDirector
     {
         var abilities = phaseTwoMode ? intro.phaseTwoAbilities : intro.phaseOneAbilities;
         if (abilities == null) return;
-        float duration = phaseTwoMode ? intro.phaseTwoDuration : Mathf.Min(intro.duration, SlamAt);
+        float duration = phaseTwoMode ? intro.phaseTwoDuration : SlamTime;
         while (showcaseStep < abilities.Length)
         {
             float at = duration * (showcaseStep + 1) / (abilities.Length + 1);
@@ -549,7 +604,7 @@ public static class CutsceneDirector
     static void TickSpectacle(GameObject anchor, float now)
     {
         float elapsed = now - t0;
-        int shot = elapsed >= CutThreeAt ? 2 : elapsed >= CutTwoAt ? 1 : 0;
+        int shot = elapsed >= CutThreeTime ? 2 : elapsed >= CutTwoTime ? 1 : 0;
         if (Frozen) shot = 2;
         while (shotStep < shot)
         {
@@ -557,27 +612,29 @@ public static class CutsceneDirector
             try { DiabloAudio.PlayIntroWhoosh(); } catch { }
         }
         CurrentShot = shot;
-        if (!risered && elapsed >= SlamAt - RiserLead)
+        if (!risered && elapsed >= SlamTime - RiserLead)
         {
             risered = true;
             try { DiabloAudio.PlayIntroRiser(); } catch { }
         }
-        if (!slammed && elapsed >= SlamAt)
+        if (!slammed && elapsed >= SlamTime)
         {
             slammed = true;
             Freeze(anchor);
-            BossTitleCard.ShowFull(IndexOfBoss(ActiveId), t0 + SlamAt);
+            BossTitleCard.ShowFull(IndexOfBoss(ActiveId), t0 + SlamTime);
+            // The line has just ended: its quote leaves with it, the painted name takes over.
+            ShowLetterbox(bannerName);
             try { DiabloAudio.PlayTitleSlam(); } catch { }
             try { DiabloAudio.PlayTitleStinger(); } catch { }
         }
         BossTitleCard.Tick(now);
         if (timeline || !ownedCamera) return;
-        float start = shot == 0 ? 0f : shot == 1 ? CutTwoAt : CutThreeAt;
-        float end = shot == 0 ? CutTwoAt : shot == 1 ? CutThreeAt : SlamAt;
+        float start = shot == 0 ? 0f : shot == 1 ? CutTwoTime : CutThreeTime;
+        float end = shot == 0 ? CutTwoTime : shot == 1 ? CutThreeTime : SlamTime;
         float progress = Frozen ? 1f : (elapsed - start) / (end - start);
         FrameActor(anchor.transform, shot, progress);
         // Shake on the slam, decaying over 0.4 s.
-        float since = elapsed - SlamAt;
+        float since = elapsed - SlamTime;
         if (Frozen && since < 0.4f)
         {
             float amp = (1f - since / 0.4f) * 0.18f;

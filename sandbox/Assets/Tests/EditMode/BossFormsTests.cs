@@ -93,7 +93,7 @@ public class BossFormsTests
         forms.speakerKey = "npc.altman.name";
         CutsceneDirector.Tick(1f);
         Assert.AreEqual(BossForms.Form.Human, forms.Current, "still talking");
-        CutsceneDirector.Tick(9f * forms.transformAt + 0.1f);
+        CutsceneDirector.Tick(9f * forms.transformAt * CutsceneDirector.Pace + 0.1f);
         Assert.AreEqual(BossForms.Form.Monster, forms.Current, "transformed mid-intro");
         Assert.AreEqual(1, BossForms.Transforms);
         CutsceneDirector.Tick(20f);
@@ -246,5 +246,63 @@ public class BossFormsTests
             Assert.IsTrue(live.monster.All(r => r.enabled) && live.human.All(r => !r.enabled));
         }
         finally { Object.DestroyImmediate(go); }
+    }
+
+    [Test]
+    public void SpawnIntro_LongLineEndsExactlyOnTheTitleCardSlam()
+    {
+        const string key = "boss.altman.spawn";
+        float line = CutsceneDirector.LineSeconds(key);
+        Assert.Greater(line, CutsceneDirector.SlamAt, "rendered clip outlasts the base slam");
+        Boss(GlasswrightController.BossName, key);
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.glasswright", 0f));
+        Assert.AreEqual(key, StoryVoice.lastKey, "line starts with the intro");
+        Assert.AreEqual(0f, CutsceneDirector.IntroLineStart);
+        Assert.AreEqual(line, CutsceneDirector.SlamTime, 1e-4f, "slam on the line end");
+        Assert.AreEqual(9f + line - CutsceneDirector.SlamAt, CutsceneDirector.RunDuration, 1e-4f, "card holds as long as before");
+        CutsceneDirector.Tick(CutsceneDirector.SlamTime - 0.05f);
+        Assert.IsFalse(CutsceneDirector.Frozen);
+        Assert.IsFalse(BossTitleCard.Visible);
+        StringAssert.Contains(Loc.T(key), CutsceneDirector.BannerText, "quote runs until the slam");
+        CutsceneDirector.Tick(CutsceneDirector.SlamTime + 0.01f);
+        Assert.IsTrue(CutsceneDirector.Frozen);
+        Assert.IsTrue(BossTitleCard.Visible);
+        Assert.AreEqual(Loc.T("name.enemy.glasswright"), CutsceneDirector.BannerText, "quote leaves with the slam");
+        CutsceneDirector.Tick(CutsceneDirector.RunDuration - 0.05f);
+        Assert.IsTrue(CutsceneDirector.Active);
+        CutsceneDirector.Tick(CutsceneDirector.RunDuration + 0.05f);
+        Assert.IsFalse(CutsceneDirector.Active);
+    }
+
+    [Test]
+    public void SpawnIntro_ShortLineStartsLateAndEndsOnTheSlam()
+    {
+        const string key = "intro.jensen.4a";
+        float line = CutsceneDirector.LineSeconds(key);
+        Assert.That(line, Is.InRange(0.5f, CutsceneDirector.SlamAt), "rendered clip shorter than the base slam");
+        Boss(JensenBossController.BossName, key);
+        StoryVoice.lastKey = "";
+        Assert.IsTrue(CutsceneDirector.TryStartSpawnIntro("intro.jensen", 0f));
+        Assert.AreEqual(CutsceneDirector.SlamAt, CutsceneDirector.SlamTime, "base slam kept");
+        Assert.AreEqual(CutsceneDirector.SlamAt - line, CutsceneDirector.IntroLineStart, 1e-4f);
+        Assert.AreNotEqual(key, StoryVoice.lastKey, "silent before the line is due");
+        Assert.IsFalse(CutsceneDirector.BannerText.Contains(Loc.T(key)), "no quote before the line");
+        CutsceneDirector.Tick(CutsceneDirector.IntroLineStart + 0.01f);
+        Assert.AreEqual(key, StoryVoice.lastKey, "line starts so it ends on the slam");
+        StringAssert.Contains(Loc.T(key), CutsceneDirector.BannerText);
+        CutsceneDirector.Tick(CutsceneDirector.SlamTime + 0.01f);
+        Assert.IsTrue(CutsceneDirector.Frozen);
+        Assert.IsFalse(CutsceneDirector.BannerText.Contains(Loc.T(key)), "quote leaves with the slam");
+    }
+
+    [Test]
+    public void BossIntroLines_AllEndOnTheSlam()
+    {
+        foreach (var key in new[] { "musk.line.1d", "boss.amodei.spawn", "boss.altman.spawn", "intro.jensen.4a", BossIntroTimeline.VoiceKey })
+        {
+            float line = CutsceneDirector.LineSeconds(key);
+            Assert.Greater(line, 0f, key + " rendered");
+            Assert.AreEqual(Mathf.Max(CutsceneDirector.SlamAt, line), CutsceneDirector.SlamFor(line), 1e-4f, key);
+        }
     }
 }

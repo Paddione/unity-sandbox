@@ -114,11 +114,11 @@ public class BossTitleCardTests
         Assert.AreEqual(0, CutsceneDirector.CurrentShot);
         Assert.IsFalse(BossTitleCard.Visible, "no card before the freeze");
 
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt - 0.01f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime - 0.01f);
         Assert.AreEqual(2, CutsceneDirector.CurrentShot, "third cut before the freeze");
         Assert.IsFalse(CutsceneDirector.Frozen);
 
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt + 0.6f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime + 0.6f);
         Assert.IsTrue(CutsceneDirector.Frozen);
         Assert.AreEqual(0f, animator.speed, "boss frozen under the card");
         Assert.IsTrue(BossTitleCard.Visible);
@@ -129,7 +129,7 @@ public class BossTitleCardTests
             BossTitleCard.Subtitle);
         Assert.Greater(BossTitleCard.WashAlpha, 0.2f, "colour wash of the freeze frame");
 
-        CutsceneDirector.Tick(10f + intro.duration + 0.1f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration + 0.1f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.IsFalse(BossTitleCard.Visible, "card leaves with the intro");
         Assert.IsFalse(CutsceneDirector.Frozen);
@@ -142,21 +142,21 @@ public class BossTitleCardTests
         SpawnBoss(BossController.BossName);
         Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 10f));
         Assert.AreEqual(1, DiabloAudio.soundedIntroWhoosh, "opening whoosh");
-        CutsceneDirector.Tick(10f + CutsceneDirector.CutTwoAt + 0.05f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.CutTwoTime + 0.05f);
         Assert.AreEqual(2, DiabloAudio.soundedIntroWhoosh, "whoosh on the second cut");
         Assert.AreEqual(1, CutsceneDirector.CurrentShot);
         Assert.AreEqual(0, DiabloAudio.soundedIntroRiser);
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt - CutsceneDirector.RiserLead + 0.01f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime - CutsceneDirector.RiserLead + 0.01f);
         Assert.AreEqual(1, DiabloAudio.soundedIntroRiser, "riser leads into the slam");
-        CutsceneDirector.Tick(10f + CutsceneDirector.CutThreeAt + 0.05f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.CutThreeTime + 0.05f);
         Assert.AreEqual(3, DiabloAudio.soundedIntroWhoosh, "whoosh on the third cut");
         Assert.AreEqual(2, CutsceneDirector.CurrentShot);
         Assert.AreEqual(0, DiabloAudio.soundedTitleSlam);
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt + 0.01f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime + 0.01f);
         Assert.AreEqual(1, DiabloAudio.soundedTitleSlam, "slam with the freeze");
         Assert.AreEqual(1, DiabloAudio.soundedTitleStinger, "stinger with the freeze");
-        CutsceneDirector.Tick(10f + 8f);
-        CutsceneDirector.Tick(10f + 9.5f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration - 1f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration + 0.5f);
         Assert.AreEqual(3, DiabloAudio.soundedIntroWhoosh);
         Assert.AreEqual(1, DiabloAudio.soundedIntroRiser);
         Assert.AreEqual(1, DiabloAudio.soundedTitleSlam);
@@ -168,7 +168,7 @@ public class BossTitleCardTests
     {
         SpawnBoss(BossController.BossName);
         Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 10f));
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt - 0.01f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime - 0.01f);
         Assert.AreEqual(2, CutsceneDirector.ShowcaseCasts, "both phase-1 casts before the title card");
     }
 
@@ -200,7 +200,7 @@ public class BossTitleCardTests
         SpawnBoss(KilnLayout.ActBossName);
         var animator = boss.GetComponent<Animator>();
         Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.musk", 10f));
-        CutsceneDirector.Tick(10f + CutsceneDirector.SlamAt + 0.2f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.SlamTime + 0.2f);
         Assert.AreEqual(0f, animator.speed);
         CutsceneDirector.ResetRun();
         Assert.AreEqual(1f, animator.speed);

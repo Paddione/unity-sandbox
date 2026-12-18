@@ -79,7 +79,7 @@ public class CutsceneDirectorTests
             CutsceneDirector.Tick(2);
             Assert.AreNotEqual(position, cam.transform.position);
             if (exit == "reset") CutsceneDirector.ResetRun();
-            else CutsceneDirector.Tick(10);
+            else CutsceneDirector.Tick(CutsceneDirector.RunDuration + 0.5f);
             Assert.AreEqual(position, cam.transform.position);
             Assert.AreEqual(rotation, cam.transform.rotation);
             Assert.IsFalse(movement.enabled);
@@ -118,7 +118,8 @@ public class CutsceneDirectorTests
             var shot2 = cam.transform.position;
             Assert.Greater(Vector3.Distance(shot1, shot2), 0.5f);
 
-            CutsceneDirector.Tick(9f);
+            // The abbot's line ends on the slam: the intro runs past 9 s.
+            CutsceneDirector.Tick(CutsceneDirector.RunDuration + 0.1f);
             Assert.IsFalse(CutsceneDirector.Active);
             Assert.AreEqual(new Vector3(2, 7, -8), cam.transform.position);
 
@@ -127,7 +128,9 @@ public class CutsceneDirectorTests
             StoryVoice.played = 0;
             Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 0f));
             Assert.AreEqual(0, StoryVoice.played);
-            CutsceneDirector.Tick(9f);
+            Assert.AreEqual(CutsceneDirector.LineSeconds(BossIntroTimeline.VoiceKey), CutsceneDirector.SlamTime, 1e-4f,
+                "English waits as long as German (co-op clients stay in step)");
+            CutsceneDirector.Tick(CutsceneDirector.RunDuration + 0.1f);
 
             Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<TimelineAsset>("Assets/Editor/Trailers/MenuCapture.playable"));
             Assert.IsTrue(System.IO.File.Exists(System.IO.Path.Combine(Application.dataPath, "Editor/Trailers/Ossuary.webm")));
@@ -150,7 +153,7 @@ public class CutsceneDirectorTests
         Assert.AreEqual("intro.abbot", CutsceneDirector.ActiveId);
         Assert.IsTrue(CutsceneDirector.HoldBosses);
         Assert.AreEqual(1, CutsceneDirector.Starts);
-        CutsceneDirector.Tick(10f + 9f + 0.5f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration + 0.5f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.AreEqual(1, CutsceneDirector.Completes);
         CutsceneDirector.Tick(30f);
@@ -171,11 +174,11 @@ public class CutsceneDirectorTests
         CutsceneDirector.PlayGroupIntro(index, 20f);
         Assert.IsTrue(CutsceneDirector.CombatLocked);
         Assert.IsFalse(CutsceneDirector.Skip());
-        CutsceneDirector.Tick(28.9f);
+        CutsceneDirector.Tick(20f + CutsceneDirector.RunDuration - 0.1f);
         hp.TakeDamage(2f);
         Assert.AreEqual(before, hp.CurrentHP);
         Assert.IsTrue(CutsceneDirector.Active);
-        CutsceneDirector.Tick(29f);
+        CutsceneDirector.Tick(20f + CutsceneDirector.RunDuration + 0.01f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.IsFalse(CutsceneDirector.CombatLocked);
         hp.TakeDamage(2f);
@@ -225,7 +228,7 @@ public class CutsceneDirectorTests
         Assert.IsFalse(CutsceneDirector.Skip());
         Assert.IsTrue(CutsceneDirector.HoldBosses);
         Assert.IsFalse(tpc.enabled);
-        CutsceneDirector.Tick(19f);
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration + 0.1f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.IsFalse(CutsceneDirector.HoldBosses);
         Assert.IsTrue(tpc.enabled);
@@ -264,14 +267,14 @@ public class CutsceneDirectorTests
         hero.transform.position = new Vector3(5f, 0f, 0f);
         float hpBefore = hero.GetComponent<PlayerHealth>().CurrentHP;
         Assert.IsTrue(CutsceneDirector.TryStartBossIntro("intro.abbot", 10f));
-        CutsceneDirector.Tick(13f); // first step at 9 * 1/3 = 3 s
+        CutsceneDirector.Tick(13f); // first step at slam (abbot line 8.7 s) * 1/3
         Assert.AreEqual(1, CutsceneDirector.ShowcaseCastCount("cutscene.ability.abbot.slam"));
         Assert.AreEqual("cutscene.ability.abbot.slam", CutsceneDirector.CurrentAbilityKey);
         Assert.AreEqual(Loc.T("name.enemy.abbot"), CutsceneDirector.BannerText, "banner keeps the name, no caption");
-        CutsceneDirector.Tick(16f); // second step at 9 * 2/3 = 6 s
+        CutsceneDirector.Tick(16f); // second step at slam * 2/3
         Assert.AreEqual(1, CutsceneDirector.ShowcaseCastCount("cutscene.ability.abbot.combo"));
         Assert.AreEqual(2, CutsceneDirector.ShowcaseCasts);
-        CutsceneDirector.Tick(19.5f); // intro ends at 9 s
+        CutsceneDirector.Tick(10f + CutsceneDirector.RunDuration + 0.5f);
         Assert.IsFalse(CutsceneDirector.Active);
         Assert.AreEqual(hpBefore, hero.GetComponent<PlayerHealth>().CurrentHP, "demo casts never damage");
         Assert.AreEqual(2, CutsceneDirector.ShowcaseCasts, "no cast repeats after the intro");
