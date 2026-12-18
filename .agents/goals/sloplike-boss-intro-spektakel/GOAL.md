@@ -3,6 +3,7 @@
 Angelegt: 2026-12-18. Herkunft: Eigner-Anfrage (`/setgoal`): Boss-Intros so spannend wie Borderlands-Boss-Intros, mit gemalter Namensgrafik und Action-Sound. Alle Empfehlungen der Fragerunde übernommen.
 
 health_goals: [G-DIABLO07, G-DIABLO03]
+plan_refs: [.agents/plans/sloplike-boss-intro-spektakel/tasks.md]
 
 ## Objective
 
@@ -24,6 +25,7 @@ Jeder der fünf Boss-Spawn-Intros (Abt, Musk, Altman, Amodei, Jensen) wirkt wie 
 - D2 Bossname als gemalte, freigestellte Titelgrafik je Boss (generiert, Ink/Pinsel-Stil, eigener Look) plus Untertitel als Loc-Key (DE/EN) als Laufzeit-Text.
 - D3 Sound lokal generiert (`studio_generate_audio`): Riser, Titel-Slam/Impact, Musik-Stinger, Whoosh für Schnitte; gebacken auf die SFX-Lautheitsziele, geroutet über `SloplikeAudioMix`.
 - D4 Ablauf je Intro (Eigenentscheidung): Establishing → 2–3 schnelle Schnitte inkl. Showcase-Cast → Freeze-Frame (Entsättigung, Farbblitz) mit Titel-Slam und Screenshake → Untertitel → Rückkehr. Gesamtdauer bleibt ≤ 9 s, damit das Koop-Gate (B6) nicht länger wartet.
+- D6 (2026-12-18, Planung) Die Titelgrafik entsteht per Offline-Generator (`scripts/make_boss_titles.py`, OFL-Schrift mit Ink-Verfremdung) statt per Bildmodell: lokal ist kein Bildmodell geladen, und Bildmodelle buchstabieren lange Namen wie „Lederjacken-Leviathan“ unzuverlässig. Der Name ist je Sprache verschieden, also eine Grafik je Boss und Sprache.
 - D5 Ohne Asset (Batchmode, fehlende Textur) fällt die Titelkarte auf Cinzel-Text zurück; Tests laufen damit deterministisch.
 
 ## Erfolgskriterien
