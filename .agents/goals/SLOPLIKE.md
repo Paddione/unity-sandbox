@@ -46,9 +46,11 @@ Hold und Fen teilen sich das Stahldeck mit Lüftungsschlitzen. Kühlschienen im 
 
 Die Werbetafel verspricht eine 5070 Ti für 700 €. Der Lieferwagen darunter ist leer. Die überspringbare Eröffnung führt vom Preis zum Wrack und zur beleuchteten Fahrertür. Linus erklärt über Funk, weshalb er den Fahrtenschreiber braucht. In der Spielwelt steht der Lieferwagen am H1-Fundort. Neue Figuren sehen die Szene einmal, beim Fortsetzen bleibt sie aus. Bild, deutsche Stimmen und englische Untertitel sind in Commit 97b5889 enthalten, die Sprecherzuordnung in 267d666. Nachweis für das abgeschlossene Goal `sloplike-campaign-opening`: 878 EditMode-, 521 PlayMode- und 90 Python-Tests bestanden.
 
-## Boss-Intros (2026-12-10)
+## Boss-Intros (2026-12-10, Titelkarten 2026-12-18)
 
-Abt, Musk, Altman, Amodei und Jensen erscheinen in zwei auf ihre sichtbare Form abgestimmten Einstellungen. Kamera und HUD kehren danach zum Spieler zurück. Der Server hält Angriffe und Schaden bis zur letzten Wiedergabebestätigung der verbundenen Spieler an. Bildvergleich und Schadensproben aus beiden Abschlussreihenfolgen liegen unter `docs/sloplike/boss-intros/`. Unity-Verify: 878/878 EditMode, 521/521 PlayMode.
+Seit `sloplike-boss-intro-spektakel` hat jedes 9-s-Intro drei Einstellungen: weit, Action und ab 4,4 s eine Nahaufnahme nach der Verwandlung (`CutsceneDirector.CutTwoAt`/`CutThreeAt`). Jeder Schnitt bringt einen Whoosh, ab 4,1 s steigt der Riser an. Bei 5,4 s (`SlamAt`) friert der Boss ein (Animator-Speed 0). `BossTitleCard` lässt dann über Farbschleier, Weißblitz, Akzentbalken und Bildschirmwackeln die gemalte Namensgrafik links unten einschlagen, darunter steht der Untertitel `cutscene.title.<boss>.sub`. Der Boss bleibt im rechten Drittel sichtbar. Die Grafiken erzeugt `scripts/make_boss_titles.py` (OFL-Schrift Bangers, je Boss und Sprache, Addressables `BossTitles/<boss>_<de|en>`); ohne Sprite greift ein Cinzel-Fallback. Phase-2-Wechsel zeigen 1,4 s einen Mini-Titel oben ohne Eingabesperre. Die Sounds `IntroWhoosh`, `IntroRiser`, `TitleSlam` und `TitleStinger` sind über `render_sfx.py` gerendert, mit Synth-Fallback in `DiabloAudio`. Belege: `docs/sloplike/boss-intro-spektakel/` (Windows-Shotcheck `-boss-intro-shots`), Tests `BossTitleCardTests`, `BossIntroSpectaclePlayTests`.
+
+Abt, Musk, Altman, Amodei und Jensen erscheinen in auf ihre sichtbare Form abgestimmten Einstellungen. Kamera und HUD kehren danach zum Spieler zurück. Der Server hält Angriffe und Schaden bis zur letzten Wiedergabebestätigung der verbundenen Spieler an. Bildvergleich und Schadensproben aus beiden Abschlussreihenfolgen liegen unter `docs/sloplike/boss-intros/`. Unity-Verify: 878/878 EditMode, 521/521 PlayMode.
 
 ## Look-Scorecard (2026-12-12)
 

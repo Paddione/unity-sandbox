@@ -2,7 +2,7 @@
 goal: sloplike-boss-intro-spektakel
 health_goals: [G-DIABLO07, G-DIABLO03]
 branch: feature/sloplike-boss-intro-spektakel
-status: staged
+status: completed
 ---
 
 # Plan: sloplike-boss-intro-spektakel
