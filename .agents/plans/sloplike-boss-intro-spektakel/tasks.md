@@ -25,7 +25,7 @@ der Test-Seam `CutsceneDirector.BannerText` bleiben unverändert.
   `IntroRiser`, `TitleSlam`, `TitleStinger`. Tonale Cues, die das Modell nicht trifft,
   über `synth_events` (wie `Gate`/`Heal`).
 - P3 Zeitachse des 9-s-Intros: 0 s Establishing + Whoosh, 1,8 s Schnitt 2 + Whoosh,
-  3,6 s Schnitt 3 (Nahaufnahme) + Riser, 5,2 s Freeze (Boss-Animator speed 0,
+  4,4 s Schnitt 3 (Nahaufnahme nach der Verwandlung), 4,1 s Riser, 5,4 s Freeze (Boss-Animator speed 0,
   Farbflut-Overlay, Weißblitz) + TitleSlam + TitleStinger + Screenshake, Titelkarte
   bis 8,6 s, dann Ausblendung. Showcase-Casts verteilen sich vor dem Freeze.
 - P4 Phase 2: `BossTitleCard.ShowMini` 1,4 s am oberen Rand, nur `TitleSlam`, keine Sperre.

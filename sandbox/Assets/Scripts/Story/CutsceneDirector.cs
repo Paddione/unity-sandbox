@@ -101,9 +101,11 @@ public static class CutsceneDirector
 
     // sloplike-boss-intro-spektakel: cut points, riser lead and freeze of a full intro.
     /// <summary>Second and third camera cut of a full intro (seconds after start).</summary>
-    public const float CutTwoAt = 1.8f, CutThreeAt = 3.6f;
+    // The third cut follows the spawn transform (BossForms.transformAt 0.45 → 4.05 s, puff 0.35 s),
+    // so the close-up shows the monster form instead of the transform flash.
+    public const float CutTwoAt = 1.8f, CutThreeAt = 4.4f;
     /// <summary>Freeze frame with the slamming title card.</summary>
-    public const float SlamAt = 5.2f;
+    public const float SlamAt = 5.4f;
     /// <summary>The riser clip peaks ~1.3 s after its start and cuts into the slam.</summary>
     public const float RiserLead = 1.3f;
     /// <summary>Camera shot of the running full intro (0 wide, 1 action, 2 close), -1 when none.</summary>
