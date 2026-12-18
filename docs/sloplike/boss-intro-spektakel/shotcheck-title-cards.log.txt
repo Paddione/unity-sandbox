@@ -1,0 +1,5 @@
+[ShotCheck] title card intro.abbot visible=True art=True frozen=True
+[ShotCheck] title card intro.musk visible=True art=True frozen=True
+[ShotCheck] title card intro.glasswright visible=True art=True frozen=True
+[ShotCheck] title card intro.thewes visible=True art=True frozen=True
+[ShotCheck] title card intro.jensen visible=True art=True frozen=True
