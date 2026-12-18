@@ -198,6 +198,12 @@ public static partial class LocCatalog
 
         // ---- Sloplike: Bosse und Wendungen (D1/D4/D5/D6) ----
         E("npc.musk.name", "Musk", "Musk"),
+        // sloplike-boss-intro-spektakel: subtitles of the boss title cards.
+        E("cutscene.title.abbot.sub", "Fremde Accounts. Eigene Rangliste.", "Other people's accounts. His own leaderboard."),
+        E("cutscene.title.musk.sub", "Liefert nächstes Jahr. Garantiert.", "Ships next year. Guaranteed."),
+        E("cutscene.title.glasswright.sub", "Hat den ganzen Arbeitsspeicher der Welt gekauft", "Bought all the RAM in the world"),
+        E("cutscene.title.thewes.sub", "Sicherheit zuerst. Du zuletzt.", "Safety first. You last."),
+        E("cutscene.title.jensen.sub", "Je mehr du kaufst, desto mehr sparst du", "The more you buy, the more you save"),
         E("npc.musk.role", "Autobauer", "Car maker"),
         E("npc.altman.name", "Altman", "Altman"),
         E("npc.altman.role", "Speicherbaron", "Memory baron"),

@@ -99,6 +99,23 @@ public static class CutsceneDirector
     public static int ShowcaseCastCount(string key) =>
         key != null && showcaseCounts.TryGetValue(key, out var n) ? n : 0;
 
+    // sloplike-boss-intro-spektakel: cut points, riser lead and freeze of a full intro.
+    /// <summary>Second and third camera cut of a full intro (seconds after start).</summary>
+    public const float CutTwoAt = 1.8f, CutThreeAt = 3.6f;
+    /// <summary>Freeze frame with the slamming title card.</summary>
+    public const float SlamAt = 5.2f;
+    /// <summary>The riser clip peaks ~1.3 s after its start and cuts into the slam.</summary>
+    public const float RiserLead = 1.3f;
+    /// <summary>Camera shot of the running full intro (0 wide, 1 action, 2 close), -1 when none.</summary>
+    public static int CurrentShot { get; private set; } = -1;
+    /// <summary>True while the boss is frozen under the title card.</summary>
+    public static bool Frozen { get; private set; }
+    static int shotStep;
+    static bool risered, slammed;
+    static readonly List<Animator> frozenAnimators = new List<Animator>();
+    static readonly List<float> frozenSpeeds = new List<float>();
+    static Vector3 shakeOffset;
+
     static float t0;
     static float lineStart;
     static float lineWindow = 2f;
@@ -145,6 +162,9 @@ public static class CutsceneDirector
         showcaseStep = 0;
         played.Clear();
         introForms = null;
+        Unfreeze();
+        BossTitleCard.ResetRun();
+        CurrentShot = -1;
     }
 
     /// <summary>Per-frame hook (called from StoryDirector). Never throws into the caller.</summary>
@@ -257,13 +277,28 @@ public static class CutsceneDirector
     // Fit the currently visible form inside the letterbox. Bounds change substantially
     // when the human speaker transforms, so fit again for the second shot.
     internal static void FrameShot(Camera lens, Transform shot, Transform actor, Bounds bounds,
-        bool action, float progress, out float orthoSize)
+        bool action, float progress, out float orthoSize) =>
+        FrameShot(lens, shot, actor, bounds, action ? 1 : 0, progress, out orthoSize);
+
+    /// <summary>Shot 0 wide side framing, 1 high action angle, 2 low close-up on the upper body.</summary>
+    internal static void FrameShot(Camera lens, Transform shot, Transform actor, Bounds bounds,
+        int shotIndex, float progress, out float orthoSize)
     {
+        bool action = shotIndex == 1;
         var facing = Vector3.ProjectOnPlane(actor.forward, Vector3.up).normalized;
         if (facing == Vector3.zero) facing = Vector3.forward;
-        var direction = Quaternion.AngleAxis(action ? 32f : -18f, Vector3.up) * facing;
-        var offset = (direction + Vector3.up * (action ? 0.60f : 0.32f)).normalized;
+        float yaw = shotIndex == 2 ? 6f : action ? 32f : -18f;
+        float rise = shotIndex == 2 ? 0.12f : action ? 0.60f : 0.32f;
+        var direction = Quaternion.AngleAxis(yaw, Vector3.up) * facing;
+        var offset = (direction + Vector3.up * rise).normalized;
         if (action) bounds.Encapsulate(actor.position + facing * 3f);
+        if (shotIndex == 2)
+        {
+            // Close-up: head and shoulders, the upper 55 % of the visible form.
+            var min = bounds.min;
+            min.y = Mathf.Lerp(bounds.min.y, bounds.max.y, 0.45f);
+            bounds.SetMinMax(min, bounds.max);
+        }
         var focus = bounds.center;
         var rotation = Quaternion.LookRotation(-offset);
         var inv = Quaternion.Inverse(rotation);
@@ -280,7 +315,9 @@ public static class CutsceneDirector
             distance = Mathf.Max(distance, fit / Mathf.Max(0.01f, slope) - corner.z, lens.nearClipPlane + 0.3f - corner.z);
             orthoSize = Mathf.Max(orthoSize, fit);
         }
-        var push = Mathf.Lerp(1.13f, 1f, Mathf.SmoothStep(0f, 1f, progress));
+        var push = shotIndex == 2
+            ? Mathf.Lerp(1.05f, 0.92f, Mathf.SmoothStep(0f, 1f, progress))
+            : Mathf.Lerp(1.13f, 1f, Mathf.SmoothStep(0f, 1f, progress));
         orthoSize *= push;
         shot.SetPositionAndRotation(focus + offset * distance * push, rotation);
     }
@@ -301,9 +338,11 @@ public static class CutsceneDirector
 
     static Renderer[] actorRenderers;
     static float savedOrtho;
-    static void FrameActor(Transform actor, bool action, float progress)
+    static void FrameActor(Transform actor, bool action, float progress) => FrameActor(actor, action ? 1 : 0, progress);
+
+    static void FrameActor(Transform actor, int shot, float progress)
     {
-        FrameShot(ownedCamera, ownedCamera.transform, actor, VisibleBounds(actor, actorRenderers), action, progress, out var size);
+        FrameShot(ownedCamera, ownedCamera.transform, actor, VisibleBounds(actor, actorRenderers), shot, progress, out var size);
         if (ownedCamera.orthographic) ownedCamera.orthographicSize = size;
     }
 
@@ -336,6 +375,21 @@ public static class CutsceneDirector
         phaseTwoMode = phaseTwo;
         showcaseStep = 0;
         CurrentAbilityKey = "";
+        shotStep = 0;
+        risered = slammed = false;
+        CurrentShot = phaseTwo ? -1 : 0;
+        shakeOffset = Vector3.zero;
+        int bossIdx = IndexOf(intro.id);
+        if (phaseTwo)
+        {
+            BossTitleCard.ShowMini(bossIdx, now);
+            try { DiabloAudio.PlayTitleSlam(); } catch { }
+        }
+        else
+        {
+            BossTitleCard.Hide();
+            try { DiabloAudio.PlayIntroWhoosh(); } catch { }
+        }
         if (!phaseTwo)
         {
             if (hero != null)
@@ -395,13 +449,8 @@ public static class CutsceneDirector
             roared = true;
             try { DiabloAudio.PlayBossRoar(); } catch { }
         }
-        if (!phaseTwoMode && !timeline && ownedCamera)
-        {
-            float half = intro.duration * 0.5f;
-            float elapsed = now - t0;
-            bool action = elapsed >= half;
-            FrameActor(anchor.transform, action, (elapsed - (action ? half : 0f)) / half);
-        }
+        if (!phaseTwoMode) TickSpectacle(anchor, now);
+        else BossTitleCard.Tick(now);
         // Spawn mode: casts aim at a point in front of the boss so they stay on screen.
         var bossPos = anchor.transform.position;
         var aim = SpawnMode || hero == null ? bossPos + anchor.transform.forward * 5f : hero.position;
@@ -427,7 +476,7 @@ public static class CutsceneDirector
     {
         var abilities = phaseTwoMode ? intro.phaseTwoAbilities : intro.phaseOneAbilities;
         if (abilities == null) return;
-        float duration = phaseTwoMode ? intro.phaseTwoDuration : intro.duration;
+        float duration = phaseTwoMode ? intro.phaseTwoDuration : Mathf.Min(intro.duration, SlamAt);
         while (showcaseStep < abilities.Length)
         {
             float at = duration * (showcaseStep + 1) / (abilities.Length + 1);
@@ -484,6 +533,71 @@ public static class CutsceneDirector
             }
         }
         catch { }
+    }
+
+    /// <summary>Full intro beats: three cuts with whooshes, riser, then the freeze frame
+    /// with the slamming title card, stinger and camera shake (P3 of the plan).</summary>
+    static void TickSpectacle(GameObject anchor, float now)
+    {
+        float elapsed = now - t0;
+        int shot = elapsed >= CutThreeAt ? 2 : elapsed >= CutTwoAt ? 1 : 0;
+        if (Frozen) shot = 2;
+        while (shotStep < shot)
+        {
+            shotStep++;
+            try { DiabloAudio.PlayIntroWhoosh(); } catch { }
+        }
+        CurrentShot = shot;
+        if (!risered && elapsed >= SlamAt - RiserLead)
+        {
+            risered = true;
+            try { DiabloAudio.PlayIntroRiser(); } catch { }
+        }
+        if (!slammed && elapsed >= SlamAt)
+        {
+            slammed = true;
+            Freeze(anchor);
+            BossTitleCard.ShowFull(IndexOfBoss(ActiveId), t0 + SlamAt);
+            try { DiabloAudio.PlayTitleSlam(); } catch { }
+            try { DiabloAudio.PlayTitleStinger(); } catch { }
+        }
+        BossTitleCard.Tick(now);
+        if (timeline || !ownedCamera) return;
+        float start = shot == 0 ? 0f : shot == 1 ? CutTwoAt : CutThreeAt;
+        float end = shot == 0 ? CutTwoAt : shot == 1 ? CutThreeAt : SlamAt;
+        float progress = Frozen ? 1f : (elapsed - start) / (end - start);
+        FrameActor(anchor.transform, shot, progress);
+        // Shake on the slam, decaying over 0.4 s.
+        float since = elapsed - SlamAt;
+        if (Frozen && since < 0.4f)
+        {
+            float amp = (1f - since / 0.4f) * 0.18f;
+            shakeOffset = new Vector3(Mathf.Sin(now * 91f), Mathf.Sin(now * 77f + 1.3f), 0f) * amp;
+            ownedCamera.transform.position += ownedCamera.transform.rotation * shakeOffset;
+        }
+    }
+
+    /// <summary>Freeze frame: the boss's animators stop until the intro ends.</summary>
+    static void Freeze(GameObject anchor)
+    {
+        if (Frozen || anchor == null) return;
+        Frozen = true;
+        foreach (var animator in anchor.GetComponentsInChildren<Animator>(true))
+        {
+            if (!animator) continue;
+            frozenAnimators.Add(animator);
+            frozenSpeeds.Add(animator.speed);
+            animator.speed = 0f;
+        }
+    }
+
+    static void Unfreeze()
+    {
+        for (int i = 0; i < frozenAnimators.Count; i++)
+            if (frozenAnimators[i]) frozenAnimators[i].speed = frozenSpeeds[i];
+        frozenAnimators.Clear();
+        frozenSpeeds.Clear();
+        Frozen = false;
     }
 
     static int IndexOfBoss(string sequenceId)
@@ -558,6 +672,9 @@ public static class CutsceneDirector
         // Skip or cut short: the fight still only sees the monster form.
         if (introForms != null) introForms.TransformToMonster();
         introForms = null;
+        Unfreeze();
+        BossTitleCard.Hide();
+        CurrentShot = -1;
         RestoreControl();
         HideLetterbox();
         Active = false;
