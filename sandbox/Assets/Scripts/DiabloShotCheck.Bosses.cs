@@ -42,11 +42,18 @@ public sealed partial class DiabloShotCheck
                 Debug.Log("[ShotCheck] FAIL intro did not start: " + intro.id);
                 yield break;
             }
+            // sloplike-boss-intro-spektakel: one shot per beat (wide opening, close-up, title card).
+            float started = Time.unscaledTime;
             yield return Wait(1.3f);
             yield return Shot(intro.id + "_opening");
-            yield return Wait(intro.duration * 0.53f);
+            while (CutsceneDirector.CurrentShot < 2 && CutsceneDirector.ActiveId == intro.id) yield return null;
+            yield return Wait(0.7f);
             if (CutsceneDirector.ActiveId != intro.id) yield break;
-            yield return Shot(intro.id + "_action");
+            yield return Shot(intro.id + "_closeup");
+            while (Time.unscaledTime - started < CutsceneDirector.SlamAt + 0.9f && CutsceneDirector.ActiveId == intro.id) yield return null;
+            if (CutsceneDirector.ActiveId != intro.id) yield break;
+            Debug.Log($"[ShotCheck] title card {intro.id} visible={BossTitleCard.Visible} art={BossTitleCard.HasArt} frozen={CutsceneDirector.Frozen}");
+            yield return Shot(intro.id + "_title");
             EnemyHealth health = null;
             if (pair && network.IsServer)
             {
