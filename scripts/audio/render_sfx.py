@@ -2,8 +2,8 @@
 """Render and deterministically master Sloplike HQ SFX via Unsloth Studio GPU 0.
 
 Pure Python stdlib (no numpy/ffmpeg dependency) so both rendering and unit tests
-run directly under system python3. Produces the full 73-clip catalogue:
-43 base cues from docs/audio/manifest.json + 30 surface/variant pool clips.
+run directly under system python3. Produces the full 77-clip catalogue:
+47 base cues from docs/audio/manifest.json + 30 surface/variant pool clips.
 
 Usage::
 
@@ -61,7 +61,7 @@ CATEGORY_TARGET_RMS_DB = {
 }
 
 UI_CUES = {"UIClick", "VendorBuy", "VendorSell", "Loot", "Gold"}
-EVENT_CUES = {"RareDrop", "LevelUp", "Gate", "Heal", "Quest", "Shrine"}
+EVENT_CUES = {"RareDrop", "LevelUp", "Gate", "Heal", "Quest", "Shrine", "IntroRiser", "TitleStinger"}
 SHORT_COMBAT_CUES = {
     "Swing", "Hit", "SwordHit1", "SwordHit2", "SwordHit3",
     "Block", "Arrow", "Twang", "Crit", "Hurt", "Death",
@@ -193,6 +193,14 @@ SKILL_PROMPT_OVERRIDES: dict[str, str] = {
     "PowderKeg": "battery pack overload explosion, electric arc crack and boom, single shot, clean sci-fi sound design recording, no background noise, no hiss, no voices, no music",
 }
 FULL_PROMPT_OVERRIDES.update(SKILL_PROMPT_OVERRIDES)
+# sloplike-boss-intro-spektakel: cinematic boss title card cues (not dry foley).
+INTRO_PROMPT_OVERRIDES: dict[str, str] = {
+    "IntroWhoosh": "fast cinematic camera whoosh swipe, short airy swoosh pass-by, punchy trailer transition, no music, no voices",
+    "IntroRiser": "cinematic tension riser, rising reversed cymbal and noise swell building up fast to a cut, trailer build-up, no voices",
+    "TitleSlam": "huge cinematic trailer impact hit, deep boom with metallic slam and short sub drop, single hit, no voices",
+    "TitleStinger": "aggressive rock guitar power chord stinger with heavy drum hit and crash cymbal, short action title sting, no voices",
+}
+FULL_PROMPT_OVERRIDES.update(INTRO_PROMPT_OVERRIDES)
 PILOT_DURATION_OVERRIDES: dict[str, float] = {
     # Generate short one-shots close to their 0.65 s cap so the transient
     # lands in-frame instead of somewhere in a 1.5 s bed that gets trimmed
@@ -270,7 +278,7 @@ def clip_hash(key: str, prompt: str, seed: int, model: str) -> str:
 
 
 def expected_clips(manifest: dict | None = None) -> list[dict]:
-    """Return all 73 expected SFX entries (43 base manifest cues + 30 variants)."""
+    """Return all 77 expected SFX entries (47 base manifest cues + 30 variants)."""
     if manifest is None:
         manifest = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
     items: list[dict] = []

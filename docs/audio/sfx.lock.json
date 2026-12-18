@@ -587,6 +587,32 @@
    "rms_dbfs": -16.0,
    "clipped": 0
   },
+  "IntroRiser": {
+   "cue": "IntroRiser",
+   "category": "event",
+   "hash": "ebb7d29568ae",
+   "prompt": "cinematic tension riser, rising reversed cymbal and noise swell building up fast to a cut, trailer build-up, no voices",
+   "seed": 7244,
+   "sr": 44100,
+   "duration_s": 1.42,
+   "lead_ms": 2.97,
+   "peak_dbfs": -1.0,
+   "rms_dbfs": -17.12,
+   "clipped": 0
+  },
+  "IntroWhoosh": {
+   "cue": "IntroWhoosh",
+   "category": "combat",
+   "hash": "95ddc2168428",
+   "prompt": "fast cinematic camera whoosh swipe, short airy swoosh pass-by, punchy trailer transition, no music, no voices",
+   "seed": 7243,
+   "sr": 44100,
+   "duration_s": 0.65,
+   "lead_ms": 2.79,
+   "peak_dbfs": -1.0,
+   "rms_dbfs": -16.47,
+   "clipped": 0
+  },
   "IronVow": {
    "cue": "IronVow",
    "category": "combat",
@@ -845,6 +871,32 @@
    "lead_ms": 0.0,
    "peak_dbfs": -4.0,
    "rms_dbfs": -20.03,
+   "clipped": 0
+  },
+  "TitleSlam": {
+   "cue": "TitleSlam",
+   "category": "combat",
+   "hash": "e6e069abf097",
+   "prompt": "huge cinematic trailer impact hit, deep boom with metallic slam and short sub drop, single hit, no voices",
+   "seed": 7245,
+   "sr": 44100,
+   "duration_s": 1.703,
+   "lead_ms": 0.0,
+   "peak_dbfs": -1.56,
+   "rms_dbfs": -16.01,
+   "clipped": 0
+  },
+  "TitleStinger": {
+   "cue": "TitleStinger",
+   "category": "event",
+   "hash": "b5bd6fa8fa20",
+   "prompt": "aggressive rock guitar power chord stinger with heavy drum hit and crash cymbal, short action title sting, no voices",
+   "seed": 7246,
+   "sr": 44100,
+   "duration_s": 2.2,
+   "lead_ms": 3.72,
+   "peak_dbfs": -1.4,
+   "rms_dbfs": -17.0,
    "clipped": 0
   },
   "Twang": {

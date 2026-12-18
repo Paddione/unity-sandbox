@@ -309,6 +309,42 @@
    "seed": 1234,
    "synth": "Boom 0.70s (95->38Hz, LP 900Hz)",
    "license": "free"
+  },
+  {
+   "cue": "IntroWhoosh",
+   "prompt": "fast cinematic camera whoosh",
+   "seed": 1234,
+   "duration_s": 1.0,
+   "max_duration_s": 0.9,
+   "synth": "SynthSweep 0.7s (noise BP sweep 300->3000Hz)",
+   "license": "free"
+  },
+  {
+   "cue": "IntroRiser",
+   "prompt": "cinematic tension riser",
+   "seed": 1234,
+   "duration_s": 2.0,
+   "max_duration_s": 1.7,
+   "synth": "SynthSweep 1.6s (noise + tone rising 120->900Hz)",
+   "license": "free"
+  },
+  {
+   "cue": "TitleSlam",
+   "prompt": "cinematic trailer impact slam",
+   "seed": 1234,
+   "duration_s": 2.0,
+   "max_duration_s": 1.8,
+   "synth": "Boom 1.2s (70->30Hz, LP 1400Hz)",
+   "license": "free"
+  },
+  {
+   "cue": "TitleStinger",
+   "prompt": "rock power chord title stinger",
+   "seed": 1234,
+   "duration_s": 3.0,
+   "max_duration_s": 2.6,
+   "synth": "SynthStinger 2.2s (power chord E2/B2/E3 saw + decay)",
+   "license": "free"
   }
  ],
  "music": [

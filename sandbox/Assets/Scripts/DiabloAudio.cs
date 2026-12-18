@@ -29,6 +29,7 @@ public static class DiabloAudio
         Heal, Quest, Shrine, Block, Footstep,
         MireHook, BogCharge, MireGround, IronVow,
         SmokePot, ShadowRoll, VenomVial, PowderKeg,
+        IntroWhoosh, IntroRiser, TitleSlam, TitleStinger,
     }
 
     public static int soundedSwings;
@@ -51,6 +52,8 @@ public static class DiabloAudio
     public static int soundedShrines;
     public static int soundedBlocks;
     public static int soundedSteps;
+    /// <summary>Boss title card cues (sloplike-boss-intro-spektakel): whoosh, riser, slam, stinger.</summary>
+    public static int soundedIntroWhoosh, soundedIntroRiser, soundedTitleSlam, soundedTitleStinger;
     /// <summary>Synth-fallback hits: asset override missing, synth clip used.</summary>
     public static int soundedFallbacks;
     public static string lastFallbackCue;
@@ -92,6 +95,7 @@ public static class DiabloAudio
     static AudioClip huskGrowlClip, wardenTauntClip, bossRoarClip;
     static AudioClip goldClip, rareDropClip, vendorBuyClip, vendorSellClip, gateClip;
     static AudioClip healClip, questClip, shrineClip, blockClip, footstepClip;
+    static AudioClip introWhooshClip, introRiserClip, titleSlamClip, titleStingerClip;
     static AudioClip[] swingVariants;
     static AudioClip[] hitFleshBoneVariants;
     static AudioClip[] hitArmorMetalVariants;
@@ -402,6 +406,10 @@ public static class DiabloAudio
             case Cue.ShadowRoll: PlayShadowRoll(); break;
             case Cue.VenomVial: PlayVenomVial(); break;
             case Cue.PowderKeg: PlayPowderKeg(); break;
+            case Cue.IntroWhoosh: PlayIntroWhoosh(); break;
+            case Cue.IntroRiser: PlayIntroRiser(); break;
+            case Cue.TitleSlam: PlayTitleSlam(); break;
+            case Cue.TitleStinger: PlayTitleStinger(); break;
             case Cue.Ambient: break; // looping bed is owned by DiabloAmbience, never a hit
             default: PlayHit(); break;
         }
@@ -415,6 +423,11 @@ public static class DiabloAudio
     public static void PlayCleave() { EnsureBuilt(); Varied(Resolve("Cleave", cleaveClip), 0.70f); soundedSkillShots++; soundedCasts++; }
     public static void PlayHuskGrowl() { EnsureBuilt(); Varied(Resolve("HuskGrowl", huskGrowlClip), 0.60f); soundedEnemyVox++; }
     public static void PlayWardenTaunt() { EnsureBuilt(); Varied(Resolve("WardenTaunt", wardenTauntClip), 0.62f); soundedEnemyVox++; }
+    // sloplike-boss-intro-spektakel: cinematic cues of the boss title card, unpitched.
+    public static void PlayIntroWhoosh() { EnsureBuilt(); soundedIntroWhoosh++; PlaySfx(introWhooshClip, "IntroWhoosh", 0.80f); }
+    public static void PlayIntroRiser() { EnsureBuilt(); soundedIntroRiser++; PlaySfx(introRiserClip, "IntroRiser", 0.80f); }
+    public static void PlayTitleSlam() { EnsureBuilt(); soundedTitleSlam++; PlaySfx(titleSlamClip, "TitleSlam", 0.95f); }
+    public static void PlayTitleStinger() { EnsureBuilt(); soundedTitleStinger++; PlaySfx(titleStingerClip, "TitleStinger", 0.80f); }
     public static void PlayBossRoar() { EnsureBuilt(); Varied(Resolve("BossRoar", bossRoarClip), 0.80f); soundedEnemyVox++; }
     public static void PlayGold() { EnsureBuilt(); Varied(Resolve("Gold", goldClip), 0.48f); soundedGold++; soundedLoot++; }
     public static void PlayRareDrop() { EnsureBuilt(); PlaySfx(rareDropClip, "RareDrop", 0.62f); soundedRare++; soundedLoot++; }
@@ -487,6 +500,10 @@ public static class DiabloAudio
         soundedShrines = 0;
         soundedBlocks = 0;
         soundedSteps = 0;
+        soundedIntroWhoosh = 0;
+        soundedIntroRiser = 0;
+        soundedTitleSlam = 0;
+        soundedTitleStinger = 0;
         soundedFallbacks = 0;
         lastFallbackCue = null;
         lastHitSurface = HitSurface.FleshBone;
@@ -620,6 +637,29 @@ public static class DiabloAudio
             pitched[i] = go.AddComponent<AudioSource>();
             SloplikeAudioMix.Route(pitched[i], AudioBus.Sfx);
         }
+        // Own RNG: the clips above keep their deterministic sequence.
+        var introRng = new System.Random(4321);
+        introWhooshClip = Whoosh("IntroWhoosh", 0.55f, 300f, 3000f, 400f, 110f, 0.20f, 0.70f, introRng);
+        introRiserClip = SynthRiser("IntroRiser", 1.4f, introRng);
+        titleSlamClip = Boom("TitleSlam", 1.2f, 70f, 30f, 1400f, 0.85f, introRng);
+        titleStingerClip = ChordSting("TitleStinger", new[] { 82.41f, 123.47f, 164.81f }, 0.0f, 1.6f, 1800f, 0.75f, 0.85f);
+    }
+
+    /// <summary>Tension riser: noise and a tone sweep up while the level climbs, hard cut at the end.</summary>
+    static AudioClip SynthRiser(string name, float seconds, System.Random rng)
+    {
+        int n = Samples(seconds);
+        var data = new float[n];
+        float phase = 0f;
+        for (int i = 0; i < n; i++)
+        {
+            float t = (float)i / n;
+            phase += 2f * Mathf.PI * (120f * Mathf.Pow(900f / 120f, t)) / SampleRate;
+            float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+            data[i] = (Mathf.Sin(phase) * 0.45f + noise * 0.55f) * t * t;
+        }
+        HighPass(data, 180f);
+        return FinishClip(name, data, 0.80f);
     }
 
     /// <summary>Without an AudioListener Unity renders silence: attach one to the

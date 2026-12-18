@@ -20,8 +20,8 @@ def test_expected_sfx_clips_cover_manifest_and_variants():
     manifest_cues = {s["cue"] for s in manifest["sfx"]}
     items = rsfx.expected_clips(manifest)
     keys = [item["key"] for item in items]
-    assert len(items) == 73
-    assert len(set(keys)) == 73
+    assert len(items) == 77
+    assert len(set(keys)) == 77
     assert manifest_cues.issubset(set(keys))
     for surf in ("FleshBone", "ArmorMetal", "StoneAsh", "Glass", "GlassShield"):
         for idx in range(3):

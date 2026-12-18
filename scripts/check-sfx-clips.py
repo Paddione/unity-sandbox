@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate for rendered Sloplike SFX clips (analogous to check-voice-lines.py).
 
-Every expected SFX clip (43 base cues in docs/audio/manifest.json + 30 surface/
+Every expected SFX clip (47 base cues in docs/audio/manifest.json + 30 surface/
 variant pool clips) must exist as sandbox/Assets/AddressableAssets/Sfx/<key>.wav,
 match its lock hash and mastering limits in docs/audio/sfx.lock.json (no
 clipping, True Peak <= -1.0 dBFS, one-shot lead silence < 5.0 ms), have no

@@ -154,7 +154,7 @@
    ]
   },
   "sfx": {
-   "files": 72,
+   "files": 76,
    "median_integrated": -16.4,
    "max_true_peak": -1.0,
    "failing": 0,
@@ -512,6 +512,22 @@
      "problems": []
     },
     {
+     "file": "sandbox/Assets/AddressableAssets/Sfx/IntroRiser.wav",
+     "integrated": -15.3,
+     "lra": 0.0,
+     "true_peak": -1.4,
+     "duration_s": 1.42,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Sfx/IntroWhoosh.wav",
+     "integrated": -17.2,
+     "lra": 0.0,
+     "true_peak": -2.7,
+     "duration_s": 0.65,
+     "problems": []
+    },
+    {
      "file": "sandbox/Assets/AddressableAssets/Sfx/IronVow.wav",
      "integrated": -16.5,
      "lra": 0.0,
@@ -672,6 +688,22 @@
      "problems": []
     },
     {
+     "file": "sandbox/Assets/AddressableAssets/Sfx/TitleSlam.wav",
+     "integrated": -19.2,
+     "lra": 0.0,
+     "true_peak": -1.6,
+     "duration_s": 1.7,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Sfx/TitleStinger.wav",
+     "integrated": -15.9,
+     "lra": 0.0,
+     "true_peak": -1.4,
+     "duration_s": 2.2,
+     "problems": []
+    },
+    {
      "file": "sandbox/Assets/AddressableAssets/Sfx/Twang.wav",
      "integrated": -70.0,
      "lra": 0.0,
@@ -738,7 +770,7 @@
    ]
   },
   "voice": {
-   "files": 289,
+   "files": 299,
    "median_integrated": -19.9,
    "max_true_peak": -1.0,
    "failing": 0,
@@ -752,11 +784,27 @@
      "problems": []
     },
     {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.abbot.grind.ogg",
+     "integrated": -21.9,
+     "lra": 20.8,
+     "true_peak": -1.3,
+     "duration_s": 3.36,
+     "problems": []
+    },
+    {
      "file": "sandbox/Assets/AddressableAssets/Voice/bark.abbot.phase2.ogg",
      "integrated": -18.0,
      "lra": 0.9,
      "true_peak": -1.1,
      "duration_s": 6.44,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.abbot.swap.ogg",
+     "integrated": -18.1,
+     "lra": 1.0,
+     "true_peak": -1.7,
+     "duration_s": 3.84,
      "problems": []
     },
     {
@@ -781,6 +829,22 @@
      "lra": 4.1,
      "true_peak": -1.0,
      "duration_s": 10.88,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.altman.hoard.ogg",
+     "integrated": -19.4,
+     "lra": 0.3,
+     "true_peak": -1.7,
+     "duration_s": 4.48,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.altman.pillars.ogg",
+     "integrated": -20.9,
+     "lra": 1.4,
+     "true_peak": -1.9,
+     "duration_s": 4.92,
      "problems": []
     },
     {
@@ -832,6 +896,22 @@
      "problems": []
     },
     {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.jensen.keynote.ogg",
+     "integrated": -17.5,
+     "lra": 0.8,
+     "true_peak": -1.2,
+     "duration_s": 4.07,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.jensen.ramp.ogg",
+     "integrated": -18.7,
+     "lra": 1.3,
+     "true_peak": -1.7,
+     "duration_s": 5.31,
+     "problems": []
+    },
+    {
      "file": "sandbox/Assets/AddressableAssets/Voice/bark.lancer.fall.ogg",
      "integrated": -18.4,
      "lra": 0.9,
@@ -861,6 +941,38 @@
      "lra": 3.0,
      "true_peak": -3.7,
      "duration_s": 8.5,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.maude.slow.ogg",
+     "integrated": -17.4,
+     "lra": 1.6,
+     "true_peak": -4.1,
+     "duration_s": 5.23,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.maude.wall.ogg",
+     "integrated": -17.5,
+     "lra": 3.1,
+     "true_peak": -3.6,
+     "duration_s": 6.09,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.musk.fsd.ogg",
+     "integrated": -17.8,
+     "lra": 1.0,
+     "true_peak": -1.5,
+     "duration_s": 5.44,
+     "problems": []
+    },
+    {
+     "file": "sandbox/Assets/AddressableAssets/Voice/bark.musk.tweets.ogg",
+     "integrated": -17.4,
+     "lra": 0.7,
+     "true_peak": -1.6,
+     "duration_s": 4.0,
      "problems": []
     },
     {
