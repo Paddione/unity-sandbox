@@ -105,7 +105,7 @@ public static class BossTitleCard
         }
         else
         {
-            SetAnchors(content, new Vector2(0.04f, 0.30f), new Vector2(0.70f, 0.80f));
+            SetAnchors(content, new Vector2(0.02f, 0.14f), new Vector2(0.56f, 0.54f));
         }
         root.SetActive(true);
         Tick(now);

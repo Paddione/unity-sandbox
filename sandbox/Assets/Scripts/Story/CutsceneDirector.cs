@@ -319,7 +319,14 @@ public static class CutsceneDirector
             ? Mathf.Lerp(1.05f, 0.92f, Mathf.SmoothStep(0f, 1f, progress))
             : Mathf.Lerp(1.13f, 1f, Mathf.SmoothStep(0f, 1f, progress));
         orthoSize *= push;
-        shot.SetPositionAndRotation(focus + offset * distance * push, rotation);
+        var position = focus + offset * distance * push;
+        if (shotIndex == 2)
+        {
+            // Close-up keeps the boss in the right third: the title card fills the left.
+            float halfWidth = (lens.orthographic ? orthoSize : distance * push * slope) * Mathf.Max(0.1f, lens.aspect);
+            position -= rotation * Vector3.right * (halfWidth * 0.38f);
+        }
+        shot.SetPositionAndRotation(position, rotation);
     }
 
     internal static Bounds VisibleBounds(Transform actor, Renderer[] renderers)
